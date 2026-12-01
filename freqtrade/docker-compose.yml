@@ -1,0 +1,14 @@
+services:
+  lab:
+    image: freqtradeorg/freqtrade:2026.10@sha256:0cc4b6dc9b16e0516d27efae1765e925da7d6aea5c8f3c3825930ffe3098d7c7
+    init: true
+    entrypoint: ["python3", "/freqtrade/lab.py"]
+    environment:
+      LIVE_ENABLED: "false"
+      AI_ALLOW_REMOTE: "false"
+      LAB_UI_PASSWORD: "${LAB_UI_PASSWORD:-}"
+    volumes:
+      - ./lab.py:/freqtrade/lab.py:ro
+      - ./user_data:/freqtrade/user_data
+    ports:
+      - "127.0.0.1:8080:8080"

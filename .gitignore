@@ -6,3 +6,8 @@ node_modules
 !/data/.gitkeep
 *.tsbuildinfo
 *.db*
+
+/freqtrade/user_data/data/
+/freqtrade/user_data/backtest_results/
+/freqtrade/user_data/*.sqlite*
+/freqtrade/**/__pycache__/
