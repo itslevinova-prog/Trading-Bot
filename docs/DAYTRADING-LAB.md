@@ -18,3 +18,21 @@ Historische Befehle akzeptieren nur abgeschlossene UTC-Zeiträume zwischen dem 1
 Für FreqUI kopiere `.env.example` nach `.env` und trage dort ein eigenes lokales Passwort bei `LAB_UI_PASSWORD` ein. In PowerShell geht das Kopieren mit `Copy-Item .env.example .env`. Nach dem Start ist FreqUI unter `http://127.0.0.1:8080` mit dem Benutzernamen `lab` erreichbar. Mit Strg+C beendest du den Prozess. Die Datenbank `user_data/lab.sqlite` bleibt für den nächsten Lauf erhalten.
 
 **Dry-Run only, keine Gewinnprognose.** Das Startguthaben von 10’000 USDT ist simuliert. Das Lab nutzt öffentliche Marktdaten ohne Börsenschlüssel.
+
+## Risiko
+
+Hypothesen verwenden `LabStrategy` aus `lab_common.py`. Die Profil-Configs werden nach der Basis-Config geladen, beispielsweise mit `--config user_data/config.profile-normal.json`. Ohne Profil-Overlay verwendet das Modul «normal» und den fixen Einsatzmodus.
+
+| Regel | Vorsichtig | Normal | Aggressiv |
+|---|---:|---:|---:|
+| Basisrisiko bis zum Stop | 0,25 % | 0,5 % | 1,0 % |
+| Risikolimit je Trade | 0,5 % | 1,5 % | 3,0 % |
+| Offene oder reservierte Positionen | 2 | 3 | 4 |
+| Tagesverlust-Stopp | −1 % | −2 % | −4 % |
+| Maximal investiert | 50 % | 80 % | 100 % |
+
+Die Einsatzberechnung teilt den Risikobetrag durch den Stop-Abstand. Sie berücksichtigt den freien Einsatzrahmen, das Gesamtlimit offener Positionen und die Mindestorder. Ein Einsatz unter der Mindestorder wird übersprungen. Das Risikobudget bis zum Stop berücksichtigt keine Ausführungslücke oder zusätzlichen Gebühren.
+
+Mit `lab_sizing: "score"` zählen die Punkte der letzten geschlossenen Einstiegskerze. Die Stufen 0 bis 3 multiplizieren das Basisrisiko mit 1, 1,5, 2 und 3. Das Risikolimit bleibt verbindlich. `lab_sizing: "fixed"` verwendet stets das Basisrisiko. Jede Hypothese berichtet 2023 beide Varianten. Der Score-Modus ist nur besser, wenn sein Profit-Faktor höher und sein Drawdown höchstens 1,5-mal so hoch wie im fixen Modus ist.
+
+Der Tagesverlust-Stopp vergleicht die realisierte und offene Wertänderung seit 00:00 UTC mit dem Startwert des Tages. Offene Positionen werden anhand der letzten abgeschlossenen Kerze bewertet. Eine fehlende Bewertung sperrt neue Einstiege. Sobald das Tageslimit festgestellt wurde, bleiben Einstiege bis zum nächsten UTC-Tag gesperrt. Offene Exits bleiben möglich. Mit `lab_max_hold_minutes` lässt sich eine maximale Haltedauer setzen. `lab_flat_daily: true` schliesst ab 23:45 UTC auf 5m und 15m und sperrt weitere Einstiege bis Mitternacht.
