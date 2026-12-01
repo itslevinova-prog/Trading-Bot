@@ -51,7 +51,9 @@ jobs:
           for pair in ("BTC_USDT", "ETH_USDT"):
               path = Path("/freqtrade/user_data/data/binance") / f"{pair}-15m.feather"
               dates = pd.DatetimeIndex(pd.read_feather(path)["date"])
-              assert dates.equals(january), f"Unexpected candle timestamps for {pair}."
+              assert dates.as_unit("ns").equals(january.as_unit("ns")), (
+                  f"Unexpected timestamps for {pair}: {len(dates)} rows, {dates.min()} to {dates.max()}."
+              )
           PY
       - name: Rauch-Backtest
         run: make backtest ARGS="--timerange 20210101-20210201"
