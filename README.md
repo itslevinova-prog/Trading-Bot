@@ -240,3 +240,7 @@ pnpm data:report
 SQLite-Daten liegen ausschließlich unter `data/archive/binance-spot-archive.db` (gitignored, vollständig getrennt von der Paper-Datenbank). Die Daten-Splits sind in `docs/data-splits-v1.json` unveränderlich festgelegt: Development 2020–2023, Validation 2024 (protokolliert), Holdout ab 2025 (standardmäßig gesperrt und nur mit begründeter Freigabe protokolliert). Vierstündige Kerzen entstehen aus vollständigen 1h-Blöcken; fehlende Kerzen werden nicht ergänzt.
 
 Speicherplatz- und Quellenlimits sowie das Vorgehen bei einem noch ausstehenden Vollimport stehen in [docs/DATA-ARCHIVE.md](docs/DATA-ARCHIVE.md). Die Archivarbeit setzt **keine** Profitabilität voraus.
+
+## Daytrading-Lab
+
+Das separate [Freqtrade-Lab](docs/DAYTRADING-LAB.md) lädt historische Binance-Spot-Daten, führt Backtests und Lookahead-Prüfungen aus und startet FreqUI im Dry-Run mit simuliertem Guthaben. Die Anleitung enthält die vier Befehle und die Datengrenze.

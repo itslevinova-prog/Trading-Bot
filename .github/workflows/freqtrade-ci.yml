@@ -1,0 +1,59 @@
+name: freqtrade-ci
+
+on:
+  pull_request:
+    paths:
+      - 'freqtrade/**'
+      - '.github/workflows/freqtrade-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Freqtrade-Rauchtest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: freqtrade
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fest gepinntes Image laden
+        run: docker compose pull lab
+      - name: Historische Zeitgrenze prüfen
+        run: |
+          python3 - <<'PY'
+          import argparse
+          from datetime import UTC, datetime
+          from lab import HISTORICAL_STOP, historical_range
+
+          midnight = int(datetime.strptime(HISTORICAL_STOP, "%Y%m%d").replace(tzinfo=UTC).timestamp())
+          assert int(historical_range("20231231-" + HISTORICAL_STOP).split("-")[-1]) == midnight - 1
+          for invalid in ("20231231-20240102", "20240101-", "20230229-20231231", "20231231-20231231"):
+              try:
+                  historical_range(invalid)
+              except argparse.ArgumentTypeError:
+                  continue
+              raise AssertionError(f"Accepted invalid range: {invalid}")
+          PY
+      - name: Binance-Spot-Daten für Januar 2021 laden
+        run: |
+          chmod a+w user_data
+          make download ARGS="--timerange 20210101-20210201 --timeframes 15m"
+          docker compose run --rm -T --entrypoint python3 lab - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+
+          january = pd.date_range("2021-01-01", "2021-02-01", freq="15min", tz="UTC", inclusive="left")
+          for pair in ("BTC_USDT", "ETH_USDT"):
+              path = Path("/freqtrade/user_data/data/binance") / f"{pair}-15m.feather"
+              dates = pd.DatetimeIndex(pd.read_feather(path)["date"])
+              assert dates.equals(january), f"Unexpected candle timestamps for {pair}."
+          PY
+      - name: Rauch-Backtest
+        run: make backtest ARGS="--timerange 20210101-20210201"
+      - name: Lookahead-Analyse
+        run: make lookahead ARGS="--timerange 20210101-20210201"
