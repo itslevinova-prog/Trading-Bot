@@ -8,12 +8,13 @@ from numbers import Real
 
 from freqtrade.exchange import timeframe_to_prev_date, timeframe_to_seconds
 from freqtrade.persistence import Trade
-from freqtrade.strategy import IStrategy
+from freqtrade.strategy import IStrategy, stoploss_from_open
 
 logger = logging.getLogger(__name__)
 SCORE_MULTIPLIERS = (1.0, 1.5, 2.0, 3.0)
 FLAT_TIME = time(23, 45)
 DAY_STOP_KEY = "lab_day_stop"
+STOP_COLUMN = "lab_stop_pct"
 
 
 @dataclass(frozen=True)
@@ -51,13 +52,21 @@ def position_size(
 
 
 class LabStrategy(IStrategy):
-    """Hypotheses provide signals and a lab_score on their entry candles."""
+    """Hypotheses provide signals, a lab_score and optionally lab_stop_pct on entry candles.
+
+    lab_stop_pct is the planned stop distance as a fraction of the entry price
+    (e.g. 0.03 for 3 %). It sizes the position and becomes the trade's stop via
+    custom_stoploss. It must not be wider than the hard ``stoploss``. Without the
+    column the hard ``stoploss`` is used for both. Subclasses that override
+    custom_stoploss should fall back to ``super().custom_stoploss(...)``.
+    """
 
     INTERFACE_VERSION = 3
     stoploss = -0.02
     can_short = False
     position_adjustment_enable = False
     use_exit_signal = True
+    use_custom_stoploss = True
     order_types = {
         "entry": "market",
         "exit": "market",
@@ -101,6 +110,17 @@ class LabStrategy(IStrategy):
         candle_date = close_of - timedelta(seconds=timeframe_to_seconds(self.timeframe))
         rows = frame.loc[frame["date"] == candle_date]
         return rows.iloc[-1] if not rows.empty else None
+
+    def _stop_distance(self, candle) -> float | None:
+        """Planned stop distance of an entry candle; None blocks the entry."""
+        hard = -self.stoploss
+        if candle is None or STOP_COLUMN not in candle.index:
+            return hard
+        value = candle[STOP_COLUMN]
+        if (not isinstance(value, Real) or isinstance(value, bool)
+                or not isfinite(value) or not 0 < value <= hard):
+            return None
+        return float(value)
 
     def _marked_profit(self, trade, at: datetime) -> float | None:
         candle = self._closed_candle(trade.pair, at)
@@ -172,9 +192,12 @@ class LabStrategy(IStrategy):
         if side != "long" or (self.lab_flat_daily and now.time() >= FLAT_TIME):
             return 0.0
 
+        candle = self._closed_candle(pair, now)
+        distance = self._stop_distance(candle)
+        if distance is None:
+            return 0.0
         score = 0
         if self.lab_sizing == "score":
-            candle = self._closed_candle(pair, now)
             value = candle.get("lab_score") if candle is not None else None
             if not isinstance(value, Real) or isinstance(value, bool) or value not in (0, 1, 2, 3):
                 return 0.0
@@ -185,7 +208,7 @@ class LabStrategy(IStrategy):
             return 0.0
         equity, invested = portfolio
         return position_size(self.lab_profile, score, self.lab_sizing, equity, invested,
-                             -self.stoploss, min_stake, max_stake)
+                             distance, min_stake, max_stake)
 
     def custom_stake_amount(
         self, pair, current_time, current_rate, proposed_stake, min_stake,
@@ -208,6 +231,21 @@ class LabStrategy(IStrategy):
         except Exception:
             logger.exception("Lab entry confirmation failed; entry blocked.")
             return False
+
+    def custom_stoploss(
+        self, pair, trade, current_time, current_rate, current_profit, after_fill, **kwargs
+    ) -> float | None:
+        """Apply the planned stop of the entry candle that sized the trade."""
+        try:
+            opened = trade.open_date_utc
+            distance = self._stop_distance(self._closed_candle(pair, opened))
+            if distance is None or distance >= -self.stoploss:
+                return None
+            return stoploss_from_open(-distance, current_profit, is_short=False,
+                                      leverage=trade.leverage or 1.0)
+        except Exception:
+            logger.exception("Lab stop evaluation failed; hard stoploss stays active.")
+            return None
 
     def custom_exit(self, pair, trade, current_time, current_rate, current_profit, **kwargs):
         now = current_time.astimezone(UTC)

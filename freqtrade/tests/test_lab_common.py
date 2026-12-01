@@ -189,3 +189,46 @@ def test_refuses_unsafe_profile_configuration():
         strategy(lab_sizing="other")
     with pytest.raises(ValueError, match="positive integer"):
         strategy(lab_max_hold_minutes=0)
+
+
+def mark_stops(instance, *candles):
+    frame = pd.DataFrame(candles, columns=["date", "close", "lab_score", "lab_stop_pct"])
+    instance.dp.get_analyzed_dataframe = lambda pair, timeframe: (frame, None)
+
+
+def test_planned_stop_distance_sizes_the_position(monkeypatch):
+    set_trades(monkeypatch)
+    instance = strategy()
+    instance.stoploss = -0.10
+    signal = ENTRY_TIME - timedelta(minutes=15)
+    # 0.5 % risk with a planned 4 % stop: 10000 * 0.005 / 0.04 = 1250.
+    mark_stops(instance, (signal, 100, 0, 0.04))
+    assert stake(instance) == pytest.approx(1250)
+    # Without the column the hard stoploss decides: 10000 * 0.005 / 0.10 = 500.
+    mark_prices(instance, (signal, 100, 0))
+    assert stake(instance) == pytest.approx(500)
+
+
+@pytest.mark.parametrize("value", [0, -0.01, 0.11, float("nan"), True])
+def test_invalid_planned_stop_blocks_the_entry(monkeypatch, value):
+    set_trades(monkeypatch)
+    instance = strategy()
+    instance.stoploss = -0.10
+    mark_stops(instance, (ENTRY_TIME - timedelta(minutes=15), 100, 0, value))
+    assert stake(instance) == 0
+
+
+def test_custom_stoploss_applies_planned_stop_from_open():
+    instance = strategy()
+    instance.stoploss = -0.10
+    signal = ENTRY_TIME - timedelta(minutes=15)
+    mark_stops(instance, (signal, 100, 0, 0.04))
+    open_trade = SimpleNamespace(open_date_utc=ENTRY_TIME, leverage=1.0)
+    # At entry price the stop sits 4 % below the open rate.
+    assert instance.custom_stoploss(PAIR, open_trade, ENTRY_TIME, 100, 0.0, False) == pytest.approx(0.04)
+    # 10 % in profit: the same absolute stop (96) is 12.7 % below 110.
+    assert instance.custom_stoploss(PAIR, open_trade, ENTRY_TIME, 110, 0.10, False) == pytest.approx(
+        1 - 96 / 110
+    )
+    mark_prices(instance, (signal, 100, 0))
+    assert instance.custom_stoploss(PAIR, open_trade, ENTRY_TIME, 100, 0.0, False) is None
