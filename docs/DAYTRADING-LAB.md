@@ -41,3 +41,22 @@ Die Einsatzberechnung teilt den Risikobetrag durch den Stop-Abstand. Den geplant
 Mit `lab_sizing: "score"` zählen die Punkte der letzten geschlossenen Einstiegskerze. Die Stufen 0 bis 3 multiplizieren das Basisrisiko mit 1, 1,5, 2 und 3. Das Risikolimit bleibt verbindlich. `lab_sizing: "fixed"` verwendet stets das Basisrisiko. Jede Hypothese berichtet 2023 beide Varianten. Der Score-Modus ist nur besser, wenn sein Profit-Faktor höher und sein Drawdown höchstens 1,5-mal so hoch wie im fixen Modus ist.
 
 Der Tagesverlust-Stopp vergleicht die realisierte und offene Wertänderung seit 00:00 UTC mit dem Startwert des Tages. Offene Positionen werden anhand der letzten abgeschlossenen Kerze bewertet. Eine fehlende Bewertung sperrt neue Einstiege. Sobald das Tageslimit festgestellt wurde, bleiben Einstiege bis zum nächsten UTC-Tag gesperrt. Offene Exits bleiben möglich. Mit `lab_max_hold_minutes` lässt sich eine maximale Haltedauer setzen. `lab_flat_daily: true` schliesst ab 23:45 UTC auf 5m und 15m und sperrt weitere Einstiege bis Mitternacht.
+
+
+## Forschung: Hypothesen H-032 bis H-035
+
+Die vier Strategien liegen in `user_data/strategies/H_032.py` bis `H_035.py` und nutzen `lab_common.py` (Risiko) und `lab_research.py` (Universum, Indikatoren). Vorregistrierung und Ergebnis stehen in `docs/research/hypotheses.json`, die Zahlen in `freqtrade/results/<H-ID>/`.
+
+- **Daten:** `research/fetch_data.py` lädt 2020–2023 kostenlos von data.binance.vision, auch für später delistete Coins. Das Universum (`universe_daily.feather`) rankt jeden Tag nach dem Quote-Volumen der **Vortage**. Freqtrade kann aber nur Paare backtesten, die Binance heute noch listet (Survivorship-Lücke).
+- **Ablauf:** `research/run.py <H-ID> dev` testet beide Varianten auf 2020–2022 und wählt die beste. `research/run.py <H-ID> test` schaut einmalig auf 2023, rechnet 2020–2023 komplett, den Stresslauf mit 0,2 % Gebühr und die Lookahead-/Recursive-Analyse. Ein zweiter Test-Lauf wird verweigert.
+- **Auf GitHub:** Auf einem `daytrading/*`-Branch `research/request.json` ändern und pushen. Der Workflow `freqtrade-research` lädt die Daten (im Cache), rechnet und committet die Ergebnisse zurück auf den Branch.
+
+## Bot-Turnier (Issue #60)
+
+Alle vier Hypothesen laufen in allen drei Profilen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
+
+- **GitHub Actions:** Workflow `freqtrade-tournament` startet alle 6 Stunden (und manuell über «Run workflow»), je ein Job pro Strategie auf `ubuntu-latest` (gratis in öffentlichen Repos, keine Larger Runner). Jeder Job läuft rund 5 h 35 min, danach schreibt ein Bericht-Job `README.md` und `days/JJJJ-MM-TT.md` auf den Branch `daytrading-forward`.
+- **Lokal:** `make tournament` (Laufzeit mit `SECONDS_RUN=...`), danach `make report`.
+- **Regeln:** Bewertung frühestens nach 60 Tagen oder 100 Trades. Ausscheiden bei −15 % Drawdown im Profil normal oder Profit-Faktor < 1,0 nach Mindestdauer. Ein Schattenbot wird nie «freigegeben».
+- **H-035 ist pausiert:** Binance-Funding-Daten sind von GitHub-Runnern (USA) nicht kostenlos live abrufbar. Die Bots laufen, steigen aber nicht ein.
+- **Zeitplan-Pause:** GitHub schaltet geplante Workflows in öffentlichen Repos nach 60 Tagen ohne Aktivität ab. Wieder einschalten: Tab «Actions» → `freqtrade-tournament` → «Enable workflow».
