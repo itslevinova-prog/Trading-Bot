@@ -1,0 +1,112 @@
+name: freqtrade-tournament
+
+# Daytrading-Lab Bot-Turnier (Issue #60): all hypotheses x 3 profiles in Freqtrade
+# dry-run. Free: standard ubuntu-latest runners on a public repo (no larger
+# runners), public Binance market data, no keys. Each run lasts ~5h40m; the
+# schedule restarts it every 6 hours. Only the report job pushes, and only to
+# the branch daytrading-forward.
+on:
+  schedule:
+    - cron: '7 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      run_seconds:
+        description: "Laufzeit pro Job in Sekunden (Standard 20100 = 5 h 35 min; kurz z. B. 900 zum Testen)"
+        required: false
+        default: "20100"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daytrading-tournament
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: "false"
+  AI_ALLOW_REMOTE: "false"
+  RUN_SECONDS: ${{ github.event.inputs.run_seconds || '20100' }}
+
+jobs:
+  bots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [h032, h033, h034, h035]
+    defaults:
+      run:
+        working-directory: freqtrade
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zustand vom Branch daytrading-forward holen
+        run: |
+          mkdir -p user_data/tournament/state
+          if git fetch --depth=1 origin daytrading-forward; then
+            git archive FETCH_HEAD state | tar -x -C user_data/tournament || true
+          fi
+          ls -la user_data/tournament/state
+          chmod -R a+w user_data
+      - name: Fest gepinntes Image laden
+        run: docker compose pull lab
+      - name: Bots laufen lassen (Dry-Run)
+        run: python3 tournament/run_group.py "${{ matrix.group }}" "$RUN_SECONDS"
+      - name: Zustand hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ matrix.group }}
+          path: |
+            freqtrade/user_data/tournament/state/*${{ matrix.group }}*
+            freqtrade/user_data/tournament/state/H_0*.sqlite
+            freqtrade/user_data/tournament/state/H_0*.log
+          retention-days: 3
+
+  report:
+    needs: bots
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Branch daytrading-forward vorbereiten
+        run: |
+          if git fetch --depth=1 origin daytrading-forward; then
+            git worktree add /tmp/forward FETCH_HEAD
+          else
+            git worktree add --detach /tmp/forward
+            (cd /tmp/forward && git checkout --orphan daytrading-forward && git rm -rfq . )
+          fi
+          mkdir -p /tmp/forward/state
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/artifacts
+      - name: Zustände zusammenführen und Bericht erzeugen
+        run: |
+          python3 - <<'PY'
+          import shutil
+          from pathlib import Path
+          from collections import defaultdict
+          state = Path("/tmp/forward/state")
+          groups = {"h032": "H_032", "h033": "H_033", "h034": "H_034", "h035": "H_035"}
+          for art in Path("/tmp/artifacts").glob("state-*"):
+              group = art.name.removeprefix("state-")
+              prefix = groups.get(group)
+              for f in art.rglob("*"):
+                  if not f.is_file() or f.suffix == ".log":
+                      continue
+                  # Each matrix job only owns its own strategy's files and coverage log.
+                  if f.name.startswith(prefix) or f.name == f"coverage-{group}.jsonl":
+                      shutil.copy2(f, state / f.name)
+          PY
+          cd freqtrade && python3 tournament/report.py /tmp/forward/state /tmp/forward
+      - name: Bericht committen
+        run: |
+          cd /tmp/forward
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Turnier-Bericht $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:refs/heads/daytrading-forward

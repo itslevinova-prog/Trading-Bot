@@ -1,0 +1,198 @@
+{
+ "hypothesis": "H-034",
+ "phase": "dev",
+ "generatedAt": "2026-12-02T14:29:36.629202+00:00",
+ "walletResetPerYear": true,
+ "runs": [
+  {
+   "variant": "v1",
+   "profile": "normal",
+   "sizing": "fixed",
+   "timerange": "2020,2021,2022",
+   "fee": 0.001,
+   "trades": 8169,
+   "netReturn": -2.945852474639,
+   "profitAbs": -29458.52474639,
+   "maxDrawdown": 0.9938672012140042,
+   "profitFactor": 0.1909925962414166,
+   "winRate": 0.12841229036601787,
+   "avgProfitRatio": -0.013042978532611755,
+   "grossEdge": -0.011042978532611755,
+   "avgHoldMinutes": 23.000367242012487,
+   "feesPaid": 5093.71893629626,
+   "years": {
+    "2020": {
+     "trades": 2028,
+     "profitAbs": -9599.115724719999,
+     "profitFactor": 0.17986766853344033
+    },
+    "2021": {
+     "trades": 3423,
+     "profitAbs": -9938.444592790001,
+     "profitFactor": 0.22950589767991925
+    },
+    "2022": {
+     "trades": 2718,
+     "profitAbs": -9920.964428880001,
+     "profitFactor": 0.15995413308704912
+    }
+   },
+   "pairsTraded": 181,
+   "exitReasons": {
+    "h034_distribution": 3441,
+    "trailing_stop_loss": 3423,
+    "stop_loss": 1183,
+    "lab_time_stop": 122
+   },
+   "pairsMax": 337,
+   "yearlyDrawdown": {
+    "2020": 0.959911572471998,
+    "2021": 0.9938672012140042,
+    "2022": 0.9921292426366832
+   }
+  },
+  {
+   "variant": "v1",
+   "profile": "normal",
+   "sizing": "score",
+   "timerange": "2020,2021,2022",
+   "fee": 0.001,
+   "trades": 6510,
+   "netReturn": -2.9780008708940002,
+   "profitAbs": -29780.00870894,
+   "maxDrawdown": 0.9971979890900012,
+   "profitFactor": 0.17605112249499896,
+   "winRate": 0.12903225806451613,
+   "avgProfitRatio": -0.012983904329057454,
+   "grossEdge": -0.010983904329057454,
+   "avgHoldMinutes": 22.997695852534562,
+   "feesPaid": 4961.97022353572,
+   "years": {
+    "2020": {
+     "trades": 1722,
+     "profitAbs": -9842.426905799999,
+     "profitFactor": 0.15578507109164402
+    },
+    "2021": {
+     "trades": 2587,
+     "profitAbs": -9971.9798909,
+     "profitFactor": 0.21356358780725274
+    },
+    "2022": {
+     "trades": 2201,
+     "profitAbs": -9965.60191224,
+     "profitFactor": 0.15577214279056975
+    }
+   },
+   "pairsTraded": 178,
+   "exitReasons": {
+    "trailing_stop_loss": 2772,
+    "h034_distribution": 2676,
+    "stop_loss": 964,
+    "lab_time_stop": 98
+   },
+   "pairsMax": 337,
+   "yearlyDrawdown": {
+    "2020": 0.9842426905800028,
+    "2021": 0.9971979890900012,
+    "2022": 0.9965787048666168
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "normal",
+   "sizing": "fixed",
+   "timerange": "2020,2021,2022",
+   "fee": 0.001,
+   "trades": 7512,
+   "netReturn": -2.8628767297020006,
+   "profitAbs": -28628.767297020004,
+   "maxDrawdown": 0.9960856352316748,
+   "profitFactor": 0.17989419786850774,
+   "winRate": 0.11501597444089456,
+   "avgProfitRatio": -0.013804631501750264,
+   "grossEdge": -0.011804631501750264,
+   "avgHoldMinutes": 19.343051118210862,
+   "feesPaid": 4723.995787573481,
+   "years": {
+    "2020": {
+     "trades": 1294,
+     "profitAbs": -8713.194633120002,
+     "profitFactor": 0.21147769001665143
+    },
+    "2021": {
+     "trades": 3398,
+     "profitAbs": -9960.1689119,
+     "profitFactor": 0.20240928253807436
+    },
+    "2022": {
+     "trades": 2820,
+     "profitAbs": -9955.403752000002,
+     "profitFactor": 0.12447469772286959
+    }
+   },
+   "pairsTraded": 176,
+   "exitReasons": {
+    "trailing_stop_loss": 3148,
+    "h034_distribution": 2774,
+    "stop_loss": 1272,
+    "lab_time_stop": 318
+   },
+   "pairsMax": 337,
+   "yearlyDrawdown": {
+    "2020": 0.8717130919098144,
+    "2021": 0.9960856352316748,
+    "2022": 0.9955403752000056
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "normal",
+   "sizing": "score",
+   "timerange": "2020,2021,2022",
+   "fee": 0.001,
+   "trades": 5833,
+   "netReturn": -2.923607633996,
+   "profitAbs": -29236.07633996,
+   "maxDrawdown": 0.9980530219430012,
+   "profitFactor": 0.1634367300091506,
+   "winRate": 0.116920966912395,
+   "avgProfitRatio": -0.013766776962091071,
+   "grossEdge": -0.011766776962091071,
+   "avgHoldMinutes": 19.492542430996057,
+   "feesPaid": 4624.19912905432,
+   "years": {
+    "2020": {
+     "trades": 1113,
+     "profitAbs": -9276.83968841,
+     "profitFactor": 0.20120920232326822
+    },
+    "2021": {
+     "trades": 2516,
+     "profitAbs": -9978.70643212,
+     "profitFactor": 0.16534938281786518
+    },
+    "2022": {
+     "trades": 2204,
+     "profitAbs": -9980.53021943,
+     "profitFactor": 0.12287480338654513
+    }
+   },
+   "pairsTraded": 175,
+   "exitReasons": {
+    "trailing_stop_loss": 2482,
+    "h034_distribution": 2102,
+    "stop_loss": 997,
+    "lab_time_stop": 252
+   },
+   "pairsMax": 337,
+   "yearlyDrawdown": {
+    "2020": 0.9276839688409984,
+    "2021": 0.997900456547713,
+    "2022": 0.9980530219430012
+   }
+  }
+ ],
+ "bestVariant": "v1",
+ "selectionRule": "h\u00f6chster Profit-Faktor 2020\u20132022, Profil normal, fixer Einsatz"
+}

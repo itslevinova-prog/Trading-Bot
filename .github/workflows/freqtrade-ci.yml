@@ -25,7 +25,7 @@ jobs:
         run: docker compose pull lab
       - name: Offline-Tests (pytest im Freqtrade-Image)
         run: |
-          chmod -R a+rX tests
+          chmod -R a+rX tests tournament
           make test
       - name: Historische Zeitgrenze prüfen
         run: |

@@ -916,5 +916,151 @@
       "apps/server/src/strategy/trend-volume-gate.ts",
       "apps/server/test/trend-volume-gate.test.ts"
     ]
+  },
+  {
+    "id": "H-032",
+    "title": "Kapitulations-Rebound nach Panik-Crashes (Issue #56)",
+    "idea": "15m-Crash (Rückgang über 1–4 Kerzen <= -k x ATR vor dem Crash, Volumen >= 5x Median 24h, RSI(14) unter Schwelle, 24h-Rendite > -35 %) im Top-40-Universum; Einstieg nach 5m-Schluss über dem Vorkerzen-Hoch innerhalb 1 h; Ziel 50 % des Crash-Wegs, Stop Crash-Tief - 1 ATR(15m), Zeit-Stop 6 h.",
+    "economicRationale": "Erzwungene Verkäufe (Liquidationen, Stop-Kaskaden) sind keine Informationsverkäufe; wer Liquidität beim Crash stellt, wird für das Abfangen bezahlt.",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Optimierung/Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum aus Vortages-Quote-Volumen über alle (auch delistete) USDT-Symbole; Freqtrade kann nur heute gelistete Paare backtesten (Survivorship-Lücke dokumentiert).",
+    "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis",
+    "successThreshold": "Alle Punkte: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "rejected",
+    "variantsTested": 4,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "atrMult": 3,
+        "rsiMax": 15
+      },
+      {
+        "id": "v2",
+        "atrMult": 4,
+        "rsiMax": 10
+      }
+    ],
+    "researchAssumptions": [
+      "Arm-Fenster 12 x 5m nach Crash-Signal (im Issue offen, vor dem ersten Backtest festgelegt)",
+      "Ziel verlangt >= 0,4 % Abstand zum Einstieg"
+    ],
+    "result": "Dev 2020–2022 beste Variante v2; Test 2023 Profil normal (score): PF 1.27; 2020–2023: 141 Trades, PF 1.01, Brutto-Vorteil 0.64 %, Stress -5.2 %. Verfehlt: ≥ 3 von 4 Jahren positiv; Stresslauf ≥ −5 %.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_032.py",
+      "freqtrade/research/run.py",
+      "freqtrade/results/H-032/summary.md",
+      "freqtrade/results/H-032/dev.json",
+      "freqtrade/results/H-032/test.json"
+    ]
+  },
+  {
+    "id": "H-033",
+    "title": "BTC-Lead-Lag: Altcoin-Nachzügler nach BTC-Sprüngen (Issue #57)",
+    "idea": "BTC-5m-Sprung >= 2,5 x ATR und >= 0,8 %; Kandidaten Beta >= 1,2 und Korrelation >= 0,6 zu BTC; Nachzügler mit Rendite < 40 % der erwarteten; Einstieg zum Schluss der Folgekerze in die 2 grössten Lücken; Ziel 80 % Lückenschluss, Stop 1,5 x ATR(5m), Zeit-Stop 60 min.",
+    "economicRationale": "Informationen verbreiten sich zwischen Märkten nicht sofort; viele Teilnehmer beobachten primär BTC.",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Optimierung/Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum aus Vortages-Quote-Volumen über alle (auch delistete) USDT-Symbole; Freqtrade kann nur heute gelistete Paare backtesten (Survivorship-Lücke dokumentiert).",
+    "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis",
+    "successThreshold": "Alle Punkte: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "rejected",
+    "variantsTested": 4,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "eventWindow": "5m",
+        "timeStopMinutes": 60
+      },
+      {
+        "id": "v2",
+        "eventWindow": "15m",
+        "timeStopMinutes": 180
+      }
+    ],
+    "researchAssumptions": [
+      "Beta/Korrelation aus 14 statt 30 Tagen 5m-Renditen, weil Freqtrade/Dry-Run nur 4999 5m-Kerzen vorladen kann (vor dem ersten Backtest festgelegt)"
+    ],
+    "result": "Dev 2020–2022 beste Variante v2; Test 2023 Profil normal (fixed): PF 0.69; 2020–2023: 609 Trades, PF 0.80, Brutto-Vorteil 0.07 %, Stress -108.2 %. Verfehlt: Profit-Faktor 2023 ≥ 1,2; ≥ 3 von 4 Jahren positiv; Brutto-Vorteil ≥ 2× Roundtrip-Kosten; Stresslauf ≥ −5 %.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_033.py",
+      "freqtrade/research/run.py",
+      "freqtrade/results/H-033/summary.md",
+      "freqtrade/results/H-033/dev.json",
+      "freqtrade/results/H-033/test.json"
+    ]
+  },
+  {
+    "id": "H-034",
+    "title": "Volumen-Explosion bei kleineren Coins (Issue #58)",
+    "idea": "Rang 20–80 nach Vortages-Quote-Volumen, >= 1 Mio USDT; 15m-Volumen >= 8x 7-Tage-Median, Kerzenrendite +2 bis +8 %, Schluss im obersten Viertel; Stop Signalkerzen-Tief, Trailing 2 x ATR ab Höchstkurs, Ausstieg bei roter 5x-Volumenkerze, Zeit-Stop 4 h.",
+    "economicRationale": "Aufmerksamkeit verbreitet sich langsam; kurzfristiges Momentum nach Volumenschocks bei kleineren Coins.",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Optimierung/Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum aus Vortages-Quote-Volumen über alle (auch delistete) USDT-Symbole; Freqtrade kann nur heute gelistete Paare backtesten (Survivorship-Lücke dokumentiert).",
+    "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis",
+    "successThreshold": "Alle Punkte: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "rejected",
+    "variantsTested": 4,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "rank": [
+          20,
+          80
+        ],
+        "timeStopMinutes": 240
+      },
+      {
+        "id": "v2",
+        "rank": [
+          40,
+          120
+        ],
+        "timeStopMinutes": 120
+      }
+    ],
+    "researchAssumptions": [
+      "Spread-Filter <= 0,15 % im Backtest nicht prüfbar (keine kostenlose historische Orderbuchhistorie), nur live über Pairlist"
+    ],
+    "result": "Dev 2020–2022 beste Variante v1; Test 2023 Profil normal (fixed): PF 0.16; 2020–2023: 11126 Trades, PF 0.18, Brutto-Vorteil -1.07 %, Stress -395.9 %. Verfehlt: Profit-Faktor 2023 ≥ 1,2; ≥ 3 von 4 Jahren positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil ≥ 2× Roundtrip-Kosten; Stresslauf ≥ −5 %.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_034.py",
+      "freqtrade/research/run.py",
+      "freqtrade/results/H-034/summary.md",
+      "freqtrade/results/H-034/dev.json",
+      "freqtrade/results/H-034/test.json"
+    ]
+  },
+  {
+    "id": "H-035",
+    "title": "Funding-Squeeze: Spot-Long bei überfüllten Shorts (Issue #59)",
+    "idea": "Letzte veröffentlichte Funding-Rate < 10. Perzentil der vorherigen 30 Tage und < -0,01 %; Auslöser 15m-Schluss über Hoch der letzten 8 Kerzen und über Tages-VWAP; Ziel 2,5 x Risiko, Stop 1,5 x ATR(15m), Ausstieg bei nächster Funding-Rate >= 0, Zeit-Stop 12 h. Futures nur als Daten.",
+    "economicRationale": "Überfüllte Short-Positionierung erzeugt erzwungene Käufe, wenn der Preis gegen sie läuft.",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Optimierung/Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum aus Vortages-Quote-Volumen über alle (auch delistete) USDT-Symbole; Freqtrade kann nur heute gelistete Paare backtesten (Survivorship-Lücke dokumentiert).",
+    "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis",
+    "successThreshold": "Alle Punkte: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "rejected",
+    "variantsTested": 4,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "trigger": "15m"
+      },
+      {
+        "id": "v2",
+        "trigger": "1h"
+      }
+    ],
+    "researchAssumptions": [
+      "Open-Interest-Extra entfällt (keine lückenlose kostenlose OI-Historie 2020–2023)",
+      "Funding as-of: nur Werte mit calc_time <= Kerzenschluss"
+    ],
+    "result": "Dev 2020–2022 beste Variante v1; Test 2023 Profil normal (fixed): PF 0.76; 2020–2023: 4713 Trades, PF 0.85, Brutto-Vorteil -0.02 %, Stress -298.3 %. Verfehlt: Profit-Faktor 2023 ≥ 1,2; ≥ 3 von 4 Jahren positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil ≥ 2× Roundtrip-Kosten; Stresslauf ≥ −5 %.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_035.py",
+      "freqtrade/research/run.py",
+      "freqtrade/results/H-035/summary.md",
+      "freqtrade/results/H-035/dev.json",
+      "freqtrade/results/H-035/test.json"
+    ]
   }
 ]

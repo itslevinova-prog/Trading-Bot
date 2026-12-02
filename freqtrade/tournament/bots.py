@@ -1,0 +1,86 @@
+"""Bot list for the Daytrading-Lab tournament (Issue #60).
+
+All four hypotheses run in all three profiles. Hypotheses whose backtest was
+rejected run as clearly labelled shadow bots. Variant and sizing come from the
+committed test result when present.
+"""
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
+PROFILES = ("vorsichtig", "normal", "aggressiv")
+STRATEGIES = {
+    "H_032": {"hypothesis": "H-032", "group": "h032", "title": "Kapitulations-Rebound"},
+    "H_033": {"hypothesis": "H-033", "group": "h033", "title": "BTC-Lead-Lag"},
+    "H_034": {"hypothesis": "H-034", "group": "h034", "title": "Volumen-Explosion"},
+    "H_035": {"hypothesis": "H-035", "group": "h035", "title": "Funding-Squeeze"},
+}
+H034_PAIRLISTS = {
+    "v1": {"offset": 19, "number_assets": 61},
+    "v2": {"offset": 39, "number_assets": 81},
+}
+
+
+def hypothesis_status(hid: str) -> str:
+    path = REPO / "docs/research/hypotheses.json"
+    if not path.exists():  # e.g. inside the container, where only freqtrade/ is mounted
+        return "open"
+    entries = json.loads(path.read_text())
+    for entry in entries:
+        if entry.get("id") == hid:
+            return entry.get("status", "open")
+    return "open"
+
+
+def test_choice(hid: str) -> tuple[str, str]:
+    path = ROOT / "results" / hid / "test.json"
+    if path.exists():
+        result = json.loads(path.read_text())
+        return result.get("variant", "v1"), result.get("sizing", "fixed")
+    dev = ROOT / "results" / hid / "dev.json"
+    if dev.exists():
+        return json.loads(dev.read_text()).get("bestVariant", "v1"), "fixed"
+    return "v1", "fixed"
+
+
+def bots() -> list[dict]:
+    out = []
+    for strategy, meta in STRATEGIES.items():
+        hid = meta["hypothesis"]
+        variant, sizing = test_choice(hid)
+        status = hypothesis_status(hid)
+        for profile in PROFILES:
+            overlay = {
+                "lab_profile": profile, "lab_sizing": sizing, "lab_variant": variant,
+                "max_open_trades": {"vorsichtig": 2, "normal": 3, "aggressiv": 4}[profile],
+                "api_server": {"enabled": False},
+                "bot_name": f"{strategy}-{profile}",
+            }
+            if strategy in ("H_032", "H_033"):
+                overlay["timeframe"] = "5m"
+            if strategy == "H_034":
+                offset = H034_PAIRLISTS[variant]
+                overlay["pairlists"] = [
+                    {"method": "VolumePairList", "number_assets": 130, "sort_key": "quoteVolume",
+                     "min_value": 1_000_000},
+                    {"method": "OffsetFilter", **offset},
+                    {"method": "AgeFilter", "min_days_listed": 30},
+                    {"method": "SpreadFilter", "max_spread_ratio": 0.0015},
+                ]
+            out.append({
+                "name": f"{strategy}-{profile}", "strategy": strategy, "group": meta["group"],
+                "hypothesis": hid, "title": meta["title"], "profile": profile, "variant": variant,
+                "sizing": sizing, "status": status,
+                "shadow": status != "passed",
+                "paused_reason": ("Keine kostenlose Live-Funding-Quelle, die von GitHub-Runnern "
+                                  "erreichbar ist; Bot läuft, kann aber nicht einsteigen."
+                                  if strategy == "H_035" else None),
+                "overlay": overlay,
+            })
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(bots(), indent=1, ensure_ascii=False))

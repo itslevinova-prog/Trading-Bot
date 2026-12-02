@@ -1,0 +1,74 @@
+name: freqtrade-research
+
+# Daytrading-Lab research runs (Issues #56-#59). Triggered by committing
+# freqtrade/research/request.json on a daytrading/* branch. Free: standard
+# ubuntu-latest runner on a public repo, public Binance data, no keys.
+on:
+  push:
+    branches: ['daytrading/**']
+    paths: ['freqtrade/research/request.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freqtrade-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LIVE_ENABLED: "false"
+      AI_ALLOW_REMOTE: "false"
+    defaults:
+      run:
+        working-directory: freqtrade
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fest gepinntes Image laden
+        run: docker compose pull lab
+      - name: Historische Daten aus dem Cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            freqtrade/user_data/data
+            freqtrade/user_data/research
+          key: daytrading-binance-vision-2020-2023-v1
+      - name: Daten von data.binance.vision laden (nur bei Cache-Miss)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          chmod -R a+w user_data
+          docker compose run --rm -T -v ./research:/freqtrade/research:ro --entrypoint python3 lab \
+            /freqtrade/research/fetch_data.py
+          du -sh user_data/data user_data/research
+      - name: Backtests laut request.json
+        run: |
+          chmod -R a+w user_data results 2>/dev/null || true
+          mkdir -p results && chmod a+w results
+          python3 - <<'PY' > /tmp/jobs.txt
+          import json
+          req = json.load(open("research/request.json"))
+          for job in req["jobs"]:
+              assert job["hypothesis"] in ("H-032", "H-033", "H-034", "H-035")
+              assert job["phase"] in ("dev", "test")
+              print(job["hypothesis"], job["phase"])
+          PY
+          cat /tmp/jobs.txt
+          while read -r hid phase; do
+            docker compose run --rm -T -v ./research:/freqtrade/research:ro -v ./results:/freqtrade/results \
+              -e LAB_RESULTS=/freqtrade/results --entrypoint python3 lab /freqtrade/research/run.py "$hid" "$phase" < /dev/null \
+              || echo "::error::$hid $phase fehlgeschlagen"
+          done < /tmp/jobs.txt
+      - name: Ergebnisse auf den Branch committen
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          if git diff --cached --quiet; then echo "Keine neuen Ergebnisse"; exit 0; fi
+          git commit -m "research: Daytrading-Lab Ergebnisse (Run ${{ github.run_id }})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
