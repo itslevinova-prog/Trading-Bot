@@ -55,7 +55,6 @@ def bots() -> list[dict]:
             overlay = {
                 "lab_profile": profile, "lab_sizing": sizing, "lab_variant": variant,
                 "max_open_trades": {"vorsichtig": 2, "normal": 3, "aggressiv": 4}[profile],
-                "api_server": {"enabled": False},
                 "bot_name": f"{strategy}-{profile}",
             }
             if strategy in ("H_032", "H_033"):
