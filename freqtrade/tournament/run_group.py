@@ -62,6 +62,9 @@ def main() -> None:
         subprocess.run(["docker", "stop", "-t", "90", container], capture_output=True)
         logs = subprocess.run(["docker", "logs", "--tail", "15", container], capture_output=True, text=True)
         print(f"--- {container}\n{logs.stdout[-2000:]}{logs.stderr[-2000:]}", flush=True)
+    # The container user may own the state files now; on GitHub runners sudo is
+    # passwordless, locally this silently does nothing.
+    subprocess.run(["sudo", "-n", "chmod", "-R", "a+rwX", str(STATE)], capture_output=True)
     with (STATE / f"coverage-{group}.jsonl").open("a") as handle:
         handle.write(json.dumps({"start": start.isoformat(), "end": datetime.now(UTC).isoformat(),
                                  "bots": [b["name"] for b in members]}) + "\n")
