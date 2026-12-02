@@ -22,7 +22,6 @@ RESULTS = Path(os.environ.get("LAB_RESULTS", ROOT / "results"))
 FT = shlex.split(os.environ.get("FT_CMD", "freqtrade"))
 FEE = 0.001
 STRESS_FEE = 0.002
-DEV_RANGE, TEST_RANGE, FULL_RANGE = os.environ.get("R_DEV","20200101-20230101"), os.environ.get("R_TEST","20230101-20240101"), os.environ.get("R_FULL","20200101-20240101")
 BIAS_RANGE = os.environ.get("R_BIAS", "20200101-20230101")  # dev years only
 
 HYPOTHESES = {
@@ -69,8 +68,37 @@ def backtest(spec, variant, profile, sizing, timerange, pairs, fee=FEE, tag="") 
     from freqtrade.data.btanalysis import get_latest_backtest_filename, load_backtest_stats
     stats = load_backtest_stats(out_dir / get_latest_backtest_filename(out_dir))
     s = stats["strategy"][spec["strategy"]]
-    trades = pd.DataFrame(s["trades"])
-    return metrics(s, trades, timerange, variant, profile, sizing, fee)
+    return s, pd.DataFrame(s["trades"])
+
+
+YEARS = {"2020": "20200101-20210101", "2021": "20210101-20220101",
+         "2022": "20220101-20230101", "2023": "20230101-20240101"}
+
+
+def yearly(spec, variant, profile, sizing, years, fee=FEE, tag="") -> dict:
+    """Backtest calendar years separately (memory: ~100 pairs of 5m data per year).
+
+    Each year starts with a fresh 10'000 USDT wallet. Totals add the yearly
+    profits; max drawdown is the worst yearly drawdown.
+    """
+    parts, frames, pairs_used = [], [], 0
+    for year in years:
+        start, stop = YEARS[year].split("-")
+        pairs = pairs_for(spec, f"{start[:4]}-01-01", f"{stop[:4]}-01-01")
+        pairs_used = max(pairs_used, len(pairs))
+        s, trades = backtest(spec, variant, profile, sizing, YEARS[year], pairs, fee, f"{tag} {year}")
+        parts.append(s)
+        frames.append(trades)
+    trades = pd.concat([f for f in frames if not f.empty], ignore_index=True) if any(
+        not f.empty for f in frames) else pd.DataFrame()
+    summary = {"total_trades": sum(p["total_trades"] for p in parts),
+               "profit_total_abs": sum(p["profit_total_abs"] for p in parts),
+               "max_drawdown_account": max(p.get("max_drawdown_account", 0.0) for p in parts)}
+    summary["profit_total"] = summary["profit_total_abs"] / 10_000
+    out = metrics(summary, trades, ",".join(years), variant, profile, sizing, fee)
+    out["pairsMax"] = pairs_used
+    out["yearlyDrawdown"] = {y: p.get("max_drawdown_account", 0.0) for y, p in zip(years, parts)}
+    return out
 
 
 def profit_factor(profits: pd.Series) -> float | None:
@@ -112,10 +140,11 @@ def startup_candles(spec) -> list[str]:
 
 
 def bias_checks(spec, variant, pairs) -> dict:
-    subset = pairs[:12]
+    # A fixed 12-pair subset (incl. BTC/ETH) for signals *and* cross-pair peers keeps memory low.
+    subset = sorted({"BTC/USDT", "ETH/USDT", *pairs[:10]})
     with tempfile.TemporaryDirectory() as tmp:
         overlay = Path(tmp) / "overlay.json"
-        overlay.write_text(json.dumps({"lab_variant": variant, "lab_cross_pairs": pairs}))
+        overlay.write_text(json.dumps({"lab_variant": variant, "lab_cross_pairs": subset}))
         csv = Path(tmp) / "lookahead.csv"
         common = ["--userdir", str(USER), "--config", str(USER / "config.base.json"),
                   "--config", str(USER / "config.backtest.json"),
@@ -140,13 +169,12 @@ def bias_checks(spec, variant, pairs) -> dict:
 
 def phase_dev(hid: str) -> dict:
     spec = HYPOTHESES[hid]
-    pairs = pairs_for(spec, "2020-01-01", "2023-01-01")
-    runs = [backtest(spec, v, "normal", sizing, DEV_RANGE, pairs)
+    runs = [yearly(spec, v, "normal", sizing, ["2020", "2021", "2022"])
             for v in spec["variants"] for sizing in ("fixed", "score")]
     fixed = [r for r in runs if r["sizing"] == "fixed"]
     best = max(fixed, key=lambda r: ((r["profitFactor"] or 0.0), r["trades"]))
     return {"hypothesis": hid, "phase": "dev", "generatedAt": datetime.now(UTC).isoformat(),
-            "pairs": pairs, "runs": runs, "bestVariant": best["variant"],
+            "walletResetPerYear": True, "runs": runs, "bestVariant": best["variant"],
             "selectionRule": "höchster Profit-Faktor 2020–2022, Profil normal, fixer Einsatz"}
 
 
@@ -154,18 +182,17 @@ def phase_test(hid: str) -> dict:
     spec = HYPOTHESES[hid]
     dev = json.loads((RESULTS / hid / "dev.json").read_text())
     variant = dev["bestVariant"]
-    pairs_test = pairs_for(spec, "2023-01-01", "2024-01-01")
-    pairs_full = pairs_for(spec, "2020-01-01", "2024-01-01")
-    test = [backtest(spec, variant, profile, sizing, TEST_RANGE, pairs_test, tag="TEST-2023")
+    test = [yearly(spec, variant, profile, sizing, ["2023"], tag="TEST")
             for profile in ("vorsichtig", "normal", "aggressiv") for sizing in ("fixed", "score")]
     normal = {r["sizing"]: r for r in test if r["profile"] == "normal"}
     f, sc = normal["fixed"], normal["score"]
     score_better = ((sc["profitFactor"] or 0) > (f["profitFactor"] or 0)
                     and sc["maxDrawdown"] <= 1.5 * max(f["maxDrawdown"], 1e-9))
     sizing = "score" if score_better else "fixed"
-    full = backtest(spec, variant, "normal", sizing, FULL_RANGE, pairs_full, tag="FULL")
-    stress = backtest(spec, variant, "normal", sizing, FULL_RANGE, pairs_full, fee=STRESS_FEE, tag="STRESS")
-    bias = bias_checks(spec, variant, pairs_full)
+    years = ["2020", "2021", "2022", "2023"]
+    full = yearly(spec, variant, "normal", sizing, years, tag="FULL")
+    stress = yearly(spec, variant, "normal", sizing, years, fee=STRESS_FEE, tag="STRESS")
+    bias = bias_checks(spec, variant, pairs_for(spec, "2020-01-01", "2023-01-01"))
     chosen = normal[sizing]
     years_positive = sum(1 for y in ("2020", "2021", "2022", "2023")
                          if full["years"].get(y, {}).get("profitAbs", 0) > 0)
@@ -182,7 +209,7 @@ def phase_test(hid: str) -> dict:
             "variant": variant, "sizing": sizing, "scoreBetter": score_better,
             "test2023": test, "full": full, "stress": stress, "yearsPositive": years_positive,
             "bias": bias, "checks": checks, "passed": all(checks.values()),
-            "pairsTest": len(pairs_test), "pairsFull": len(pairs_full)}
+            "walletResetPerYear": True}
 
 
 def main() -> None:

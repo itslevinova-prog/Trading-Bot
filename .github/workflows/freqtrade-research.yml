@@ -59,7 +59,7 @@ jobs:
           cat /tmp/jobs.txt
           while read -r hid phase; do
             docker compose run --rm -T -v ./research:/freqtrade/research:ro -v ./results:/freqtrade/results \
-              -e LAB_RESULTS=/freqtrade/results --entrypoint python3 lab /freqtrade/research/run.py "$hid" "$phase" \
+              -e LAB_RESULTS=/freqtrade/results --entrypoint python3 lab /freqtrade/research/run.py "$hid" "$phase" < /dev/null \
               || echo "::error::$hid $phase fehlgeschlagen"
           done < /tmp/jobs.txt
       - name: Ergebnisse auf den Branch committen
