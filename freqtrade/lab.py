@@ -15,11 +15,14 @@ USER_DATA = Path(__file__).resolve().parent / "user_data"
 BASE_CONFIG = USER_DATA / "config.base.json"
 HISTORICAL_START = "20200101"
 HISTORICAL_STOP = "20240101"  # Exclusive UTC boundary.
+HYPEROPT_STOP = "20230101"  # 2023 is the untouched test year; optimize on 2020-2022 only.
+MAX_EPOCHS = 300
 TIMEFRAMES = ("5m", "15m", "1h", "1d")
+PROFILES = ("vorsichtig", "normal", "aggressiv")
 MINIMUM_SIGNALS = 10
 
 
-def historical_range(value):
+def historical_range(value, stop_limit=HISTORICAL_STOP):
     if not re.fullmatch(r"[0-9]{8}-[0-9]{8}", value):
         raise argparse.ArgumentTypeError("Expected YYYYMMDD-YYYYMMDD with both dates.")
     start, stop = value.split("-")
@@ -28,12 +31,23 @@ def historical_range(value):
                       for day in (start, stop))
     except ValueError as error:
         raise argparse.ArgumentTypeError(str(error)) from error
-    if not HISTORICAL_START <= start < stop <= HISTORICAL_STOP:
+    if not HISTORICAL_START <= start < stop <= stop_limit:
         raise argparse.ArgumentTypeError(
-            f"Required: {HISTORICAL_START} <= start < stop <= {HISTORICAL_STOP} (UTC)."
+            f"Required: {HISTORICAL_START} <= start < stop <= {stop_limit} (UTC)."
         )
     # Freqtrade's backtester includes candles stamped exactly at the stop.
     return f"{int(first.timestamp())}-{int((end - timedelta(seconds=1)).timestamp())}"
+
+
+def hyperopt_range(value):
+    return historical_range(value, HYPEROPT_STOP)
+
+
+def epochs(value):
+    number = int(value)
+    if not 1 <= number <= MAX_EPOCHS:
+        raise argparse.ArgumentTypeError(f"Epochs must be between 1 and {MAX_EPOCHS}.")
+    return number
 
 
 def parse_args():
@@ -42,18 +56,30 @@ def parse_args():
     download = commands.add_parser("download", allow_abbrev=False)
     backtest = commands.add_parser("backtest", allow_abbrev=False)
     lookahead = commands.add_parser("lookahead", allow_abbrev=False)
-    commands.add_parser("dryrun", allow_abbrev=False)
+    recursive = commands.add_parser("recursive", allow_abbrev=False)
+    hyperopt = commands.add_parser("hyperopt", allow_abbrev=False)
+    dryrun = commands.add_parser("dryrun", allow_abbrev=False)
 
-    for command in (download, backtest, lookahead):
+    for command in (download, backtest, lookahead, recursive):
         command.add_argument(
             "--timerange", type=historical_range,
             default=f"{HISTORICAL_START}-{HISTORICAL_STOP}",
         )
+    hyperopt.add_argument(
+        "--timerange", type=hyperopt_range, default=f"{HISTORICAL_START}-{HYPEROPT_STOP}",
+    )
+    hyperopt.add_argument("--epochs", type=epochs, default=100)
+    hyperopt.add_argument("--hyperopt-loss", default="SharpeHyperOptLossDaily")
+    hyperopt.add_argument("--spaces", nargs="+", default=["buy", "sell"])
+    for command in (download, backtest, lookahead, recursive, hyperopt):
         command.add_argument("--pairs", nargs="+", default=["BTC/USDT", "ETH/USDT"])
     download.add_argument("--timeframes", choices=TIMEFRAMES, nargs="+", default=TIMEFRAMES)
     download.add_argument("--prepend", action="store_true")
-    for command in (backtest, lookahead):
+    for command in (backtest, lookahead, recursive, hyperopt, dryrun):
         command.add_argument("--strategy", default="SampleStrategy")
+        command.add_argument("--profile", choices=PROFILES, default="normal")
+        command.add_argument("--sizing", choices=("fixed", "score"), default="fixed")
+    for command in (backtest, lookahead, recursive, hyperopt):
         command.add_argument("--timeframe", choices=TIMEFRAMES, default="15m")
     return parser.parse_args()
 
@@ -71,6 +97,13 @@ def main():
         raise SystemExit("The lab requires dry_run: true and no exchange credentials.")
 
     base = ["--userdir", str(USER_DATA), "--config", str(BASE_CONFIG)]
+    if options.command != "download":
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", options.strategy):
+            raise SystemExit("Invalid strategy name.")
+        overlay = Path(tempfile.mkdtemp()) / "lab-sizing.json"
+        overlay.write_text(json.dumps({"lab_sizing": options.sizing}), encoding="utf-8")
+        base += ["--config", str(USER_DATA / f"config.profile-{options.profile}.json"),
+                 "--config", str(overlay)]
     if options.command == "dryrun":
         password = env.pop("LAB_UI_PASSWORD", "")
         if not password.strip():
@@ -84,8 +117,9 @@ def main():
             FREQTRADE__API_SERVER__PASSWORD=password,
             FREQTRADE__API_SERVER__JWT_SECRET_KEY=secrets.token_urlsafe(48),
         )
-        args = ["freqtrade", "trade", *base, "--strategy", "SampleStrategy",
-                "--db-url", f"sqlite:///{USER_DATA / 'lab.sqlite'}"]
+        database = USER_DATA / f"lab-{options.strategy}-{options.profile}-{options.sizing}.sqlite"
+        args = ["freqtrade", "trade", *base, "--strategy", options.strategy,
+                "--db-url", f"sqlite:///{database}"]
         os.execvpe(args[0], args, env)
 
     env.pop("LAB_UI_PASSWORD", None)
@@ -111,7 +145,15 @@ def main():
 
     strategy = ["--strategy", options.strategy, "--timeframe", options.timeframe]
     if options.command == "backtest":
-        args = ["freqtrade", "backtesting", *historical, *strategy, "--cache", "none"]
+        args = ["freqtrade", "backtesting", *historical, *strategy, "--cache", "none",
+                "--export", "trades"]
+        os.execvpe(args[0], args, env)
+    if options.command == "hyperopt":
+        args = ["freqtrade", "hyperopt", *historical, *strategy, "--epochs", str(options.epochs),
+                "--hyperopt-loss", options.hyperopt_loss, "--spaces", *options.spaces]
+        os.execvpe(args[0], args, env)
+    if options.command == "recursive":
+        args = ["freqtrade", "recursive-analysis", *historical, *strategy]
         os.execvpe(args[0], args, env)
 
     with tempfile.TemporaryDirectory() as temp:

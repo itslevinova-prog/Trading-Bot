@@ -23,6 +23,10 @@ jobs:
           persist-credentials: false
       - name: Fest gepinntes Image laden
         run: docker compose pull lab
+      - name: Offline-Tests (pytest im Freqtrade-Image)
+        run: |
+          chmod -R a+rX tests
+          make test
       - name: Historische Zeitgrenze prüfen
         run: |
           python3 - <<'PY'
@@ -32,6 +36,13 @@ jobs:
 
           midnight = int(datetime.strptime(HISTORICAL_STOP, "%Y%m%d").replace(tzinfo=UTC).timestamp())
           assert int(historical_range("20231231-" + HISTORICAL_STOP).split("-")[-1]) == midnight - 1
+          from lab import hyperopt_range
+          try:
+              hyperopt_range("20220101-20230102")
+          except argparse.ArgumentTypeError:
+              pass
+          else:
+              raise AssertionError("Hyperopt accepted the 2023 test year.")
           for invalid in ("20231231-20240102", "20240101-", "20230229-20231231", "20231231-20231231"):
               try:
                   historical_range(invalid)
@@ -59,3 +70,19 @@ jobs:
         run: make backtest ARGS="--timerange 20210101-20210201"
       - name: Lookahead-Analyse
         run: make lookahead ARGS="--timerange 20210101-20210201"
+      - name: Lab-Risiko-Rauchtest (Profil normal, Score-Modus)
+        run: |
+          make backtest ARGS="--strategy LabSmokeStrategy --sizing score --timerange 20210101-20210201"
+          docker compose run --rm -T --entrypoint python3 lab - <<'PY'
+          from pathlib import Path
+          from freqtrade.data.btanalysis import load_backtest_data
+
+          trades = load_backtest_data(Path("/freqtrade/user_data/backtest_results"), "LabSmokeStrategy")
+          assert len(trades) > 0, "LabSmokeStrategy produced no trades."
+          # Profile normal: at most 80 % of the 10'000 USDT wallet invested in one position.
+          assert trades["stake_amount"].max() <= 8000 + 1e-6, trades["stake_amount"].max()
+          # Planned stops (max 9 %) must replace the 10 % hard stop.
+          losses = trades.loc[trades["exit_reason"].isin(["stop_loss", "trailing_stop_loss"]), "profit_ratio"]
+          assert (losses > -0.095).all(), losses.min()
+          print(f"{len(trades)} trades, max stake {trades['stake_amount'].max():.2f}")
+          PY

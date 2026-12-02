@@ -9,12 +9,35 @@ Wechsle im Repo zuerst in den Ordner `freqtrade/`.
 | Historische Kerzen laden | `make download` | `docker compose run --rm lab download` |
 | Beispielstrategie testen | `make backtest` | `docker compose run --rm lab backtest` |
 | Lookahead-Bias prüfen | `make lookahead` | `docker compose run --rm lab lookahead` |
+| Recursive-Analyse (Indikator-Stabilität) | `make recursive` | `docker compose run --rm lab recursive` |
+| Parameter optimieren (nur 2020–2022) | `make hyperopt` | `docker compose run --rm lab hyperopt` |
+| Offline-Tests des Risiko-Moduls | `make test` | siehe `Makefile` |
 | Dry-Run mit FreqUI starten | `make dryrun` | `docker compose run --rm --service-ports lab dryrun` |
+
+Alle Befehle ausser `download` akzeptieren `--strategy NAME`, `--profile vorsichtig|normal|aggressiv` (Standard `normal`) und `--sizing fixed|score` (Standard `fixed`). Beispiel: `make backtest ARGS="--strategy H_032 --profile aggressiv --sizing score --timerange 20230101-20240101"`. `hyperopt` akzeptiert nur Zeiträume bis zum 1. Januar 2023 (exklusiv) und höchstens 300 Epochen (`--epochs`), damit 2023 als unberührtes Testjahr erhalten bleibt. Der Dry-Run speichert je Strategie, Profil und Einsatzmodus eine eigene Datenbank `user_data/lab-<Strategie>-<Profil>-<Modus>.sqlite`.
 
 Der Download verwendet standardmässig BTC/USDT und ETH/USDT auf Binance Spot für die Intervalle 5m, 15m, 1h und 1d. Weitere feste USDT-Paare lassen sich mit `--pairs` angeben. Für eine Erweiterung vorhandener Daten in die Vergangenheit nutze beim Download `--prepend`. Unter Make werden Optionen via `ARGS="..."` weitergegeben. Der Dry-Run bildet seine eigene Liste aus den 40 volumenstärksten USDT-Märkten und filtert Stablecoins, Fiat-Paare, Märkte unter 30 Tagen und Spreads über 0,5 % aus. Ein historischer Test nutzt die explizit gewählten Paare und vermeidet die Auswahl anhand des heutigen Volumens.
 
 Historische Befehle akzeptieren nur abgeschlossene UTC-Zeiträume zwischen dem 1. Januar 2020 und dem 31. Dezember 2023. Das zweite Datum in `--timerange YYYYMMDD-YYYYMMDD` ist exklusiv. Für den ganzen Dezember 2023 gilt somit `--timerange 20231201-20240101`. Die Lab-Kommandos lehnen spätere Daten und offene Zeiträume ab. Kerzen und rohe Backtest-Ausgaben bleiben unter `freqtrade/user_data/` und werden ignoriert. Die Beispielstrategie dient dem Rauchtest. Der historische Test simuliert 0,1 % Gebühr je Seite.
 
-Für FreqUI kopiere `.env.example` nach `.env` und trage dort ein eigenes lokales Passwort bei `LAB_UI_PASSWORD` ein. In PowerShell geht das Kopieren mit `Copy-Item .env.example .env`. Nach dem Start ist FreqUI unter `http://127.0.0.1:8080` mit dem Benutzernamen `lab` erreichbar. Mit Strg+C beendest du den Prozess. Die Datenbank `user_data/lab.sqlite` bleibt für den nächsten Lauf erhalten.
+Für FreqUI kopiere `.env.example` nach `.env` und trage dort ein eigenes lokales Passwort bei `LAB_UI_PASSWORD` ein. In PowerShell geht das Kopieren mit `Copy-Item .env.example .env`. Nach dem Start ist FreqUI unter `http://127.0.0.1:8080` mit dem Benutzernamen `lab` erreichbar. Mit Strg+C beendest du den Prozess. Die Datenbank bleibt für den nächsten Lauf erhalten.
 
 **Dry-Run only, keine Gewinnprognose.** Das Startguthaben von 10’000 USDT ist simuliert. Das Lab nutzt öffentliche Marktdaten ohne Börsenschlüssel.
+
+## Risiko
+
+Hypothesen verwenden `LabStrategy` aus `lab_common.py`. Die Profil-Configs werden nach der Basis-Config geladen, beispielsweise mit `--config user_data/config.profile-normal.json`. Ohne Profil-Overlay verwendet das Modul «normal» und den fixen Einsatzmodus.
+
+| Regel | Vorsichtig | Normal | Aggressiv |
+|---|---:|---:|---:|
+| Basisrisiko bis zum Stop | 0,25 % | 0,5 % | 1,0 % |
+| Risikolimit je Trade | 0,5 % | 1,5 % | 3,0 % |
+| Offene oder reservierte Positionen | 2 | 3 | 4 |
+| Tagesverlust-Stopp | −1 % | −2 % | −4 % |
+| Maximal investiert | 50 % | 80 % | 100 % |
+
+Die Einsatzberechnung teilt den Risikobetrag durch den Stop-Abstand. Den geplanten Stop-Abstand liefert die Hypothese pro Einstiegskerze in der Spalte `lab_stop_pct` (Anteil des Einstiegspreises, z. B. `0.03` für 3 %, etwa aus einem ATR-Stop). Derselbe Wert wird über `custom_stoploss` zum tatsächlichen Stop des Trades. Er darf nicht weiter sein als der harte `stoploss` der Strategie; ungültige Werte (leer, ≤ 0 oder zu weit) blockieren den Einstieg. Fehlt die Spalte, gilt der harte `stoploss`. Wer `custom_stoploss` selbst überschreibt (z. B. für einen Trailing-Stop), ruft als Rückfallwert `super().custom_stoploss(...)` auf. Sie berücksichtigt den freien Einsatzrahmen, das Gesamtlimit offener Positionen und die Mindestorder. Ein Einsatz unter der Mindestorder wird übersprungen. Das Risikobudget bis zum Stop berücksichtigt keine Ausführungslücke oder zusätzlichen Gebühren.
+
+Mit `lab_sizing: "score"` zählen die Punkte der letzten geschlossenen Einstiegskerze. Die Stufen 0 bis 3 multiplizieren das Basisrisiko mit 1, 1,5, 2 und 3. Das Risikolimit bleibt verbindlich. `lab_sizing: "fixed"` verwendet stets das Basisrisiko. Jede Hypothese berichtet 2023 beide Varianten. Der Score-Modus ist nur besser, wenn sein Profit-Faktor höher und sein Drawdown höchstens 1,5-mal so hoch wie im fixen Modus ist.
+
+Der Tagesverlust-Stopp vergleicht die realisierte und offene Wertänderung seit 00:00 UTC mit dem Startwert des Tages. Offene Positionen werden anhand der letzten abgeschlossenen Kerze bewertet. Eine fehlende Bewertung sperrt neue Einstiege. Sobald das Tageslimit festgestellt wurde, bleiben Einstiege bis zum nächsten UTC-Tag gesperrt. Offene Exits bleiben möglich. Mit `lab_max_hold_minutes` lässt sich eine maximale Haltedauer setzen. `lab_flat_daily: true` schliesst ab 23:45 UTC auf 5m und 15m und sperrt weitere Einstiege bis Mitternacht.
