@@ -28,10 +28,14 @@ def main() -> None:
     STATE.mkdir(parents=True, exist_ok=True)
     CONFIGS.mkdir(parents=True, exist_ok=True)
     members = [b for b in bots() if b["group"] == group and b["name"] not in eliminated()]
+    # Write every config before the first container starts: the container user
+    # may take over files in the shared volume.
+    for bot in members:
+        (CONFIGS / f"{bot['name']}.json").write_text(json.dumps(bot["overlay"], indent=1))
+    for path in (STATE, CONFIGS, *CONFIGS.iterdir(), *STATE.iterdir()):
+        path.chmod(0o777 if path.is_dir() else 0o666)
     started = []
     for bot in members:
-        overlay = CONFIGS / f"{bot['name']}.json"
-        overlay.write_text(json.dumps(bot["overlay"], indent=1))
         container = f"lab-{bot['name'].lower().replace('_', '')}"
         subprocess.run(["docker", "rm", "-f", container], capture_output=True)
         cmd = ["docker", "compose", "run", "-d", "--no-deps", "--name", container,
