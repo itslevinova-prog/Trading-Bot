@@ -51,6 +51,13 @@ def main() -> None:
         time.sleep(20)  # stagger startup downloads
     start = datetime.now(UTC)
     print(f"{len(started)} Bots gestartet: {started}", flush=True)
+    time.sleep(min(120, seconds))
+    alive = subprocess.run(["docker", "ps", "--format", "{{.Names}}"], capture_output=True, text=True).stdout.split()
+    if started and not any(c in alive for c in started):
+        for container in started:
+            logs = subprocess.run(["docker", "logs", "--tail", "30", container], capture_output=True, text=True)
+            print(f"--- {container}\n{logs.stdout[-3000:]}{logs.stderr[-3000:]}", flush=True)
+        raise SystemExit("Alle Bots sind direkt nach dem Start beendet worden.")
     deadline = time.time() + seconds
     while time.time() < deadline:
         time.sleep(min(300, max(1, deadline - time.time())))

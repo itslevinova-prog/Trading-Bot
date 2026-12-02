@@ -15,7 +15,7 @@ def test_all_hypotheses_run_in_all_profiles():
     assert len(entries) == 12
     assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_034", "H_035"}
     for b in entries:
-        assert b["overlay"]["api_server"] == {"enabled": False}
+        assert "api_server" not in b["overlay"]  # base config has no API server
         assert b["shadow"] == (b["status"] != "passed")
     assert all(b["paused_reason"] for b in entries if b["strategy"] == "H_035")
 
