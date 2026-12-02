@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '7 */6 * * *'
   workflow_dispatch:
+    inputs:
+      run_seconds:
+        description: "Laufzeit pro Job in Sekunden (Standard 20100 = 5 h 35 min; kurz z. B. 900 zum Testen)"
+        required: false
+        default: "20100"
 
 permissions:
   contents: write
@@ -20,7 +25,7 @@ concurrency:
 env:
   LIVE_ENABLED: "false"
   AI_ALLOW_REMOTE: "false"
-  RUN_SECONDS: "20100"
+  RUN_SECONDS: ${{ github.event.inputs.run_seconds || '20100' }}
 
 jobs:
   bots:
