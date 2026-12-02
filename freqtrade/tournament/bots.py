@@ -24,7 +24,10 @@ H034_PAIRLISTS = {
 
 
 def hypothesis_status(hid: str) -> str:
-    entries = json.loads((REPO / "docs/research/hypotheses.json").read_text())
+    path = REPO / "docs/research/hypotheses.json"
+    if not path.exists():  # e.g. inside the container, where only freqtrade/ is mounted
+        return "open"
+    entries = json.loads(path.read_text())
     for entry in entries:
         if entry.get("id") == hid:
             return entry.get("status", "open")

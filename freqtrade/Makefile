@@ -7,7 +7,7 @@ dryrun:
 	docker compose run --rm --service-ports lab dryrun $(ARGS)
 
 test:
-	docker compose run --rm -T -v ./tests:/freqtrade/tests:ro --entrypoint sh lab -c \
+	docker compose run --rm -T -v ./tests:/freqtrade/tests:ro -v ./tournament:/freqtrade/tournament:ro --entrypoint sh lab -c \
 	  "pip install --quiet --user 'pytest==8.*' && python3 -m pytest -q -p no:cacheprovider /freqtrade/tests"
 
 # Bot-Turnier lokal: alle vier Gruppen parallel, Laufzeit in Sekunden (Standard 24 h).

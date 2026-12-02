@@ -1,0 +1,35 @@
+"""Offline checks for the tournament bot list and report."""
+
+import sqlite3
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tournament"))
+
+import bots as tournament_bots  # noqa: E402
+import report  # noqa: E402
+
+
+def test_all_hypotheses_run_in_all_profiles():
+    entries = tournament_bots.bots()
+    assert len(entries) == 12
+    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_034", "H_035"}
+    for b in entries:
+        assert b["overlay"]["api_server"] == {"enabled": False}
+        assert b["shadow"] == (b["status"] != "passed")
+    assert all(b["paused_reason"] for b in entries if b["strategy"] == "H_035")
+
+
+def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
+    monkeypatch.setattr(report, "price", lambda pair: None)
+    db = tmp_path / "H_033-normal.sqlite"
+    with sqlite3.connect(db) as conn:
+        conn.execute("create table trades(pair,is_open,open_rate,close_rate,amount,stake_amount,"
+                     "open_date,close_date,close_profit_abs,exit_reason,enter_tag)")
+        conn.execute("insert into trades values('SOL/USDT',0,100,80,20,2000,'2026-01-01 00:00:00',"
+                     "'2026-01-01 01:00:00',-1600,'stop_loss','x')")
+    monkeypatch.setattr(sys, "argv", ["report.py", str(tmp_path), str(tmp_path / "out")])
+    report.main()
+    text = (tmp_path / "out" / "README.md").read_text()
+    assert "👻" in text and "ausgeschieden" in text
+    assert "H_033-normal" in (tmp_path / "eliminated.json").read_text()
