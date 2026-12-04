@@ -7,7 +7,7 @@ name: freqtrade-tournament
 # the branch daytrading-forward.
 on:
   schedule:
-    - cron: '7 */6 * * *'
+    - cron: '13 */6 * * *'
   workflow_dispatch:
     inputs:
       run_seconds:
