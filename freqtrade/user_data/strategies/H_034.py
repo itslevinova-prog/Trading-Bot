@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from freqtrade.strategy import stoploss_from_absolute
 
-from lab_common import LabStrategy
+from lab_common import LabStrategy, fmt, rule
 from lab_research import CrossPairCache, atr, load_universe, universe_mask
 
 VARIANTS = {
@@ -90,6 +90,33 @@ class H_034(LabStrategy):
         distribution = (dataframe["vol_ratio"] >= 5) & (dataframe["close"] < dataframe["open"])
         dataframe.loc[distribution, ["exit_long", "exit_tag"]] = (1, "h034_distribution")
         return dataframe
+
+    def explain_entry(self, pair, c) -> dict:
+        return {
+            "strategy": "H-034 Volumen-Explosion",
+            "rules": [
+                rule("Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median", fmt(c["vol_ratio"], "x"),
+                     "mindestens 8×", c["vol_ratio"] >= 8),
+                rule("Kursanstieg der Kerze (Eröffnung → Schluss)", fmt(c["ret"], "pct"),
+                     "+2 % bis +8 %", 0.02 <= c["ret"] <= 0.08),
+                rule("Schlusskurs innerhalb der Kerzenspanne", f"{fmt(c['close_pos'] * 100, digits=0)} %",
+                     "im obersten Viertel (≥ 75 %)", c["close_pos"] >= 0.75),
+                rule("Coin-Auswahl", "von der Pairlist zugelassen",
+                     f"Rang {self.params['rank_low']}–{self.params['rank_high']} nach 24h-Volumen, ≥ 1 Mio USDT", True),
+            ],
+            "extras": [
+                rule("Extrem-Volumen", fmt(c["vol_ratio"], "x"), "≥ 20×", c["vol_ratio"] >= 20),
+                rule("Bruch des 30-Tage-Hochs", fmt(c["close"], digits=6), f"über {fmt(c['high_30d'], digits=6)}",
+                     c["close"] > c["high_30d"]),
+                rule("BTC in der letzten Stunde nicht gefallen", fmt(c["btc_1h"], "pct"), "≥ 0 %", c["btc_1h"] >= 0),
+            ],
+            "exitPlan": [
+                f"Stop am Tief der Signalkerze ({fmt(c['low'], digits=6)}, {fmt(-c['lab_stop_pct'], 'pct')})",
+                f"Nachziehender Stop: 2 × ATR ({fmt(2 * c['atr'], digits=6)}) unter dem höchsten Kurs seit Einstieg",
+                "Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)",
+                f"Zeit-Stop nach {self.params['hold']} Minuten",
+            ],
+        }
 
     def custom_stoploss(self, pair, trade, current_time, current_rate, current_profit,
                         after_fill, **kwargs) -> float | None:

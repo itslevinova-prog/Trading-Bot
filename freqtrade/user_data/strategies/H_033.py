@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from lab_common import LabStrategy
+from lab_common import LabStrategy, fmt, rule
 from lab_research import CrossPairCache, cross_pairs, atr, load_universe, universe_mask
 
 VARIANTS = {
@@ -124,6 +124,9 @@ class H_033(LabStrategy):
         shifted = frame.shift(1)
         dataframe = dataframe.merge(frame[["date", "atr_pct"]], on="date", how="left")
         dataframe["signal"] = shifted["event"].fillna(False).astype(bool).values
+        for col in ("gap", "beta", "corr", "ret_w", "btc_ret_w", "btc_vol_ratio", "eth_ret"):
+            dataframe[f"sig_{col}"] = shifted[col].values
+        dataframe["sig_rank"] = pd.Series(rank.values).shift(1).values
         gap = shifted["gap"].values
         dataframe["lab_stop_pct"] = 1.5 * dataframe["atr_pct"]
         # Take profit once 80 % of the event gap is closed, measured from the event close.
@@ -135,6 +138,35 @@ class H_033(LabStrategy):
             + (gap >= 0.015).astype(int)
         )
         return dataframe
+
+    def explain_entry(self, pair, c) -> dict:
+        w = self.params["window"]
+        expected = c["sig_beta"] * c["sig_btc_ret_w"]
+        return {
+            "strategy": "H-033 BTC-Lead-Lag",
+            "rules": [
+                rule(f"BTC-Sprung in {5 * w} min", fmt(c["sig_btc_ret_w"], "pct"),
+                     "≥ +0,8 % und ≥ 2,5 × übliche Schwankung", c["sig_btc_ret_w"] >= 0.008),
+                rule("Beta zu BTC (14 Tage)", fmt(c["sig_beta"]), "≥ 1,2", c["sig_beta"] >= 1.2),
+                rule("Korrelation zu BTC (14 Tage)", fmt(c["sig_corr"]), "≥ 0,6", c["sig_corr"] >= 0.6),
+                rule("Coin hinkt hinterher", f"{fmt(c['sig_ret_w'], 'pct')} statt erwartet {fmt(expected, 'pct')}",
+                     "weniger als 40 % der erwarteten Bewegung", c["sig_ret_w"] < 0.4 * expected),
+                rule("Rang nach Rückstand unter allen Kandidaten", fmt(c["sig_rank"], digits=0),
+                     "einer der 2 grössten Nachzügler", c["sig_rank"] <= 2),
+                rule("Einstieg", "Schluss der Folgekerze", "eine 5m-Kerze nach dem BTC-Sprung", True),
+            ],
+            "extras": [
+                rule("BTC-Volumen beim Sprung", fmt(c["sig_btc_vol_ratio"], "x"), "≥ 4×", c["sig_btc_vol_ratio"] >= 4),
+                rule("ETH zieht schon mit", fmt(c["sig_eth_ret"], "pct"), "≥ halbe BTC-Bewegung",
+                     c["sig_eth_ret"] >= 0.5 * c["sig_btc_ret_w"]),
+                rule("Grosser Rückstand", fmt(c["sig_gap"], "pct"), "≥ 1,5 %", c["sig_gap"] >= 0.015),
+            ],
+            "exitPlan": [
+                f"Ziel: 80 % des Rückstands aufgeholt ({fmt(c['lab_target'], digits=6)})",
+                f"Stop: 1,5 × ATR ({fmt(-c['lab_stop_pct'], 'pct')})",
+                f"Zeit-Stop nach {self.params['hold']} Minuten",
+            ],
+        }
 
     def populate_entry_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         ok = dataframe["signal"].fillna(False).astype(bool)

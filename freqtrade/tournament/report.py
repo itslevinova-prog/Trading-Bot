@@ -34,10 +34,70 @@ def trades(db: Path) -> list[dict]:
         return []
     with sqlite3.connect(db) as conn:
         conn.row_factory = sqlite3.Row
-        rows = conn.execute(
-            "SELECT pair, is_open, open_rate, close_rate, amount, stake_amount, open_date, close_date, "
-            "close_profit_abs, exit_reason, enter_tag FROM trades ORDER BY open_date").fetchall()
-    return [dict(r) for r in rows]
+        rows = [dict(r) for r in conn.execute(
+            "SELECT id, pair, is_open, open_rate, close_rate, amount, stake_amount, open_date, close_date, "
+            "close_profit_abs, exit_reason, enter_tag FROM trades ORDER BY open_date").fetchall()]
+        journal = {}
+        try:
+            for r in conn.execute("SELECT ft_trade_id, cd_value FROM trade_custom_data WHERE cd_key = 'lab_entry'"):
+                journal[r["ft_trade_id"]] = json.loads(r["cd_value"])
+        except sqlite3.OperationalError:
+            pass  # older DB without custom data table
+    for r in rows:
+        r["journal"] = journal.get(r["id"])
+    return rows
+
+
+EXIT_REASONS = {
+    "stop_loss": "Stop getroffen (geplanter Stop)",
+    "trailing_stop_loss": "Stop getroffen (geplanter oder nachgezogener Stop)",
+    "h034_distribution": "Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus",
+    "h032_target": "Kursziel erreicht (50 % des Crash-Wegs zurück)",
+    "h033_target": "Kursziel erreicht (Rückstand zu 80 % aufgeholt)",
+    "h035_target": "Kursziel erreicht (2,5 × Risiko)",
+    "h035_funding_normal": "Funding-Rate wieder ≥ 0 – Squeeze vorbei",
+    "lab_time_stop": "Zeit-Stop – maximale Haltedauer erreicht",
+    "lab_flat_utc": "Tagesende 23:45 UTC – alles verkauft",
+    "force_exit": "Beim Stoppen des Bots geschlossen",
+    "exit_signal": "Ausstiegssignal der Strategie",
+    "roi": "Mindestrendite erreicht",
+}
+
+
+def journal_entry(bot_name: str, t: dict, prices: dict) -> list[str]:
+    j = t.get("journal")
+    opened = t["open_date"][:16]
+    head = f"#### {bot_name} · Trade {t['id']}: {t['pair']} · Kauf {opened} UTC zu {t['open_rate']:.6g}"
+    lines = [head, ""]
+    if not j:
+        lines += ["_Trade vor Einführung des Journals – keine Regeldetails gespeichert._", ""]
+    else:
+        risk = f", Risiko bis Stop {j['riskUsdt']:.2f} USDT" if j.get("riskUsdt") else ""
+        lines.append(f"**Einsatz:** {t['stake_amount']:.2f} USDT{risk} · Profil {j.get('profile')} · "
+                     f"Einsatzmodus {j.get('sizing')} · Bonuspunkte {j.get('score', 0)} → Faktor ×{j.get('multiplier', 1.0)}")
+        lines.append("")
+        lines.append(f"**Signalkerze:** {str(j.get('signalCandle'))[:16]} UTC · Strategie {j.get('strategy', '')}")
+        lines += ["", "**Warum gekauft (Pflichtregeln):**"]
+        for r in j.get("rules", []):
+            lines.append(f"- {'✅' if r['ok'] else '❌'} {r['rule']}: **{r['value']}** (Regel: {r['requirement']})")
+        if j.get("extras"):
+            lines += ["", "**Bonuspunkte:**"]
+            for r in j["extras"]:
+                lines.append(f"- {'✅' if r['ok'] else '➖'} {r['rule']}: {r['value']} (für Bonus: {r['requirement']})")
+        if j.get("exitPlan"):
+            lines += ["", "**Plan zum Ausstieg:**"] + [f"- {x}" for x in j["exitPlan"]]
+            if j.get("stopPrice"):
+                lines.append(f"- Stop-Preis beim Einstieg: {j['stopPrice']:.6g} ({-j['stopPct'] * 100:+.2f} %)")
+    if t["is_open"]:
+        p = prices.get(t["pair"])
+        now = f"aktuell {p:.6g} ({(p / t['open_rate'] - 1) * 100:+.2f} %)" if p else "aktueller Preis nicht verfügbar"
+        lines += ["", f"**Status:** noch offen, {now}"]
+    else:
+        move = (t["close_rate"] / t["open_rate"] - 1) * 100 if t["close_rate"] else 0.0
+        reason = EXIT_REASONS.get(t["exit_reason"], t["exit_reason"])
+        lines += ["", f"**Verkauf:** {t['close_date'][:16]} UTC zu {t['close_rate']:.6g} ({move:+.2f} %) → "
+                      f"**{t['close_profit_abs']:+.2f} USDT** · Grund: {reason}"]
+    return lines + [""]
 
 
 def stats(rows: list[dict], prices: dict) -> dict:
@@ -170,21 +230,28 @@ def main() -> None:
         lines += ["", "## Pausiert", "", f"- {paused[0]['strategy']}: {paused[0]['paused_reason']}"]
     if reasons:
         lines += ["", "## Ausgeschieden", ""] + [f"- {k}: {v}" for k, v in reasons.items()]
-    lines += ["", "## Letzte Trades", ""]
-    for b in ranking:
-        last = results[b["name"]]["last"]
-        if not last:
-            continue
-        lines.append(f"**{b['name']}**")
-        for t in last:
-            lines.append(f"- {t['close_date'][:16]} {t['pair']} {t['enter_tag'] or ''} → {t['exit_reason']}: "
-                         f"{t['close_profit_abs']:+.2f} USDT")
-        lines.append("")
+    journal_lines = ["# Trade-Journal – alle Trades mit Begründung", "",
+                     "Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalkerze, "
+                     "jeder Verkauf den Grund.", ""]
+    recent = []
+    for b in all_bots:
+        for t in rows[b["name"]]:
+            recent.append((t["close_date"] or t["open_date"], b["name"], t))
+    recent.sort(key=lambda x: x[0], reverse=True)
+    for _, name, t in recent:
+        journal_lines += journal_entry(name, t, prices)
+    lines += ["", "## Letzte Trades mit Begründung", "",
+              "Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).", ""]
+    for _, name, t in recent[:15]:
+        lines += journal_entry(name, t, prices)
+    if not recent:
+        lines.append("Noch keine Trades.")
     missing = sorted({p for s in results.values() for p in s["missingPrices"]})
     if missing:
         lines += ["", f"Hinweis: Für {', '.join(missing)} war kein aktueller Preis abrufbar; offene Positionen dort ohne Bewertung."]
     text = "\n".join(lines) + "\n"
     (out / "README.md").write_text(text)
+    (out / "journal.md").write_text("\n".join(journal_lines) + "\n")
     (out / "days").mkdir(exist_ok=True)
     (out / "days" / f"{now:%Y-%m-%d}.md").write_text(text)
     print(text)
