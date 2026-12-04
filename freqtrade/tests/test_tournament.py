@@ -24,12 +24,22 @@ def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
     monkeypatch.setattr(report, "price", lambda pair: None)
     db = tmp_path / "H_033-normal.sqlite"
     with sqlite3.connect(db) as conn:
-        conn.execute("create table trades(pair,is_open,open_rate,close_rate,amount,stake_amount,"
+        conn.execute("create table trades(id,pair,is_open,open_rate,close_rate,amount,stake_amount,"
                      "open_date,close_date,close_profit_abs,exit_reason,enter_tag)")
-        conn.execute("insert into trades values('SOL/USDT',0,100,80,20,2000,'2026-01-01 00:00:00',"
+        conn.execute("insert into trades values(1,'SOL/USDT',0,100,80,20,2000,'2026-01-01 00:00:00',"
                      "'2026-01-01 01:00:00',-1600,'stop_loss','x')")
     monkeypatch.setattr(sys, "argv", ["report.py", str(tmp_path), str(tmp_path / "out")])
     report.main()
     text = (tmp_path / "out" / "README.md").read_text()
     assert "👻" in text and "ausgeschieden" in text
     assert "H_033-normal" in (tmp_path / "eliminated.json").read_text()
+    journal = (tmp_path / "out" / "journal.md").read_text()
+    assert "SOL/USDT" in journal and "Trade vor Einführung des Journals" in journal
+
+
+def test_strategies_explain_their_entries():
+    import importlib
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "strategies"))
+    for name in ("H_032", "H_033", "H_034", "H_035"):
+        strategy = getattr(importlib.import_module(name), name)
+        assert strategy.explain_entry is not importlib.import_module("lab_common").LabStrategy.explain_entry

@@ -247,6 +247,44 @@ class LabStrategy(IStrategy):
             logger.exception("Lab stop evaluation failed; hard stoploss stays active.")
             return None
 
+    # --- Trade-Journal -----------------------------------------------------
+    def explain_entry(self, pair: str, candle) -> dict:
+        """Rules of this hypothesis with the actual values of the signal candle.
+
+        Returns {"strategy": str, "rules": [rule(...)], "extras": [rule(...)],
+        "exitPlan": [str]}. Hypotheses override this.
+        """
+        return {"strategy": type(self).__name__, "rules": [], "extras": [], "exitPlan": []}
+
+    def order_filled(self, pair, trade, order, current_time, **kwargs) -> None:
+        """Store why the trade was opened, so the report can show it later."""
+        try:
+            if order.ft_order_side != trade.entry_side or trade.get_custom_data("lab_entry"):
+                return
+            candle = self._closed_candle(pair, trade.open_date_utc)
+            explained = self.explain_entry(pair, candle) if candle is not None else {}
+            stop = self._stop_distance(candle)
+            score = candle.get("lab_score", 0) if candle is not None else 0
+            score = int(score) if isinstance(score, Real) and isfinite(score) else 0
+            portfolio = self._portfolio(current_time.astimezone(UTC))
+            equity = portfolio[0] if portfolio else None
+            stake = float(trade.stake_amount or 0.0)
+            trade.set_custom_data("lab_entry", {
+                **explained,
+                "signalCandle": str(candle["date"]) if candle is not None else None,
+                "profile": self.config.get("lab_profile", "normal"),
+                "sizing": self.lab_sizing,
+                "score": score,
+                "multiplier": SCORE_MULTIPLIERS[min(score, 3)] if self.lab_sizing == "score" else 1.0,
+                "stopPct": stop,
+                "stopPrice": trade.open_rate * (1 - stop) if stop else None,
+                "stake": stake,
+                "riskUsdt": stake * stop if stop else None,
+                "equity": equity,
+            })
+        except Exception:
+            logger.exception("Trade-Journal konnte nicht geschrieben werden.")
+
     def custom_exit(self, pair, trade, current_time, current_rate, current_profit, **kwargs):
         now = current_time.astimezone(UTC)
         if self.lab_flat_daily and now.time() >= FLAT_TIME:
@@ -256,3 +294,26 @@ class LabStrategy(IStrategy):
             if now >= opened + timedelta(minutes=self.lab_max_hold_minutes):
                 return "lab_time_stop"
         return None
+
+
+def rule(text: str, value, requirement: str, ok) -> dict:
+    """One documented rule: what was checked, the measured value and the requirement."""
+    try:
+        passed = bool(ok)
+    except Exception:
+        passed = False
+    return {"rule": text, "value": value, "requirement": requirement, "ok": passed}
+
+
+def fmt(value, kind: str = "num", digits: int = 2) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return "–"
+    if not isfinite(number):
+        return "–"
+    if kind == "pct":
+        return f"{number * 100:+.{digits}f} %"
+    if kind == "x":
+        return f"{number:.1f}×"
+    return f"{number:.{digits}f}"

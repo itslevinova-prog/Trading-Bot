@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from freqtrade.strategy import merge_informative_pair
 
-from lab_common import LabStrategy
+from lab_common import LabStrategy, fmt, rule
 from lab_research import CrossPairCache, cross_pairs, atr, load_universe, rsi, universe_mask
 
 VARIANTS = {
@@ -21,6 +21,7 @@ def crash_features(df15: pd.DataFrame, atr_mult: float, rsi_max: float) -> pd.Da
     base_atr = atr15.shift(4)  # volatility before the crash window
     drops = pd.concat([df15["close"] - df15["close"].shift(k) for k in range(1, 5)], axis=1)
     out["crash_drop"] = drops.min(axis=1)
+    out["drop_atr"] = out["crash_drop"] / base_atr
     median_vol = df15["volume"].shift(1).rolling(96, min_periods=48).median()
     out["vol_ratio"] = df15["volume"] / median_vol
     out["rsi"] = rsi(df15["close"])
@@ -110,9 +111,11 @@ class H_032(LabStrategy):
         signal_id = new_signal.cumsum()
         since = dataframe.groupby(signal_id).cumcount()
         armed = (signal_id > 0) & (since < ARM_CANDLES_5M)
-        for col in ("crash_low", "pre_high", "atr15", "vol_ratio", "breadth", "btc_ret_1h"):
+        for col in ("crash_low", "pre_high", "atr15", "vol_ratio", "breadth", "btc_ret_1h",
+                    "drop_atr", "rsi", "ret_24h"):
             dataframe[f"sig_{col}"] = dataframe[f"{col}{s}"].where(new_signal).ffill()
-        reversal = dataframe["close"] > dataframe["high"].shift(1)
+        dataframe["prev_high"] = dataframe["high"].shift(1)
+        reversal = dataframe["close"] > dataframe["prev_high"]
         first = armed & reversal
         first &= ~(first.groupby(signal_id).cumsum() > 1)  # one entry per crash
         dataframe["enter_ok"] = first & (dataframe["close"] > dataframe["sig_crash_low"])
@@ -127,6 +130,37 @@ class H_032(LabStrategy):
             + (dataframe["sig_vol_ratio"] >= 10).astype(int)
         )
         return dataframe
+
+    def explain_entry(self, pair, c) -> dict:
+        p = self.params
+        return {
+            "strategy": "H-032 Kapitulations-Rebound",
+            "rules": [
+                rule("Absturz in 15–60 min, gemessen in ATR vor dem Crash", fmt(c["sig_drop_atr"], digits=1) + " ATR",
+                     f"≤ −{p['atr_mult']:.0f} ATR", c["sig_drop_atr"] <= -p["atr_mult"]),
+                rule("Volumen der Crash-Kerze vs. 24h-Median", fmt(c["sig_vol_ratio"], "x"), "mindestens 5×",
+                     c["sig_vol_ratio"] >= 5),
+                rule("RSI(14, 15m) beim Crash", fmt(c["sig_rsi"], digits=1), f"unter {p['rsi_max']:.0f}",
+                     c["sig_rsi"] < p["rsi_max"]),
+                rule("Rendite der letzten 24 h (Schutz vor Hack/Delisting)", fmt(c["sig_ret_24h"], "pct"),
+                     "besser als −35 %", c["sig_ret_24h"] > -0.35),
+                rule("Umkehr: 5m-Kerze schliesst über dem Hoch der Vorkerze", fmt(c["close"], digits=6),
+                     f"über {fmt(c['prev_high'], digits=6)}, innerhalb 1 h nach dem Crash",
+                     c["close"] > c["prev_high"]),
+                rule("Coin-Auswahl", "von der Pairlist zugelassen", "Top 40 nach Handelsvolumen", True),
+            ],
+            "extras": [
+                rule("Ganzer Markt crasht mit", fmt(c["sig_breadth"] * 100, digits=0) + " % der Coins",
+                     "≥ 30 %", c["sig_breadth"] >= 0.30),
+                rule("BTC fällt stark", fmt(c["sig_btc_ret_1h"], "pct"), "≤ −4 % in 1 h", c["sig_btc_ret_1h"] <= -0.04),
+                rule("Extrem-Volumen", fmt(c["sig_vol_ratio"], "x"), "≥ 10×", c["sig_vol_ratio"] >= 10),
+            ],
+            "exitPlan": [
+                f"Ziel: 50 % des Crash-Wegs zurück ({fmt(c['lab_target'], digits=6)})",
+                f"Stop: Crash-Tief minus 1 ATR ({fmt(c['sig_crash_low'] - c['sig_atr15'], digits=6)})",
+                "Zeit-Stop nach 6 Stunden",
+            ],
+        }
 
     def populate_entry_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         ok = dataframe["enter_ok"].fillna(False).astype(bool)

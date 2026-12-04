@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from freqtrade.strategy import merge_informative_pair
 
-from lab_common import LabStrategy
+from lab_common import LabStrategy, fmt, rule
 from lab_research import CrossPairCache, cross_pairs, atr, daily_vwap, load_funding, load_universe, universe_mask
 
 VARIANTS = {"v1": {"trigger": "15m"}, "v2": {"trigger": "1h"}}
@@ -84,10 +84,14 @@ class H_035(LabStrategy):
         if funding.empty:
             for col in ("extreme", "very_extreme", "trigger"):
                 dataframe[col] = False
+            for col in ("funding_rate", "funding_p10"):
+                dataframe[col] = np.nan
             dataframe["crowded_pairs"] = 0
             dataframe["funding_time"] = pd.NaT
         else:
-            attached = self._asof(dataframe, funding, ["rate", "extreme", "very_extreme"])
+            attached = self._asof(dataframe, funding, ["rate", "p10", "extreme", "very_extreme"])
+            dataframe["funding_rate"] = attached["rate"].values
+            dataframe["funding_p10"] = attached["p10"].values
             dataframe["extreme"] = attached["extreme"].fillna(False).astype(bool).values
             dataframe["very_extreme"] = attached["very_extreme"].fillna(False).astype(bool).values
             dataframe["funding_time"] = attached["calc_time"].values
@@ -100,8 +104,9 @@ class H_035(LabStrategy):
 
         dataframe["vwap"] = daily_vwap(dataframe)
         dataframe["atr"] = atr(dataframe)
+        dataframe["breakout_level"] = dataframe["high"].shift(1).rolling(8).max()
         if self.params["trigger"] == "15m":
-            breakout = dataframe["close"] > dataframe["high"].shift(1).rolling(8).max()
+            breakout = dataframe["close"] > dataframe["breakout_level"]
             on_close = pd.Series(True, index=dataframe.index)
         else:
             hourly = self.dp.get_pair_dataframe(pair, "1h")
@@ -120,6 +125,31 @@ class H_035(LabStrategy):
             dataframe["very_extreme"].astype(int) + (dataframe["crowded_pairs"] >= 3).astype(int)
         )
         return dataframe
+
+    def explain_entry(self, pair, c) -> dict:
+        return {
+            "strategy": "H-035 Funding-Squeeze",
+            "rules": [
+                rule("Letzte veröffentlichte Funding-Rate", fmt(c["funding_rate"], "pct", 4),
+                     f"unter 10.-Perzentil der letzten 30 Tage ({fmt(c['funding_p10'], 'pct', 4)}) und unter −0,01 %",
+                     c["extreme"]),
+                rule("Ausbruch", fmt(c["close"], digits=6), f"über dem Hoch der letzten 8 Kerzen ({fmt(c['breakout_level'], digits=6)})",
+                     c["trigger"]),
+                rule("Über dem Tages-VWAP", fmt(c["close"], digits=6), f"über {fmt(c['vwap'], digits=6)}",
+                     c["close"] > c["vwap"]),
+            ],
+            "extras": [
+                rule("Funding sehr extrem", fmt(c["funding_rate"], "pct", 4), "unter 5.-Perzentil", c["very_extreme"]),
+                rule("Mehrere Coins gleichzeitig überfüllt", fmt(c["crowded_pairs"], digits=0), "≥ 3 Coins",
+                     c["crowded_pairs"] >= 3),
+            ],
+            "exitPlan": [
+                f"Ziel: 2,5 × Risiko ({fmt(2.5 * c['lab_stop_pct'], 'pct')})",
+                f"Stop: 1,5 × ATR ({fmt(-c['lab_stop_pct'], 'pct')})",
+                "Raus, sobald die nächste Funding-Rate wieder ≥ 0 ist",
+                "Zeit-Stop nach 12 Stunden",
+            ],
+        }
 
     def populate_entry_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         ok = (dataframe["extreme"] & dataframe["trigger"]

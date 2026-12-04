@@ -57,6 +57,7 @@ Alle vier Hypothesen laufen in allen drei Profilen im Freqtrade-Dry-Run, auch ni
 
 - **GitHub Actions:** Workflow `freqtrade-tournament` startet alle 6 Stunden (und manuell über «Run workflow»), je ein Job pro Strategie auf `ubuntu-latest` (gratis in öffentlichen Repos, keine Larger Runner). Jeder Job läuft rund 5 h 35 min, danach schreibt ein Bericht-Job `README.md` und `days/JJJJ-MM-TT.md` auf den Branch `daytrading-forward`.
 - **Lokal:** `make tournament` (Laufzeit mit `SECONDS_RUN=...`), danach `make report`.
+- **Trade-Journal:** Beim Kauf speichert jeder Bot in seiner Datenbank, welche Regeln mit welchen gemessenen Werten erfüllt waren (Pflichtregeln, Bonuspunkte, Einsatz, Risiko, Stop, Ausstiegsplan). Der Bericht zeigt die neuesten 15 Trades mit Begründung und Verkaufsgrund, `journal.md` auf `daytrading-forward` alle Trades.
 - **Regeln:** Bewertung frühestens nach 60 Tagen oder 100 Trades. Ausscheiden bei −15 % Drawdown im Profil normal oder Profit-Faktor < 1,0 nach Mindestdauer. Ein Schattenbot wird nie «freigegeben».
 - **H-035 ist pausiert:** Binance-Funding-Daten sind von GitHub-Runnern (USA) nicht kostenlos live abrufbar. Die Bots laufen, steigen aber nicht ein.
 - **Zeitplan-Pause:** GitHub schaltet geplante Workflows in öffentlichen Repos nach 60 Tagen ohne Aktivität ab. Wieder einschalten: Tab «Actions» → `freqtrade-tournament` → «Enable workflow».
