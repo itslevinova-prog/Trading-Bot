@@ -55,9 +55,13 @@ Die vier Strategien liegen in `user_data/strategies/H_032.py` bis `H_035.py` und
 
 Eigene Strategie nach den Vorgaben des Repo-Besitzers (Minuten bis Stunden halten, 2 % Risiko pro Trade): Kauf von kurzen Rücksetzern liquider Top-20-Coins im 1h-Aufwärtstrend, nur wenn BTC auf 4h über seiner EMA 50 liegt. Das Profil `fix2` (`config.profile-fix2.json`) riskiert fix 2 % pro Trade, höchstens 3 Positionen, Tagesstopp −4 %.
 
+## H-037 Swing-Ausbruch
+
+Mehrtägiger Ausbruch auf 4h-Kerzen (aus 1h-Daten) für die Top-20-Coins, nur wenn BTC und der Coin über ihrer 4h-EMA 200 liegen. Ausstieg über nachziehenden Stop (3 × ATR), Kanal-Tief oder nach 14 Tagen. Wenige, grössere Trades statt vieler kleiner.
+
 ## Bot-Turnier (Issue #60)
 
-H-032, H-033 und H-035 laufen in drei Profilen, H-036 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
+H-032, H-033 und H-035 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
 
 - **GitHub Actions:** Workflow `freqtrade-tournament` startet alle 6 Stunden (und manuell über «Run workflow»), je ein Job pro Strategie auf `ubuntu-latest` (gratis in öffentlichen Repos, keine Larger Runner). Jeder Job läuft rund 5 h 35 min, danach schreibt ein Bericht-Job `README.md` und `days/JJJJ-MM-TT.md` auf den Branch `daytrading-forward`.
 - **Lokal:** `make tournament` (Laufzeit mit `SECONDS_RUN=...`), danach `make report`.
