@@ -1109,8 +1109,8 @@
     "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis; zusätzlich Profil fix2 (2 % Risiko) berichtet",
     "successThreshold": "Wie H-032..H-036: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
     "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
-    "status": "open",
-    "variantsTested": 0,
+    "status": "rejected",
+    "variantsTested": 4,
     "plannedVariants": [
       {
         "id": "v1",
@@ -1129,10 +1129,13 @@
       "Jahresweise Backtests: Trades über den Jahreswechsel werden am 31.12. zwangsweise geschlossen",
       "Kein Score-System (lab_score immer 0)"
     ],
-    "result": "Vorregistriert vor dem ersten Backtest; noch keine Datenläufe.",
+    "result": "Dev 2020–2022 beste Variante v2: PF 1.17, +21.8 %, alle drei Jahre positiv. Test 2023 Profil normal: PF 0.85, -6.8 %. 2020–2023: 712 Trades, PF 1.09, Brutto-Vorteil 0.40 %, Stress +1.3 %, kein Lookahead-Bias. Verfehlt: Profit-Faktor 2023 ≥ 1,2; Brutto-Vorteil ≥ 2× Roundtrip-Kosten. Bisher beste Lab-Hypothese, aber nicht bestanden.",
     "evidence": [
       "freqtrade/user_data/strategies/H_037.py",
-      "freqtrade/research/run.py"
+      "freqtrade/research/run.py",
+      "freqtrade/results/H-037/summary.md",
+      "freqtrade/results/H-037/dev.json",
+      "freqtrade/results/H-037/test.json"
     ]
   }
 ]
