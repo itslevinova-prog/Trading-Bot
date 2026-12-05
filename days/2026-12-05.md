@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-05 07:07 UTC · Turnier seit 2026-12-02 (2.5 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-05 12:54 UTC · Turnier seit 2026-12-02 (2.7 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -8,32 +8,32 @@ Stand: 2026-12-05 07:07 UTC · Turnier seit 2026-12-02 (2.5 Tage) · Start je Bo
 
 | # | Bot | Profil | Stand (USDT) | Rendite | Trades | offen | Trefferquote | Profit-Faktor | Max-DD | Gebühren | Status |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | H_034 Volumen-Explosion (v1, fixed) | aggressiv | 10,060.85 | +0.61 % | 16 | 0 | 37.50 % | 1.14 | 2.86 % | 89.54 | 👻 Backtest: rejected |
-| 2 | H_034 Volumen-Explosion (v1, fixed) | normal | 10,054.43 | +0.54 % | 13 | 0 | 38.46 % | 1.30 | 1.07 % | 35.08 | 👻 Backtest: rejected |
-| 3 | H_034 Volumen-Explosion (v1, fixed) | vorsichtig | 10,034.87 | +0.35 % | 10 | 0 | 40.00 % | 1.48 | 0.53 % | 15.09 | 👻 Backtest: rejected |
-| 4 | H_032 Kapitulations-Rebound (v2, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 5 | H_032 Kapitulations-Rebound (v2, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 6 | H_032 Kapitulations-Rebound (v2, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 7 | H_033 BTC-Lead-Lag (v2, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 8 | H_033 BTC-Lead-Lag (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 9 | H_033 BTC-Lead-Lag (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 10 | H_035 Funding-Squeeze (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
-| 11 | H_035 Funding-Squeeze (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
-| 12 | H_035 Funding-Squeeze (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 1 | H_032 Kapitulations-Rebound (v2, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 2 | H_032 Kapitulations-Rebound (v2, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 3 | H_032 Kapitulations-Rebound (v2, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 4 | H_033 BTC-Lead-Lag (v2, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 5 | H_033 BTC-Lead-Lag (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 6 | H_033 BTC-Lead-Lag (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 7 | H_035 Funding-Squeeze (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 8 | H_035 Funding-Squeeze (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 9 | H_035 Funding-Squeeze (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 10 | H_034 Volumen-Explosion (v1, fixed) | vorsichtig | 9,946.06 | -0.54 % | 3 | 2 | 33.33 % | 0.01 | 0.32 % | 8.33 | 👻 Backtest: rejected |
+| 11 | H_034 Volumen-Explosion (v1, fixed) | normal | 9,824.57 | -1.75 % | 5 | 2 | 20.00 % | 0.01 | 1.32 % | 24.19 | 👻 Backtest: rejected |
+| 12 | H_034 Volumen-Explosion (v1, fixed) | aggressiv | 9,712.41 | -2.88 % | 5 | 2 | 0.00 % | 0.00 | 2.20 % | 47.81 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -24.93 % (≙ 7,507.15 USDT)
+- BTC kaufen und halten seit Turnierstart: -30.21 % (≙ 6,979.12 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 GitHub-Jobs dürfen höchstens 6 Stunden laufen; zwischen den Läufen gibt es Lücken. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 9.5 %
-- H_033: 9.5 %
-- H_034: 9.5 %
-- H_035: 9.5 %
+- H_032: 8.6 %
+- H_033: 8.6 %
+- H_034: 8.6 %
+- H_035: 8.6 %
 
 ## Pausiert
 
@@ -43,393 +43,393 @@ GitHub-Jobs dürfen höchstens 6 Stunden laufen; zwischen den Läufen gibt es L�
 
 Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 
-#### H_034-normal · Trade 7: TIA/USDT · Kauf 2026-12-05 03:00 UTC zu 0.2342
+#### H_034-vorsichtig · Trade 5: COMP/USDT · Kauf 2026-12-05 12:45 UTC zu 13.5
 
-**Einsatz:** 1264.34 USDT, Risiko bis Stop 50.19 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 2 → Faktor ×1.0
+**Einsatz:** 782.20 USDT, Risiko bis Stop 24.93 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 02:45 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 12:30 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **35.9×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+4.13 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **95 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **70.0×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.51 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **100 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ✅ Extrem-Volumen: 35.9× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.234300 (für Bonus: über 0.480000)
-- ✅ BTC in der letzten Stunde nicht gefallen: +1.49 % (für Bonus: ≥ 0 %)
+- ✅ Extrem-Volumen: 70.0× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 13.490000 (für Bonus: über 20.580000)
+- ➖ BTC in der letzten Stunde nicht gefallen: -1.48 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.225000, -3.97 %)
-- Nachziehender Stop: 2 × ATR (0.014524) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (13.060000, -3.19 %)
+- Nachziehender Stop: 2 × ATR (0.650033) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.224904 (-3.97 %)
+- Stop-Preis beim Einstieg: 13.0697 (-3.19 %)
 
-**Verkauf:** 2026-12-05 07:00 UTC zu 0.2348 (+0.26 %) → **+0.71 USDT** · Grund: Zeit-Stop – maximale Haltedauer erreicht
+**Status:** noch offen, aktuell 13.36 (-1.04 %)
 
-#### H_034-aggressiv · Trade 8: TIA/USDT · Kauf 2026-12-05 03:00 UTC zu 0.2343
+#### H_034-aggressiv · Trade 7: COMP/USDT · Kauf 2026-12-05 12:45 UTC zu 13.5
 
-**Einsatz:** 2193.17 USDT, Risiko bis Stop 87.05 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 2 → Faktor ×1.0
+**Einsatz:** 3071.68 USDT, Risiko bis Stop 97.91 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 02:45 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 12:30 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **35.9×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+4.13 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **95 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **70.0×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.51 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **100 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ✅ Extrem-Volumen: 35.9× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.234300 (für Bonus: über 0.480000)
-- ✅ BTC in der letzten Stunde nicht gefallen: +1.49 % (für Bonus: ≥ 0 %)
+- ✅ Extrem-Volumen: 70.0× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 13.490000 (für Bonus: über 20.580000)
+- ➖ BTC in der letzten Stunde nicht gefallen: -1.48 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.225000, -3.97 %)
-- Nachziehender Stop: 2 × ATR (0.014524) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (13.060000, -3.19 %)
+- Nachziehender Stop: 2 × ATR (0.650033) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.225 (-3.97 %)
+- Stop-Preis beim Einstieg: 13.0697 (-3.19 %)
 
-**Verkauf:** 2026-12-05 07:00 UTC zu 0.2347 (+0.17 %) → **-0.65 USDT** · Grund: Zeit-Stop – maximale Haltedauer erreicht
+**Status:** noch offen, aktuell 13.36 (-1.04 %)
 
-#### H_034-aggressiv · Trade 14: ICP/USDT · Kauf 2026-12-05 05:15 UTC zu 1.539
+#### H_034-normal · Trade 7: COMP/USDT · Kauf 2026-12-05 12:45 UTC zu 13.5
 
-**Einsatz:** 3032.15 USDT, Risiko bis Stop 72.95 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 1547.26 USDT, Risiko bis Stop 49.32 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 05:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 12:30 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **11.1×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.33 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **93 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **70.0×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.51 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **100 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 11.1× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 1.538000 (für Bonus: über 2.670000)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.99 % (für Bonus: ≥ 0 %)
+- ✅ Extrem-Volumen: 70.0× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 13.490000 (für Bonus: über 20.580000)
+- ➖ BTC in der letzten Stunde nicht gefallen: -1.48 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (1.501000, -2.41 %)
-- Nachziehender Stop: 2 × ATR (0.063205) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (13.060000, -3.19 %)
+- Nachziehender Stop: 2 × ATR (0.650033) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 1.50198 (-2.41 %)
+- Stop-Preis beim Einstieg: 13.0697 (-3.19 %)
 
-**Verkauf:** 2026-12-05 06:45 UTC zu 1.507 (-2.08 %) → **-69.05 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Status:** noch offen, aktuell 13.36 (-1.04 %)
 
-#### H_034-vorsichtig · Trade 10: ACT/USDT · Kauf 2026-12-05 06:15 UTC zu 0.0094
+#### H_034-aggressiv · Trade 4: STRK/USDT · Kauf 2026-12-05 11:30 UTC zu 0.0401
 
-**Einsatz:** 1183.59 USDT, Risiko bis Stop 25.16 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+**Einsatz:** 2816.96 USDT, Risiko bis Stop 99.60 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 06:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:15 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **10.8×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.17 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **83 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **8.9×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.61 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **84 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 10.8× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.009410 (für Bonus: über 0.012980)
-- ➖ BTC in der letzten Stunde nicht gefallen: -0.58 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 8.9× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.040160 (für Bonus: über 0.044250)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.009210, -2.13 %)
-- Nachziehender Stop: 2 × ATR (0.000716) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.038740, -3.54 %)
+- Nachziehender Stop: 2 × ATR (0.002288) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.00920021 (-2.13 %)
+- Stop-Preis beim Einstieg: 0.0386821 (-3.54 %)
 
-**Verkauf:** 2026-12-05 06:32 UTC zu 0.0092 (-2.13 %) → **-27.52 USDT** · Grund: Stop getroffen (geplanter Stop)
+**Verkauf:** 2026-12-05 12:30 UTC zu 0.03943 (-1.67 %) → **-52.65 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-aggressiv · Trade 16: ACT/USDT · Kauf 2026-12-05 06:15 UTC zu 0.00941
+#### H_034-normal · Trade 4: STRK/USDT · Kauf 2026-12-05 11:30 UTC zu 0.04009
 
-**Einsatz:** 4825.73 USDT, Risiko bis Stop 102.57 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+**Einsatz:** 1409.75 USDT, Risiko bis Stop 49.85 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 06:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:15 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **10.8×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.17 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **83 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **8.9×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.61 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **84 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 10.8× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.009410 (für Bonus: über 0.012980)
-- ➖ BTC in der letzten Stunde nicht gefallen: -0.58 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 8.9× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.040160 (für Bonus: über 0.044250)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.009210, -2.13 %)
-- Nachziehender Stop: 2 × ATR (0.000716) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.038740, -3.54 %)
+- Nachziehender Stop: 2 × ATR (0.002288) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.00921 (-2.13 %)
+- Stop-Preis beim Einstieg: 0.0386725 (-3.54 %)
 
-**Verkauf:** 2026-12-05 06:32 UTC zu 0.0092 (-2.23 %) → **-117.24 USDT** · Grund: Stop getroffen (geplanter Stop)
+**Verkauf:** 2026-12-05 12:30 UTC zu 0.03943 (-1.65 %) → **-26.01 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-normal · Trade 13: ACT/USDT · Kauf 2026-12-05 06:15 UTC zu 0.00941
+#### H_034-vorsichtig · Trade 4: STRK/USDT · Kauf 2026-12-05 11:30 UTC zu 0.0401
 
-**Einsatz:** 2389.15 USDT, Risiko bis Stop 50.78 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+**Einsatz:** 706.17 USDT, Risiko bis Stop 24.97 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 06:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:15 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **10.8×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.17 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **83 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **8.9×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.61 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **84 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 10.8× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.009410 (für Bonus: über 0.012980)
-- ➖ BTC in der letzten Stunde nicht gefallen: -0.58 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 8.9× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.040160 (für Bonus: über 0.044250)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.009210, -2.13 %)
-- Nachziehender Stop: 2 × ATR (0.000716) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.038740, -3.54 %)
+- Nachziehender Stop: 2 × ATR (0.002288) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.00921 (-2.13 %)
+- Stop-Preis beim Einstieg: 0.0386821 (-3.54 %)
 
-**Verkauf:** 2026-12-05 06:32 UTC zu 0.00921 (-2.13 %) → **-55.51 USDT** · Grund: Stop getroffen (geplanter Stop)
+**Verkauf:** 2026-12-05 12:30 UTC zu 0.03943 (-1.67 %) → **-13.20 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-normal · Trade 12: XPL/USDT · Kauf 2026-12-05 05:30 UTC zu 0.02995
+#### H_034-aggressiv · Trade 6: COMP/USDT · Kauf 2026-12-05 11:45 UTC zu 13.47
 
-**Einsatz:** 1983.08 USDT, Risiko bis Stop 51.04 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 4513.26 USDT, Risiko bis Stop 93.75 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 05:15 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:30 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **10.6×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.47 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **82 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **165.5×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.04 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **100 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 10.6× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.029920 (für Bonus: über 0.065880)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.99 % (für Bonus: ≥ 0 %)
+- ✅ Extrem-Volumen: 165.5× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 13.480000 (für Bonus: über 20.580000)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.029150, -2.57 %)
-- Nachziehender Stop: 2 × ATR (0.002196) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (13.200000, -2.08 %)
+- Nachziehender Stop: 2 × ATR (0.667187) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.0291792 (-2.57 %)
+- Stop-Preis beim Einstieg: 13.1902 (-2.08 %)
 
-**Verkauf:** 2026-12-05 05:44 UTC zu 0.02921 (-2.47 %) → **-52.91 USDT** · Grund: Stop getroffen (geplanter Stop)
+**Verkauf:** 2026-12-05 12:15 UTC zu 13.31 (-1.19 %) → **-62.58 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-vorsichtig · Trade 9: XPL/USDT · Kauf 2026-12-05 05:30 UTC zu 0.02994
+#### H_034-normal · Trade 6: COMP/USDT · Kauf 2026-12-05 11:47 UTC zu 13.56
 
-**Einsatz:** 980.65 USDT, Risiko bis Stop 25.24 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 2395.25 USDT, Risiko bis Stop 49.75 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 05:15 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:30 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **10.6×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.47 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **82 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **165.5×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.04 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **100 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 10.6× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.029920 (für Bonus: über 0.065880)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.99 % (für Bonus: ≥ 0 %)
+- ✅ Extrem-Volumen: 165.5× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 13.480000 (für Bonus: über 20.580000)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.029150, -2.57 %)
-- Nachziehender Stop: 2 × ATR (0.002196) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (13.200000, -2.08 %)
+- Nachziehender Stop: 2 × ATR (0.667187) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.0291695 (-2.57 %)
+- Stop-Preis beim Einstieg: 13.2783 (-2.08 %)
 
-**Verkauf:** 2026-12-05 05:44 UTC zu 0.02921 (-2.44 %) → **-25.85 USDT** · Grund: Stop getroffen (geplanter Stop)
+**Verkauf:** 2026-12-05 11:50 UTC zu 13.29 (-1.99 %) → **-52.44 USDT** · Grund: Stop getroffen (geplanter Stop)
 
-#### H_034-aggressiv · Trade 15: XPL/USDT · Kauf 2026-12-05 05:30 UTC zu 0.02999
+#### H_034-aggressiv · Trade 5: ALGO/USDT · Kauf 2026-12-05 11:30 UTC zu 0.1053
 
-**Einsatz:** 4056.11 USDT, Risiko bis Stop 104.39 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 2838.15 USDT, Risiko bis Stop 99.63 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 05:15 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:15 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **10.6×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.47 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **82 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.6×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.64 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **97 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 10.6× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.029920 (für Bonus: über 0.065880)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.99 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 13.6× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.105400 (für Bonus: über 0.110900)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.029150, -2.57 %)
-- Nachziehender Stop: 2 × ATR (0.002196) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.101700, -3.51 %)
+- Nachziehender Stop: 2 × ATR (0.005187) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.0292182 (-2.57 %)
+- Stop-Preis beim Einstieg: 0.101604 (-3.51 %)
 
-**Verkauf:** 2026-12-05 05:43 UTC zu 0.02924 (-2.50 %) → **-109.45 USDT** · Grund: Stop getroffen (geplanter Stop)
+**Verkauf:** 2026-12-05 11:45 UTC zu 0.1046 (-0.66 %) → **-24.52 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-aggressiv · Trade 13: ACT/USDT · Kauf 2026-12-05 04:45 UTC zu 0.00885
+#### H_034-normal · Trade 5: ALGO/USDT · Kauf 2026-12-05 11:30 UTC zu 0.1053
 
-**Einsatz:** 2234.37 USDT, Risiko bis Stop 98.91 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 1420.81 USDT, Risiko bis Stop 49.88 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 04:30 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:15 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **11.1×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+4.26 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **89 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.6×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.64 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **97 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 11.1× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.008810 (für Bonus: über 0.012980)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.26 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 13.6× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.105400 (für Bonus: über 0.110900)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.008420, -4.43 %)
-- Nachziehender Stop: 2 × ATR (0.000705) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.101700, -3.51 %)
+- Nachziehender Stop: 2 × ATR (0.005187) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.00845823 (-4.43 %)
+- Stop-Preis beim Einstieg: 0.101604 (-3.51 %)
 
-**Verkauf:** 2026-12-05 05:30 UTC zu 0.00934 (+5.54 %) → **+119.12 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Verkauf:** 2026-12-05 11:45 UTC zu 0.1046 (-0.66 %) → **-12.28 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-aggressiv · Trade 10: STRK/USDT · Kauf 2026-12-05 04:15 UTC zu 0.03738
+#### H_034-aggressiv · Trade 3: ACT/USDT · Kauf 2026-12-05 11:17 UTC zu 0.00907
 
-**Einsatz:** 2564.40 USDT, Risiko bis Stop 101.01 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 2469.20 USDT, Risiko bis Stop 99.30 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 04:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:00 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.8×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.52 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **81 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **8.1×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.25 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **92 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 13.8× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.037320 (für Bonus: über 0.044680)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.26 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 8.1× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.009200 (für Bonus: über 0.012980)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.035850, -3.94 %)
-- Nachziehender Stop: 2 × ATR (0.002426) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.008830, -4.02 %)
+- Nachziehender Stop: 2 × ATR (0.000548) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.0359076 (-3.94 %)
+- Stop-Preis beim Einstieg: 0.00870523 (-4.02 %)
 
-**Verkauf:** 2026-12-05 05:30 UTC zu 0.0391 (+4.60 %) → **+112.75 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Status:** noch offen, aktuell 0.00898 (-0.99 %)
 
-#### H_034-normal · Trade 11: ACT/USDT · Kauf 2026-12-05 04:45 UTC zu 0.00885
+#### H_034-normal · Trade 3: ACT/USDT · Kauf 2026-12-05 11:15 UTC zu 0.00915
 
-**Einsatz:** 1140.99 USDT, Risiko bis Stop 50.51 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 1239.61 USDT, Risiko bis Stop 49.85 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 04:30 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:00 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **11.1×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+4.26 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **89 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **8.1×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.25 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **92 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 11.1× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.008810 (für Bonus: über 0.012980)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.26 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 8.1× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.009200 (für Bonus: über 0.012980)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.008420, -4.43 %)
-- Nachziehender Stop: 2 × ATR (0.000705) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.008830, -4.02 %)
+- Nachziehender Stop: 2 × ATR (0.000548) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.00845823 (-4.43 %)
+- Stop-Preis beim Einstieg: 0.00878201 (-4.02 %)
 
-**Verkauf:** 2026-12-05 05:30 UTC zu 0.00934 (+5.54 %) → **+60.83 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Status:** noch offen, aktuell 0.00898 (-1.86 %)
 
-#### H_034-normal · Trade 9: STRK/USDT · Kauf 2026-12-05 04:15 UTC zu 0.03735
+#### H_034-vorsichtig · Trade 3: ACT/USDT · Kauf 2026-12-05 11:15 UTC zu 0.00915
 
-**Einsatz:** 1277.62 USDT, Risiko bis Stop 50.32 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 621.16 USDT, Risiko bis Stop 24.98 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 04:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 11:00 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.8×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.52 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **81 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **8.1×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.25 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **92 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 13.8× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.037320 (für Bonus: über 0.044680)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.26 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 8.1× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.009200 (für Bonus: über 0.012980)
+- ➖ BTC in der letzten Stunde nicht gefallen: -0.51 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.035850, -3.94 %)
-- Nachziehender Stop: 2 × ATR (0.002426) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.008830, -4.02 %)
+- Nachziehender Stop: 2 × ATR (0.000548) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.0358788 (-3.94 %)
+- Stop-Preis beim Einstieg: 0.00878201 (-4.02 %)
 
-**Verkauf:** 2026-12-05 05:30 UTC zu 0.03909 (+4.66 %) → **+56.91 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Status:** noch offen, aktuell 0.00898 (-1.86 %)
 
-#### H_034-vorsichtig · Trade 8: ACT/USDT · Kauf 2026-12-05 04:59 UTC zu 0.00898
+#### H_034-vorsichtig · Trade 2: ALGO/USDT · Kauf 2026-12-05 10:15 UTC zu 0.1022
 
-**Einsatz:** 568.07 USDT, Risiko bis Stop 25.15 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 911.62 USDT, Risiko bis Stop 25.00 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 04:30 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 10:00 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **11.1×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+4.26 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **89 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.0×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.20 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **88 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 11.1× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.008810 (für Bonus: über 0.012980)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.26 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 13.0× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.102100 (für Bonus: über 0.110900)
+- ➖ BTC in der letzten Stunde nicht gefallen: -1.88 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.008420, -4.43 %)
-- Nachziehender Stop: 2 × ATR (0.000705) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.099300, -2.74 %)
+- Nachziehender Stop: 2 × ATR (0.004810) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.00858247 (-4.43 %)
+- Stop-Preis beim Einstieg: 0.0993973 (-2.74 %)
 
-**Verkauf:** 2026-12-05 05:30 UTC zu 0.00935 (+4.12 %) → **+22.25 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Verkauf:** 2026-12-05 10:30 UTC zu 0.1003 (-1.86 %) → **-18.75 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
-#### H_034-vorsichtig · Trade 6: STRK/USDT · Kauf 2026-12-05 04:15 UTC zu 0.03737
+#### H_034-normal · Trade 2: ALGO/USDT · Kauf 2026-12-05 10:17 UTC zu 0.1024
 
-**Einsatz:** 638.00 USDT, Risiko bis Stop 25.13 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 1823.33 USDT, Risiko bis Stop 50.00 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
-**Signalkerze:** 2026-12-05 04:00 UTC · Strategie H-034 Volumen-Explosion
+**Signalkerze:** 2026-12-05 10:00 UTC · Strategie H-034 Volumen-Explosion
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.8×** (Regel: mindestens 8×)
-- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+3.52 %** (Regel: +2 % bis +8 %)
-- ✅ Schlusskurs innerhalb der Kerzenspanne: **81 %** (Regel: im obersten Viertel (≥ 75 %))
+- ✅ Volumen der 15m-Kerze im Vergleich zum 7-Tage-Median: **13.0×** (Regel: mindestens 8×)
+- ✅ Kursanstieg der Kerze (Eröffnung → Schluss): **+2.20 %** (Regel: +2 % bis +8 %)
+- ✅ Schlusskurs innerhalb der Kerzenspanne: **88 %** (Regel: im obersten Viertel (≥ 75 %))
 - ✅ Coin-Auswahl: **von der Pairlist zugelassen** (Regel: Rang 20–80 nach 24h-Volumen, ≥ 1 Mio USDT)
 
 **Bonuspunkte:**
-- ➖ Extrem-Volumen: 13.8× (für Bonus: ≥ 20×)
-- ➖ Bruch des 30-Tage-Hochs: 0.037320 (für Bonus: über 0.044680)
-- ✅ BTC in der letzten Stunde nicht gefallen: +0.26 % (für Bonus: ≥ 0 %)
+- ➖ Extrem-Volumen: 13.0× (für Bonus: ≥ 20×)
+- ➖ Bruch des 30-Tage-Hochs: 0.102100 (für Bonus: über 0.110900)
+- ➖ BTC in der letzten Stunde nicht gefallen: -1.88 % (für Bonus: ≥ 0 %)
 
 **Plan zum Ausstieg:**
-- Stop am Tief der Signalkerze (0.035850, -3.94 %)
-- Nachziehender Stop: 2 × ATR (0.002426) unter dem höchsten Kurs seit Einstieg
+- Stop am Tief der Signalkerze (0.099300, -2.74 %)
+- Nachziehender Stop: 2 × ATR (0.004810) unter dem höchsten Kurs seit Einstieg
 - Sofort raus bei roter 15m-Kerze mit ≥ 5× Volumen (Verkaufsdruck)
 - Zeit-Stop nach 240 Minuten
-- Stop-Preis beim Einstieg: 0.035898 (-3.94 %)
+- Stop-Preis beim Einstieg: 0.0995918 (-2.74 %)
 
-**Verkauf:** 2026-12-05 05:30 UTC zu 0.03908 (+4.58 %) → **+27.89 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
+**Verkauf:** 2026-12-05 10:30 UTC zu 0.1003 (-2.05 %) → **-41.00 USDT** · Grund: Rote 15m-Kerze mit ≥ 5× Volumen – Verkaufsdruck, sofort raus
 
