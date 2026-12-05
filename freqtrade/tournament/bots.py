@@ -16,7 +16,15 @@ STRATEGIES = {
     "H_033": {"hypothesis": "H-033", "group": "h033", "title": "BTC-Lead-Lag"},
     "H_034": {"hypothesis": "H-034", "group": "h034", "title": "Volumen-Explosion"},
     "H_035": {"hypothesis": "H-035", "group": "h035", "title": "Funding-Squeeze"},
+    "H_036": {"hypothesis": "H-036", "group": "h036", "title": "Trend-Rücksetzer",
+              "profiles": ("normal", "aggressiv", "fix2")},
 }
+# Abgeschaltete Strategien laufen nicht mehr, bleiben aber im Bericht erwähnt.
+DISABLED = {
+    "H_034": "Am 05.12.2026 abgeschaltet: Backtest in jedem Jahr negativ und im Turnier "
+             "95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).",
+}
+MAX_OPEN = {"vorsichtig": 2, "normal": 3, "aggressiv": 4, "fix2": 3}
 H034_PAIRLISTS = {
     "v1": {"offset": 19, "number_assets": 61},
     "v2": {"offset": 39, "number_assets": 81},
@@ -48,15 +56,25 @@ def test_choice(hid: str) -> tuple[str, str]:
 def bots() -> list[dict]:
     out = []
     for strategy, meta in STRATEGIES.items():
+        if strategy in DISABLED:
+            continue
         hid = meta["hypothesis"]
         variant, sizing = test_choice(hid)
         status = hypothesis_status(hid)
-        for profile in PROFILES:
+        for profile in meta.get("profiles", PROFILES):
             overlay = {
                 "lab_profile": profile, "lab_sizing": sizing, "lab_variant": variant,
-                "max_open_trades": {"vorsichtig": 2, "normal": 3, "aggressiv": 4}[profile],
+                "max_open_trades": MAX_OPEN[profile],
                 "bot_name": f"{strategy}-{profile}",
             }
+            if strategy == "H_036":
+                overlay["pair_blacklist"] = ["(WBTC|WBETH|BETH|PAXG|BTCB|BTCST)/.*"]
+                overlay["pairlists"] = [
+                    {"method": "VolumePairList", "number_assets": 20, "sort_key": "quoteVolume",
+                     "min_value": 0},
+                    {"method": "AgeFilter", "min_days_listed": 30},
+                    {"method": "SpreadFilter", "max_spread_ratio": 0.005},
+                ]
             if strategy in ("H_032", "H_033"):
                 overlay["timeframe"] = "5m"
             if strategy == "H_034":

@@ -30,6 +30,8 @@ PROFILES = {
     "vorsichtig": LabProfile(0.0025, 0.005, 2, 0.01, 0.50),
     "normal": LabProfile(0.005, 0.015, 3, 0.02, 0.80),
     "aggressiv": LabProfile(0.01, 0.03, 4, 0.04, 1.00),
+    # Wunsch des Repo-Besitzers (H-036): fix 2 % Risiko pro Trade, max. 3 Positionen, Tagesstopp -4 %.
+    "fix2": LabProfile(0.02, 0.02, 3, 0.04, 1.00),
 }
 
 

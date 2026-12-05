@@ -18,7 +18,7 @@ HISTORICAL_STOP = "20240101"  # Exclusive UTC boundary.
 HYPEROPT_STOP = "20230101"  # 2023 is the untouched test year; optimize on 2020-2022 only.
 MAX_EPOCHS = 300
 TIMEFRAMES = ("5m", "15m", "1h", "1d")
-PROFILES = ("vorsichtig", "normal", "aggressiv")
+PROFILES = ("vorsichtig", "normal", "aggressiv", "fix2")
 MINIMUM_SIGNALS = 10
 
 

@@ -51,9 +51,13 @@ Die vier Strategien liegen in `user_data/strategies/H_032.py` bis `H_035.py` und
 - **Ablauf:** `research/run.py <H-ID> dev` testet beide Varianten auf 2020–2022 und wählt die beste. `research/run.py <H-ID> test` schaut einmalig auf 2023, rechnet 2020–2023 komplett, den Stresslauf mit 0,2 % Gebühr und die Lookahead-/Recursive-Analyse. Ein zweiter Test-Lauf wird verweigert.
 - **Auf GitHub:** Auf einem `daytrading/*`-Branch `research/request.json` ändern und pushen. Der Workflow `freqtrade-research` lädt die Daten (im Cache), rechnet und committet die Ergebnisse zurück auf den Branch.
 
+## H-036 Trend-Rücksetzer und Profil «fix2»
+
+Eigene Strategie nach den Vorgaben des Repo-Besitzers (Minuten bis Stunden halten, 2 % Risiko pro Trade): Kauf von kurzen Rücksetzern liquider Top-20-Coins im 1h-Aufwärtstrend, nur wenn BTC auf 4h über seiner EMA 50 liegt. Das Profil `fix2` (`config.profile-fix2.json`) riskiert fix 2 % pro Trade, höchstens 3 Positionen, Tagesstopp −4 %.
+
 ## Bot-Turnier (Issue #60)
 
-Alle vier Hypothesen laufen in allen drei Profilen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
+H-032, H-033 und H-035 laufen in drei Profilen, H-036 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
 
 - **GitHub Actions:** Workflow `freqtrade-tournament` startet alle 6 Stunden (und manuell über «Run workflow»), je ein Job pro Strategie auf `ubuntu-latest` (gratis in öffentlichen Repos, keine Larger Runner). Jeder Job läuft rund 5 h 35 min, danach schreibt ein Bericht-Job `README.md` und `days/JJJJ-MM-TT.md` auf den Branch `daytrading-forward`.
 - **Lokal:** `make tournament` (Laufzeit mit `SECONDS_RUN=...`), danach `make report`.

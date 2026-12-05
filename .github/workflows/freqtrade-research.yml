@@ -52,7 +52,7 @@ jobs:
           import json
           req = json.load(open("research/request.json"))
           for job in req["jobs"]:
-              assert job["hypothesis"] in ("H-032", "H-033", "H-034", "H-035")
+              assert job["hypothesis"] in ("H-032", "H-033", "H-034", "H-035", "H-036")
               assert job["phase"] in ("dev", "test")
               print(job["hypothesis"], job["phase"])
           PY

@@ -13,7 +13,8 @@ import report  # noqa: E402
 def test_all_hypotheses_run_in_all_profiles():
     entries = tournament_bots.bots()
     assert len(entries) == 12
-    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_034", "H_035"}
+    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_035", "H_036"}
+    assert {b["profile"] for b in entries if b["strategy"] == "H_036"} == {"normal", "aggressiv", "fix2"}
     for b in entries:
         assert "api_server" not in b["overlay"]  # base config has no API server
         assert b["shadow"] == (b["status"] != "passed")
@@ -40,6 +41,6 @@ def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
 def test_strategies_explain_their_entries():
     import importlib
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "strategies"))
-    for name in ("H_032", "H_033", "H_034", "H_035"):
+    for name in ("H_032", "H_033", "H_034", "H_035", "H_036"):
         strategy = getattr(importlib.import_module(name), name)
         assert strategy.explain_entry is not importlib.import_module("lab_common").LabStrategy.explain_entry

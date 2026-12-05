@@ -12,7 +12,7 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-from bots import STRATEGIES, bots
+from bots import DISABLED, STRATEGIES, bots
 
 WALLET = 10_000.0
 FEE = 0.001
@@ -176,6 +176,8 @@ def main() -> None:
     eliminated = set(json.loads(eliminated_file.read_text())) if eliminated_file.exists() else set()
     reasons = {}
     for strategy in STRATEGIES:
+        if strategy in DISABLED:
+            continue
         normal = results[f"{strategy}-normal"]
         if normal["maxDrawdown"] >= MAX_DD_NORMAL:
             reasons[strategy] = f"Drawdown Profil normal {normal['maxDrawdown'] * 100:.1f} % ≥ 15 %"
@@ -223,11 +225,15 @@ def main() -> None:
               "GitHub-Jobs dürfen höchstens 6 Stunden laufen; zwischen den Läufen gibt es Lücken. "
               "In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.", ""]
     for strategy, meta in STRATEGIES.items():
+        if strategy in DISABLED:
+            continue
         cov = coverage(state, meta["group"], since, now)
         lines.append(f"- {strategy}: {'–' if cov is None else f'{cov * 100:.1f} %'}")
     paused = [b for b in all_bots if b["paused_reason"]]
     if paused:
         lines += ["", "## Pausiert", "", f"- {paused[0]['strategy']}: {paused[0]['paused_reason']}"]
+    if DISABLED:
+        lines += ["", "## Abgeschaltet", ""] + [f"- {k}: {v}" for k, v in DISABLED.items()]
     if reasons:
         lines += ["", "## Ausgeschieden", ""] + [f"- {k}: {v}" for k, v in reasons.items()]
     journal_lines = ["# Trade-Journal – alle Trades mit Begründung", "",

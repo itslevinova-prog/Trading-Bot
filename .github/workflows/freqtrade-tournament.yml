@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [h032, h033, h034, h035]
+        group: [h032, h033, h035, h036]
     defaults:
       run:
         working-directory: freqtrade
@@ -94,7 +94,7 @@ jobs:
           from pathlib import Path
           from collections import defaultdict
           state = Path("/tmp/forward/state")
-          groups = {"h032": "H_032", "h033": "H_033", "h034": "H_034", "h035": "H_035"}
+          groups = {"h032": "H_032", "h033": "H_033", "h035": "H_035", "h036": "H_036"}
           for art in Path("/tmp/artifacts").glob("state-*"):
               group = art.name.removeprefix("state-")
               prefix = groups.get(group)
