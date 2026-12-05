@@ -43,11 +43,11 @@ jobs:
       - name: Zustand vom Branch daytrading-forward holen
         run: |
           mkdir -p user_data/tournament/state
-          # Paths for git archive are relative to the current directory (freqtrade/),
-          # so use the tree-ish FETCH_HEAD:state instead of a path argument.
+          # git archive limits itself to the current directory (freqtrade/), so it
+          # must run from the repository root.
           if git fetch --depth=1 origin daytrading-forward; then
             if git cat-file -e FETCH_HEAD:state 2>/dev/null; then
-              git archive FETCH_HEAD:state | tar -x -C user_data/tournament/state
+              (cd .. && git archive FETCH_HEAD:state) | tar -x -C user_data/tournament/state
               test -n "$(ls user_data/tournament/state)" || { echo "::error::Zustand leer"; exit 1; }
             fi
           fi
