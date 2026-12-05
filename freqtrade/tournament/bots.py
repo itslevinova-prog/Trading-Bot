@@ -18,6 +18,8 @@ STRATEGIES = {
     "H_035": {"hypothesis": "H-035", "group": "h035", "title": "Funding-Squeeze"},
     "H_036": {"hypothesis": "H-036", "group": "h036", "title": "Trend-Rücksetzer",
               "profiles": ("normal", "aggressiv", "fix2")},
+    "H_037": {"hypothesis": "H-037", "group": "h037", "title": "Swing-Ausbruch",
+              "profiles": ("normal", "aggressiv", "fix2")},
 }
 # Abgeschaltete Strategien laufen nicht mehr, bleiben aber im Bericht erwähnt.
 DISABLED = {
@@ -67,7 +69,9 @@ def bots() -> list[dict]:
                 "max_open_trades": MAX_OPEN[profile],
                 "bot_name": f"{strategy}-{profile}",
             }
-            if strategy == "H_036":
+            if strategy == "H_037":
+                overlay["timeframe"] = "1h"
+            if strategy in ("H_036", "H_037"):
                 overlay["pair_blacklist"] = ["(WBTC|WBETH|BETH|PAXG|BTCB|BTCST)/.*"]
                 overlay["pairlists"] = [
                     {"method": "VolumePairList", "number_assets": 20, "sort_key": "quoteVolume",

@@ -1099,5 +1099,40 @@
       "freqtrade/results/H-036/dev.json",
       "freqtrade/results/H-036/test.json"
     ]
+  },
+  {
+    "id": "H-037",
+    "title": "Swing-Ausbruch: mehrtägiger 4h-Kanal-Ausbruch bei gesundem Markt (05.12.2026)",
+    "idea": "Top-20-Coins nach 7-Tage-Volumen (ohne Wrapped-/Gold-Tokens). Signal nur beim Schluss einer 4h-Kerze (aus 1h-Daten): 4h-Schluss über dem Hoch der vorherigen N 4h-Kerzen, Coin-4h-Schluss über EMA 200 (4h), BTC-4h-Schluss über EMA 200 (4h). Start-Stop 2 x ATR(14, 4h) (mindestens 1 %), nachziehender Stop 3 x ATR unter dem Höchstkurs, Kanal-Ausstieg bei 4h-Schluss unter dem Tief der vorherigen M 4h-Kerzen, Zeit-Stop 14 Tage.",
+    "economicRationale": "Zeitreihen-Momentum über mehrere Tage ist in Krypto stärker als im Minutenbereich; wenige, grosse Trades halten den Gebührenanteil klein (Lehre aus H-032 bis H-036).",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Optimierung/Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum aus Vortages-Quote-Volumen; Survivorship-Lücke wie H-032..H-036.",
+    "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis; zusätzlich Profil fix2 (2 % Risiko) berichtet",
+    "successThreshold": "Wie H-032..H-036: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "entryCandles4h": 30,
+        "exitCandles4h": 10
+      },
+      {
+        "id": "v2",
+        "entryCandles4h": 60,
+        "exitCandles4h": 20
+      }
+    ],
+    "researchAssumptions": [
+      "Auftrag des Repo-Besitzers ohne Rückfragen: neue Strategie suchen und direkt umsetzen",
+      "4h-Kerzen aus 1h-Daten, nur vollständige Kerzen, erst nach Kerzenschluss verwendet",
+      "Jahresweise Backtests: Trades über den Jahreswechsel werden am 31.12. zwangsweise geschlossen",
+      "Kein Score-System (lab_score immer 0)"
+    ],
+    "result": "Vorregistriert vor dem ersten Backtest; noch keine Datenläufe.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_037.py",
+      "freqtrade/research/run.py"
+    ]
   }
 ]
