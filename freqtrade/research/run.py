@@ -31,6 +31,9 @@ HYPOTHESES = {
               "universe": ("rank_7d", 1, 40), "data_tf": "5m"},
     "H-034": {"strategy": "H_034", "timeframe": "15m", "variants": ["v1", "v2"],
               "universe": ("rank_24h", 20, 120), "data_tf": "15m"},
+    "H-036": {"strategy": "H_036", "timeframe": "15m", "variants": ["v1", "v2"],
+              "universe": ("rank_7d", 1, 20), "data_tf": "15m",
+              "extraProfiles": ["fix2"]},
     "H-035": {"strategy": "H_035", "timeframe": "15m", "variants": ["v1", "v2"],
               "universe": ("rank_7d", 1, 40), "data_tf": "15m", "needs_funding": True},
 }
@@ -135,7 +138,7 @@ def metrics(s, trades, timerange, variant, profile, sizing, fee) -> dict:
 
 
 def startup_candles(spec) -> list[str]:
-    base = {"H_032": 1200, "H_033": 4082, "H_034": 2900, "H_035": 200}[spec["strategy"]]
+    base = {"H_032": 1200, "H_033": 4082, "H_034": 2900, "H_035": 200, "H_036": 1200}[spec["strategy"]]
     return [str(base), str(base + 1000)]
 
 
@@ -183,7 +186,8 @@ def phase_test(hid: str) -> dict:
     dev = json.loads((RESULTS / hid / "dev.json").read_text())
     variant = dev["bestVariant"]
     test = [yearly(spec, variant, profile, sizing, ["2023"], tag="TEST")
-            for profile in ("vorsichtig", "normal", "aggressiv") for sizing in ("fixed", "score")]
+            for profile in ("vorsichtig", "normal", "aggressiv", *spec.get("extraProfiles", []))
+            for sizing in ("fixed", "score")]
     normal = {r["sizing"]: r for r in test if r["profile"] == "normal"}
     f, sc = normal["fixed"], normal["score"]
     score_better = ((sc["profitFactor"] or 0) > (f["profitFactor"] or 0)

@@ -1062,5 +1062,39 @@
       "freqtrade/results/H-035/dev.json",
       "freqtrade/results/H-035/test.json"
     ]
+  },
+  {
+    "id": "H-036",
+    "title": "Trend-Rücksetzer: Pullback im Intraday-Aufwärtstrend bei gesundem Markt (Wunsch Repo-Besitzer, 05.12.2026)",
+    "idea": "Top-20-Coins nach 7-Tage-Volumen (ohne Wrapped-/Gold-Tokens). Kauf nur, wenn BTC 4h über EMA 50 schliesst und die letzte BTC-Stunde nicht schlechter als −1 % war; Coin 1h EMA 20 > EMA 50 und Kurs über EMA 50; Rücksetzer in den letzten 4 15m-Kerzen (Tief an/unter EMA 20 oder RSI < 40) und Umkehr (15m-Schluss über Hoch der Vorkerze). Stop: Rücksetzer-Tief − 0,5 ATR, mindestens 0,6 %, über 3 % kein Trade; Ziel Reward x Risiko (mindestens +1 %); ab +1R Stop auf Einstieg + 0,2 %; Zeit-Stop.",
+    "economicRationale": "Kurzfristiges Momentum in liquiden Coins hält eher in einem gesunden Gesamtmarkt; Einstieg im Rücksetzer statt am Hoch verbessert das Chance-Risiko-Verhältnis (Lehre aus H-034).",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Optimierung/Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum aus Vortages-Quote-Volumen; Survivorship-Lücke wie H-032..H-035.",
+    "metric": "Profit-Faktor netto 2023, Trades 2020–2023, positive Jahre, Max-Drawdown Profil normal, Brutto-Vorteil pro Trade, Stresslauf 0,2 % pro Seite, Freqtrade lookahead-/recursive-analysis; zusätzlich Profil fix2 (2 % Risiko) berichtet",
+    "successThreshold": "Wie H-032..H-035: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "rewardRisk": 2.0,
+        "timeStopMinutes": 480
+      },
+      {
+        "id": "v2",
+        "rewardRisk": 1.5,
+        "timeStopMinutes": 240
+      }
+    ],
+    "researchAssumptions": [
+      "Profil fix2 = 2 % Risiko pro Trade, max. 3 Positionen, Tagesstopp -4 % (Wahl des Repo-Besitzers)",
+      "Kein Score-System (lab_score immer 0); fixed und score sind darum identisch",
+      "BTC-4h-Kerzen aus 1h-Daten zusammengesetzt, erst nach Kerzenschluss verwendet"
+    ],
+    "result": "Vorregistriert vor dem ersten Backtest; noch keine Datenläufe.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_036.py",
+      "freqtrade/research/run.py"
+    ]
   }
 ]
