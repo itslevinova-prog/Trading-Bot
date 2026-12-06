@@ -1204,5 +1204,37 @@
       "freqtrade/user_data/strategies/H_039.py",
       "freqtrade/research/run.py"
     ]
+  },
+  {
+    "id": "H-041",
+    "title": "KI-Bot mit FreqAI (Issue #86, Wunsch Repo-Besitzer, 06.12.2026)",
+    "idea": "20 liquide Coins (feste Liste), 1h-Kerzen mit 4h-Zusatzmerkmalen. FreqAI trainiert pro Coin ein lokales LightGBM-Modell (gleitendes 60-Tage-Fenster, Neutraining alle 6 Stunden) auf Merkmalen aus Renditen, RSI, ATR, Volumen, EMA-Abständen, Donchian-Position, Uhrzeit, Wochentag sowie BTC/ETH. Ziel: Rendite der nächsten 6 Stunden. Kauf, wenn die Vorhersage über der Schwelle liegt und FreqAI den Markt als bekannt einstuft (do_predict = 1, DI-Schwelle 0,9). Verkauf bei negativer Vorhersage, Stop 2,5 x ATR(14, 1h) (1,5–12 %), Zeit-Stop 12 Stunden.",
+    "economicRationale": "Kombiniert viele schwache Signale (Momentum, Volumen, Volatilität, Tageszeit, BTC-Führung) statt einer Einzelregel; das Modell passt sich laufend an das aktuelle Marktregime an. Die Kostenschwelle von 2 x Roundtrip setzt die Forschungsregel direkt im Kaufsignal um.",
+    "data": "Live: Binance-Spot-Kerzen über data-api.binance.vision (gratis, ohne Key); FreqAI lädt die Trainingsdaten selbst.",
+    "metric": "Live-Paper-Ergebnis im Vergleich zu BTC und den anderen Daytrading-Bots; ein kurzer FreqAI-Backtest (Okt.–Nov. 2025) nur als Plausibilitätstest.",
+    "successThreshold": "Live-Paper nach mindestens 100 Trades: Profit-Faktor >= 1,2 netto nach Gebühren, besser als BTC halten im selben Zeitraum, Max-Drawdown normal < 20 %.",
+    "killCriterion": "Profit-Faktor < 1,0 nach 100 Live-Paper-Trades oder Drawdown normal > 20 %: rejected und abschalten; neue Modellidee braucht neue ID.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "predictedReturnThreshold": 0.005
+      },
+      {
+        "id": "v2",
+        "predictedReturnThreshold": 0.008
+      }
+    ],
+    "researchAssumptions": [
+      "Auf Wunsch des Repo-Besitzers keine Backtest-Marathons: Bewertung im Live-Paper-Betrieb",
+      "Läuft im FreqAI-Image derselben Freqtrade-Version (2026.10_freqai); Modelle werden lokal im Container trainiert, keine Cloud-KI",
+      "lab_score aus der Stärke der Vorhersage (1,5x / 2x / 3x der Schwelle)"
+    ],
+    "result": "Vorregistriert vor dem ersten Live-Lauf.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_041.py",
+      "freqtrade/tournament/bots.py"
+    ]
   }
 ]

@@ -1,0 +1,78 @@
+name: freqtrade-ai-check
+
+# One short sanity check of the H-041 KI-Bot (Issue #86): FreqAI image loads,
+# models train, a two-month FreqAI backtest runs, and the live dry-run bot
+# trains and predicts on today's market. Free: standard GitHub runner, public
+# Binance data via data-api.binance.vision, no keys, dry-run only.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['daytrading/h041-**']
+    paths:
+      - 'freqtrade/user_data/strategies/H_041.py'
+      - 'freqtrade/tournament/bots.py'
+      - 'freqtrade/docker-compose.yml'
+      - '.github/workflows/freqtrade-ai-check.yml'
+
+permissions:
+  contents: read
+
+env:
+  LIVE_ENABLED: "false"
+  AI_ALLOW_REMOTE: "false"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: freqtrade
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: FreqAI-Image laden
+        run: |
+          docker compose pull lab-ai
+          docker image inspect freqtradeorg/freqtrade:2026.10_freqai --format '{{index .RepoDigests 0}}'
+          docker compose run --rm -T --entrypoint python3 lab-ai -c "import lightgbm, freqtrade; print('lightgbm', lightgbm.__version__, 'freqtrade', freqtrade.__version__)"
+      - name: Konfiguration des KI-Bots (Profil normal) schreiben
+        run: |
+          mkdir -p user_data/check
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, "tournament")
+          from bots import bots
+          bot = next(b for b in bots() if b["name"] == "H_041-normal")
+          overlay = dict(bot["overlay"])
+          overlay["freqai"] = {**overlay["freqai"], "identifier": "h041-check"}
+          json.dump(overlay, open("user_data/check/H_041.json", "w"), indent=1)
+          PY
+          chmod -R a+rwX user_data
+      - name: Daten laden (1h und 4h, Juli bis November 2025)
+        run: >
+          docker compose run --rm -T --entrypoint freqtrade lab-ai download-data
+          --userdir /freqtrade/user_data --config /freqtrade/user_data/config.base.json
+          --config /freqtrade/user_data/check/H_041.json
+          --timeframes 1h 4h --timerange 20250701-20251201
+      - name: Kurzer FreqAI-Backtest (Okt. und Nov. 2025, nur Plausibilität)
+        run: |
+          docker compose run --rm -T --entrypoint freqtrade lab-ai backtesting \
+            --userdir /freqtrade/user_data --config /freqtrade/user_data/config.base.json \
+            --config /freqtrade/user_data/check/H_041.json --strategy H_041 \
+            --timerange 20251001-20251201 --export none 2>&1 | tee /tmp/backtest.log | grep -v "^\s*$" | tail -80
+          grep -q "BACKTESTING REPORT" /tmp/backtest.log
+      - name: Live-Dry-Run 15 Minuten (trainiert und sagt vorher)
+        run: |
+          docker compose run -d --no-deps --name ai-check --entrypoint freqtrade lab-ai trade \
+            --userdir /freqtrade/user_data --config /freqtrade/user_data/config.base.json \
+            --config /freqtrade/user_data/check/H_041.json --strategy H_041 \
+            --db-url sqlite:////tmp/check.sqlite
+          sleep 900
+          docker logs ai-check > /tmp/live.log 2>&1 || true
+          grep -E "Done training|Training|predict|ERROR|Traceback|Exception" /tmp/live.log | tail -60
+          tail -40 /tmp/live.log
+          docker ps --format '{{.Names}}' | grep -q ai-check || { echo "::error::Bot ist abgestürzt"; exit 1; }
+          grep -q "Done training" /tmp/live.log || { echo "::error::Kein Modell trainiert"; exit 1; }
+          docker stop -t 60 ai-check

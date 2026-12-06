@@ -12,3 +12,15 @@ services:
       - ./user_data:/freqtrade/user_data
     ports:
       - "127.0.0.1:8080:8080"
+  # H-041 KI-Bot: same pinned Freqtrade release, image variant with FreqAI
+  # (LightGBM etc.). Models train locally in the container; nothing leaves it.
+  lab-ai:
+    image: freqtradeorg/freqtrade:2026.10_freqai@sha256:8ab9efee447bedb5b9e31eeaaca0b11252168d6d86c57404c3494d5b43f5538c
+    init: true
+    entrypoint: ["python3", "/freqtrade/lab.py"]
+    environment:
+      LIVE_ENABLED: "false"
+      AI_ALLOW_REMOTE: "false"
+    volumes:
+      - ./lab.py:/freqtrade/lab.py:ro
+      - ./user_data:/freqtrade/user_data
