@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-06 16:12 UTC · Turnier seit 2026-12-02 (3.8 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-06 16:21 UTC · Turnier seit 2026-12-02 (3.9 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -23,10 +23,13 @@ Stand: 2026-12-06 16:12 UTC · Turnier seit 2026-12-02 (3.8 Tage) · Start je Bo
 | 13 | H_037 Swing-Ausbruch (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
 | 14 | H_037 Swing-Ausbruch (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
 | 15 | H_037 Swing-Ausbruch (v2, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 16 | H_039 Retest (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 17 | H_039 Retest (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 18 | H_039 Retest (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -22.13 % (≙ 7,786.63 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.60 % (≙ 7,839.93 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -37,7 +40,8 @@ GitHub-Jobs dürfen höchstens 6 Stunden laufen; zwischen den Läufen gibt es L�
 - H_033: 24.3 %
 - H_035: 24.3 %
 - H_036: 18.2 %
-- H_037: 12.2 %
+- H_037: 12.1 %
+- H_039: –
 
 ## Pausiert
 
@@ -45,6 +49,7 @@ GitHub-Jobs dürfen höchstens 6 Stunden laufen; zwischen den Läufen gibt es L�
 
 ## Abgeschaltet
 
+- H_038: Am 06.12.2026 durch den verbesserten Nachfolger H-039 Retest ersetzt (Backtest 2023: Profit-Faktor 0,41, Kauf meist am lokalen Hoch).
 - H_034: Am 05.12.2026 abgeschaltet: Backtest in jedem Jahr negativ und im Turnier 95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).
 
 ## Letzte Trades mit Begründung
