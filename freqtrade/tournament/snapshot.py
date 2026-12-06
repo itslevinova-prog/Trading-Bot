@@ -75,6 +75,9 @@ class Snapshot:
                 _git("commit", "-qm", f"Live-Stand {self.group}: {', '.join(changed)}", cwd=self.tree)
                 if _git("push", "origin", f"HEAD:refs/heads/{BRANCH}", cwd=self.tree, check=False).returncode == 0:
                     print(f"Live-Stand gepusht: {changed}", flush=True)
+                    # Rewrite the report now instead of waiting for a schedule.
+                    subprocess.run(["gh", "workflow", "run", "freqtrade-report.yml", "--ref", "main",
+                                    "-R", os.environ.get("GITHUB_REPOSITORY", "")], capture_output=True)
                     return
             print("::warning::Live-Stand konnte nicht gepusht werden (5 Versuche).", flush=True)
         except Exception as error:  # never stop the bots because of a snapshot

@@ -7,8 +7,16 @@ on:
     paths:
       - '.github/workflows/paper-v4-forward.yml'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "short = 3-Minuten-Test, long = ca. 5,4 h und danach automatisch der nächste Lauf"
+        required: false
+        default: short
+        type: choice
+        options: [short, long]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: paper-v4-forward
   cancel-in-progress: false
@@ -44,7 +52,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/v4-results/paper-v4-results"
           seconds=19500
-          if [ "$GITHUB_EVENT_NAME" != schedule ]; then seconds=180; fi
+          if [ "$GITHUB_EVENT_NAME" != schedule ] && [ "${{ github.event.inputs.mode }}" != long ]; then seconds=180; fi
           python "$GITHUB_WORKSPACE/paper-bot-v4/forward.py" --seconds "$seconds"
       - name: Persist paper state and report
         if: always() && steps.restore.outcome == 'success' && steps.observe.outcome != 'skipped'
@@ -69,3 +77,10 @@ jobs:
             ${{ runner.temp }}/v4-results/paper-v4-results/latest.json
             ${{ runner.temp }}/v4-results/paper-v4-results/bot.log*
           retention-days: 3
+      # GitHub's schedule is unreliable; long runs start the next long run
+      # themselves. Cancelling a run stops the chain.
+      - name: Start next long run
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event.inputs.mode == 'long') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paper-v4-forward.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=long
