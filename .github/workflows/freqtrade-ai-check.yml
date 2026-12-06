@@ -35,7 +35,7 @@ jobs:
       - name: FreqAI-Image laden
         run: |
           docker compose pull lab-ai
-          docker image inspect freqtradeorg/freqtrade:2026.10_freqai --format '{{index .RepoDigests 0}}'
+          docker compose config --images lab-ai
           docker compose run --rm -T --entrypoint python3 lab-ai -c "import lightgbm, freqtrade; print('lightgbm', lightgbm.__version__, 'freqtrade', freqtrade.__version__)"
       - name: Konfiguration des KI-Bots (Profil normal) schreiben
         run: |
