@@ -21,9 +21,12 @@ STRATEGIES = {
     "H_037": {"hypothesis": "H-037", "group": "h037", "title": "Swing-Ausbruch",
               "profiles": ("normal", "aggressiv", "fix2")},
     "H_038": {"hypothesis": "H-038", "group": "h038", "title": "Kurzfrist-Trend"},
+    "H_039": {"hypothesis": "H-039", "group": "h039", "title": "Retest"},
 }
 # Abgeschaltete Strategien laufen nicht mehr, bleiben aber im Bericht erwähnt.
 DISABLED = {
+    "H_038": "Am 06.12.2026 durch den verbesserten Nachfolger H-039 Retest ersetzt "
+             "(Backtest 2023: Profit-Faktor 0,41, Kauf meist am lokalen Hoch).",
     "H_034": "Am 05.12.2026 abgeschaltet: Backtest in jedem Jahr negativ und im Turnier "
              "95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).",
 }
@@ -70,9 +73,9 @@ def bots() -> list[dict]:
                 "max_open_trades": MAX_OPEN[profile],
                 "bot_name": f"{strategy}-{profile}",
             }
-            if strategy in ("H_037", "H_038"):
+            if strategy in ("H_037", "H_038", "H_039"):
                 overlay["timeframe"] = "1h"
-            if strategy in ("H_036", "H_037", "H_038"):
+            if strategy in ("H_036", "H_037", "H_038", "H_039"):
                 overlay["pair_blacklist"] = ["(WBTC|WBETH|BETH|PAXG|BTCB|BTCST)/.*"]
                 overlay["pairlists"] = [
                     {"method": "VolumePairList", "number_assets": 20, "sort_key": "quoteVolume",
