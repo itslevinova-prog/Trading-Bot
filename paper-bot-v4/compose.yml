@@ -1,0 +1,23 @@
+name: paper-bot-v4
+services:
+  paper:
+    build: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      LIVE_ENABLED: "false"
+      AI_ALLOW_REMOTE: "false"
+      TELEGRAM_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+    volumes:
+      - paper-v4-state:/state
+volumes:
+  paper-v4-state:

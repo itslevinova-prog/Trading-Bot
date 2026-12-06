@@ -1,0 +1,13 @@
+.git
+.venv
+**/__pycache__
+.pytest_cache
+.env
+data
+paper_state.json*
+paper_trades.csv*
+bot.log*
+STOP
+equity.png
+equity.csv
+trades.csv
