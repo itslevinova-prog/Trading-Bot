@@ -1,0 +1,176 @@
+"""Render the German report from persisted paper trades."""
+
+from datetime import datetime, timezone
+
+from engine import BTC, START_BALANCE, equity
+from market import TRADER_COUNT
+
+EXIT_REASONS = {
+    "stop": "Stop erreicht",
+    "time": "Drei Tage Haltedauer erreicht",
+    "sources": "Alle kopierten Konten haben ihre Position geschlossen oder die Richtung gewechselt",
+}
+
+
+def stamp(epoch):
+    return datetime.fromtimestamp(epoch, timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+
+
+def address(wallet):
+    return f"`{wallet[:8]}…{wallet[-4:]}`"
+
+
+def amount(value, digits=2):
+    return f"{value:,.{digits}f}".replace(",", "’").replace(".", ",")
+
+
+def percent(value):
+    return f"{amount(value * 100)} %"
+
+
+def signal_reason(trade):
+    wallets = ", ".join(address(wallet) for wallet in trade["wallets"])
+    direction = "steigende" if trade["side"] == "long" else "fallende"
+    return (
+        f"{len(trade['wallets'])} Konten setzten neu auf {direction} Kurse, "
+        f"mindestens {trade['required']} verlangt ({wallets}). "
+        f"Beim Folgecheck: Binance-Kurs {amount(trade['entry'], 8)}, "
+        f"Hyperliquid-Kurs {amount(trade['mid'], 8)} USDT. "
+        f"Stop {amount(trade['stop'], 8)} USDT aus 3 × ATR "
+        f"({amount(trade['atr'], 8)}), Menge {amount(trade['quantity'], 8)}, "
+        f"Einsatz {amount(trade['quantity'] * trade['entry'])} USDT, "
+        f"geplantes Verlustrisiko {amount(trade['risk'])} USDT, "
+        f"Einstiegsgebühr {amount(trade['entry_fee'])} USDT."
+    )
+
+
+def render(state):
+    title = [
+        "# Copy-Bot",
+        "",
+        "H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto",
+        "",
+    ]
+    last_check = state["last_check"]
+    if last_check is None:
+        return "\n".join(title + [
+            "Der erste Check steht aus. Der laufende Bericht erscheint nach dem Start "
+            "[auf dem Branch `copy-bot-state`](https://github.com/itslevinova-prog/Trading-Bot/"
+            "blob/copy-bot-state/copy-bot/REPORT.md).",
+            "",
+        ])
+
+    marks = state["marks"]
+    prices = {symbol: mark[0] for symbol, mark in marks.items()}
+    btc_return = prices[BTC] / state["btc_start"] - 1 if BTC in prices else None
+    lines = title + [
+        f"Letzter Check: {stamp(last_check)}.",
+        "",
+        "## Kontostand im Vergleich mit Bitcoin",
+        "",
+    ]
+    if btc_return is not None:
+        lines += [
+            f"10’000 USDT in Bitcoin wären heute {amount(START_BALANCE * (1 + btc_return))} "
+            f"USDT wert ({percent(btc_return)}, Kursstand {stamp(marks[BTC][1])}).",
+            "",
+        ]
+    else:
+        lines += ["Der Bitcoin-Vergleich beginnt mit dem ersten verfügbaren Kurs.", ""]
+    lines += [
+        "| Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    open_trades = []
+    for account_id, account in state["accounts"].items():
+        variant, profile = account_id.split("/")
+        balance = equity(account, prices) if all(
+            trade["symbol"] in prices for trade in account["open"].values()
+        ) else None
+        change = balance / START_BALANCE - 1 if balance is not None else None
+        difference = (
+            f"{amount((change - btc_return) * 100)} Pp."
+            if change is not None and btc_return is not None else "—"
+        )
+        closed = [trade for trade in state["closed"] if trade["account"] == account_id]
+        closed_fees = sum(trade["entry_fee"] + trade["exit"]["fee"] for trade in closed)
+        fees = closed_fees + sum(trade["entry_fee"] for trade in account["open"].values())
+        gross = sum(trade["exit"]["gross"] for trade in closed)
+        cost_multiple = f"{amount(gross / closed_fees)}×" if closed_fees else "—"
+        balance_text = f"{amount(balance)} USDT" if balance is not None else "Kurs fehlt"
+        change_text = percent(change) if change is not None else "—"
+        lines.append(
+            f"| {variant} | {profile} | {balance_text} | {change_text} | {difference} | "
+            f"{len(closed)} | {amount(fees)} USDT | {cost_multiple} |"
+        )
+        open_trades.extend(account["open"].values())
+    lines += [
+        "",
+        "¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.",
+        "² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.",
+        "",
+        "Variante a folgt ab einem Konto, Variante b ab drei Konten.",
+        "",
+        "## Offene Positionen",
+        "",
+    ]
+    if not open_trades:
+        lines += ["Aktuell ist keine Position offen.", ""]
+    for trade in open_trades:
+        coin, symbol = trade["coin"], trade["symbol"]
+        direction = "steigend" if trade["side"] == "long" else "fallend"
+        lines.append(
+            f"- **{coin}, {direction} · {trade['account']}**. "
+            f"Einstieg {stamp(trade['entered_at'])}, Stop {amount(trade['stop'], 8)} USDT, "
+            f"Menge {amount(trade['quantity'], 8)}."
+        )
+        if symbol in marks:
+            price, observed_at = marks[symbol]
+            lines[-1] += f" Letzter Kurs {amount(price, 8)} USDT ({stamp(observed_at)})."
+    if open_trades:
+        lines.append("")
+
+    lines += ["## Letzte 15 Trades", ""]
+    recent = sorted(
+        state["closed"] + open_trades,
+        key=lambda trade: trade.get("exit", {}).get("at", trade["entered_at"]),
+        reverse=True,
+    )[:15]
+    if not recent:
+        lines += ["Bisher gab es keine simulierten Einstiege.", ""]
+    for trade in recent:
+        direction = "steigend" if trade["side"] == "long" else "fallend"
+        lines += [
+            f"- **{trade['coin']}, {direction} · {trade['account']}**",
+            f"  - Einstieg {stamp(trade['entered_at'])}. {signal_reason(trade)}",
+        ]
+        exit_trade = trade.get("exit")
+        if exit_trade:
+            lines += [
+                f"  - Ausstieg {stamp(exit_trade['at'])}. {EXIT_REASONS[exit_trade['reason']]}. "
+                f"Kurs {amount(exit_trade['price'], 8)} USDT, Gebühr {amount(exit_trade['fee'])} USDT, "
+                f"Ergebnis vor Gebühren {amount(exit_trade['gross'])} USDT, "
+                f"nach Gebühren {amount(exit_trade['net'])} USDT.",
+            ]
+    if recent:
+        lines.append("")
+
+    lines += ["## Aktuell kopierte Konten", ""]
+    if state["selection_day"]:
+        lines += [f"Letzte abgeschlossene Auswahl: {state['selection_day']} (UTC).", ""]
+    progress = state["selection_progress"]
+    if progress:
+        lines += [
+            f"Die Auswahl für {progress['day']} (UTC) läuft. "
+            f"{len(progress['qualified'])} von {TRADER_COUNT} Konten bereits bestätigt.",
+            "",
+        ]
+    if not state["traders"]:
+        lines += ["Aktuell sind keine Konten in der Auswahl.", ""]
+    for trader in state["traders"]:
+        lines.append(
+            f"- {address(trader['wallet'])} · Kontowert {amount(trader['account_value'])} USD · "
+            f"Monatsrendite {percent(trader['monthly_roi'])} · "
+            f"Schwankung {percent(trader['volatility'])} · {trader['trades']} Trades in 30 Tagen"
+        )
+    return "\n".join(lines).rstrip() + "\n"
