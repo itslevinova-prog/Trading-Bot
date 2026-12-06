@@ -1,8 +1,8 @@
 {
   "label": "Forschungs-Forward-Test, nicht freigegeben, keine Gewinnprognose",
   "metrics": {
-    "return": -0.24588153214000164,
-    "maxDrawdown": 0.2573865283086322,
+    "return": -0.2860095713100017,
+    "maxDrawdown": 0.2969023653425201,
     "sharpe": null,
     "turnover": 0.9989540780619398,
     "costs": 19.969102000019397
