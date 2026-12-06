@@ -22,11 +22,13 @@ STRATEGIES = {
               "profiles": ("normal", "aggressiv", "fix2")},
     "H_038": {"hypothesis": "H-038", "group": "h038", "title": "Kurzfrist-Trend"},
     "H_039": {"hypothesis": "H-039", "group": "h039", "title": "Retest"},
+    "H_040": {"hypothesis": "H-040", "group": "h040", "title": "US-Session-Momentum"},
 }
 # Abgeschaltete Strategien laufen nicht mehr, bleiben aber im Bericht erwähnt.
 DISABLED = {
     "H_038": "Am 06.12.2026 durch den verbesserten Nachfolger H-039 Retest ersetzt "
              "(Backtest 2023: Profit-Faktor 0,41, Kauf meist am lokalen Hoch).",
+    "H_039": "Ersetzt durch H-040 US-Session-Momentum.",
     "H_034": "Am 05.12.2026 abgeschaltet: Backtest in jedem Jahr negativ und im Turnier "
              "95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).",
 }
@@ -66,6 +68,8 @@ def bots() -> list[dict]:
             continue
         hid = meta["hypothesis"]
         variant, sizing = test_choice(hid)
+        if strategy == "H_040":
+            sizing = "score"
         status = hypothesis_status(hid)
         for profile in meta.get("profiles", PROFILES):
             overlay = {
@@ -73,12 +77,17 @@ def bots() -> list[dict]:
                 "max_open_trades": MAX_OPEN[profile],
                 "bot_name": f"{strategy}-{profile}",
             }
-            if strategy in ("H_037", "H_038", "H_039"):
+            if strategy in ("H_037", "H_038", "H_039", "H_040"):
                 overlay["timeframe"] = "1h"
-            if strategy in ("H_036", "H_037", "H_038", "H_039"):
-                overlay["pair_blacklist"] = ["(WBTC|WBETH|BETH|PAXG|BTCB|BTCST)/.*"]
+            if strategy in ("H_036", "H_037", "H_038", "H_039", "H_040"):
+                wrapped = "(WBTC|WBETH|BETH|PAXG|BTCB|BTCST)/.*"
+                if strategy == "H_040":
+                    base = json.loads((ROOT / "user_data/config.base.json").read_text())
+                    overlay["exchange"] = {"pair_blacklist": [*base["exchange"]["pair_blacklist"], wrapped]}
+                else:
+                    overlay["pair_blacklist"] = [wrapped]
                 overlay["pairlists"] = [
-                    {"method": "VolumePairList", "number_assets": 20, "sort_key": "quoteVolume",
+                    {"method": "VolumePairList", "number_assets": 10 if strategy == "H_040" else 20, "sort_key": "quoteVolume",
                      "min_value": 0},
                     {"method": "AgeFilter", "min_days_listed": 30},
                     {"method": "SpreadFilter", "max_spread_ratio": 0.005},

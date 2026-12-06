@@ -8,13 +8,14 @@ from numbers import Real
 
 from freqtrade.exchange import timeframe_to_prev_date, timeframe_to_seconds
 from freqtrade.persistence import Trade
-from freqtrade.strategy import IStrategy, stoploss_from_open
+from freqtrade.strategy import IStrategy, stoploss_from_absolute, stoploss_from_open
 
 logger = logging.getLogger(__name__)
 SCORE_MULTIPLIERS = (1.0, 1.5, 2.0, 3.0)
 FLAT_TIME = time(23, 45)
 DAY_STOP_KEY = "lab_day_stop"
 STOP_COLUMN = "lab_stop_pct"
+ABS_STOP_COLUMN = "lab_stop_abs"
 
 
 @dataclass(frozen=True)
@@ -59,8 +60,10 @@ class LabStrategy(IStrategy):
     lab_stop_pct is the planned stop distance as a fraction of the entry price
     (e.g. 0.03 for 3 %). It sizes the position and becomes the trade's stop via
     custom_stoploss. It must not be wider than the hard ``stoploss``. Without the
-    column the hard ``stoploss`` is used for both. Subclasses that override
-    custom_stoploss should fall back to ``super().custom_stoploss(...)``.
+    column the hard ``stoploss`` is used for both. Set lab_stop_abs alongside it
+    to preserve a price distance when the order rate differs from the signal close.
+    Subclasses that override custom_stoploss should fall back to
+    ``super().custom_stoploss(...)``.
     """
 
     INTERFACE_VERSION = 3
@@ -113,12 +116,16 @@ class LabStrategy(IStrategy):
         rows = frame.loc[frame["date"] == candle_date]
         return rows.iloc[-1] if not rows.empty else None
 
-    def _stop_distance(self, candle) -> float | None:
+    def _stop_distance(self, candle, entry_rate: float | None = None) -> float | None:
         """Planned stop distance of an entry candle; None blocks the entry."""
         hard = -self.stoploss
         if candle is None or STOP_COLUMN not in candle.index:
             return hard
         value = candle[STOP_COLUMN]
+        if ABS_STOP_COLUMN in candle.index:
+            if entry_rate is None or not isfinite(entry_rate) or entry_rate <= 0:
+                return None
+            value = candle[ABS_STOP_COLUMN] / entry_rate
         if (not isinstance(value, Real) or isinstance(value, bool)
                 or not isfinite(value) or not 0 < value <= hard):
             return None
@@ -189,13 +196,14 @@ class LabStrategy(IStrategy):
         side: str,
         min_stake: float | None,
         max_stake: float,
+        entry_rate: float,
     ) -> float:
         now = current_time.astimezone(UTC)
         if side != "long" or (self.lab_flat_daily and now.time() >= FLAT_TIME):
             return 0.0
 
         candle = self._closed_candle(pair, now)
-        distance = self._stop_distance(candle)
+        distance = self._stop_distance(candle, entry_rate)
         if distance is None:
             return 0.0
         score = 0
@@ -219,7 +227,7 @@ class LabStrategy(IStrategy):
         try:
             if leverage != 1.0:
                 return 0.0
-            return self._entry_limit(pair, current_time, side, min_stake, max_stake)
+            return self._entry_limit(pair, current_time, side, min_stake, max_stake, current_rate)
         except Exception:
             logger.exception("Lab risk evaluation failed; entry blocked.")
             return 0.0
@@ -228,7 +236,7 @@ class LabStrategy(IStrategy):
         self, pair, order_type, amount, rate, time_in_force, current_time, entry_tag, side, **kwargs
     ) -> bool:
         try:
-            limit = self._entry_limit(pair, current_time, side, None, float("inf"))
+            limit = self._entry_limit(pair, current_time, side, None, float("inf"), rate)
             return limit > 0 and 0 < amount * rate <= limit * (1 + 1e-9)
         except Exception:
             logger.exception("Lab entry confirmation failed; entry blocked.")
@@ -239,10 +247,13 @@ class LabStrategy(IStrategy):
     ) -> float | None:
         """Apply the planned stop of the entry candle that sized the trade."""
         try:
-            opened = trade.open_date_utc
-            distance = self._stop_distance(self._closed_candle(pair, opened))
+            candle = self._closed_candle(pair, trade.open_date_utc)
+            absolute_stop = candle is not None and ABS_STOP_COLUMN in candle.index
+            distance = self._stop_distance(candle, trade.open_rate if absolute_stop else None)
             if distance is None or distance >= -self.stoploss:
                 return None
+            if absolute_stop:
+                return stoploss_from_absolute(trade.open_rate * (1 - distance), current_rate)
             return stoploss_from_open(-distance, current_profit, is_short=False,
                                       leverage=trade.leverage or 1.0)
         except Exception:
@@ -265,7 +276,7 @@ class LabStrategy(IStrategy):
                 return
             candle = self._closed_candle(pair, trade.open_date_utc)
             explained = self.explain_entry(pair, candle) if candle is not None else {}
-            stop = self._stop_distance(candle)
+            stop = self._stop_distance(candle, trade.open_rate)
             score = candle.get("lab_score", 0) if candle is not None else 0
             score = int(score) if isinstance(score, Real) and isfinite(score) else 0
             portfolio = self._portfolio(current_time.astimezone(UTC))
