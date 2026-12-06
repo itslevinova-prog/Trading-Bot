@@ -1,0 +1,33 @@
+name: probe-papa
+on:
+  push:
+    branches: [probe/papa-signals]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: paper-bot-v4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r requirements.txt
+      - name: Backtest der letzten 14 Tage mit Standard-Einstellungen (nur Diagnose)
+        env:
+          LIVE_ENABLED: "false"
+          AI_ALLOW_REMOTE: "false"
+        run: |
+          python - <<'PY'
+          import forward  # patches data source to data-api.binance.vision
+          from tradingbot.cli import main
+          main(["backtest", "--days", "14", "--export"])
+          PY
+          ls
+          for f in *.csv; do echo "== $f"; tail -n 30 "$f"; done
