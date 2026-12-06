@@ -9,7 +9,11 @@ MAX_CHECK_GAP = 600
 START_BALANCE = 10_000
 FEE = 0.001
 PROFILES = {"vorsichtig": 0.005, "normal": 0.01, "aggressiv": 0.02}
+# a: copy a single new position. b: majority, at least three selected traders
+# currently hold the same coin and direction (no matter when they entered).
 VARIANTS = {"a": 1, "b": 3}
+CONSENSUS = VARIANTS["b"]
+COOLDOWN = DAY  # after an exit, variant b waits a day before re-entering the same position
 BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05
 
@@ -66,6 +70,26 @@ def new_signals(state, now, positions, pairs):
     }
 
 
+def consensus(state, now, positions, pairs):
+    """Positions held right now by at least CONSENSUS selected traders."""
+    group = defaultdict(list)
+    for trader in state["traders"]:
+        wallet = trader["wallet"]
+        for coin, side in positions.get(wallet, {}).items():
+            if coin in pairs:
+                group[coin, side].append(wallet)
+    coins = [coin for (coin, _), wallets in group.items() if len(wallets) >= CONSENSUS]
+    return {
+        f"{coin}:{side}": {
+            "coin": coin, "side": side, "wallets": sorted(wallets),
+            "detected_at": now, "symbol": pairs[coin],
+        }
+        for (coin, side), wallets in sorted(group.items())
+        # Skip coins where the majority is split between long and short.
+        if len(wallets) >= CONSENSUS and coins.count(coin) == 1
+    }
+
+
 def profit(trade, price):
     direction = 1 if trade["side"] == "long" else -1
     return direction * (price - trade["entry"]) * trade["quantity"]
@@ -94,7 +118,7 @@ def settle_exits(state, now, positions, prices):
                 reason = "stop"
             elif now - trade["entered_at"] >= 3 * DAY:
                 reason = "time"
-            elif not trade["remaining"]:
+            elif len(trade["remaining"]) < trade["required"]:
                 reason = "sources"
             else:
                 continue
@@ -106,6 +130,8 @@ def settle_exits(state, now, positions, prices):
                 "gross": gross, "net": gross - fee - trade["entry_fee"],
             }
             state["closed"].append(account["open"].pop(key))
+            if trade["required"] > 1:
+                account.setdefault("cooldown", {})[key] = now + COOLDOWN
 
 
 def open_trade(account, account_id, signal, now, prices, atr, mid):
@@ -140,9 +166,26 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
     }
 
 
+def usable(signal, prices, mids, atrs):
+    price, mid, atr = prices.get(signal["symbol"]), mids.get(signal["coin"]), atrs.get(signal["symbol"])
+    return bool(price and mid and atr) and abs(mid - price) <= price * MAX_PRICE_DIFFERENCE
+
+
 def check(state, now, positions, prices, pairs, mids, atrs):
     """Process current observations, then save new signals for the next check."""
     settle_exits(state, now, positions, prices)
+    for signal in consensus(state, now, positions, pairs).values():
+        if not usable(signal, prices, mids, atrs):
+            continue
+        key = f"{signal['coin']}:{signal['side']}"
+        for account_id, account in state["accounts"].items():
+            if not account_id.startswith("b/"):
+                continue
+            cooldown = account.setdefault("cooldown", {})
+            if cooldown.get(key, 0) > now:
+                continue
+            cooldown.pop(key, None)
+            open_trade(account, account_id, signal, now, prices, atrs[signal["symbol"]], mids[signal["coin"]])
     for signal in state["pending"].values():
         coin, symbol, side = signal["coin"], signal["symbol"], signal["side"]
         if now - signal["detected_at"] > MAX_CHECK_GAP or pairs.get(coin) != symbol:
@@ -155,7 +198,7 @@ def check(state, now, positions, prices, pairs, mids, atrs):
         ]
         for account_id, account in state["accounts"].items():
             variant, _ = account_id.split("/")
-            if len(still_open) >= VARIANTS[variant]:
+            if variant == "a" and len(still_open) >= VARIANTS[variant]:
                 open_trade(account, account_id, {**signal, "wallets": still_open}, now, prices, atr, mid)
 
     state["pending"] = new_signals(state, now, positions, pairs)

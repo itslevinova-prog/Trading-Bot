@@ -1233,7 +1233,7 @@
   {
     "id": "H-042",
     "title": "Copy-Bot: Positionen von Hyperliquid-Konten im Paper-Handel nachbilden",
-    "idea": "Neue Long- und Short-Positionen bis zu zehn gefilterter Konten kopieren, ab einem Konto (a) oder ab drei Konten (b) pro Coin und Richtung.",
+    "idea": "Long- und Short-Positionen bis zu zehn gefilterter Konten kopieren: (a) jede neue Position eines Kontos; (b) Mehrheit – mindestens drei Konten halten gerade denselben Coin in derselben Richtung, Ausstieg sobald eines davon aussteigt, danach 24 Stunden Sperre (am 06.12.2026 auf Wunsch des Repo-Besitzers vor dem ersten Trade umgestellt; vorher: drei neue Positionen im selben Fünf-Minuten-Fenster).",
     "economicRationale": "Wiederholbare Positionseröffnungen profitabler Konten könnten nach Ausführungsverzögerung und Gebühren einen messbaren Vorteil liefern.",
     "data": "Öffentliche Hyperliquid-Daten und Binance-Spot-USDT-Kurse ab Start des Paper-Versuchs (#87).",
     "metric": "Geschlossene Trades, Rendite nach Gebühren je Variante und Risikoprofil gegen BTC sowie Bruttoergebnis im Verhältnis zu den Gebühren.",
@@ -1248,7 +1248,7 @@
       },
       {
         "id": "b",
-        "minimumNewTraders": 3
+        "minimumCurrentHolders": 3
       }
     ],
     "result": "Vorregistriert vor dem ersten Paper-Versuch.",
