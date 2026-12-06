@@ -1,0 +1,39 @@
+name: probe-hyperliquid
+on:
+  push:
+    branches: [probe/hyperliquid]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Public info API
+        run: |
+          set -x
+          curl -s -m 20 -X POST https://api.hyperliquid.xyz/info -H 'Content-Type: application/json' \
+            -d '{"type":"allMids"}' -w '\nHTTP %{http_code}\n' | tail -c 300
+          curl -s -m 30 https://stats-data.hyperliquid.xyz/Mainnet/leaderboard -o lb.json -w 'leaderboard HTTP %{http_code}\n'
+          python3 - <<'PY'
+          import json, urllib.request
+          d = json.load(open("lb.json"))
+          rows = d.get("leaderboardRows", [])
+          print("rows:", len(rows))
+          def pnl(r, w):
+              for k, v in r.get("windowPerformances", []):
+                  if k == w: return float(v.get("pnl", 0)), float(v.get("roi", 0))
+              return 0, 0
+          top = sorted(rows, key=lambda r: pnl(r, "month")[0], reverse=True)[:5]
+          for r in top:
+              print(r["ethAddress"], "acct", r.get("accountValue"), "month", pnl(r, "month"), "allTime", pnl(r, "allTime"))
+          if top:
+              addr = top[0]["ethAddress"]
+              req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=json.dumps({"type":"clearinghouseState","user":addr}).encode(), headers={"Content-Type":"application/json"})
+              s = json.load(urllib.request.urlopen(req, timeout=20))
+              for p in s.get("assetPositions", [])[:10]:
+                  q = p["position"]; print("pos", q["coin"], q["szi"], q.get("entryPx"))
+              req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=json.dumps({"type":"userFills","user":addr}).encode(), headers={"Content-Type":"application/json"})
+              f = json.load(urllib.request.urlopen(req, timeout=20))
+              print("fills:", len(f), f[:2])
+          PY
