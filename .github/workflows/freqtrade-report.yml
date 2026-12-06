@@ -6,7 +6,7 @@ name: freqtrade-report
 # frühestens alle 5 Minuten, oft mit Verzögerung.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '3-59/10 * * * *'
   workflow_dispatch:
 
 permissions:
