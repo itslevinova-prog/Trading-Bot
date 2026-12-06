@@ -1204,5 +1204,26 @@
       "freqtrade/user_data/strategies/H_039.py",
       "freqtrade/research/run.py"
     ]
+  },
+  {
+    "id": "H-042",
+    "title": "Copy-Bot: Positionen von Hyperliquid-Konten im Paper-Handel nachbilden",
+    "idea": "Neue Long- und Short-Positionen bis zu zehn gefilterter Konten kopieren, ab einem Konto (a) oder ab drei Konten (b) pro Coin und Richtung.",
+    "economicRationale": "Wiederholbare Positionseröffnungen profitabler Konten könnten nach Ausführungsverzögerung und Gebühren einen messbaren Vorteil liefern.",
+    "data": "Öffentliche Hyperliquid-Daten und Binance-Spot-USDT-Kurse ab Start des Paper-Versuchs (#87).",
+    "metric": "Geschlossene Trades, Rendite nach Gebühren je Variante und Risikoprofil gegen BTC sowie Bruttoergebnis im Verhältnis zu den Gebühren.",
+    "successThreshold": "Positives Nettoergebnis gegenüber BTC und Brutto-Vorteil mindestens doppelt so hoch wie die Roundtrip-Kosten.",
+    "killCriterion": "Variante verwerfen, wenn ihr Brutto-Vorteil bei Auswertung unter dem Doppelten der Roundtrip-Kosten liegt.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      { "id": "a", "minimumNewTraders": 1 },
+      { "id": "b", "minimumNewTraders": 3 }
+    ],
+    "result": "Vorregistriert vor dem ersten Paper-Versuch.",
+    "evidence": [
+      "copy-bot/REPORT.md",
+      "https://github.com/itslevinova-prog/Trading-Bot/blob/copy-bot-state/copy-bot/REPORT.md"
+    ]
   }
 ]
