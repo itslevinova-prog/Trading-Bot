@@ -12,8 +12,8 @@ import report  # noqa: E402
 
 def test_all_hypotheses_run_in_all_profiles():
     entries = tournament_bots.bots()
-    assert len(entries) == 18
-    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_035", "H_036", "H_037", "H_039"}
+    assert len(entries) == 21
+    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_035", "H_036", "H_037", "H_039", "H_041"}
     assert {b["profile"] for b in entries if b["strategy"] == "H_036"} == {"normal", "aggressiv", "fix2"}
     for b in entries:
         assert "api_server" not in b["overlay"]  # base config has no API server
@@ -41,7 +41,7 @@ def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
 def test_strategies_explain_their_entries():
     import importlib
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "strategies"))
-    for name in ("H_032", "H_033", "H_034", "H_035", "H_036", "H_037", "H_038", "H_039"):
+    for name in ("H_032", "H_033", "H_034", "H_035", "H_036", "H_037", "H_038", "H_039", "H_041"):
         strategy = getattr(importlib.import_module(name), name)
         assert strategy.explain_entry is not importlib.import_module("lab_common").LabStrategy.explain_entry
 
@@ -53,3 +53,12 @@ def test_snapshot_is_noop_outside_github(tmp_path, monkeypatch):
     snap = Snapshot("h037", ["H_037-normal"], tmp_path)
     snap.push()  # must not touch git or fail without a database
     assert snap.digests == {}
+
+
+def test_ki_bot_runs_freqai_in_own_image():
+    entries = [b for b in tournament_bots.bots() if b["strategy"] == "H_041"]
+    assert {b["profile"] for b in entries} == {"vorsichtig", "normal", "aggressiv"}
+    for b in entries:
+        assert b["service"] == "lab-ai"
+        assert b["overlay"]["freqai"]["identifier"] == f"h041-{b['profile']}"
+        assert len(b["overlay"]["exchange"]["pair_whitelist"]) == 20
