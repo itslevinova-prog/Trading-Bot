@@ -67,6 +67,16 @@ Mehrtägiger Ausbruch auf 4h-Kerzen (aus 1h-Daten) für die Top-20-Coins, nur we
 
 Verbesserter Nachfolger von H-038: Der 1h-Ausbruch über das 24h-Hoch ist nur das Setup, gekauft wird erst beim ersten Retest des alten Hochs, wenn es hält. Stop und nachziehender Stop 3 × ATR, Zeit-Stop 5 Tage. Ersetzt H-038 bei den Daytrading-Bots.
 
+## H-040 US-Session-Momentum
+
+H-040 ersetzt H-039 im Paper-Lauf und startet in den Profilen vorsichtig, normal und aggressiv. Die Auswahl verwendet die zehn volumenstärksten USDT-Spot-Paare nach 24-Stunden-Handelsvolumen. Stablecoins, Fiat-Paare und die bisherigen Wrapped- und Gold-Tokens sind ausgeschlossen. Die bisherigen Filter für Listingalter (mindestens 30 Tage) und Geld-Brief-Spanne (höchstens 0,5 %) können die Auswahl weiter verkleinern.
+
+- **Kauf (v1)** nach Schluss der Stunde 13–14 Uhr UTC. Der Coin muss über 24 Stunden und in dieser Stunde gestiegen sein. Das Stundenvolumen muss über dem Median derselben Stunde der vergangenen 20 Tage liegen. Bitcoin darf in 24 Stunden weniger als 3 % gefallen sein. Pro Coin und UTC-Tag ist höchstens ein Kauf möglich.
+- **Einsatz und Stop** richten sich nach der Kursschwankung (ATR über 14 Stunden). Der Stop liegt zwei ATR-Abstände unter dem Kaufkurs. Ein Kursanstieg von mindestens einem, zwei oder drei ATR-Abständen in der Signalstunde ergibt einen, zwei oder drei Bonuspunkte. Die Grenzen des jeweiligen Risikoprofils gelten weiterhin.
+- **Verkauf** beim Stop oder ab 20 Uhr UTC. Wenn der Bot zum Stichtag offline ist, versucht er den Ausstieg unmittelbar nach dem Neustart. Die optionale Variante v2 verschiebt Kauf und Verkauf um je eine Stunde. Die Zeiten bleiben das ganze Jahr in UTC fest.
+
+Der [Plausibilitätstest](../freqtrade/results/H-040/summary.md) verwendet ein Entwicklungsjahr und eine feste Stichprobe. Er prüft die Umsetzung. Die Bewertung der Hypothese bleibt offen.
+
 ## H-041 KI-Bot (FreqAI)
 
 Issue #86. Ein lokales Machine-Learning-Modell (LightGBM über FreqAI, in Freqtrade eingebaut) sagt für 20 liquide Coins die Rendite der nächsten 6 Stunden voraus. Merkmale: Renditen, RSI, ATR, Volumen, EMA-Abstände, Donchian-Position, Uhrzeit, Wochentag sowie BTC und ETH, jeweils auf 1h und 4h. Das Modell trainiert auf den letzten 60 Tagen und lernt alle 6 Stunden neu.
@@ -79,7 +89,7 @@ Issue #86. Ein lokales Machine-Learning-Modell (LightGBM über FreqAI, in Freqtr
 
 ## Bot-Turnier (Issue #60)
 
-H-032, H-033 und H-035 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
+H-032, H-033, H-035 und H-040 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
 
 - **GitHub Actions:** Workflow `freqtrade-tournament` startet alle 6 Stunden (und manuell über «Run workflow»), je ein Job pro Strategie auf `ubuntu-latest` (gratis in öffentlichen Repos, keine Larger Runner). Jeder Job läuft rund 5 h 35 min, danach schreibt ein Bericht-Job `README.md` und `days/JJJJ-MM-TT.md` auf den Branch `daytrading-forward`.
 - **Lokal:** `make tournament` (Laufzeit mit `SECONDS_RUN=...`), danach `make report`.

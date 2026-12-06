@@ -56,6 +56,8 @@ EXIT_REASONS = {
     "h033_target": "Kursziel erreicht (Rückstand zu 80 % aufgeholt)",
     "h035_target": "Kursziel erreicht (2,5 × Risiko)",
     "h035_funding_normal": "Funding-Rate wieder ≥ 0 – Squeeze vorbei",
+    "h040_session_end_20": "Feierabend 20 Uhr UTC",
+    "h040_session_end_21": "Feierabend 21 Uhr UTC",
     "h041_ki_negativ": "KI sagt fallende Kurse für die nächsten 6 Stunden voraus",
     "lab_time_stop": "Zeit-Stop – maximale Haltedauer erreicht",
     "lab_flat_utc": "Tagesende 23:45 UTC – alles verkauft",

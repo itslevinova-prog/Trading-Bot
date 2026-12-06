@@ -1206,6 +1206,31 @@
     ]
   },
   {
+    "id": "H-040",
+    "title": "US-Session-Momentum",
+    "idea": "Long in der 1h-Kerze bis 14 Uhr UTC, wenn Coin-Rendite über 24 Stunden und in dieser Stunde positiv sind, das Volumen den Median derselben Stunde der letzten 20 Tage übersteigt und BTC über 24 Stunden mehr als −3 % Rendite hat. Maximal ein Kauf je Coin und UTC-Tag, Notstop 2 × ATR(14), Zeit-Ausstieg um 20 Uhr UTC.",
+    "economicRationale": "Ein positiver Kursimpuls mit erhöhtem Volumen rund um die US-Börsenöffnung könnte sich bei einem steigenden Coin und ohne starken BTC-Rückgang in den Folgestunden fortsetzen.",
+    "data": "Binance USDT-Spot, 1h. Im Paper-Lauf Top 10 nach 24h-Quote-Volumen mit den bestehenden Ausschlüssen und Liquiditätsfiltern.",
+    "metric": "Wie H-039",
+    "successThreshold": "Wie H-039: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {"id": "v1", "entryHourUtc": 14, "exitHourUtc": 20},
+      {"id": "v2", "entryHourUtc": 15, "exitHourUtc": 21}
+    ],
+    "researchAssumptions": [
+      "Feste UTC-Zeiten auch bei Sommerzeit. Volumenvergleich berücksichtigt nur vergangene Tage.",
+      "Einsatz im Score-Modus, gemessen am Anstieg der Signalstunde in ATR-Abständen."
+    ],
+    "result": "Plausibilitätstest v1 für 2022 dokumentiert. Die Entscheidung nach den Erfolgskriterien steht aus.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_040.py",
+      "freqtrade/results/H-040/summary.md"
+    ]
+  },
+  {
     "id": "H-041",
     "title": "KI-Bot mit FreqAI (Issue #86, Wunsch Repo-Besitzer, 06.12.2026)",
     "idea": "20 liquide Coins (feste Liste), 1h-Kerzen mit 4h-Zusatzmerkmalen. FreqAI trainiert pro Coin ein lokales LightGBM-Modell (gleitendes 60-Tage-Fenster, Neutraining alle 6 Stunden) auf Merkmalen aus Renditen, RSI, ATR, Volumen, EMA-Abständen, Donchian-Position, Uhrzeit, Wochentag sowie BTC/ETH. Ziel: Rendite der nächsten 6 Stunden. Kauf, wenn die Vorhersage über der Schwelle liegt und FreqAI den Markt als bekannt einstuft (do_predict = 1, DI-Schwelle 0,9). Verkauf bei negativer Vorhersage, Stop 2,5 x ATR(14, 1h) (1,5–12 %), Zeit-Stop 12 Stunden.",
