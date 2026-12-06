@@ -44,3 +44,12 @@ def test_strategies_explain_their_entries():
     for name in ("H_032", "H_033", "H_034", "H_035", "H_036", "H_037"):
         strategy = getattr(importlib.import_module(name), name)
         assert strategy.explain_entry is not importlib.import_module("lab_common").LabStrategy.explain_entry
+
+
+def test_snapshot_is_noop_outside_github(tmp_path, monkeypatch):
+    from snapshot import Snapshot
+
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    snap = Snapshot("h037", ["H_037-normal"], tmp_path)
+    snap.push()  # must not touch git or fail without a database
+    assert snap.digests == {}

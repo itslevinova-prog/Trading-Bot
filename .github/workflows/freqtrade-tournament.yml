@@ -75,24 +75,24 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Branch daytrading-forward vorbereiten
-        run: |
-          if git fetch --depth=1 origin daytrading-forward; then
-            git worktree add /tmp/forward FETCH_HEAD
-          else
-            git worktree add --detach /tmp/forward
-            (cd /tmp/forward && git checkout --orphan daytrading-forward && git rm -rfq . )
-          fi
-          mkdir -p /tmp/forward/state
       - uses: actions/download-artifact@v4
         with:
           path: /tmp/artifacts
-      - name: Zustände zusammenführen und Bericht erzeugen
+      - name: Zustände zusammenführen, Bericht erzeugen und committen
         run: |
-          python3 - <<'PY'
+          # Retry loop: the live report workflow may push in between.
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/forward && git worktree prune
+            if git fetch --depth=1 origin daytrading-forward; then
+              git worktree add --detach /tmp/forward FETCH_HEAD
+            else
+              git worktree add --detach /tmp/forward
+              (cd /tmp/forward && git checkout -q --orphan tmp-forward && git rm -rfq . )
+            fi
+            mkdir -p /tmp/forward/state
+            python3 - <<'PY'
           import shutil
           from pathlib import Path
-          from collections import defaultdict
           state = Path("/tmp/forward/state")
           groups = {"h032": "H_032", "h033": "H_033", "h035": "H_035", "h036": "H_036", "h037": "H_037"}
           for art in Path("/tmp/artifacts").glob("state-*"):
@@ -105,13 +105,15 @@ jobs:
                   if f.name.startswith(prefix) or f.name == f"coverage-{group}.jsonl":
                       shutil.copy2(f, state / f.name)
           PY
-          cd freqtrade && python3 tournament/report.py /tmp/forward/state /tmp/forward
-      - name: Bericht committen
-        run: |
-          cd /tmp/forward
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -qm "Turnier-Bericht $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push origin HEAD:refs/heads/daytrading-forward
+            (cd freqtrade && python3 tournament/report.py /tmp/forward/state /tmp/forward > /dev/null)
+            cd /tmp/forward
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -qm "Turnier-Bericht $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:refs/heads/daytrading-forward; then exit 0; fi
+            cd "$GITHUB_WORKSPACE"
+            sleep $((attempt * 5))
+          done
+          exit 1

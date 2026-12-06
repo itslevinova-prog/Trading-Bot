@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from bots import ROOT, bots
+from snapshot import Snapshot
 
 STATE = ROOT / "user_data" / "tournament" / "state"
 CONFIGS = ROOT / "user_data" / "tournament" / "configs"
@@ -58,9 +59,11 @@ def main() -> None:
             logs = subprocess.run(["docker", "logs", "--tail", "30", container], capture_output=True, text=True)
             print(f"--- {container}\n{logs.stdout[-3000:]}{logs.stderr[-3000:]}", flush=True)
         raise SystemExit("Alle Bots sind direkt nach dem Start beendet worden.")
+    snapshot = Snapshot(group, [b["name"] for b in members], STATE)
     deadline = time.time() + seconds
     while time.time() < deadline:
         time.sleep(min(300, max(1, deadline - time.time())))
+        snapshot.push()  # new trades reach the live report within minutes
         running = subprocess.run(["docker", "ps", "--format", "{{.Names}}"], capture_output=True, text=True).stdout.split()
         missing = [c for c in started if c not in running]
         if missing:
