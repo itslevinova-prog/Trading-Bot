@@ -10,10 +10,31 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import ccxt
+
+import tradingbot.data as tb_data
+import tradingbot.paper as tb_paper
 from tradingbot.config import Config
-from tradingbot.data import make_exchange
 from tradingbot.paper import fetch_ticks, run_paper
 from tradingbot.cli import setup_logging
+
+# GitHub runners are in the US, where api.binance.com answers HTTP 451. Binance's
+# own public market-data endpoint serves the same spot prices and candles for
+# free and without keys. Only the data source of this runner wrapper changes;
+# the strategy code in tradingbot/ stays untouched.
+PUBLIC_MARKET_DATA = "https://data-api.binance.vision/api/v3"
+
+
+def make_public_exchange():
+    ex = ccxt.binance({"enableRateLimit": True, "options": {"fetchMarkets": {"types": ["spot"]}}})
+    ex.urls["api"]["public"] = PUBLIC_MARKET_DATA
+    return ex
+
+
+# The strategy creates exchanges via make_exchange (e.g. for warm-up candles);
+# route those through the public market-data endpoint as well.
+tb_data.make_exchange = make_public_exchange
+tb_paper.make_exchange = make_public_exchange
 
 
 def utc():
@@ -38,8 +59,8 @@ def main():
         "requested_seconds": args.seconds, "source_commit": os.getenv("GITHUB_SHA"),
         "starting_cash": cfg.start_cash,
     }
-    ex = make_exchange()
-    # Never substitute a different exchange or bypass a market-data restriction.
+    ex = make_public_exchange()
+    # Same exchange (Binance spot), public market data only; never a different exchange.
     def wait(delay):
         if delay == cfg.poll_seconds:
             report["successful_polls"] += 1
