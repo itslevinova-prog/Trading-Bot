@@ -60,6 +60,8 @@ jobs:
   next-run:
     name: Anschlusslauf
     needs: paper
+    # Chain also after a failed run (e.g. API hiccup); only cancelling stops the bot.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
