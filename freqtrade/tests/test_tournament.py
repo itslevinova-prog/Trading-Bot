@@ -13,12 +13,30 @@ import report  # noqa: E402
 def test_all_hypotheses_run_in_all_profiles():
     entries = tournament_bots.bots()
     assert len(entries) == 18
-    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_035", "H_036", "H_037", "H_039"}
+    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_035", "H_036", "H_037", "H_040"}
     assert {b["profile"] for b in entries if b["strategy"] == "H_036"} == {"normal", "aggressiv", "fix2"}
     for b in entries:
         assert "api_server" not in b["overlay"]  # base config has no API server
         assert b["shadow"] == (b["status"] != "passed")
     assert all(b["paused_reason"] for b in entries if b["strategy"] == "H_035")
+
+
+def test_h040_uses_three_score_profiles_and_the_spot_blacklist():
+    h040 = [bot for bot in tournament_bots.bots() if bot["strategy"] == "H_040"]
+    assert {bot["profile"] for bot in h040} == {"vorsichtig", "normal", "aggressiv"}
+    assert "H_039" in tournament_bots.DISABLED
+    for bot in h040:
+        overlay = bot["overlay"]
+        assert bot["group"] == "h040"
+        assert bot["title"] == "US-Session-Momentum"
+        assert (bot["variant"], bot["sizing"]) == ("v1", "score")
+        assert overlay["timeframe"] == "1h"
+        assert overlay["pairlists"][0]["number_assets"] == 10
+        assert overlay["pairlists"][0]["sort_key"] == "quoteVolume"
+        blacklist = overlay["exchange"]["pair_blacklist"]
+        assert any("USDC|" in line for line in blacklist)
+        assert any("WBTC|" in line for line in blacklist)
+    assert report.EXIT_REASONS["h040_session_end_20"] == "Feierabend 20 Uhr UTC"
 
 
 def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
@@ -41,7 +59,7 @@ def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
 def test_strategies_explain_their_entries():
     import importlib
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "strategies"))
-    for name in ("H_032", "H_033", "H_034", "H_035", "H_036", "H_037", "H_038", "H_039"):
+    for name in ("H_032", "H_033", "H_034", "H_035", "H_036", "H_037", "H_038", "H_039", "H_040"):
         strategy = getattr(importlib.import_module(name), name)
         assert strategy.explain_entry is not importlib.import_module("lab_common").LabStrategy.explain_entry
 
