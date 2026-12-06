@@ -1137,5 +1137,38 @@
       "freqtrade/results/H-037/dev.json",
       "freqtrade/results/H-037/test.json"
     ]
+  },
+  {
+    "id": "H-038",
+    "title": "Kurzfrist-Trend: 1h-Ausbruch im ~8-Tage-Aufwärtstrend (Wunsch Repo-Besitzer, 06.12.2026)",
+    "idea": "Top-20-Coins nach 7-Tage-Volumen (ohne Wrapped-/Gold-Tokens), 1h-Kerzen. Kauf, wenn der 1h-Schluss über EMA 200 (1h, ~8 Tage) liegt, EMA 50 über EMA 200 liegt, der Schluss das Hoch der vorherigen N Stunden übersteigt und das Volumen mindestens 1,5x den 48h-Median erreicht. Kein langfristiger BTC-Filter. Start-Stop 2 x ATR(14, 1h) (0,8–8 %), nachziehender Stop 2,5 x ATR unter dem Höchstkurs, Kanal-Ausstieg unter dem Tief der vorherigen M Stunden, Zeit-Stop 3 Tage.",
+    "economicRationale": "Kurzfristiges Momentum nach Volumen-Ausbrüchen; der kurze Trendfilter erlaubt Trades auch in Erholungen innerhalb eines Bärenmarkts (Wunsch, so kurzfristig zu schauen wie der v4-Paper-Bot, ohne dessen Regeln zu kopieren).",
+    "data": "Binance Spot USDT-Paare 2020–2023 von data.binance.vision (kostenlos); Auswahl nur 2020–2022, 2023 genau einmal als Test; 2024 gesperrt (#44), 2025+ Holdout. Point-in-time-Universum; Survivorship-Lücke wie H-032..H-037.",
+    "metric": "Wie H-032..H-037",
+    "successThreshold": "Wie H-032..H-037: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "breakoutHours": 24,
+        "exitHours": 12
+      },
+      {
+        "id": "v2",
+        "breakoutHours": 48,
+        "exitHours": 24
+      }
+    ],
+    "researchAssumptions": [
+      "Keine Kopie der v4-Regeln (anderes Signal: Ausbruch + Volumen statt SMA-Kreuzung + ADX)",
+      "Kein Score-System (lab_score immer 0)"
+    ],
+    "result": "Vorregistriert vor dem ersten Backtest; noch keine Datenläufe.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_038.py",
+      "freqtrade/research/run.py"
+    ]
   }
 ]
