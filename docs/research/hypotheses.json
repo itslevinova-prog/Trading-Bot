@@ -1288,5 +1288,34 @@
       "freqtrade/user_data/strategies/H_041.py",
       "freqtrade/tournament/bots.py"
     ]
+  },
+  {
+    "id": "H-043",
+    "title": "Aktien im Fokus: 5-Minuten-Opening-Range-Breakout auf US-Aktien (Wunsch Repo-Besitzer, 06.12.2026)",
+    "idea": "Rund 100 grosse US-Aktien. Täglich die 20 mit dem höchsten relativen Volumen der ersten 5 Minuten (gegenüber 14 Tagen, mindestens 1×). Richtung der ersten Kerze bestimmt Long oder Short. Einstieg beim Bruch von Hoch bzw. Tief der ersten 5 Minuten, Stop auf der anderen Seite, Glattstellung 15:55 New Yorker Zeit.",
+    "economicRationale": "Aktien mit ungewöhnlich hohem Eröffnungsvolumen haben meist Neuigkeiten; der Informationsfluss setzt sich intraday in Richtung der ersten Kerze fort (Zarattini, Barbon & Aziz 2023).",
+    "data": "Yahoo Finance über yfinance (gratis, ohne Key): 5-Minuten-, 1-Minuten- und Tageskerzen.",
+    "metric": "Live-Paper-Ergebnis je Profil gegenüber SPY halten; Nachspielen des letzten Börsentags nur als Plausibilitätstest.",
+    "successThreshold": "Nach mindestens 100 Live-Paper-Trades: Profit-Faktor >= 1,2 nach Slippage, besser als SPY halten, Max-Drawdown normal < 20 %.",
+    "killCriterion": "Profit-Faktor < 1,0 nach 100 Live-Paper-Trades oder Drawdown normal > 20 %: rejected.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "openingRangeMinutes": 5,
+        "topN": 20
+      }
+    ],
+    "researchAssumptions": [
+      "Kein Backtest-Marathon auf Wunsch des Repo-Besitzers; bewertet wird live (Paper)",
+      "Slippage 0,02 % pro Ausführung, keine Kommission, keine Leihgebühr für Intraday-Shorts",
+      "Stop an der anderen Seite der ersten 5 Minuten (die Studie nutzt 10 % der ATR)"
+    ],
+    "result": "Vorregistriert vor dem ersten Live-Lauf.",
+    "evidence": [
+      "stock-bot/engine.py",
+      "stock-bot/README.md"
+    ]
   }
 ]
