@@ -32,7 +32,7 @@ Stand: 2026-12-06 23:24 UTC · Turnier seit 2026-12-02 (4.1 Tage) · Start je Bo
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -22.77 % (≙ 7,723.46 USDT)
+- BTC kaufen und halten seit Turnierstart: -22.79 % (≙ 7,720.59 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
