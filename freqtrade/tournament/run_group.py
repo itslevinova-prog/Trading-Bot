@@ -40,7 +40,7 @@ def main() -> None:
         container = f"lab-{bot['name'].lower().replace('_', '')}"
         subprocess.run(["docker", "rm", "-f", container], capture_output=True)
         cmd = ["docker", "compose", "run", "-d", "--no-deps", "--name", container,
-               "--entrypoint", "freqtrade", "lab", "trade",
+               "--entrypoint", "freqtrade", bot.get("service", "lab"), "trade",
                "--userdir", "/freqtrade/user_data",
                "--config", "/freqtrade/user_data/config.base.json",
                "--config", f"/freqtrade/user_data/tournament/configs/{bot['name']}.json",

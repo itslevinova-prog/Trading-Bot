@@ -77,6 +77,16 @@ H-040 ersetzt H-039 im Paper-Lauf und startet in den Profilen vorsichtig, normal
 
 Der [Plausibilitätstest](../freqtrade/results/H-040/summary.md) verwendet ein Entwicklungsjahr und eine feste Stichprobe. Er prüft die Umsetzung. Die Bewertung der Hypothese bleibt offen.
 
+## H-041 KI-Bot (FreqAI)
+
+Issue #86. Ein lokales Machine-Learning-Modell (LightGBM über FreqAI, in Freqtrade eingebaut) sagt für 20 liquide Coins die Rendite der nächsten 6 Stunden voraus. Merkmale: Renditen, RSI, ATR, Volumen, EMA-Abstände, Donchian-Position, Uhrzeit, Wochentag sowie BTC und ETH, jeweils auf 1h und 4h. Das Modell trainiert auf den letzten 60 Tagen und lernt alle 6 Stunden neu.
+
+- **Kauf:** Vorhersage über 0,5 % (2 × Gebühren und Spread) und FreqAI hält den Markt für bekannt (`do_predict = 1`).
+- **Verkauf:** Vorhersage negativ, Stop 2,5 × ATR (1,5–12 %) oder nach 12 Stunden.
+- **Grösse:** Profile vorsichtig, normal und aggressiv wie bei den anderen Bots.
+- **Gratis:** Läuft im Image `freqtradeorg/freqtrade:2026.10_freqai` (Dienst `lab-ai`), Training im Container auf dem GitHub-Runner, keine Cloud-KI, keine Keys, nur Paper.
+- **Prüfung:** Kein Backtest-Marathon. Der Workflow `freqtrade-ai-check.yml` macht einen kurzen FreqAI-Backtest (Okt.–Nov. 2025) und 15 Minuten Live-Dry-Run als Plausibilitätstest; bewertet wird im Live-Paper-Betrieb.
+
 ## Bot-Turnier (Issue #60)
 
 H-032, H-033, H-035 und H-040 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.

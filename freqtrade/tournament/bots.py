@@ -23,6 +23,7 @@ STRATEGIES = {
     "H_038": {"hypothesis": "H-038", "group": "h038", "title": "Kurzfrist-Trend"},
     "H_039": {"hypothesis": "H-039", "group": "h039", "title": "Retest"},
     "H_040": {"hypothesis": "H-040", "group": "h040", "title": "US-Session-Momentum"},
+    "H_041": {"hypothesis": "H-041", "group": "h041", "title": "KI-Bot", "service": "lab-ai"},
 }
 # Abgeschaltete Strategien laufen nicht mehr, bleiben aber im Bericht erwähnt.
 DISABLED = {
@@ -33,6 +34,48 @@ DISABLED = {
              "95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).",
 }
 MAX_OPEN = {"vorsichtig": 2, "normal": 3, "aggressiv": 4, "fix2": 3}
+# H-041 KI-Bot: fixed list of 20 liquid coins (FreqAI trains one model per coin).
+H041_PAIRS = [
+    "BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT", "BNB/USDT", "DOGE/USDT", "ADA/USDT",
+    "LINK/USDT", "AVAX/USDT", "SUI/USDT", "LTC/USDT", "TRX/USDT", "DOT/USDT", "BCH/USDT",
+    "NEAR/USDT", "AAVE/USDT", "UNI/USDT", "PEPE/USDT", "APT/USDT", "ARB/USDT",
+]
+
+
+def h041_freqai(identifier: str) -> dict:
+    """FreqAI settings of the KI-Bot (local LightGBM, no cloud, no keys)."""
+    return {
+        "freqaimodel": "LightGBMRegressor",
+        "freqai": {
+            "enabled": True,
+            "identifier": identifier,
+            "purge_old_models": 2,
+            "train_period_days": 60,
+            "backtest_period_days": 7,
+            "live_retrain_hours": 6,
+            "expiration_hours": 12,
+            "fit_live_predictions_candles": 300,
+            "feature_parameters": {
+                "include_timeframes": ["1h", "4h"],
+                "include_corr_pairlist": ["BTC/USDT", "ETH/USDT"],
+                "label_period_candles": 6,
+                "include_shifted_candles": 1,
+                "indicator_periods_candles": [12, 24, 48],
+                "DI_threshold": 0.9,
+                "weight_factor": 0.9,
+                "principal_component_analysis": False,
+                "use_SVM_to_remove_outliers": False,
+            },
+            "data_split_parameters": {"test_size": 0.25, "shuffle": False},
+            "model_training_parameters": {
+                "n_estimators": 400, "learning_rate": 0.03, "num_leaves": 31,
+                "min_child_samples": 50, "subsample": 0.8, "subsample_freq": 1,
+                "colsample_bytree": 0.7, "n_jobs": 1, "verbosity": -1,
+            },
+        },
+    }
+
+
 H034_PAIRLISTS = {
     "v1": {"offset": 19, "number_assets": 61},
     "v2": {"offset": 39, "number_assets": 81},
@@ -92,6 +135,11 @@ def bots() -> list[dict]:
                     {"method": "AgeFilter", "min_days_listed": 30},
                     {"method": "SpreadFilter", "max_spread_ratio": 0.005},
                 ]
+            if strategy == "H_041":
+                overlay["timeframe"] = "1h"
+                overlay["exchange"] = {"pair_whitelist": H041_PAIRS}
+                overlay["pairlists"] = [{"method": "StaticPairList"}]
+                overlay.update(h041_freqai(f"h041-{profile}"))
             if strategy in ("H_032", "H_033"):
                 overlay["timeframe"] = "5m"
             if strategy == "H_034":
@@ -106,7 +154,7 @@ def bots() -> list[dict]:
             out.append({
                 "name": f"{strategy}-{profile}", "strategy": strategy, "group": meta["group"],
                 "hypothesis": hid, "title": meta["title"], "profile": profile, "variant": variant,
-                "sizing": sizing, "status": status,
+                "sizing": sizing, "status": status, "service": meta.get("service", "lab"),
                 "shadow": status != "passed",
                 "paused_reason": ("Keine kostenlose Live-Funding-Quelle, die von GitHub-Runnern "
                                   "erreichbar ist; Bot läuft, kann aber nicht einsteigen."
