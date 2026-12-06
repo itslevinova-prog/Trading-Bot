@@ -2,11 +2,11 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 06.12.2026 18:11 UTC.
+Letzter Check: 06.12.2026 18:16 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 9’936,27 USDT wert (-0,64 %, Kursstand 06.12.2026 18:11 UTC).
+10’000 USDT in Bitcoin wären heute 9’935,64 USDT wert (-0,64 %, Kursstand 06.12.2026 18:16 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
