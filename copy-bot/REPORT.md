@@ -2,20 +2,20 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 06.12.2026 22:11 UTC.
+Letzter Check: 06.12.2026 22:16 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 9’924,69 USDT wert (-0,75 %, Kursstand 06.12.2026 22:11 UTC).
+10’000 USDT in Bitcoin wären heute 9’924,08 USDT wert (-0,76 %, Kursstand 06.12.2026 22:16 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’991,05 USDT | -0,09 % | 0,66 Pp. | 0 | 1,84 USDT | — |
-| a | normal | 9’982,11 USDT | -0,18 % | 0,57 Pp. | 0 | 3,67 USDT | — |
-| a | aggressiv | 9’964,23 USDT | -0,36 % | 0,40 Pp. | 0 | 7,34 USDT | — |
-| b | vorsichtig | 10’000,00 USDT | 0,00 % | 0,75 Pp. | 0 | 0,00 USDT | — |
-| b | normal | 10’000,00 USDT | 0,00 % | 0,75 Pp. | 0 | 0,00 USDT | — |
-| b | aggressiv | 10’000,00 USDT | 0,00 % | 0,75 Pp. | 0 | 0,00 USDT | — |
+| a | vorsichtig | 9’990,75 USDT | -0,09 % | 0,67 Pp. | 0 | 1,84 USDT | — |
+| a | normal | 9’981,50 USDT | -0,18 % | 0,57 Pp. | 0 | 3,67 USDT | — |
+| a | aggressiv | 9’963,02 USDT | -0,37 % | 0,39 Pp. | 0 | 7,34 USDT | — |
+| b | vorsichtig | 10’000,00 USDT | 0,00 % | 0,76 Pp. | 0 | 0,00 USDT | — |
+| b | normal | 10’000,00 USDT | 0,00 % | 0,76 Pp. | 0 | 0,00 USDT | — |
+| b | aggressiv | 10’000,00 USDT | 0,00 % | 0,76 Pp. | 0 | 0,00 USDT | — |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -24,12 +24,12 @@ Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald min
 
 ## Offene Positionen
 
-- **BTC, steigend · a/vorsichtig**. Einstieg 06.12.2026 21:01 UTC, Stop 44’084,97214286 USDT, Menge 0,01864045. Letzter Kurs 46’342,20000000 USDT (06.12.2026 22:11 UTC).
-- **XRP, steigend · a/vorsichtig**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 1’252,18254013. Letzter Kurs 0,77170000 USDT (06.12.2026 22:11 UTC).
-- **BTC, steigend · a/normal**. Einstieg 06.12.2026 21:01 UTC, Stop 44’084,97214286 USDT, Menge 0,03728089. Letzter Kurs 46’342,20000000 USDT (06.12.2026 22:11 UTC).
-- **XRP, steigend · a/normal**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 2’502,86643942. Letzter Kurs 0,77170000 USDT (06.12.2026 22:11 UTC).
-- **BTC, steigend · a/aggressiv**. Einstieg 06.12.2026 21:01 UTC, Stop 44’084,97214286 USDT, Menge 0,07456178. Letzter Kurs 46’342,20000000 USDT (06.12.2026 22:11 UTC).
-- **XRP, steigend · a/aggressiv**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 4’999,73831545. Letzter Kurs 0,77170000 USDT (06.12.2026 22:11 UTC).
+- **BTC, steigend · a/vorsichtig**. Einstieg 06.12.2026 21:01 UTC, Stop 44’084,97214286 USDT, Menge 0,01864045. Letzter Kurs 46’339,35000000 USDT (06.12.2026 22:16 UTC).
+- **XRP, steigend · a/vorsichtig**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 1’252,18254013. Letzter Kurs 0,77150000 USDT (06.12.2026 22:16 UTC).
+- **BTC, steigend · a/normal**. Einstieg 06.12.2026 21:01 UTC, Stop 44’084,97214286 USDT, Menge 0,03728089. Letzter Kurs 46’339,35000000 USDT (06.12.2026 22:16 UTC).
+- **XRP, steigend · a/normal**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 2’502,86643942. Letzter Kurs 0,77150000 USDT (06.12.2026 22:16 UTC).
+- **BTC, steigend · a/aggressiv**. Einstieg 06.12.2026 21:01 UTC, Stop 44’084,97214286 USDT, Menge 0,07456178. Letzter Kurs 46’339,35000000 USDT (06.12.2026 22:16 UTC).
+- **XRP, steigend · a/aggressiv**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 4’999,73831545. Letzter Kurs 0,77150000 USDT (06.12.2026 22:16 UTC).
 
 ## Letzte 15 Trades
 
