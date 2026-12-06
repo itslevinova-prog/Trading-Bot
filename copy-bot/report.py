@@ -8,7 +8,7 @@ from market import TRADER_COUNT
 EXIT_REASONS = {
     "stop": "Stop erreicht",
     "time": "Drei Tage Haltedauer erreicht",
-    "sources": "Alle kopierten Konten haben ihre Position geschlossen oder die Richtung gewechselt",
+    "sources": "Kopierte Konten ausgestiegen (Variante a: alle Konten, Variante b: Mehrheit nicht mehr gegeben)",
 }
 
 
@@ -109,7 +109,7 @@ def render(state):
         "¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.",
         "² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.",
         "",
-        "Variante a folgt ab einem Konto, Variante b ab drei Konten.",
+        "Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald mindestens drei der ausgewählten Konten gerade dieselbe Position halten (Mehrheit), und verkauft, sobald eines davon aussteigt.",
         "",
         "## Offene Positionen",
         "",

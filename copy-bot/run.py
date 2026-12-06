@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from engine import CHECK_SECONDS, MAX_CHECK_GAP, check, new_state, tracked_wallets
+from engine import CHECK_SECONDS, MAX_CHECK_GAP, check, consensus, new_state, tracked_wallets
 from market import Market, MarketDataError, refresh_traders
 from report import render
 
@@ -39,10 +39,14 @@ def observe(state, now, market):
         if now - signal["detected_at"] <= MAX_CHECK_GAP and signal["symbol"] in prices
         and pairs.get(signal["coin"]) == signal["symbol"]
     ]
-    mids = read_market("Hyperliquid mid prices", market.mids, default={}) if pending else {}
+    majority = [
+        signal for signal in consensus(state, now, positions, pairs).values() if signal["symbol"] in prices
+    ]
+    candidates = pending + majority
+    mids = read_market("Hyperliquid mid prices", market.mids, default={}) if candidates else {}
     atrs = {
         symbol: read_market("Binance hourly candles", market.atr, symbol, now)
-        for symbol in sorted({signal["symbol"] for signal in pending if signal["coin"] in mids})
+        for symbol in sorted({signal["symbol"] for signal in candidates if signal["coin"] in mids})
     }
     check(state, now, positions, prices, pairs, mids, atrs)
 
