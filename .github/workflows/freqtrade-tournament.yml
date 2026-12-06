@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [h032, h033, h035, h036, h037, h039]
+        group: [h032, h033, h035, h036, h037, h040]
     defaults:
       run:
         working-directory: freqtrade
@@ -97,7 +97,7 @@ jobs:
           import shutil
           from pathlib import Path
           state = Path("/tmp/forward/state")
-          groups = {"h032": "H_032", "h033": "H_033", "h035": "H_035", "h036": "H_036", "h037": "H_037", "h038": "H_038", "h039": "H_039"}
+          groups = {"h032": "H_032", "h033": "H_033", "h035": "H_035", "h036": "H_036", "h037": "H_037", "h038": "H_038", "h039": "H_039", "h040": "H_040"}
           for art in Path("/tmp/artifacts").glob("state-*"):
               group = art.name.removeprefix("state-")
               prefix = groups.get(group)
