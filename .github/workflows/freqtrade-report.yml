@@ -1,0 +1,43 @@
+name: freqtrade-report
+
+# Live-Bericht für das Bot-Turnier: liest die Live-Stände, die die laufenden Bots
+# alle 5 Minuten (nur bei neuen Trades) auf daytrading-forward pushen, und
+# schreibt README.md, journal.md und days/ neu. GitHub startet geplante Läufe
+# frühestens alle 5 Minuten, oft mit Verzögerung.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daytrading-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bericht neu schreiben
+        run: |
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/forward && git worktree prune
+            git fetch --depth=1 origin daytrading-forward
+            git worktree add --detach /tmp/forward FETCH_HEAD
+            (cd freqtrade && python3 tournament/report.py /tmp/forward/state /tmp/forward > /dev/null)
+            cd /tmp/forward
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md journal.md days state/eliminated.json state/benchmark.json
+            # Only the "Stand:" timestamp changed -> nothing new to report.
+            if git diff --cached --quiet -I '^Stand:'; then exit 0; fi
+            git commit -qm "Live-Bericht $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:refs/heads/daytrading-forward; then exit 0; fi
+            cd "$GITHUB_WORKSPACE"
+            sleep $((attempt * 5))
+          done
+          exit 1

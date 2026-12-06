@@ -1,0 +1,81 @@
+"""Push live snapshots of running dry-run bots to the branch daytrading-forward.
+
+Called from run_group.py every few minutes while the bots run. Only the bots'
+own SQLite files are pushed, and only when their trades changed, so the
+separate report workflow can show trades within minutes instead of hours.
+Outside GitHub Actions (no GITHUB_ACTIONS env) this does nothing.
+"""
+
+import hashlib
+import os
+import sqlite3
+import subprocess
+from pathlib import Path
+
+BRANCH = "daytrading-forward"
+
+
+def _git(*args, cwd, check=True):
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=check)
+
+
+def _copy_db(src: Path, dst: Path) -> None:
+    # Consistent copy of a database another process is writing to.
+    with sqlite3.connect(f"file:{src}?mode=ro", uri=True) as source, sqlite3.connect(dst) as target:
+        source.backup(target)
+
+
+def _trades_digest(db: Path) -> str:
+    with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
+        rows = conn.execute("SELECT id, is_open, close_date, close_profit_abs FROM trades ORDER BY id").fetchall()
+    return hashlib.sha256(repr(rows).encode()).hexdigest()
+
+
+class Snapshot:
+    def __init__(self, group: str, names: list[str], state: Path):
+        self.enabled = os.environ.get("GITHUB_ACTIONS") == "true"
+        self.group, self.names, self.state = group, names, state
+        self.repo = Path(os.environ.get("GITHUB_WORKSPACE", "."))
+        self.tree = Path(f"/tmp/forward-{group}")
+        self.digests: dict[str, str] = {}
+
+    def push(self) -> None:
+        if not self.enabled:
+            return
+        try:
+            changed = []
+            tmp = Path(f"/tmp/snap-{self.group}")
+            tmp.mkdir(exist_ok=True)
+            for name in self.names:
+                src = self.state / f"{name}.sqlite"
+                if not src.exists():
+                    continue
+                subprocess.run(["sudo", "-n", "chmod", "a+r", str(src)], capture_output=True)
+                digest = _trades_digest(src)
+                if self.digests.get(name) == digest:
+                    continue
+                _copy_db(src, tmp / f"{name}.sqlite")
+                self.digests[name] = digest
+                changed.append(name)
+            if not changed:
+                return
+            for attempt in range(5):
+                _git("fetch", "--depth=1", "origin", BRANCH, cwd=self.repo)
+                if self.tree.exists():
+                    _git("worktree", "remove", "--force", str(self.tree), cwd=self.repo, check=False)
+                _git("worktree", "add", "--detach", str(self.tree), "FETCH_HEAD", cwd=self.repo)
+                (self.tree / "state").mkdir(exist_ok=True)
+                for name in changed:
+                    (self.tree / "state" / f"{name}.sqlite").write_bytes((tmp / f"{name}.sqlite").read_bytes())
+                _git("config", "user.name", "github-actions[bot]", cwd=self.tree)
+                _git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com", cwd=self.tree)
+                _git("add", "state", cwd=self.tree)
+                if _git("diff", "--cached", "--quiet", cwd=self.tree, check=False).returncode == 0:
+                    return
+                _git("commit", "-qm", f"Live-Stand {self.group}: {', '.join(changed)}", cwd=self.tree)
+                if _git("push", "origin", f"HEAD:refs/heads/{BRANCH}", cwd=self.tree, check=False).returncode == 0:
+                    print(f"Live-Stand gepusht: {changed}", flush=True)
+                    return
+            print("::warning::Live-Stand konnte nicht gepusht werden (5 Versuche).", flush=True)
+        except Exception as error:  # never stop the bots because of a snapshot
+            print(f"::warning::Live-Stand fehlgeschlagen: {error}", flush=True)
