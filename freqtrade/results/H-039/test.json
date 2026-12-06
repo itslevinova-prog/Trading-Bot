@@ -1,0 +1,360 @@
+{
+ "hypothesis": "H-039",
+ "phase": "test",
+ "generatedAt": "2026-12-06T16:09:13.772275+00:00",
+ "variant": "v2",
+ "sizing": "fixed",
+ "scoreBetter": false,
+ "test2023": [
+  {
+   "variant": "v2",
+   "profile": "vorsichtig",
+   "sizing": "fixed",
+   "timerange": "2023",
+   "fee": 0.001,
+   "trades": 480,
+   "netReturn": -0.195284875326,
+   "profitAbs": -1952.84875326,
+   "maxDrawdown": 0.19591758280850435,
+   "profitFactor": 0.5501440340259469,
+   "winRate": 0.3333333333333333,
+   "avgProfitRatio": -0.009467952967463137,
+   "grossEdge": -0.007467952967463137,
+   "avgHoldMinutes": 1065.375,
+   "feesPaid": 564.3037163292801,
+   "years": {
+    "2023": {
+     "trades": 480,
+     "profitAbs": -1952.84875326,
+     "profitFactor": 0.5501440340259469
+    }
+   },
+   "pairsTraded": 63,
+   "exitReasons": {
+    "trailing_stop_loss": 442,
+    "stop_loss": 35,
+    "lab_time_stop": 2,
+    "force_exit": 1
+   },
+   "pairsMax": 156,
+   "yearlyDrawdown": {
+    "2023": 0.19591758280850435
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "vorsichtig",
+   "sizing": "score",
+   "timerange": "2023",
+   "fee": 0.001,
+   "trades": 480,
+   "netReturn": -0.195284875326,
+   "profitAbs": -1952.84875326,
+   "maxDrawdown": 0.19591758280850435,
+   "profitFactor": 0.5501440340259469,
+   "winRate": 0.3333333333333333,
+   "avgProfitRatio": -0.009467952967463137,
+   "grossEdge": -0.007467952967463137,
+   "avgHoldMinutes": 1065.375,
+   "feesPaid": 564.3037163292801,
+   "years": {
+    "2023": {
+     "trades": 480,
+     "profitAbs": -1952.84875326,
+     "profitFactor": 0.5501440340259469
+    }
+   },
+   "pairsTraded": 63,
+   "exitReasons": {
+    "trailing_stop_loss": 442,
+    "stop_loss": 35,
+    "lab_time_stop": 2,
+    "force_exit": 1
+   },
+   "pairsMax": 156,
+   "yearlyDrawdown": {
+    "2023": 0.19591758280850435
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "normal",
+   "sizing": "fixed",
+   "timerange": "2023",
+   "fee": 0.001,
+   "trades": 646,
+   "netReturn": -0.44986078671100005,
+   "profitAbs": -4498.60786711,
+   "maxDrawdown": 0.4549943225546847,
+   "profitFactor": 0.5376764080286732,
+   "winRate": 0.3204334365325077,
+   "avgProfitRatio": -0.009639581969034326,
+   "grossEdge": -0.007639581969034326,
+   "avgHoldMinutes": 1017.4922600619195,
+   "feesPaid": 1296.9108674386998,
+   "years": {
+    "2023": {
+     "trades": 646,
+     "profitAbs": -4498.60786711,
+     "profitFactor": 0.5376764080286732
+    }
+   },
+   "pairsTraded": 72,
+   "exitReasons": {
+    "trailing_stop_loss": 601,
+    "stop_loss": 41,
+    "lab_time_stop": 3,
+    "force_exit": 1
+   },
+   "pairsMax": 156,
+   "yearlyDrawdown": {
+    "2023": 0.4549943225546847
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "normal",
+   "sizing": "score",
+   "timerange": "2023",
+   "fee": 0.001,
+   "trades": 646,
+   "netReturn": -0.44986078671100005,
+   "profitAbs": -4498.60786711,
+   "maxDrawdown": 0.4549943225546847,
+   "profitFactor": 0.5376764080286732,
+   "winRate": 0.3204334365325077,
+   "avgProfitRatio": -0.009639581969034326,
+   "grossEdge": -0.007639581969034326,
+   "avgHoldMinutes": 1017.4922600619195,
+   "feesPaid": 1296.9108674386998,
+   "years": {
+    "2023": {
+     "trades": 646,
+     "profitAbs": -4498.60786711,
+     "profitFactor": 0.5376764080286732
+    }
+   },
+   "pairsTraded": 72,
+   "exitReasons": {
+    "trailing_stop_loss": 601,
+    "stop_loss": 41,
+    "lab_time_stop": 3,
+    "force_exit": 1
+   },
+   "pairsMax": 156,
+   "yearlyDrawdown": {
+    "2023": 0.4549943225546847
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "aggressiv",
+   "sizing": "fixed",
+   "timerange": "2023",
+   "fee": 0.001,
+   "trades": 728,
+   "netReturn": -0.754018212386,
+   "profitAbs": -7540.18212386,
+   "maxDrawdown": 0.7547900283992672,
+   "profitFactor": 0.47935957852445854,
+   "winRate": 0.3159340659340659,
+   "avgProfitRatio": -0.010131530191602397,
+   "grossEdge": -0.008131530191602397,
+   "avgHoldMinutes": 1016.1263736263736,
+   "feesPaid": 1813.4658654780803,
+   "years": {
+    "2023": {
+     "trades": 728,
+     "profitAbs": -7540.18212386,
+     "profitFactor": 0.47935957852445854
+    }
+   },
+   "pairsTraded": 77,
+   "exitReasons": {
+    "trailing_stop_loss": 676,
+    "stop_loss": 48,
+    "lab_time_stop": 3,
+    "force_exit": 1
+   },
+   "pairsMax": 156,
+   "yearlyDrawdown": {
+    "2023": 0.7547900283992672
+   }
+  },
+  {
+   "variant": "v2",
+   "profile": "aggressiv",
+   "sizing": "score",
+   "timerange": "2023",
+   "fee": 0.001,
+   "trades": 728,
+   "netReturn": -0.754018212386,
+   "profitAbs": -7540.18212386,
+   "maxDrawdown": 0.7547900283992672,
+   "profitFactor": 0.47935957852445854,
+   "winRate": 0.3159340659340659,
+   "avgProfitRatio": -0.010131530191602397,
+   "grossEdge": -0.008131530191602397,
+   "avgHoldMinutes": 1016.1263736263736,
+   "feesPaid": 1813.4658654780803,
+   "years": {
+    "2023": {
+     "trades": 728,
+     "profitAbs": -7540.18212386,
+     "profitFactor": 0.47935957852445854
+    }
+   },
+   "pairsTraded": 77,
+   "exitReasons": {
+    "trailing_stop_loss": 676,
+    "stop_loss": 48,
+    "lab_time_stop": 3,
+    "force_exit": 1
+   },
+   "pairsMax": 156,
+   "yearlyDrawdown": {
+    "2023": 0.7547900283992672
+   }
+  }
+ ],
+ "full": {
+  "variant": "v2",
+  "profile": "normal",
+  "sizing": "fixed",
+  "timerange": "2020,2021,2022,2023",
+  "fee": 0.001,
+  "trades": 2400,
+  "netReturn": -1.457496036093,
+  "profitAbs": -14574.960360930001,
+  "maxDrawdown": 0.4549943225546847,
+  "profitFactor": 0.6372675563615887,
+  "winRate": 0.3308333333333333,
+  "avgProfitRatio": -0.008466152257154852,
+  "grossEdge": -0.006466152257154852,
+  "avgHoldMinutes": 1073.725,
+  "feesPaid": 4514.894307521559,
+  "years": {
+   "2020": {
+    "trades": 662,
+    "profitAbs": -3180.50512125,
+    "profitFactor": 0.7111287561204868
+   },
+   "2021": {
+    "trades": 630,
+    "profitAbs": -2683.21694805,
+    "profitFactor": 0.7700231658681667
+   },
+   "2022": {
+    "trades": 461,
+    "profitAbs": -4215.413537050001,
+    "profitFactor": 0.45769502830950065
+   },
+   "2023": {
+    "trades": 647,
+    "profitAbs": -4495.82475458,
+    "profitFactor": 0.5379624295312665
+   }
+  },
+  "pairsTraded": 112,
+  "exitReasons": {
+   "trailing_stop_loss": 2239,
+   "stop_loss": 153,
+   "lab_time_stop": 5,
+   "force_exit": 3
+  },
+  "pairsMax": 156,
+  "yearlyDrawdown": {
+   "2020": 0.3390816405592743,
+   "2021": 0.3511860381115256,
+   "2022": 0.42154135370500007,
+   "2023": 0.4549943225546847
+  }
+ },
+ "stress": {
+  "variant": "v2",
+  "profile": "normal",
+  "sizing": "fixed",
+  "timerange": "2020,2021,2022,2023",
+  "fee": 0.002,
+  "trades": 2401,
+  "netReturn": -1.772846236026,
+  "profitAbs": -17728.46236026,
+  "maxDrawdown": 0.5345870870919226,
+  "profitFactor": 0.5603740655299839,
+  "winRate": 0.31695127030403997,
+  "avgProfitRatio": -0.010445617513416286,
+  "grossEdge": -0.006445617513416286,
+  "avgHoldMinutes": 1072.228238234069,
+  "feesPaid": 8489.312151678561,
+  "years": {
+   "2020": {
+    "trades": 661,
+    "profitAbs": -4195.904654190001,
+    "profitFactor": 0.6170916744300509
+   },
+   "2021": {
+    "trades": 631,
+    "profitAbs": -3430.21036166,
+    "profitFactor": 0.7056069295155352
+   },
+   "2022": {
+    "trades": 460,
+    "profitAbs": -4762.08901556,
+    "profitFactor": 0.3996045266552003
+   },
+   "2023": {
+    "trades": 649,
+    "profitAbs": -5340.25832885,
+    "profitFactor": 0.4542327789024459
+   }
+  },
+  "pairsTraded": 112,
+  "exitReasons": {
+   "trailing_stop_loss": 2139,
+   "stop_loss": 254,
+   "lab_time_stop": 5,
+   "force_exit": 3
+  },
+  "pairsMax": 156,
+  "yearlyDrawdown": {
+   "2020": 0.43389690119824015,
+   "2021": 0.3943807692688632,
+   "2022": 0.47620890155600054,
+   "2023": 0.5345870870919226
+  }
+ },
+ "yearsPositive": 0,
+ "bias": {
+  "lookaheadBias": false,
+  "lookahead": {
+   "returncode": 0,
+   "rows": [
+    {
+     "filename": "H_039.py",
+     "strategy": "H_039",
+     "has_bias": false,
+     "total_signals": 20,
+     "biased_entry_signals": 0,
+     "biased_exit_signals": 0,
+     "biased_indicators": NaN
+    }
+   ],
+   "tail": "trade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-10 19:00:00 (26 days).\n2026-12-06 16:09:01,104 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-14 17:00:00 (30 days).\n2026-12-06 16:09:01,462 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-14 08:00:00 (30 days).\n2026-12-06 16:09:01,713 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-14 17:00:00 (30 days).\n2026-12-06 16:09:01,999 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-14 17:00:00 (30 days).\n2026-12-06 16:09:02,375 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-14 17:00:00 (30 days).\n2026-12-06 16:09:02,795 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-14 18:00:00 (30 days).\n2026-12-06 16:09:03,067 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-15 05:00:00 (30 days).\n2026-12-06 16:09:03,392 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-15 07:00:00 (30 days).\n2026-12-06 16:09:03,779 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-16 02:00:00 (31 days).\n2026-12-06 16:09:04,252 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-17 09:00:00 (33 days).\n2026-12-06 16:09:04,574 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-17 13:00:00 (33 days).\n2026-12-06 16:09:04,938 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-17 06:00:00 (32 days).\n2026-12-06 16:09:05,280 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-17 15:00:00 (33 days).\n2026-12-06 16:09:05,666 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-17 09:00:00 (33 days).\n2026-12-06 16:09:06,120 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-12-15 08:00:00 up to 2020-01-17 15:00:00 (33 days).\n2026-12-06 16:09:06,536 - freqtrade.optimize.analysis.lookahead - INFO - Found targeted trade amount = 20 signals.\n2026-12-06 16:09:06,537 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.\n2026-12-06 16:09:06,537 - freqtrade.optimize.analysis.lookahead - INFO - H_039: no bias detected\n2026-12-06 16:09:06,538 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Checking look ahead bias via backtests of H_039.py took 47 seconds.\nAnalyzing trades \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 20/20 100% \u2022 0:00:10 \u2022 0:00:00\n2026-12-06 16:09:06,547 - freqtrade.optimize.analysis.lookahead_helpers - INFO - saving /tmp/tmp_eha_h8y/lookahead.csv\n"
+  },
+  "recursive": {
+   "returncode": 2,
+   "tail": "hange_resolver - INFO - Using resolved exchange class 'Binance' ...\n2026-12-06 16:09:12,496 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy H_039 from '/freqtrade/user_data/strategies/H_039.py'...\n2026-12-06 16:09:12,497 - freqtrade.strategy.hyper - INFO - Found no parameter file.\n2026-12-06 16:09:12,498 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 1h.\n2026-12-06 16:09:12,498 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.\n2026-12-06 16:09:12,498 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: unlimited.\n2026-12-06 16:09:12,499 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'unit': 'minutes', \n'exit_timeout_count': 0}.\n2026-12-06 16:09:12,499 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 3.\n2026-12-06 16:09:12,499 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 100.0}\n2026-12-06 16:09:12,500 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1h\n2026-12-06 16:09:12,500 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.25\n2026-12-06 16:09:12,500 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False\n2026-12-06 16:09:12,500 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0\n2026-12-06 16:09:12,501 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False\n2026-12-06 16:09:12,501 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True\n2026-12-06 16:09:12,501 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True\n2026-12-06 16:09:12,502 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False}\n2026-12-06 16:09:12,502 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}\n2026-12-06 16:09:12,502 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT\n2026-12-06 16:09:12,502 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: unlimited\n2026-12-06 16:09:12,503 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 400\n2026-12-06 16:09:12,503 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'unit': 'minutes', 'exit_timeout_count': 0}\n2026-12-06 16:09:12,503 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True\n2026-12-06 16:09:12,504 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False\n2026-12-06 16:09:12,504 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False\n2026-12-06 16:09:12,504 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0\n2026-12-06 16:09:12,504 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False\n2026-12-06 16:09:12,505 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0\n2026-12-06 16:09:12,505 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False\n2026-12-06 16:09:12,505 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1\n2026-12-06 16:09:12,506 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 3\n2026-12-06 16:09:12,506 - freqtrade.configuration.config_validation - INFO - Validating configuration ...\n2026-12-06 16:09:12,511 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...\n2026-12-06 16:09:12,523 - freqtrade.plugins.pairlist.IPairList - INFO - Ignoring ALPHA/USDT from whitelist. Market is not active.\n2026-12-06 16:09:12,523 - freqtrade.plugins.pairlist.IPairList - INFO - Ignoring ANC/USDT from whitelist. Market is not active.\n2026-12-06 16:09:12,528 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% from config.\n2026-12-06 16:09:12,529 - freqtrade.optimize.analysis.recursive - INFO - Using pair 1INCH/USDT only for recursive analysis. Replacing whitelist.\n2026-12-06 16:09:12,581 - freqtrade.data.history.datahandlers.idatahandler - WARNING - 1INCH/USDT, spot, 1h, data starts at 2020-12-25 05:00:00\n2026-12-06 16:09:12,600 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-12-25 05:00:00 up to 2023-01-01 00:00:00 (736 days).\n2026-12-06 16:09:12,601 - freqtrade.configuration.timerange - WARNING - Moving start-date by 400 candles to account for startup time.\n2026-12-06 16:09:12,774 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.\n2026-12-06 16:09:12,775 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators to test lookahead on indicators.\n2026-12-06 16:09:12,794 - freqtrade.plugins.pairlist.IPairList - INFO - Ignoring ALPHA/USDT from whitelist. Market is not active.\n2026-12-06 16:09:12,794 - freqtrade.plugins.pairlist.IPairList - INFO - Ignoring ANC/USDT from whitelist. Market is not active.\n2026-12-06 16:09:12,819 - freqtrade.data.history.datahandlers.idatahandler - WARNING - 1INCH/USDT, spot, 1h, data starts at 2020-12-25 05:00:00\n2026-12-06 16:09:12,821 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for 1INCH/USDT, spot, 1h found. Use `freqtrade download-data` to download the data\n\n2026-12-06 16:09:12,822 - freqtrade - ERROR - No data found. Terminating.\n"
+  }
+ },
+ "checks": {
+  "profitFactor2023>=1.2": false,
+  "trades2020-2023>=100": true,
+  "yearsPositive>=3of4": false,
+  "maxDrawdownNormal<20%": false,
+  "grossEdge>=2xRoundtrip": false,
+  "stressReturn>=-5%": false,
+  "noLookaheadBias": true
+ },
+ "passed": false,
+ "walletResetPerYear": true
+}
