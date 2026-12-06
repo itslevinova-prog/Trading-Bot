@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the next run and the live report (workflow_dispatch)
 
 concurrency:
   group: daytrading-tournament
@@ -56,6 +57,8 @@ jobs:
       - name: Fest gepinntes Image laden
         run: docker compose pull lab
       - name: Bots laufen lassen (Dry-Run)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 tournament/run_group.py "${{ matrix.group }}" "$RUN_SECONDS"
       - name: Zustand hochladen
         if: always()
@@ -117,3 +120,17 @@ jobs:
             sleep $((attempt * 5))
           done
           exit 1
+
+  # GitHub's schedule is unreliable (on 06.12.2026 no scheduled run started at
+  # all). Every run therefore starts the next one itself. A cancelled run does
+  # not chain, so cancelling is the way to stop the bots.
+  next-run:
+    needs: report
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Nächsten Lauf starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run freqtrade-tournament.yml -R "$GITHUB_REPOSITORY" --ref main
