@@ -1231,6 +1231,33 @@
     ]
   },
   {
+    "id": "H-042",
+    "title": "Copy-Bot: Positionen von Hyperliquid-Konten im Paper-Handel nachbilden",
+    "idea": "Neue Long- und Short-Positionen bis zu zehn gefilterter Konten kopieren, ab einem Konto (a) oder ab drei Konten (b) pro Coin und Richtung.",
+    "economicRationale": "Wiederholbare Positionseröffnungen profitabler Konten könnten nach Ausführungsverzögerung und Gebühren einen messbaren Vorteil liefern.",
+    "data": "Öffentliche Hyperliquid-Daten und Binance-Spot-USDT-Kurse ab Start des Paper-Versuchs (#87).",
+    "metric": "Geschlossene Trades, Rendite nach Gebühren je Variante und Risikoprofil gegen BTC sowie Bruttoergebnis im Verhältnis zu den Gebühren.",
+    "successThreshold": "Positives Nettoergebnis gegenüber BTC und Brutto-Vorteil mindestens doppelt so hoch wie die Roundtrip-Kosten.",
+    "killCriterion": "Variante verwerfen, wenn ihr Brutto-Vorteil bei Auswertung unter dem Doppelten der Roundtrip-Kosten liegt.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "a",
+        "minimumNewTraders": 1
+      },
+      {
+        "id": "b",
+        "minimumNewTraders": 3
+      }
+    ],
+    "result": "Vorregistriert vor dem ersten Paper-Versuch.",
+    "evidence": [
+      "copy-bot/REPORT.md",
+      "https://github.com/itslevinova-prog/Trading-Bot/blob/copy-bot-state/copy-bot/REPORT.md"
+    ]
+  },
+  {
     "id": "H-041",
     "title": "KI-Bot mit FreqAI (Issue #86, Wunsch Repo-Besitzer, 06.12.2026)",
     "idea": "20 liquide Coins (feste Liste), 1h-Kerzen mit 4h-Zusatzmerkmalen. FreqAI trainiert pro Coin ein lokales LightGBM-Modell (gleitendes 60-Tage-Fenster, Neutraining alle 6 Stunden) auf Merkmalen aus Renditen, RSI, ATR, Volumen, EMA-Abständen, Donchian-Position, Uhrzeit, Wochentag sowie BTC/ETH. Ziel: Rendite der nächsten 6 Stunden. Kauf, wenn die Vorhersage über der Schwelle liegt und FreqAI den Markt als bekannt einstuft (do_predict = 1, DI-Schwelle 0,9). Verkauf bei negativer Vorhersage, Stop 2,5 x ATR(14, 1h) (1,5–12 %), Zeit-Stop 12 Stunden.",
