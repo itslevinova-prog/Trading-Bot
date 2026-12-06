@@ -63,6 +63,10 @@ Mehrtägiger Ausbruch auf 4h-Kerzen (aus 1h-Daten) für die Top-20-Coins, nur we
 
 1h-Ausbruch über das Hoch der letzten 24 bzw. 48 Stunden mit erhöhtem Volumen, nur wenn der Coin über seiner 1h-EMA 200 (~8 Tage) liegt. Kein langfristiger BTC-Filter: kann auch Erholungen in einem fallenden Markt traden. Nachziehender Stop 2,5 × ATR, Zeit-Stop 3 Tage.
 
+## H-039 Retest
+
+Verbesserter Nachfolger von H-038: Der 1h-Ausbruch über das 24h-Hoch ist nur das Setup, gekauft wird erst beim ersten Retest des alten Hochs, wenn es hält. Stop und nachziehender Stop 3 × ATR, Zeit-Stop 5 Tage. Ersetzt H-038 bei den Daytrading-Bots.
+
 ## Bot-Turnier (Issue #60)
 
 H-032, H-033 und H-035 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.

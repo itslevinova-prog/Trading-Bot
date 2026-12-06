@@ -1173,5 +1173,36 @@
       "freqtrade/results/H-038/dev.json",
       "freqtrade/results/H-038/test.json"
     ]
+  },
+  {
+    "id": "H-039",
+    "title": "Retest: verbesserter Kurzfrist-Trend (Nachfolger H-038, Wunsch Repo-Besitzer, 06.12.2026)",
+    "idea": "Top-20-Coins, 1h-Kerzen. Setup: 1h-Schluss über dem Hoch der vorherigen 24 Stunden. Einstieg erst beim ersten Retest innerhalb von N Stunden: Tief höchstens 0,3 % über dem Ausbruchsniveau und grüner Schluss darüber; zusätzlich Schluss über EMA 200 (1h) und EMA 50 > EMA 200. Start-Stop 3 x ATR(14, 1h) (1,5–12 %), nachziehender Stop 3 x ATR unter dem Höchstkurs, Zeit-Stop 5 Tage, kein Kanal-Ausstieg.",
+    "economicRationale": "Gegen die Schwächen von H-038: nicht am lokalen Hoch kaufen, sondern wenn ein Ausbruchsniveau als Unterstützung hält; breitere Stops gegen Rauschen; Gewinne länger laufen lassen.",
+    "data": "Wie H-038.",
+    "metric": "Wie H-032..H-038",
+    "successThreshold": "Wie H-032..H-038: Profit-Faktor 2023 >= 1,2; >= 100 Trades 2020–2023; >= 3 von 4 Jahren netto positiv; Max-Drawdown normal < 20 %; Brutto-Vorteil >= 2x Roundtrip-Kosten; Stresslauf >= -5 %; lookahead-analysis ohne Bias.",
+    "killCriterion": "Wird ein Erfolgspunkt verfehlt: rejected, nicht nachträglich umbauen; neue Idee braucht neue ID.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "v1",
+        "retestWindowHours": 12
+      },
+      {
+        "id": "v2",
+        "retestWindowHours": 24
+      }
+    ],
+    "researchAssumptions": [
+      "Nachfolger von H-038; Änderungen aus der H-038-Analyse abgeleitet, darum eigene ID",
+      "Kein Score-System (lab_score immer 0)"
+    ],
+    "result": "Vorregistriert vor dem ersten Backtest; noch keine Datenläufe.",
+    "evidence": [
+      "freqtrade/user_data/strategies/H_039.py",
+      "freqtrade/research/run.py"
+    ]
   }
 ]

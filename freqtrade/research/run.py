@@ -39,6 +39,8 @@ HYPOTHESES = {
               "extraProfiles": ["fix2"]},
     "H-038": {"strategy": "H_038", "timeframe": "1h", "variants": ["v1", "v2"],
               "universe": ("rank_7d", 1, 20), "data_tf": "1h"},
+    "H-039": {"strategy": "H_039", "timeframe": "1h", "variants": ["v1", "v2"],
+              "universe": ("rank_7d", 1, 20), "data_tf": "1h"},
     "H-035": {"strategy": "H_035", "timeframe": "15m", "variants": ["v1", "v2"],
               "universe": ("rank_7d", 1, 40), "data_tf": "15m", "needs_funding": True},
 }
@@ -143,7 +145,7 @@ def metrics(s, trades, timerange, variant, profile, sizing, fee) -> dict:
 
 
 def startup_candles(spec) -> list[str]:
-    base = {"H_032": 1200, "H_033": 4082, "H_034": 2900, "H_035": 200, "H_036": 1200, "H_037": 1000, "H_038": 400}[spec["strategy"]]
+    base = {"H_032": 1200, "H_033": 4082, "H_034": 2900, "H_035": 200, "H_036": 1200, "H_037": 1000, "H_038": 400, "H_039": 400}[spec["strategy"]]
     return [str(base), str(base + 1000)]
 
 
