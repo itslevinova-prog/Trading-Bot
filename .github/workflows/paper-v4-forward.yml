@@ -1,0 +1,71 @@
+name: paper-v4-forward
+on:
+  schedule:
+    - cron: '43 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/paper-v4-forward.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper-v4-forward
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LIVE_ENABLED: "false"
+      AI_ALLOW_REMOTE: "false"
+      TELEGRAM_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free dependencies and run offline tests
+        run: |
+          python -m pip install -r paper-bot-v4/requirements.txt
+          cd paper-bot-v4
+          python -m pytest tests -q
+      - name: Restore independent simulation state
+        id: restore
+        run: |
+          git fetch --depth=1 origin refs/heads/paper-v4-forward
+          git worktree add --detach "$RUNNER_TEMP/v4-results" FETCH_HEAD
+          mkdir -p "$RUNNER_TEMP/v4-results/paper-v4-results"
+      - name: Observe public prices and simulate orders
+        id: observe
+        run: |
+          cd "$RUNNER_TEMP/v4-results/paper-v4-results"
+          seconds=19500
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then seconds=180; fi
+          python "$GITHUB_WORKSPACE/paper-bot-v4/forward.py" --seconds "$seconds"
+      - name: Persist paper state and report
+        if: always() && steps.restore.outcome == 'success' && steps.observe.outcome != 'skipped'
+        run: |
+          cd "$RUNNER_TEMP/v4-results"
+          test -s paper-v4-results/latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in latest.json paper_state.json paper_state.json.bak paper_trades.csv paper_trades.csv.old; do
+            if [ -f "paper-v4-results/$f" ]; then git add -f "paper-v4-results/$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Paper v4 observation $(date -u +%FT%TZ)"
+            git push origin HEAD:refs/heads/paper-v4-forward
+          fi
+      - name: Save run diagnostics
+        if: always() && steps.restore.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-v4-diagnostics
+          path: |
+            ${{ runner.temp }}/v4-results/paper-v4-results/latest.json
+            ${{ runner.temp }}/v4-results/paper-v4-results/bot.log*
+          retention-days: 3

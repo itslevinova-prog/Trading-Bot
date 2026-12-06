@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Check scheduled runner syntax
+        run: python3 -m py_compile paper-bot-v4/forward.py
       - name: Build and run offline tests
         run: docker compose -f paper-bot-v4/compose.yml build
       - name: Validate Compose configuration
