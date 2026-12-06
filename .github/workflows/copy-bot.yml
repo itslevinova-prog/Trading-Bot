@@ -1,0 +1,71 @@
+name: copy-bot
+
+on:
+  pull_request:
+    paths:
+      - 'copy-bot/**'
+      - '.github/workflows/copy-bot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'copy-bot/**'
+      - '.github/workflows/copy-bot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copy-bot-${{ github.event_name == 'pull_request' && github.ref || 'paper' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Copy-Bot-Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python-Tests ausführen
+        working-directory: copy-bot
+        run: python3 -m unittest discover -s tests -v
+      - name: Shell-Syntax prüfen
+        run: bash -n copy-bot/state-branch.sh
+
+  paper:
+    name: Paper-Simulation
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paper-Zustand wiederherstellen
+        run: bash copy-bot/state-branch.sh prepare "$RUNNER_TEMP/copy-bot-state"
+      - name: Paper-Simulation und Bericht
+        run: |
+          python3 copy-bot/run.py --duration 19800 --publish \
+            --state-dir "$RUNNER_TEMP/copy-bot-state/copy-bot"
+
+  next-run:
+    name: Anschlusslauf
+    needs: paper
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Nächsten Paper-Lauf auf main starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run copy-bot.yml -R "$GITHUB_REPOSITORY" --ref main

@@ -1,0 +1,27 @@
+# H-042 Copy-Bot
+
+Der Copy-Bot beobachtet öffentliche Hyperliquid-Konten und simuliert eigene Trades auf steigende und fallende Kurse. Alles läuft auf einem Standard-GitHub-Runner mit Python und der Standardbibliothek. Die beiden Marktquellen sind kostenlos und öffentlich. Die Börsenanfragen lesen Ranglisten, Positionen, Handelsausführungen und Preise.
+
+[Zum laufenden Bericht](https://github.com/itslevinova-prog/Trading-Bot/blob/copy-bot-state/copy-bot/REPORT.md)
+
+## Welche Konten und Signale erfasst werden
+
+- Die Auswahl beginnt täglich nach UTC. Zulässig sind Konten mit mindestens 100’000 USD, positiver Wochen-, Monats- und Gesamtrendite, maximal 200 % Monatsrendite und mindestens 30 verschiedenen ausgeführten Orders innerhalb der letzten 30 Tage. Teilausführungen derselben Order zählen einmal. Hyperliquid liefert bis zu 2’000 jüngste Ausführungen je Konto.
+- Der Bot teilt die Monatsrendite durch die Standardabweichung der verfügbaren Tages-, Wochen-, Monats- und Gesamtrendite. Die Untergrenze der Schwankung beträgt 0,01 Prozentpunkte. Die vier Zeiträume überlappen. Diese Kennzahl ist eine Näherung für die Schwankung. Der Bot prüft die Kandidaten in dieser Reihenfolge bis zur Top 10, mit bis zu acht Konten pro Check, damit das öffentliche API-Limit eingehalten wird. Die laufende Auswahl wird gespeichert. Bis zum Abschluss gilt die letzte fertige Liste weiter.
+- Jede Variante hat drei eigene Konten mit je 10’000 USDT. Variante a verlangt eine neue Position bei mindestens einem Konto, Variante b bei mindestens drei Konten im selben Fünf-Minuten-Fenster für denselben Coin und dieselbe Richtung. Beim ersten Check eines Kontos merkt sich der Bot dessen schon offene Positionen als Ausgangslage. Einzelne Eröffnungen und Schliessungen zwischen zwei Checks können unbemerkt bleiben.
+- Zum Einstieg beim nächsten Check müssen noch genügend der ursprünglichen Konten in derselben Richtung offen sein. Der Binance-Spot-Markt mit USDT muss handelbar sein. Der Binance-Kurs gilt als Ausführungskurs. Er und der Hyperliquid-Kurs dürfen höchstens 5 % auseinanderliegen. Bei Datenlücken kann ein Signal verfallen.
+- Der Stop liegt 3 × ATR vom Einstieg entfernt. Der ATR ist das Mittel der letzten 14 Handelsspannen samt Kurslücken aus abgeschlossenen Binance-Stundenkerzen. Die Profile vorsichtig, normal und aggressiv planen höchstens 0,5 %, 1 % bzw. 2 % des jeweiligen Kontostands bis zum Stop ein, inklusive Gebühren. Jede Position bindet ihren vollen Einsatz, auch bei Shorts. Die Simulation bucht 0,1 % Gebühr auf den jeweiligen Gegenwert beim Einstieg und beim Ausstieg.
+- Der Ausstieg erfolgt, wenn alle beteiligten Quellkonten ihre ursprüngliche Richtung geschlossen haben, der Stop erreicht wird oder drei Tage seit dem Einstieg verstrichen sind. Bei Kurslücken gilt der erste danach beobachtete Binance-Kurs. Der tatsächliche simulierte Verlust kann dadurch höher als geplant ausfallen.
+
+## Betrieb
+
+Der Workflow [copy-bot](../.github/workflows/copy-bot.yml) startet auf `main` bei Änderungen am Copy-Bot, per «Run workflow» oder über den Ersatz-Zeitplan alle sechs Stunden. Ein Lauf beobachtet den Markt rund fünfeinhalb Stunden und startet nach erfolgreichem Abschluss den nächsten Lauf. Jeder Check sichert die offenen Positionen, die Kontostände, das Journal und den Bericht auf dem separaten Branch `copy-bot-state`. `state.json` enthält die vollständigen Angaben zu Einstiegen und Ausstiegen. Der Bericht kürzt die Adressen der öffentlichen Quellkonten.
+
+Der Vergleich mit Bitcoin beginnt beim ersten verfügbaren BTC/USDT-Kurs. Cash und offene Positionen ergeben den ausgewiesenen Kontostand. Dieser Versuch bewertet beide Varianten anhand der später beobachteten Ergebnisse und der Kostenhürde aus H-042.
+
+Die Tests laufen mit Beispieldaten in CI. Lokal ab der Repo-Wurzel:
+
+```sh
+cd copy-bot
+python3 -m unittest discover -s tests -v
+```
