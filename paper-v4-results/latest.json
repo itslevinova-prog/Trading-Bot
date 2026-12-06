@@ -1,0 +1,13 @@
+{
+  "mode": "paper",
+  "started_at": "2026-12-06T11:52:24.035449+00:00",
+  "status": "error",
+  "successful_polls": 0,
+  "last_successful_poll": null,
+  "requested_seconds": 180,
+  "source_commit": "edaf6698e010c5188fdb354624a6041f560f6ce2",
+  "starting_cash": 1000.0,
+  "error_type": "ExchangeNotAvailable",
+  "ended_at": "2026-12-06T11:52:24.255495+00:00",
+  "account": null
+}
