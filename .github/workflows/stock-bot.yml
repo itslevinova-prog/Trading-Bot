@@ -1,0 +1,91 @@
+name: stock-bot
+
+# H-043 Aktien im Fokus: paper-only opening-range breakout on US stocks.
+# Free: standard GitHub runners (public repo), Yahoo Finance data without key.
+on:
+  pull_request:
+    paths:
+      - 'stock-bot/**'
+      - '.github/workflows/stock-bot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'stock-bot/**'
+      - '.github/workflows/stock-bot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stock-bot-${{ github.event_name == 'pull_request' && github.ref || 'paper' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Aktien-Bot-Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r stock-bot/requirements.txt
+      - name: Python-Tests ausführen
+        working-directory: stock-bot
+        run: python -m unittest discover -s tests -v
+      - name: Shell-Syntax prüfen
+        run: bash -n stock-bot/state-branch.sh
+      - name: Nachspielen des letzten Börsentags (Plausibilität)
+        if: ${{ github.event_name == 'pull_request' }}
+        continue-on-error: true
+        run: |
+          python stock-bot/run.py --replay --state-dir "$RUNNER_TEMP/replay" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/replay/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+
+  paper:
+    name: Paper-Handel
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r stock-bot/requirements.txt
+      - name: Paper-Zustand wiederherstellen
+        run: bash stock-bot/state-branch.sh prepare "$RUNNER_TEMP/stock-bot-state"
+      - name: Paper-Handel und Bericht
+        run: |
+          python stock-bot/run.py --duration 19800 --publish \
+            --state-dir "$RUNNER_TEMP/stock-bot-state/stock-bot"
+
+  next-run:
+    name: Anschlusslauf
+    needs: paper
+    # Chain also after a failed run (e.g. data hiccup); only cancelling stops the bot.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Nächsten Lauf auf main starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stock-bot.yml -R "$GITHUB_REPOSITORY" --ref main
