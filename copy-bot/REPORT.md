@@ -2,20 +2,20 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 06.12.2026 20:41 UTC.
+Letzter Check: 06.12.2026 20:46 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’020,05 USDT wert (0,20 %, Kursstand 06.12.2026 20:41 UTC).
+10’000 USDT in Bitcoin wären heute 10’017,45 USDT wert (0,17 %, Kursstand 06.12.2026 20:46 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 10’000,00 USDT | 0,00 % | -0,20 Pp. | 0 | 0,00 USDT | — |
-| a | normal | 10’000,00 USDT | 0,00 % | -0,20 Pp. | 0 | 0,00 USDT | — |
-| a | aggressiv | 10’000,00 USDT | 0,00 % | -0,20 Pp. | 0 | 0,00 USDT | — |
-| b | vorsichtig | 10’000,00 USDT | 0,00 % | -0,20 Pp. | 0 | 0,00 USDT | — |
-| b | normal | 10’000,00 USDT | 0,00 % | -0,20 Pp. | 0 | 0,00 USDT | — |
-| b | aggressiv | 10’000,00 USDT | 0,00 % | -0,20 Pp. | 0 | 0,00 USDT | — |
+| a | vorsichtig | 10’000,00 USDT | 0,00 % | -0,17 Pp. | 0 | 0,00 USDT | — |
+| a | normal | 10’000,00 USDT | 0,00 % | -0,17 Pp. | 0 | 0,00 USDT | — |
+| a | aggressiv | 10’000,00 USDT | 0,00 % | -0,17 Pp. | 0 | 0,00 USDT | — |
+| b | vorsichtig | 10’000,00 USDT | 0,00 % | -0,17 Pp. | 0 | 0,00 USDT | — |
+| b | normal | 10’000,00 USDT | 0,00 % | -0,17 Pp. | 0 | 0,00 USDT | — |
+| b | aggressiv | 10’000,00 USDT | 0,00 % | -0,17 Pp. | 0 | 0,00 USDT | — |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
