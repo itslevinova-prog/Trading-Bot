@@ -1,0 +1,37 @@
+name: probe-stocks
+on:
+  push:
+    branches: [probe/stocks]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q yfinance pandas
+      - name: yfinance probe
+        run: |
+          python - <<'PY'
+          import time, yfinance as yf, pandas as pd
+          print("yfinance", yf.__version__)
+          t = ["AAPL","MSFT","NVDA","AMZN","GOOGL","META","TSLA","AMD","NFLX","JPM","XOM","UNH","LLY","AVGO","COST","WMT","BAC","INTC","ORCL","CRM"]
+          t0 = time.time()
+          d = yf.download(t*5 if False else t, period="20d", interval="5m", group_by="ticker", progress=False, threads=True, prepost=False)
+          print("5m shape", d.shape, "secs", round(time.time()-t0,1))
+          a = d["AAPL"].dropna(); print(a.index.tz, a.index[0], a.index[-1]); print(a.tail(3))
+          t0 = time.time()
+          m = yf.download(t, period="5d", interval="1m", group_by="ticker", progress=False, threads=True)
+          print("1m shape", m.shape, "secs", round(time.time()-t0,1)); print(m["NVDA"].dropna().tail(2))
+          dd = yf.download(t, period="40d", interval="1d", group_by="ticker", progress=False, threads=True, auto_adjust=False)
+          print("1d shape", dd.shape)
+          big = ["AAPL","ABBV","ABT","ACN","ADBE","AIG","AMD","AMGN","AMT","AMZN","AVGO","AXP","BA","BAC","BK","BKNG","BLK","BMY","BRK-B","C","CAT","CHTR","CL","CMCSA","COF","COP","COST","CRM","CSCO","CVS","CVX","DE","DHR","DIS","DUK","EMR","F","FDX","GD","GE","GILD","GM","GOOG","GOOGL","GS","HD","HON","IBM","INTC","INTU","ISRG","JNJ","JPM","KO","LIN","LLY","LMT","LOW","MA","MCD","MDLZ","MDT","MET","META","MMM","MO","MRK","MS","MSFT","NEE","NFLX","NKE","NOW","NVDA","ORCL","PEP","PFE","PG","PLTR","PM","PYPL","QCOM","RTX","SBUX","SCHW","SO","SPG","T","TGT","TMO","TMUS","TSLA","TXN","UBER","UNH","UNP","UPS","USB","V","VZ","WFC","WMT","XOM"]
+          t0 = time.time()
+          b = yf.download(big, period="20d", interval="5m", group_by="ticker", progress=False, threads=True)
+          ok = [x for x in big if x in b.columns.get_level_values(0) and b[x]["Close"].notna().sum() > 100]
+          print("big 5m", b.shape, "ok", len(ok), "of", len(big), "secs", round(time.time()-t0,1))
+          print("missing", sorted(set(big)-set(ok)))
+          PY
