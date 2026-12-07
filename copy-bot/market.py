@@ -14,6 +14,11 @@ from urllib.request import Request, urlopen
 LEADERBOARD = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 HYPERLIQUID_INFO = "https://api.hyperliquid.xyz/info"
 BINANCE = "https://data-api.binance.vision/api/v3"
+# Markets without a Binance USDT spot pair are priced and executed on Hyperliquid
+# itself: native perps not listed on Binance and HIP-3 markets (stocks, indices,
+# commodities, FX, e.g. "xyz:TSLA"). Their symbols carry this prefix.
+HL_PREFIX = "HL:"
+COIN_PATTERN = re.compile(r"(?:[a-z0-9]+:)?[A-Za-z0-9]+")
 DAY = 24 * 60 * 60
 TRADER_COUNT = 10
 FILLS_PER_CHECK = 8
@@ -156,10 +161,48 @@ def hourly_atr(rows, now):
         return None
 
 
+def hyperliquid_candles(rows):
+    """Convert Hyperliquid candles to the Binance kline layout used by hourly_atr."""
+    try:
+        return [[row["t"], row["o"], row["h"], row["l"], row["c"], row.get("v", "0"), row["T"]] for row in rows]
+    except (KeyError, TypeError):
+        return []
+
+
+def dex_mids(data, dex):
+    """Mid prices of one Hyperliquid perp dex, keyed by the full coin name."""
+    if not isinstance(data, dict):
+        raise MarketDataError("Expected a map of mid prices")
+    mids = {}
+    for coin, price in positive_numbers(data.items()).items():
+        name = coin if not dex or coin.startswith(f"{dex}:") else f"{dex}:{coin}"
+        if COIN_PATTERN.fullmatch(name):
+            mids[name] = price
+    return mids
+
+
 class Market:
     def __init__(self):
         self.pair_day = None
         self.spot_pairs = {}
+        self.dex_day = None
+        self.dex_names = [""]
+
+    def dexes(self, now):
+        """The native perp dex ("") plus every HIP-3 dex, refreshed daily."""
+        today = int(now // DAY)
+        if self.dex_day != today:
+            data = read_json(HYPERLIQUID_INFO, {"type": "perpDexs"})
+            if not isinstance(data, list):
+                raise MarketDataError("Expected a list of perp dexes")
+            names = [
+                item["name"] for item in data
+                if isinstance(item, dict) and isinstance(item.get("name"), str)
+                and re.fullmatch(r"[a-z0-9]+", item["name"])
+            ]
+            self.dex_names = ["", *sorted(set(names))]
+            self.dex_day = today
+        return self.dex_names
 
     def leaderboard(self):
         data = read_json(LEADERBOARD)
@@ -174,28 +217,38 @@ class Market:
             raise MarketDataError("Expected a list of fills")
         return data
 
-    def positions(self, wallet):
-        data = read_json(HYPERLIQUID_INFO, {"type": "clearinghouseState", "user": wallet})
-        try:
-            rows = data["assetPositions"]
-            if not isinstance(rows, list):
-                raise ValueError("Expected a list of positions")
-            positions = {}
-            for item in rows:
-                position = item["position"]
-                coin = position["coin"]
-                size = finite(position["szi"])
-                if size and re.fullmatch(r"[A-Z0-9]+", coin):
-                    positions[coin] = "long" if size > 0 else "short"
-            return positions
-        except (KeyError, TypeError, ValueError) as error:
-            raise MarketDataError("Invalid account positions") from error
+    def positions(self, wallet, dexes=("",)):
+        """Open directions of one account across all given perp dexes."""
+        positions = {}
+        for dex in dexes:
+            payload = {"type": "clearinghouseState", "user": wallet}
+            if dex:
+                payload["dex"] = dex
+            data = read_json(HYPERLIQUID_INFO, payload)
+            try:
+                rows = data["assetPositions"]
+                if not isinstance(rows, list):
+                    raise ValueError("Expected a list of positions")
+                for item in rows:
+                    position = item["position"]
+                    coin = position["coin"]
+                    if dex and not coin.startswith(f"{dex}:"):
+                        coin = f"{dex}:{coin}"
+                    size = finite(position["szi"])
+                    if size and COIN_PATTERN.fullmatch(coin):
+                        positions[coin] = "long" if size > 0 else "short"
+            except (KeyError, TypeError, ValueError) as error:
+                raise MarketDataError("Invalid account positions") from error
+        return positions
 
-    def mids(self):
-        data = read_json(HYPERLIQUID_INFO, {"type": "allMids"})
-        if not isinstance(data, dict):
-            raise MarketDataError("Expected a map of mid prices")
-        return positive_numbers(data.items())
+    def mids(self, dexes=("",)):
+        mids = {}
+        for dex in dexes:
+            payload = {"type": "allMids"}
+            if dex:
+                payload["dex"] = dex
+            mids.update(dex_mids(read_json(HYPERLIQUID_INFO, payload), dex))
+        return mids
 
     def pairs(self, now):
         today = int(now // DAY)
@@ -226,5 +279,10 @@ class Market:
         return prices
 
     def atr(self, symbol, now):
+        if symbol.startswith(HL_PREFIX):
+            request = {"coin": symbol[len(HL_PREFIX):], "interval": "1h",
+                       "startTime": (now - (ATR_HOURS + 3) * 3600) * 1000, "endTime": now * 1000}
+            rows = read_json(HYPERLIQUID_INFO, {"type": "candleSnapshot", "req": request})
+            return hourly_atr(hyperliquid_candles(rows if isinstance(rows, list) else []), now)
         params = urlencode({"symbol": symbol, "interval": "1h", "limit": ATR_HOURS + 2})
         return hourly_atr(read_json(f"{BINANCE}/klines?{params}"), now)

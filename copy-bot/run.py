@@ -10,7 +10,7 @@ import subprocess
 import time
 
 from engine import CHECK_SECONDS, MAX_CHECK_GAP, check, consensus, new_state, tracked_wallets
-from market import Market, MarketDataError, refresh_traders
+from market import HL_PREFIX, Market, MarketDataError, refresh_traders
 from report import render
 
 STATE_FILE = "state.json"
@@ -25,15 +25,34 @@ def read_market(label, read, *args, default=None):
         return default
 
 
+def market_pairs(spot_pairs, mids):
+    """Binance spot first; everything else Hyperliquid lists is executed there."""
+    if not spot_pairs:
+        return {}  # without the spot list, crypto could be mapped to the wrong venue
+    pairs = dict(spot_pairs)
+    for coin in mids:
+        pairs.setdefault(coin, f"{HL_PREFIX}{coin}")
+    return pairs
+
+
 def observe(state, now, market):
     refresh_traders(market, state, now)
+    dexes = read_market("Hyperliquid perp dexes", market.dexes, now, default=None)
     wallets = sorted(tracked_wallets(state))
-    with ThreadPoolExecutor(max_workers=5) as workers:
-        snapshots = workers.map(lambda wallet: read_market("Trader positions", market.positions, wallet), wallets)
-        positions = {wallet: snapshot for wallet, snapshot in zip(wallets, snapshots) if snapshot is not None}
+    if dexes is None:
+        positions = {}  # incomplete snapshots would look like exits
+        dexes = [""]
+    else:
+        with ThreadPoolExecutor(max_workers=5) as workers:
+            snapshots = workers.map(
+                lambda wallet: read_market("Trader positions", market.positions, wallet, dexes), wallets)
+            positions = {wallet: snapshot for wallet, snapshot in zip(wallets, snapshots) if snapshot is not None}
 
     prices = read_market("Binance spot quotes", market.prices, default={})
-    pairs = read_market("Binance spot pairs", market.pairs, now, default={})
+    mids = read_market("Hyperliquid mid prices", market.mids, dexes, default={})
+    prices.update({f"{HL_PREFIX}{coin}": price for coin, price in mids.items()})
+    spot = read_market("Binance spot pairs", market.pairs, now, default={})
+    pairs = market_pairs(spot, mids)
     pending = [
         signal for signal in state["pending"].values()
         if now - signal["detected_at"] <= MAX_CHECK_GAP and signal["symbol"] in prices
@@ -43,9 +62,8 @@ def observe(state, now, market):
         signal for signal in consensus(state, now, positions, pairs).values() if signal["symbol"] in prices
     ]
     candidates = pending + majority
-    mids = read_market("Hyperliquid mid prices", market.mids, default={}) if candidates else {}
     atrs = {
-        symbol: read_market("Binance hourly candles", market.atr, symbol, now)
+        symbol: read_market("Hourly candles", market.atr, symbol, now)
         for symbol in sorted({signal["symbol"] for signal in candidates if signal["coin"] in mids})
     }
     check(state, now, positions, prices, pairs, mids, atrs)

@@ -2,12 +2,16 @@
 
 from collections import defaultdict
 
-from market import DAY
+from market import DAY, HL_PREFIX
 
 CHECK_SECONDS = 300
 MAX_CHECK_GAP = 600
 START_BALANCE = 10_000
-FEE = 0.001
+FEE = 0.001  # Binance spot, per side
+HYPERLIQUID_FEE = 0.00045  # Hyperliquid native perps, taker, base tier
+HIP3_FEE = 0.0009  # HIP-3 markets (stocks, indices, commodities): about twice the native rate
+# Marks a state whose trader snapshots cover every Hyperliquid perp dex.
+MARKETS = "alle"
 PROFILES = {"vorsichtig": 0.005, "normal": 0.01, "aggressiv": 0.02}
 # a: copy a single new position. b: majority, at least three selected traders
 # currently hold the same coin and direction (no matter when they entered).
@@ -18,9 +22,16 @@ BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05
 
 
+def fee_rate(symbol):
+    if not symbol.startswith(HL_PREFIX):
+        return FEE
+    return HIP3_FEE if ":" in symbol[len(HL_PREFIX):] else HYPERLIQUID_FEE
+
+
 def new_state():
     return {
         "version": 1,
+        "markets": MARKETS,
         "last_check": None,
         "selection_day": None,
         "selection_progress": None,
@@ -122,7 +133,7 @@ def settle_exits(state, now, positions, prices):
                 reason = "sources"
             else:
                 continue
-            fee = price * trade["quantity"] * FEE
+            fee = price * trade["quantity"] * fee_rate(trade["symbol"])
             gross = profit(trade, price)
             account["balance"] += gross - fee
             trade["exit"] = {
@@ -142,6 +153,7 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
     ):
         return
     price = prices[signal["symbol"]]
+    rate = fee_rate(signal["symbol"])
     distance = 3 * atr
     stop = price - distance if signal["side"] == "long" else price + distance
     if stop <= 0:
@@ -154,9 +166,9 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
     free = min(account["balance"], account_equity) - reserved
     if free <= 0:
         return
-    per_unit_risk = distance + FEE * (price + stop)
-    quantity = min(account_equity * PROFILES[profile] / per_unit_risk, free / (price * (1 + FEE)))
-    entry_fee = quantity * price * FEE
+    per_unit_risk = distance + rate * (price + stop)
+    quantity = min(account_equity * PROFILES[profile] / per_unit_risk, free / (price * (1 + rate)))
+    entry_fee = quantity * price * rate
     account["balance"] -= entry_fee
     account["open"][key] = {
         **signal, "account": account_id, "required": VARIANTS[variant],
@@ -201,7 +213,13 @@ def check(state, now, positions, prices, pairs, mids, atrs):
             if variant == "a" and len(still_open) >= VARIANTS[variant]:
                 open_trade(account, account_id, {**signal, "wallets": still_open}, now, prices, atr, mid)
 
-    state["pending"] = new_signals(state, now, positions, pairs)
+    if state.get("markets") == MARKETS:
+        state["pending"] = new_signals(state, now, positions, pairs)
+    else:
+        # First check with all markets: positions on newly watched markets are
+        # the starting point, not new entries.
+        state["pending"] = {}
+        state["markets"] = MARKETS
     state["snapshots"] = {
         trader["wallet"]: positions[trader["wallet"]]
         for trader in state["traders"]
