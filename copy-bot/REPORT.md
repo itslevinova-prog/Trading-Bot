@@ -2,20 +2,20 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 07.12.2026 11:26 UTC.
+Letzter Check: 07.12.2026 11:31 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’224,08 USDT wert (2,24 %, Kursstand 07.12.2026 11:26 UTC).
+10’000 USDT in Bitcoin wären heute 10’235,32 USDT wert (2,35 %, Kursstand 07.12.2026 11:31 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 10’046,87 USDT | 0,47 % | -1,77 Pp. | 7 | 16,27 USDT | 5,28× |
-| a | normal | 10’093,50 USDT | 0,94 % | -1,31 Pp. | 7 | 32,55 USDT | 5,27× |
-| a | aggressiv | 10’191,61 USDT | 1,92 % | -0,32 Pp. | 7 | 56,88 USDT | 5,63× |
-| b | vorsichtig | 10’024,34 USDT | 0,24 % | -2,00 Pp. | 1 | 2,65 USDT | 13,65× |
-| b | normal | 10’048,69 USDT | 0,49 % | -1,75 Pp. | 1 | 5,31 USDT | 13,65× |
-| b | aggressiv | 10’097,41 USDT | 0,97 % | -1,27 Pp. | 1 | 10,64 USDT | 13,65× |
+| a | vorsichtig | 10’042,30 USDT | 0,42 % | -1,93 Pp. | 7 | 16,27 USDT | 5,28× |
+| a | normal | 10’084,33 USDT | 0,84 % | -1,51 Pp. | 7 | 32,55 USDT | 5,27× |
+| a | aggressiv | 10’184,24 USDT | 1,84 % | -0,51 Pp. | 7 | 56,88 USDT | 5,63× |
+| b | vorsichtig | 10’024,48 USDT | 0,24 % | -2,11 Pp. | 1 | 2,65 USDT | 13,65× |
+| b | normal | 10’048,97 USDT | 0,49 % | -1,86 Pp. | 1 | 5,31 USDT | 13,65× |
+| b | aggressiv | 10’097,98 USDT | 0,98 % | -1,37 Pp. | 1 | 10,64 USDT | 13,65× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -24,20 +24,20 @@ Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald min
 
 ## Offene Positionen
 
-- **ZEC, steigend · a/vorsichtig**. Einstieg 07.12.2026 07:16 UTC, Stop 746,53500000 USDT, Menge 0,80283366. Letzter Kurs 805,49000000 USDT (07.12.2026 11:26 UTC).
-- **BTC, fallend · a/vorsichtig**. Einstieg 07.12.2026 07:46 UTC, Stop 49’913,00071429 USDT, Menge 0,02376336. Letzter Kurs 47’740,16000000 USDT (07.12.2026 11:26 UTC).
-- **ALGO, steigend · a/vorsichtig**. Einstieg 07.12.2026 08:21 UTC, Stop 0,10609286 USDT, Menge 3’477,07654784. Letzter Kurs 0,11940000 USDT (07.12.2026 11:26 UTC).
-- **HYPE, steigend · a/vorsichtig**. Einstieg 07.12.2026 09:46 UTC, Stop 58,52571429 USDT, Menge 14,80612576. Letzter Kurs 61,44000000 USDT (07.12.2026 11:26 UTC).
-- **ZEC, steigend · a/normal**. Einstieg 07.12.2026 07:16 UTC, Stop 746,53500000 USDT, Menge 1,61205839. Letzter Kurs 805,49000000 USDT (07.12.2026 11:26 UTC).
-- **BTC, fallend · a/normal**. Einstieg 07.12.2026 07:46 UTC, Stop 49’913,00071429 USDT, Menge 0,04763252. Letzter Kurs 47’740,16000000 USDT (07.12.2026 11:26 UTC).
-- **ALGO, steigend · a/normal**. Einstieg 07.12.2026 08:21 UTC, Stop 0,10609286 USDT, Menge 6’979,92081608. Letzter Kurs 0,11940000 USDT (07.12.2026 11:26 UTC).
-- **HYPE, steigend · a/normal**. Einstieg 07.12.2026 09:46 UTC, Stop 58,52571429 USDT, Menge 29,76565655. Letzter Kurs 61,44000000 USDT (07.12.2026 11:26 UTC).
-- **ZEC, steigend · a/aggressiv**. Einstieg 07.12.2026 07:16 UTC, Stop 746,53500000 USDT, Menge 3,24765043. Letzter Kurs 805,49000000 USDT (07.12.2026 11:26 UTC).
-- **BTC, fallend · a/aggressiv**. Einstieg 07.12.2026 07:46 UTC, Stop 49’913,00071429 USDT, Menge 0,07206906. Letzter Kurs 47’740,16000000 USDT (07.12.2026 11:26 UTC).
-- **HYPE, steigend · a/aggressiv**. Einstieg 07.12.2026 09:46 UTC, Stop 58,52571429 USDT, Menge 60,42906811. Letzter Kurs 61,44000000 USDT (07.12.2026 11:26 UTC).
-- **HYPE, steigend · b/vorsichtig**. Einstieg 07.12.2026 10:46 UTC, Stop 57,86000000 USDT, Menge 14,28068767. Letzter Kurs 61,44000000 USDT (07.12.2026 11:26 UTC).
-- **HYPE, steigend · b/normal**. Einstieg 07.12.2026 10:46 UTC, Stop 57,86000000 USDT, Menge 28,62549640. Letzter Kurs 61,44000000 USDT (07.12.2026 11:26 UTC).
-- **HYPE, steigend · b/aggressiv**. Einstieg 07.12.2026 10:46 UTC, Stop 57,86000000 USDT, Menge 57,50747702. Letzter Kurs 61,44000000 USDT (07.12.2026 11:26 UTC).
+- **ZEC, steigend · a/vorsichtig**. Einstieg 07.12.2026 07:16 UTC, Stop 746,53500000 USDT, Menge 0,80283366. Letzter Kurs 804,20000000 USDT (07.12.2026 11:31 UTC).
+- **BTC, fallend · a/vorsichtig**. Einstieg 07.12.2026 07:46 UTC, Stop 49’913,00071429 USDT, Menge 0,02376336. Letzter Kurs 47’792,65000000 USDT (07.12.2026 11:31 UTC).
+- **ALGO, steigend · a/vorsichtig**. Einstieg 07.12.2026 08:21 UTC, Stop 0,10609286 USDT, Menge 3’477,07654784. Letzter Kurs 0,11870000 USDT (07.12.2026 11:31 UTC).
+- **HYPE, steigend · a/vorsichtig**. Einstieg 07.12.2026 09:46 UTC, Stop 58,52571429 USDT, Menge 14,80612576. Letzter Kurs 61,45000000 USDT (07.12.2026 11:31 UTC).
+- **ZEC, steigend · a/normal**. Einstieg 07.12.2026 07:16 UTC, Stop 746,53500000 USDT, Menge 1,61205839. Letzter Kurs 804,20000000 USDT (07.12.2026 11:31 UTC).
+- **BTC, fallend · a/normal**. Einstieg 07.12.2026 07:46 UTC, Stop 49’913,00071429 USDT, Menge 0,04763252. Letzter Kurs 47’792,65000000 USDT (07.12.2026 11:31 UTC).
+- **ALGO, steigend · a/normal**. Einstieg 07.12.2026 08:21 UTC, Stop 0,10609286 USDT, Menge 6’979,92081608. Letzter Kurs 0,11870000 USDT (07.12.2026 11:31 UTC).
+- **HYPE, steigend · a/normal**. Einstieg 07.12.2026 09:46 UTC, Stop 58,52571429 USDT, Menge 29,76565655. Letzter Kurs 61,45000000 USDT (07.12.2026 11:31 UTC).
+- **ZEC, steigend · a/aggressiv**. Einstieg 07.12.2026 07:16 UTC, Stop 746,53500000 USDT, Menge 3,24765043. Letzter Kurs 804,20000000 USDT (07.12.2026 11:31 UTC).
+- **BTC, fallend · a/aggressiv**. Einstieg 07.12.2026 07:46 UTC, Stop 49’913,00071429 USDT, Menge 0,07206906. Letzter Kurs 47’792,65000000 USDT (07.12.2026 11:31 UTC).
+- **HYPE, steigend · a/aggressiv**. Einstieg 07.12.2026 09:46 UTC, Stop 58,52571429 USDT, Menge 60,42906811. Letzter Kurs 61,45000000 USDT (07.12.2026 11:31 UTC).
+- **HYPE, steigend · b/vorsichtig**. Einstieg 07.12.2026 10:46 UTC, Stop 57,86000000 USDT, Menge 14,28068767. Letzter Kurs 61,45000000 USDT (07.12.2026 11:31 UTC).
+- **HYPE, steigend · b/normal**. Einstieg 07.12.2026 10:46 UTC, Stop 57,86000000 USDT, Menge 28,62549640. Letzter Kurs 61,45000000 USDT (07.12.2026 11:31 UTC).
+- **HYPE, steigend · b/aggressiv**. Einstieg 07.12.2026 10:46 UTC, Stop 57,86000000 USDT, Menge 57,50747702. Letzter Kurs 61,45000000 USDT (07.12.2026 11:31 UTC).
 
 ## Letzte 15 Trades
 
