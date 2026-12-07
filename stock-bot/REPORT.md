@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 15:39 (Schweizer Zeit).
+Letzter Check: 07.12.2026 15:41 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,30%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,28%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -36,19 +36,19 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 14 | MDLZ | 1.3× | -0,01% | Short (Wette auf fallend) | 67.04 | 67.40 | eingestiegen |
 | 15 | GM | 1.2× | +0,71% | Long (Kauf) | 85.36 | 84.03 | wartet |
 | 16 | SO | 1.2× | +0,79% | Long (Kauf) | 96.60 | 95.77 | wartet |
-| 17 | NOW | 1.2× | -0,03% | Short (Wette auf fallend) | 85.33 | 86.54 | wartet |
+| 17 | NOW | 1.2× | -0,03% | Short (Wette auf fallend) | 85.33 | 86.54 | eingestiegen |
 | 18 | BA | 1.2× | +0,65% | Long (Kauf) | 168.44 | 166.07 | wartet |
-| 19 | MO | 1.1× | -0,09% | Short (Wette auf fallend) | 79.71 | 80.10 | wartet |
+| 19 | MO | 1.1× | -0,09% | Short (Wette auf fallend) | 79.71 | 80.10 | eingestiegen |
 | 20 | AAPL | 1.1× | +0,67% | Long (Kauf) | 351.14 | 347.45 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 350.73 |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 356.43 |
-| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.24 |
-| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.46 |
+| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 351.05 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 355.86 |
+| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.19 |
+| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.43 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
