@@ -80,3 +80,22 @@ def test_ki_bot_runs_freqai_in_own_image():
         assert b["service"] == "lab-ai"
         assert b["overlay"]["freqai"]["identifier"] == f"h041-{b['profile']}"
         assert len(b["overlay"]["exchange"]["pair_whitelist"]) == 20
+
+
+def test_coverage_counts_from_each_bots_first_run(tmp_path):
+    import json
+    from datetime import UTC, datetime, timedelta
+
+    since = datetime(2026, 12, 2, tzinfo=UTC)
+    now = datetime(2026, 12, 7, 6, tzinfo=UTC)
+    runs = [  # bot added on 06.12. 00:00, ran 24 h with a 6 h gap
+        (datetime(2026, 12, 6, 0, tzinfo=UTC), datetime(2026, 12, 6, 12, tzinfo=UTC)),
+        (datetime(2026, 12, 6, 18, tzinfo=UTC), datetime(2026, 12, 7, 6, tzinfo=UTC)),
+    ]
+    (tmp_path / "coverage-h099.jsonl").write_text(
+        "".join(json.dumps({"start": a.isoformat(), "end": b.isoformat(), "bots": []}) + "\n" for a, b in runs))
+    # 24 h of 30 h since its first run, not 24 h of 4.25 days since the tournament start.
+    assert abs(report.coverage(tmp_path, "h099", since, now) - 24 / 30) < 1e-9
+    # Last 24 h window: 06.12. 06:00 to 07.12. 06:00 → 6 h + 12 h ran.
+    assert abs(report.coverage(tmp_path, "h099", now - timedelta(hours=24), now) - 18 / 24) < 1e-9
+    assert report.coverage(tmp_path, "h100", since, now) is None
