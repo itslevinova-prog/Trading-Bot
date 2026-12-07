@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 15:38 (Schweizer Zeit).
+Letzter Check: 07.12.2026 15:39 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,25%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,30%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -20,7 +20,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | TSLA | 5.0× | -2,47% | Short (Wette auf fallend) | 358.99 | 371.43 | wartet |
+| 1 | TSLA | 5.0× | -2,47% | Short (Wette auf fallend) | 358.99 | 371.43 | eingestiegen |
 | 2 | HD | 4.5× | -0,78% | Short (Wette auf fallend) | 356.85 | 359.88 | eingestiegen |
 | 3 | NVDA | 2.7× | -1,15% | Short (Wette auf fallend) | 127.43 | 130.28 | eingestiegen |
 | 4 | PFE | 2.1× | +0,21% | Long (Kauf) | 29.07 | 28.92 | wartet |
@@ -45,10 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 350.32 |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 356.20 |
-| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.10 |
-| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.36 |
+| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 350.73 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 356.43 |
+| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.24 |
+| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.46 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
