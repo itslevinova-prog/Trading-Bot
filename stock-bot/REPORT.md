@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 15:41 (Schweizer Zeit).
+Letzter Check: 07.12.2026 15:44 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,28%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,22%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 8 | KO | 1.6× | -0,16% | Short (Wette auf fallend) | 96.23 | 96.81 | wartet |
 | 9 | ORCL | 1.5× | -1,66% | Short (Wette auf fallend) | 92.28 | 94.68 | wartet |
 | 10 | ACN | 1.5× | +0,20% | Long (Kauf) | 262.35 | 258.94 | eingestiegen |
-| 11 | CHTR | 1.4× | +1,52% | Long (Kauf) | 154.00 | 150.61 | wartet |
+| 11 | CHTR | 1.4× | +1,52% | Long (Kauf) | 154.00 | 150.61 | eingestiegen |
 | 12 | T | 1.3× | +0,19% | Long (Kauf) | 23.47 | 23.25 | eingestiegen |
 | 13 | META | 1.3× | +2,50% | Long (Kauf) | 654.09 | 637.72 | eingestiegen |
 | 14 | MDLZ | 1.3× | -0,01% | Short (Wette auf fallend) | 67.04 | 67.40 | eingestiegen |
@@ -45,10 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 351.05 |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 355.86 |
-| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.19 |
-| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.43 |
+| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 351.61 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 356.04 |
+| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.24 |
+| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.44 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
