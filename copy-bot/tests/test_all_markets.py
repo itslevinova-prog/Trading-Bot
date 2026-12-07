@@ -82,6 +82,7 @@ class AllMarketEngineTests(unittest.TestCase):
         self.assertEqual(market_kind({**trade, "symbol": "HL:xyz:XYZ100"}), "Index, Hyperliquid-Markt xyz")
         self.assertEqual(market_kind({**trade, "symbol": "HL:HYPE"}), "Krypto, Hyperliquid")
         self.assertEqual(market_kind({**trade, "symbol": "ETHUSDT"}), "Krypto, Binance-Kurs")
+        self.assertEqual(market_kind({**trade, "symbol": "HL:cash:BTC"}, ["BTC", "ETH"]), "Krypto, Hyperliquid-Markt cash")
         self.assertIn("xyz:TSLA (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend", render(state))
 
     def test_old_state_treats_first_all_market_snapshot_as_baseline(self):

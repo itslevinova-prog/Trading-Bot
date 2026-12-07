@@ -51,6 +51,8 @@ def observe(state, now, market):
     prices = read_market("Binance spot quotes", market.prices, default={})
     mids = read_market("Hyperliquid mid prices", market.mids, dexes, default={})
     prices.update({f"{HL_PREFIX}{coin}": price for coin, price in mids.items()})
+    if mids:  # lets the report tell crypto on HIP-3 dexes (e.g. cash:BTC) from stocks
+        state["native_coins"] = sorted(coin for coin in mids if ":" not in coin)
     spot = read_market("Binance spot pairs", market.pairs, now, default={})
     pairs = market_pairs(spot, mids)
     pending = [

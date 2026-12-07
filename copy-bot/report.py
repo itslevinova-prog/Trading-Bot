@@ -40,8 +40,8 @@ INDICES = {
 CURRENCIES = {"EUR", "JPY", "GBP", "CHF", "AUD", "CAD", "CNH", "NZD", "MXN", "KRW", "INR", "BRL", "DXY"}
 
 
-def market_kind(trade):
-    """Short label for where and what was traded."""
+def market_kind(trade, native=()):
+    """Short label for where and what was traded; `native` lists Hyperliquid's own crypto perps."""
     symbol = trade["symbol"]
     if not symbol.startswith(HL_PREFIX):
         return "Krypto, Binance-Kurs"
@@ -50,7 +50,9 @@ def market_kind(trade):
         return "Krypto, Hyperliquid"
     dex, name = coin.split(":", 1)
     base = name.upper()
-    if base in COMMODITIES:
+    if base in {coin.upper() for coin in native}:
+        kind = "Krypto"
+    elif base in COMMODITIES:
         kind = "Rohstoff"
     elif base in INDICES:
         kind = "Index"
@@ -99,6 +101,7 @@ def render(state):
         ])
 
     marks = state["marks"]
+    native = state.get("native_coins", [])
     prices = {symbol: mark[0] for symbol, mark in marks.items()}
     btc_return = prices[BTC] / state["btc_start"] - 1 if BTC in prices else None
     lines = title + [
@@ -161,7 +164,7 @@ def render(state):
         coin, symbol = trade["coin"], trade["symbol"]
         direction = "steigend" if trade["side"] == "long" else "fallend"
         lines.append(
-            f"- **{coin} ({market_kind(trade)}), {direction} · {trade['account']}**. "
+            f"- **{coin} ({market_kind(trade, native)}), {direction} · {trade['account']}**. "
             f"Einstieg {stamp(trade['entered_at'])}, Stop {amount(trade['stop'], 8)} USDT, "
             f"Menge {amount(trade['quantity'], 8)}."
         )
@@ -182,7 +185,7 @@ def render(state):
     for trade in recent:
         direction = "steigend" if trade["side"] == "long" else "fallend"
         lines += [
-            f"- **{trade['coin']} ({market_kind(trade)}), {direction} · {trade['account']}**",
+            f"- **{trade['coin']} ({market_kind(trade, native)}), {direction} · {trade['account']}**",
             f"  - Einstieg {stamp(trade['entered_at'])}. {signal_reason(trade)}",
         ]
         exit_trade = trade.get("exit")
