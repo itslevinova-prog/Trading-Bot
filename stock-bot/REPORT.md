@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 16:56 (Schweizer Zeit).
+Letzter Check: 07.12.2026 17:00 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,31%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,45%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’950.15 USD | -0,50% | 1 | 0% | 2 |
-| normal | 1,0% (max. 2× Kapital) | 9’900.07 USD | -1,00% | 2 | 0% | 2 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’796.30 USD | -2,04% | 2 | 0% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’950.15 USD | -0,50% | 1 | 0% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’900.07 USD | -1,00% | 2 | 0% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’796.30 USD | -2,04% | 2 | 0% | 4 |
 
 ## Heutige Auswahl (2026-12-07, US-Datum)
 
@@ -27,7 +27,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 5 | IBM | 1.9× | -1,59% | Short (Wette auf fallend) | 274.26 | 280.47 | eingestiegen |
 | 6 | VZ | 1.8× | -0,13% | Short (Wette auf fallend) | 49.05 | 49.51 | eingestiegen |
 | 7 | BMY | 1.7× | -0,08% | Short (Wette auf fallend) | 65.06 | 65.54 | eingestiegen |
-| 8 | KO | 1.6× | -0,16% | Short (Wette auf fallend) | 96.23 | 96.81 | wartet |
+| 8 | KO | 1.6× | -0,16% | Short (Wette auf fallend) | 96.23 | 96.81 | eingestiegen |
 | 9 | ORCL | 1.5× | -1,66% | Short (Wette auf fallend) | 92.28 | 94.68 | wartet |
 | 10 | ACN | 1.5× | +0,20% | Long (Kauf) | 262.35 | 258.94 | eingestiegen |
 | 11 | CHTR | 1.4× | +1,52% | Long (Kauf) | 154.00 | 150.61 | eingestiegen |
@@ -45,8 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 353.77 |
-| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 66.55 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 353.81 |
+| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 66.51 |
+| KO | Short (Wette auf fallend) | 93 | 96.21 | 96.81 | 96.21 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
