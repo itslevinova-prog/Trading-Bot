@@ -9,7 +9,7 @@ import json
 import sqlite3
 import sys
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from bots import DISABLED, STRATEGIES, bots
@@ -133,14 +133,22 @@ def stats(rows: list[dict], prices: dict) -> dict:
 
 
 def coverage(state: Path, group: str, since: datetime, now: datetime) -> float | None:
+    """Share of time since the group's first run (or `since`, if later) that bots ran."""
     path = state / f"coverage-{group}.jsonl"
     if not path.exists():
         return None
+    runs = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not runs:
+        return None
+    # Measure from the group's own first start: a bot added later must not look
+    # as if it had been offline since the tournament began.
+    first = min(datetime.fromisoformat(item["start"]) for item in runs)
+    since = max(since, first)
     covered = 0.0
-    for line in path.read_text().splitlines():
-        item = json.loads(line)
+    for item in runs:
         start = max(datetime.fromisoformat(item["start"]), since)
-        covered += max(0.0, (datetime.fromisoformat(item["end"]) - start).total_seconds())
+        end = min(datetime.fromisoformat(item["end"]), now)
+        covered += max(0.0, (end - start).total_seconds())
     span = (now - since).total_seconds()
     return min(1.0, covered / span) if span > 0 else None
 
@@ -225,13 +233,17 @@ def main() -> None:
               f" (≙ {WALLET * (1 + btc_ret):,.2f} USDT)" if btc_ret is not None else "- BTC kaufen und halten: Preis nicht verfügbar",
               "- NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).",
               "", "## Laufzeit-Abdeckung", "",
-              "GitHub-Jobs dürfen höchstens 6 Stunden laufen; zwischen den Läufen gibt es Lücken. "
+              "Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots "
+              "und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende "
+              "selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. "
               "In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.", ""]
     for strategy, meta in STRATEGIES.items():
         if strategy in DISABLED:
             continue
         cov = coverage(state, meta["group"], since, now)
-        lines.append(f"- {strategy}: {'–' if cov is None else f'{cov * 100:.1f} %'}")
+        day = coverage(state, meta["group"], now - timedelta(hours=24), now)
+        lines.append(f"- {strategy}: {'–' if cov is None else f'{cov * 100:.1f} %'} seit Start"
+                     f" · {'–' if day is None else f'{day * 100:.1f} %'} in den letzten 24 h")
     paused = [b for b in all_bots if b["paused_reason"]]
     if paused:
         lines += ["", "## Pausiert", "", f"- {paused[0]['strategy']}: {paused[0]['paused_reason']}"]
