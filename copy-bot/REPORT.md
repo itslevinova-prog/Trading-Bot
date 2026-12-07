@@ -2,20 +2,20 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 07.12.2026 00:26 UTC.
+Letzter Check: 07.12.2026 00:31 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 9’984,39 USDT wert (-0,16 %, Kursstand 07.12.2026 00:26 UTC).
+10’000 USDT in Bitcoin wären heute 9’961,17 USDT wert (-0,39 %, Kursstand 07.12.2026 00:31 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’990,24 USDT | -0,10 % | 0,06 Pp. | 1 | 2,70 USDT | -6,70× |
-| a | normal | 9’980,47 USDT | -0,20 % | -0,04 Pp. | 1 | 5,39 USDT | -6,70× |
-| a | aggressiv | 9’960,93 USDT | -0,39 % | -0,23 Pp. | 1 | 10,78 USDT | -6,70× |
-| b | vorsichtig | 10’000,00 USDT | 0,00 % | 0,16 Pp. | 0 | 0,00 USDT | — |
-| b | normal | 10’000,00 USDT | 0,00 % | 0,16 Pp. | 0 | 0,00 USDT | — |
-| b | aggressiv | 10’000,00 USDT | 0,00 % | 0,16 Pp. | 0 | 0,00 USDT | — |
+| a | vorsichtig | 9’987,86 USDT | -0,12 % | 0,27 Pp. | 1 | 2,70 USDT | -6,70× |
+| a | normal | 9’975,72 USDT | -0,24 % | 0,15 Pp. | 1 | 5,39 USDT | -6,70× |
+| a | aggressiv | 9’951,43 USDT | -0,49 % | -0,10 Pp. | 1 | 10,78 USDT | -6,70× |
+| b | vorsichtig | 9’999,12 USDT | -0,01 % | 0,38 Pp. | 0 | 0,88 USDT | — |
+| b | normal | 9’998,25 USDT | -0,02 % | 0,37 Pp. | 0 | 1,75 USDT | — |
+| b | aggressiv | 9’996,49 USDT | -0,04 % | 0,35 Pp. | 0 | 3,51 USDT | — |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -24,12 +24,21 @@ Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald min
 
 ## Offene Positionen
 
-- **XRP, steigend · a/vorsichtig**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 1’252,18254013. Letzter Kurs 0,77600000 USDT (07.12.2026 00:26 UTC).
-- **XRP, steigend · a/normal**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 2’502,86643942. Letzter Kurs 0,77600000 USDT (07.12.2026 00:26 UTC).
-- **XRP, steigend · a/aggressiv**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 4’999,73831545. Letzter Kurs 0,77600000 USDT (07.12.2026 00:26 UTC).
+- **XRP, steigend · a/vorsichtig**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 1’252,18254013. Letzter Kurs 0,77410000 USDT (07.12.2026 00:31 UTC).
+- **XRP, steigend · a/normal**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 2’502,86643942. Letzter Kurs 0,77410000 USDT (07.12.2026 00:31 UTC).
+- **XRP, steigend · a/aggressiv**. Einstieg 06.12.2026 22:06 UTC, Stop 0,73400000 USDT, Menge 4’999,73831545. Letzter Kurs 0,77410000 USDT (07.12.2026 00:31 UTC).
+- **BTC, steigend · b/vorsichtig**. Einstieg 07.12.2026 00:31 UTC, Stop 43’951,69000000 USDT, Menge 0,01885850. Letzter Kurs 46’512,55000000 USDT (07.12.2026 00:31 UTC).
+- **BTC, steigend · b/normal**. Einstieg 07.12.2026 00:31 UTC, Stop 43’951,69000000 USDT, Menge 0,03771700. Letzter Kurs 46’512,55000000 USDT (07.12.2026 00:31 UTC).
+- **BTC, steigend · b/aggressiv**. Einstieg 07.12.2026 00:31 UTC, Stop 43’951,69000000 USDT, Menge 0,07543400. Letzter Kurs 46’512,55000000 USDT (07.12.2026 00:31 UTC).
 
 ## Letzte 15 Trades
 
+- **BTC, steigend · b/vorsichtig**
+  - Einstieg 07.12.2026 00:31 UTC. 3 Konten setzten neu auf steigende Kurse, mindestens 3 verlangt (`0x3f35bb…3fcd`, `0x4e9b5c…004d`, `0xcaad0b…c38d`). Beim Folgecheck: Binance-Kurs 46’512,55000000, Hyperliquid-Kurs 46’483,50000000 USDT. Stop 43’951,69000000 USDT aus 3 × ATR (853,62000000), Menge 0,01885850, Einsatz 877,16 USDT, geplantes Verlustrisiko 50,00 USDT, Einstiegsgebühr 0,88 USDT.
+- **BTC, steigend · b/normal**
+  - Einstieg 07.12.2026 00:31 UTC. 3 Konten setzten neu auf steigende Kurse, mindestens 3 verlangt (`0x3f35bb…3fcd`, `0x4e9b5c…004d`, `0xcaad0b…c38d`). Beim Folgecheck: Binance-Kurs 46’512,55000000, Hyperliquid-Kurs 46’483,50000000 USDT. Stop 43’951,69000000 USDT aus 3 × ATR (853,62000000), Menge 0,03771700, Einsatz 1’754,31 USDT, geplantes Verlustrisiko 100,00 USDT, Einstiegsgebühr 1,75 USDT.
+- **BTC, steigend · b/aggressiv**
+  - Einstieg 07.12.2026 00:31 UTC. 3 Konten setzten neu auf steigende Kurse, mindestens 3 verlangt (`0x3f35bb…3fcd`, `0x4e9b5c…004d`, `0xcaad0b…c38d`). Beim Folgecheck: Binance-Kurs 46’512,55000000, Hyperliquid-Kurs 46’483,50000000 USDT. Stop 43’951,69000000 USDT aus 3 × ATR (853,62000000), Menge 0,07543400, Einsatz 3’508,63 USDT, geplantes Verlustrisiko 200,00 USDT, Einstiegsgebühr 3,51 USDT.
 - **BTC, steigend · a/vorsichtig**
   - Einstieg 06.12.2026 21:01 UTC. 1 Konten setzten neu auf steigende Kurse, mindestens 1 verlangt (`0x204a28…6150`). Beim Folgecheck: Binance-Kurs 46’676,55000000, Hyperliquid-Kurs 46’660,50000000 USDT. Stop 44’084,97214286 USDT aus 3 × ATR (863,85928571), Menge 0,01864045, Einsatz 870,07 USDT, geplantes Verlustrisiko 50,00 USDT, Einstiegsgebühr 0,87 USDT.
   - Ausstieg 06.12.2026 22:31 UTC. Kopierte Konten ausgestiegen (Variante a: alle Konten, Variante b: Mehrheit nicht mehr gegeben). Kurs 46’055,67000000 USDT, Gebühr 0,86 USDT, Ergebnis vor Gebühren -11,57 USDT, nach Gebühren -13,30 USDT.
@@ -48,17 +57,15 @@ Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald min
 
 ## Aktuell kopierte Konten
 
-Letzte abgeschlossene Auswahl: 2026-12-06 (UTC).
+Letzte abgeschlossene Auswahl: 2026-12-07 (UTC).
 
-Die Auswahl für 2026-12-07 (UTC) läuft. 8 von 10 Konten bereits bestätigt.
-
-- `0x6f264c…fa15` · Kontowert 112’017,03 USD · Monatsrendite 12,05 % · Schwankung 0,00 % · 40 Trades in 30 Tagen
-- `0x15f867…7787` · Kontowert 409’572,91 USD · Monatsrendite 5,64 % · Schwankung 0,00 % · 74 Trades in 30 Tagen
-- `0x204a28…6150` · Kontowert 222’610,27 USD · Monatsrendite 4,00 % · Schwankung 0,00 % · 32 Trades in 30 Tagen
-- `0x76f114…beaa` · Kontowert 301’260,43 USD · Monatsrendite 0,41 % · Schwankung 0,00 % · 546 Trades in 30 Tagen
-- `0x18f857…b1df` · Kontowert 488’794,50 USD · Monatsrendite 4,35 % · Schwankung 0,12 % · 73 Trades in 30 Tagen
-- `0x86a3f5…f1f4` · Kontowert 1’094’431,25 USD · Monatsrendite 8,16 % · Schwankung 0,36 % · 108 Trades in 30 Tagen
-- `0xd1df16…8cd5` · Kontowert 107’429,48 USD · Monatsrendite 7,43 % · Schwankung 0,48 % · 1795 Trades in 30 Tagen
-- `0x49a3e7…16b6` · Kontowert 1’068’856,57 USD · Monatsrendite 6,90 % · Schwankung 0,56 % · 47 Trades in 30 Tagen
-- `0xdf49c4…c99a` · Kontowert 128’399,06 USD · Monatsrendite 12,38 % · Schwankung 1,15 % · 66 Trades in 30 Tagen
-- `0x3f35bb…3fcd` · Kontowert 4’570’617,35 USD · Monatsrendite 77,31 % · Schwankung 7,54 % · 634 Trades in 30 Tagen
+- `0xcaad0b…c38d` · Kontowert 160’423,69 USD · Monatsrendite 56,85 % · Schwankung 0,34 % · 128 Trades in 30 Tagen
+- `0x51b4c6…b4f4` · Kontowert 127’345,38 USD · Monatsrendite 6,66 % · Schwankung 0,13 % · 84 Trades in 30 Tagen
+- `0x6f0fa9…9ce3` · Kontowert 172’990,68 USD · Monatsrendite 1,70 % · Schwankung 0,03 % · 746 Trades in 30 Tagen
+- `0x1d1da0…9189` · Kontowert 134’727,93 USD · Monatsrendite 3,06 % · Schwankung 0,06 % · 46 Trades in 30 Tagen
+- `0x18f857…b1df` · Kontowert 489’776,11 USD · Monatsrendite 4,56 % · Schwankung 0,15 % · 73 Trades in 30 Tagen
+- `0x1c421e…22b5` · Kontowert 979’326,88 USD · Monatsrendite 44,96 % · Schwankung 2,03 % · 68 Trades in 30 Tagen
+- `0x49a3e7…16b6` · Kontowert 1’056’240,11 USD · Monatsrendite 5,63 % · Schwankung 0,39 % · 47 Trades in 30 Tagen
+- `0x3f35bb…3fcd` · Kontowert 4’378’666,77 USD · Monatsrendite 67,67 % · Schwankung 5,64 % · 635 Trades in 30 Tagen
+- `0xdabec2…48f5` · Kontowert 517’433,94 USD · Monatsrendite 0,18 % · Schwankung 0,02 % · 100 Trades in 30 Tagen
+- `0x4e9b5c…004d` · Kontowert 172’680,57 USD · Monatsrendite 7,42 % · Schwankung 0,83 % · 887 Trades in 30 Tagen
