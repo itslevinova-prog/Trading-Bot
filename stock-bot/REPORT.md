@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 18:36 (Schweizer Zeit).
+Letzter Check: 07.12.2026 18:42 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -45,9 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 353.27 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 353.06 |
 | MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 66.29 |
-| KO | Short (Wette auf fallend) | 93 | 96.21 | 96.81 | 96.33 |
+| KO | Short (Wette auf fallend) | 93 | 96.21 | 96.81 | 96.32 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
