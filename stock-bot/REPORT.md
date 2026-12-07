@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 16:44 (Schweizer Zeit).
+Letzter Check: 07.12.2026 16:50 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,30%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,43%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’000.00 USD | +0,00% | 0 | – | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’999.77 USD | -0,00% | 1 | 0% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’999.54 USD | -0,00% | 1 | 0% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’950.15 USD | -0,50% | 1 | 0% | 2 |
+| normal | 1,0% (max. 2× Kapital) | 9’900.07 USD | -1,00% | 2 | 0% | 2 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’796.30 USD | -2,04% | 2 | 0% | 3 |
 
 ## Heutige Auswahl (2026-12-07, US-Datum)
 
@@ -45,13 +45,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 348.04 |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 353.15 |
-| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 66.54 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 353.03 |
+| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 66.59 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### AAPL · Long (Kauf) · -99.70 USD
+
+- **Einstieg:** 07.12.2026 15:36, 26 Stück zu 351.21 USD
+- **Warum:** Aktie im Fokus (Rang 20/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.67%). Kauf über dem Hoch der ersten 5 Minuten (351.14 USD), Einstieg 351.21 USD, Stop 347.45 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 07.12.2026 16:50 zu 347.38 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### T · Long (Kauf) · -0.23 USD
 
