@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 07.12.2026 15:37 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,00%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,16%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | vorsichtig | 0,5% (max. 1× Kapital) | 10’000.00 USD | +0,00% | 0 | – | 3 |
-| normal | 1,0% (max. 2× Kapital) | 10’000.00 USD | +0,00% | 0 | – | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 10’000.00 USD | +0,00% | 0 | – | 3 |
+| normal | 1,0% (max. 2× Kapital) | 10’000.00 USD | +0,00% | 0 | – | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 10’000.00 USD | +0,00% | 0 | – | 4 |
 
 ## Heutige Auswahl (2026-12-07, US-Datum)
 
@@ -22,16 +22,16 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | TSLA | 5.0× | -2,47% | Short (Wette auf fallend) | 358.99 | 371.43 | wartet |
 | 2 | HD | 4.5× | -0,78% | Short (Wette auf fallend) | 356.85 | 359.88 | eingestiegen |
-| 3 | NVDA | 2.7× | -1,15% | Short (Wette auf fallend) | 127.43 | 130.28 | wartet |
+| 3 | NVDA | 2.7× | -1,15% | Short (Wette auf fallend) | 127.43 | 130.28 | eingestiegen |
 | 4 | PFE | 2.1× | +0,21% | Long (Kauf) | 29.07 | 28.92 | wartet |
 | 5 | IBM | 1.9× | -1,59% | Short (Wette auf fallend) | 274.26 | 280.47 | eingestiegen |
 | 6 | VZ | 1.8× | -0,13% | Short (Wette auf fallend) | 49.05 | 49.51 | wartet |
-| 7 | BMY | 1.7× | -0,08% | Short (Wette auf fallend) | 65.06 | 65.54 | wartet |
+| 7 | BMY | 1.7× | -0,08% | Short (Wette auf fallend) | 65.06 | 65.54 | eingestiegen |
 | 8 | KO | 1.6× | -0,16% | Short (Wette auf fallend) | 96.23 | 96.81 | wartet |
 | 9 | ORCL | 1.5× | -1,66% | Short (Wette auf fallend) | 92.28 | 94.68 | wartet |
 | 10 | ACN | 1.5× | +0,20% | Long (Kauf) | 262.35 | 258.94 | wartet |
 | 11 | CHTR | 1.4× | +1,52% | Long (Kauf) | 154.00 | 150.61 | wartet |
-| 12 | T | 1.3× | +0,19% | Long (Kauf) | 23.47 | 23.25 | wartet |
+| 12 | T | 1.3× | +0,19% | Long (Kauf) | 23.47 | 23.25 | eingestiegen |
 | 13 | META | 1.3× | +2,50% | Long (Kauf) | 654.09 | 637.72 | eingestiegen |
 | 14 | MDLZ | 1.3× | -0,01% | Short (Wette auf fallend) | 67.04 | 67.40 | eingestiegen |
 | 15 | GM | 1.2× | +0,71% | Long (Kauf) | 85.36 | 84.03 | wartet |
@@ -45,9 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 350.70 |
-| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 356.71 |
-| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.06 |
+| AAPL | Long (Kauf) | 26 | 351.21 | 347.45 | 350.75 |
+| HD | Short (Wette auf fallend) | 30 | 356.78 | 359.88 | 356.33 |
+| MDLZ | Short (Wette auf fallend) | 2 | 67.03 | 67.40 | 67.05 |
+| T | Long (Kauf) | 1 | 23.47 | 23.25 | 23.38 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
