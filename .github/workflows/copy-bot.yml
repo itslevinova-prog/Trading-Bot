@@ -40,6 +40,18 @@ jobs:
       - name: Shell-Syntax prüfen
         run: bash -n copy-bot/state-branch.sh
 
+  probe:
+    name: Live-Datenprobe Hyperliquid
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Öffentliche Daten aller Märkte lesen
+        working-directory: copy-bot
+        run: python3 probe.py
+
   paper:
     name: Paper-Simulation
     if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}

@@ -2,8 +2,8 @@
 
 from datetime import datetime, timezone
 
-from engine import BTC, START_BALANCE, equity
-from market import TRADER_COUNT
+from engine import BTC, START_BALANCE, equity, fee_rate
+from market import HL_PREFIX, TRADER_COUNT
 
 EXIT_REASONS = {
     "stop": "Stop erreicht",
@@ -28,14 +28,54 @@ def percent(value):
     return f"{amount(value * 100)} %"
 
 
+COMMODITIES = {
+    "GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER", "ALUMINIUM", "ALUMINUM", "URANIUM",
+    "CL", "OIL", "WTI", "BRENT", "NATGAS", "GAS", "CORN", "WHEAT", "SOYBEAN", "SOYBEANS",
+    "COFFEE", "COCOA", "SUGAR", "COTTON", "XAU", "XAG",
+}
+INDICES = {
+    "XYZ100", "SP500", "SPX", "US500", "US100", "NDX", "NAS100", "DJI", "US30", "DOW", "RUSSELL",
+    "RUT", "DAX", "GER40", "NIKKEI", "JP225", "HSI", "KR200", "KOSPI", "FTSE", "UK100", "VIX",
+}
+CURRENCIES = {"EUR", "JPY", "GBP", "CHF", "AUD", "CAD", "CNH", "NZD", "MXN", "KRW", "INR", "BRL", "DXY"}
+
+
+def market_kind(trade, native=()):
+    """Short label for where and what was traded; `native` lists Hyperliquid's own crypto perps."""
+    symbol = trade["symbol"]
+    if not symbol.startswith(HL_PREFIX):
+        return "Krypto, Binance-Kurs"
+    coin = symbol[len(HL_PREFIX):]
+    if ":" not in coin:
+        return "Krypto, Hyperliquid"
+    dex, name = coin.split(":", 1)
+    base = name.upper()
+    if base in {coin.upper() for coin in native}:
+        kind = "Krypto"
+    elif base in COMMODITIES:
+        kind = "Rohstoff"
+    elif base in INDICES:
+        kind = "Index"
+    elif base in CURRENCIES or (len(base) == 6 and base[:3] in CURRENCIES and base[3:] in CURRENCIES | {"USD"}):
+        kind = "Devisen"
+    else:
+        kind = "Aktie/Sonstiges"
+    return f"{kind}, Hyperliquid-Markt {dex}"
+
+
 def signal_reason(trade):
     wallets = ", ".join(address(wallet) for wallet in trade["wallets"])
     direction = "steigende" if trade["side"] == "long" else "fallende"
     return (
         f"{len(trade['wallets'])} Konten setzten neu auf {direction} Kurse, "
         f"mindestens {trade['required']} verlangt ({wallets}). "
-        f"Beim Folgecheck: Binance-Kurs {amount(trade['entry'], 8)}, "
-        f"Hyperliquid-Kurs {amount(trade['mid'], 8)} USDT. "
+        + (
+            f"Beim Folgecheck: Hyperliquid-Kurs {amount(trade['entry'], 8)} USDT (Ausführung dort, "
+            f"Gebühr {amount(fee_rate(trade['symbol']) * 100, 3)} % je Seite). "
+            if trade["symbol"].startswith(HL_PREFIX) else
+            f"Beim Folgecheck: Binance-Kurs {amount(trade['entry'], 8)}, "
+            f"Hyperliquid-Kurs {amount(trade['mid'], 8)} USDT. "
+        ) +
         f"Stop {amount(trade['stop'], 8)} USDT aus 3 × ATR "
         f"({amount(trade['atr'], 8)}), Menge {amount(trade['quantity'], 8)}, "
         f"Einsatz {amount(trade['quantity'] * trade['entry'])} USDT, "
@@ -61,6 +101,7 @@ def render(state):
         ])
 
     marks = state["marks"]
+    native = state.get("native_coins", [])
     prices = {symbol: mark[0] for symbol, mark in marks.items()}
     btc_return = prices[BTC] / state["btc_start"] - 1 if BTC in prices else None
     lines = title + [
@@ -109,6 +150,9 @@ def render(state):
         "¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.",
         "² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.",
         "",
+        "Kopiert werden alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indizes, Rohstoffe und Devisen (HIP-3). "
+        "Krypto mit Binance-Spotpaar wird zum Binance-Kurs gerechnet, alles andere zum Hyperliquid-Kurs mit dessen Gebühren.",
+        "",
         "Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald mindestens drei der ausgewählten Konten gerade dieselbe Position halten (Mehrheit), und verkauft, sobald eines davon aussteigt.",
         "",
         "## Offene Positionen",
@@ -120,7 +164,7 @@ def render(state):
         coin, symbol = trade["coin"], trade["symbol"]
         direction = "steigend" if trade["side"] == "long" else "fallend"
         lines.append(
-            f"- **{coin}, {direction} · {trade['account']}**. "
+            f"- **{coin} ({market_kind(trade, native)}), {direction} · {trade['account']}**. "
             f"Einstieg {stamp(trade['entered_at'])}, Stop {amount(trade['stop'], 8)} USDT, "
             f"Menge {amount(trade['quantity'], 8)}."
         )
@@ -141,7 +185,7 @@ def render(state):
     for trade in recent:
         direction = "steigend" if trade["side"] == "long" else "fallend"
         lines += [
-            f"- **{trade['coin']}, {direction} · {trade['account']}**",
+            f"- **{trade['coin']} ({market_kind(trade, native)}), {direction} · {trade['account']}**",
             f"  - Einstieg {stamp(trade['entered_at'])}. {signal_reason(trade)}",
         ]
         exit_trade = trade.get("exit")
