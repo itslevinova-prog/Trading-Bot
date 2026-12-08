@@ -19,7 +19,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 45813.7 (-2.38 %)
 
-**Status:** noch offen, aktuell 46722.5 (-0.44 %)
+**Status:** noch offen, aktuell 46709.3 (-0.47 %)
 
 #### H_040-normal · Trade 1: BTC/USDT · Kauf 2026-12-08 14:50 UTC zu 46961.1
 
@@ -38,7 +38,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 45846.2 (-2.37 %)
 
-**Status:** noch offen, aktuell 46722.5 (-0.51 %)
+**Status:** noch offen, aktuell 46709.3 (-0.54 %)
 
 #### H_040-vorsichtig · Trade 1: BTC/USDT · Kauf 2026-12-08 14:50 UTC zu 46878
 
@@ -57,5 +57,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 45763.1 (-2.38 %)
 
-**Status:** noch offen, aktuell 46722.5 (-0.33 %)
+**Status:** noch offen, aktuell 46709.3 (-0.36 %)
 

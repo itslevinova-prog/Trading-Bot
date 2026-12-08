@@ -26,13 +26,13 @@ Stand: 2026-12-08 14:58 UTC · Turnier seit 2026-12-02 (5.8 Tage) · Start je Bo
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 9,994.42 | -0.06 % | 0 | 1 | – | – | 0.00 % | 2.10 | 👻 Backtest: open |
-| 20 | H_040 US-Session-Momentum (v1, score) | normal | 9,985.10 | -0.15 % | 0 | 1 | – | – | 0.00 % | 4.21 | 👻 Backtest: open |
-| 21 | H_040 US-Session-Momentum (v1, score) | aggressiv | 9,973.12 | -0.27 % | 0 | 1 | – | – | 0.00 % | 8.42 | 👻 Backtest: open |
+| 19 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 9,994.12 | -0.06 % | 0 | 1 | – | – | 0.00 % | 2.10 | 👻 Backtest: open |
+| 20 | H_040 US-Session-Momentum (v1, score) | normal | 9,984.51 | -0.15 % | 0 | 1 | – | – | 0.00 % | 4.21 | 👻 Backtest: open |
+| 21 | H_040 US-Session-Momentum (v1, score) | aggressiv | 9,971.93 | -0.28 % | 0 | 1 | – | – | 0.00 % | 8.42 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.87 % (≙ 7,813.36 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.92 % (≙ 7,807.97 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -45,7 +45,7 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 - H_036: 90.9 % seit Start · 98.8 % in den letzten 24 h
 - H_037: 91.0 % seit Start · 98.7 % in den letzten 24 h
 - H_040: 99.1 % seit Start · 98.7 % in den letzten 24 h
-- H_041: 99.1 % seit Start · 98.8 % in den letzten 24 h
+- H_041: 99.1 % seit Start · 98.7 % in den letzten 24 h
 
 ## Pausiert
 
@@ -78,7 +78,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 45813.7 (-2.38 %)
 
-**Status:** noch offen, aktuell 46722.5 (-0.44 %)
+**Status:** noch offen, aktuell 46709.3 (-0.47 %)
 
 #### H_040-normal · Trade 1: BTC/USDT · Kauf 2026-12-08 14:50 UTC zu 46961.1
 
@@ -97,7 +97,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 45846.2 (-2.37 %)
 
-**Status:** noch offen, aktuell 46722.5 (-0.51 %)
+**Status:** noch offen, aktuell 46709.3 (-0.54 %)
 
 #### H_040-vorsichtig · Trade 1: BTC/USDT · Kauf 2026-12-08 14:50 UTC zu 46878
 
@@ -116,5 +116,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 45763.1 (-2.38 %)
 
-**Status:** noch offen, aktuell 46722.5 (-0.33 %)
+**Status:** noch offen, aktuell 46709.3 (-0.36 %)
 
