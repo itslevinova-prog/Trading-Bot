@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 08.12.2026 21:52 (Schweizer Zeit).
+Letzter Check: 08.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,9 +10,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,02%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’011.36 USD | +0,11% | 5 | 40% | 5 |
-| normal | 1,0% (max. 2× Kapital) | 10’025.50 USD | +0,26% | 5 | 40% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 10’046.38 USD | +0,46% | 6 | 50% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 0 |
+| normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 0 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 0 |
 
 ## Heutige Auswahl (2026-12-08, US-Datum)
 
@@ -27,27 +27,46 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 5 | ABBV | 2.1× | +0,18% | Long (Kauf) | 289.69 | 287.45 | eingestiegen |
 | 6 | GS | 1.8× | -0,48% | Short (Wette auf fallend) | 803.40 | 809.00 | eingestiegen |
 | 7 | JNJ | 1.7× | +1,27% | Long (Kauf) | 269.30 | 265.01 | eingestiegen |
-| 8 | META | 1.6× | -0,51% | Short (Wette auf fallend) | 655.20 | 664.20 | wartet |
-| 9 | TSLA | 1.5× | -1,69% | Short (Wette auf fallend) | 351.94 | 361.18 | wartet |
+| 8 | META | 1.6× | -0,51% | Short (Wette auf fallend) | 655.20 | 664.20 | kein Ausbruch |
+| 9 | TSLA | 1.5× | -1,69% | Short (Wette auf fallend) | 351.94 | 361.18 | kein Ausbruch |
 | 10 | UBER | 1.4× | +0,30% | Long (Kauf) | 62.97 | 62.18 | eingestiegen |
 | 11 | EMR | 1.3× | -0,15% | Short (Wette auf fallend) | 161.53 | 162.55 | eingestiegen |
 | 12 | HD | 1.3× | -0,90% | Short (Wette auf fallend) | 348.83 | 352.00 | eingestiegen |
 | 13 | QCOM | 1.2× | +0,47% | Long (Kauf) | 157.90 | 156.56 | eingestiegen |
-| 14 | CVS | 1.2× | +1,01% | Long (Kauf) | 85.82 | 83.55 | wartet |
+| 14 | CVS | 1.2× | +1,01% | Long (Kauf) | 85.82 | 83.55 | kein Ausbruch |
 | 15 | VZ | 1.0× | +0,46% | Long (Kauf) | 48.33 | 47.75 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| BAC | Short (Wette auf fallend) | 334 | 46.51 | 46.81 | 46.54 |
-| GS | Short (Wette auf fallend) | 5 | 802.97 | 809.00 | 805.40 |
-| HD | Short (Wette auf fallend) | 1 | 348.76 | 352.00 | 348.90 |
-| VZ | Long (Kauf) | 3 | 48.34 | 47.75 | 49.13 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### VZ · Long (Kauf) · 2.24 USD
+
+- **Einstieg:** 08.12.2026 15:36, 3 Stück zu 48.34 USD
+- **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gestiegen (+0.46%). Kauf über dem Hoch der ersten 5 Minuten (48.33 USD), Einstieg 48.34 USD, Stop 47.75 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 08.12.2026 21:55 zu 49.09 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### HD · Short (Wette auf fallend) · -0.22 USD
+
+- **Einstieg:** 08.12.2026 15:36, 1 Stück zu 348.76 USD
+- **Warum:** Aktie im Fokus (Rang 12/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.90%). Short unter dem Tief der ersten 5 Minuten (348.83 USD), Einstieg 348.76 USD, Stop 352.00 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 08.12.2026 21:55 zu 348.98 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### GS · Short (Wette auf fallend) · -17.31 USD
+
+- **Einstieg:** 08.12.2026 15:36, 5 Stück zu 802.97 USD
+- **Warum:** Aktie im Fokus (Rang 6/20): Volumen der ersten 5 Minuten 1.8× so hoch wie normal; erste Kerze gefallen (-0.48%). Short unter dem Tief der ersten 5 Minuten (803.40 USD), Einstieg 802.97 USD, Stop 809.00 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 08.12.2026 21:55 zu 806.43 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### BAC · Short (Wette auf fallend) · -7.89 USD
+
+- **Einstieg:** 08.12.2026 15:36, 334 Stück zu 46.51 USD
+- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 4.3× so hoch wie normal; erste Kerze gefallen (-0.53%). Short unter dem Tief der ersten 5 Minuten (46.52 USD), Einstieg 46.51 USD, Stop 46.81 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 08.12.2026 21:55 zu 46.53 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### KO · Short (Wette auf fallend) · -19.86 USD
 
