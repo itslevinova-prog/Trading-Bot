@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-08 14:58 UTC · Turnier seit 2026-12-02 (5.8 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-08 20:28 UTC · Turnier seit 2026-12-02 (6.0 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -23,29 +23,29 @@ Stand: 2026-12-08 14:58 UTC · Turnier seit 2026-12-02 (5.8 Tage) · Start je Bo
 | 13 | H_037 Swing-Ausbruch (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
 | 14 | H_037 Swing-Ausbruch (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
 | 15 | H_037 Swing-Ausbruch (v2, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 9,994.12 | -0.06 % | 0 | 1 | – | – | 0.00 % | 2.10 | 👻 Backtest: open |
-| 20 | H_040 US-Session-Momentum (v1, score) | normal | 9,984.51 | -0.15 % | 0 | 1 | – | – | 0.00 % | 4.21 | 👻 Backtest: open |
-| 21 | H_040 US-Session-Momentum (v1, score) | aggressiv | 9,971.93 | -0.28 % | 0 | 1 | – | – | 0.00 % | 8.42 | 👻 Backtest: open |
+| 16 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 17 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 18 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 19 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 20 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 21 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.92 % (≙ 7,807.97 USDT)
+- BTC kaufen und halten seit Turnierstart: -20.32 % (≙ 7,967.90 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 91.3 % seit Start · 98.8 % in den letzten 24 h
-- H_033: 83.7 % seit Start · 98.8 % in den letzten 24 h
-- H_035: 91.3 % seit Start · 98.7 % in den letzten 24 h
-- H_036: 90.9 % seit Start · 98.8 % in den letzten 24 h
-- H_037: 91.0 % seit Start · 98.7 % in den letzten 24 h
-- H_040: 99.1 % seit Start · 98.7 % in den letzten 24 h
-- H_041: 99.1 % seit Start · 98.7 % in den letzten 24 h
+- H_032: 92.1 % seit Start · 99.4 % in den letzten 24 h
+- H_033: 85.0 % seit Start · 99.4 % in den letzten 24 h
+- H_035: 92.0 % seit Start · 99.4 % in den letzten 24 h
+- H_036: 91.7 % seit Start · 99.4 % in den letzten 24 h
+- H_037: 91.9 % seit Start · 99.4 % in den letzten 24 h
+- H_040: 99.4 % seit Start · 99.4 % in den letzten 24 h
+- H_041: 99.5 % seit Start · 99.4 % in den letzten 24 h
 
 ## Pausiert
 
@@ -61,60 +61,4 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 
 Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 
-#### H_040-aggressiv · Trade 1: BTC/USDT · Kauf 2026-12-08 14:51 UTC zu 46928.6
-
-**Einsatz:** 4209.03 USDT, Risiko bis Stop 100.00 USDT · Profil aggressiv · Einsatzmodus score · Bonuspunkte 0 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-08 13:00 UTC · Strategie US-Session-Momentum
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ Kurs in den letzten 24 Stunden: **+2.18 %** (Regel: über 0 %)
-- ✅ Kurs von 13 bis 14 Uhr UTC: **+0.00 %** (Regel: über 0 %)
-- ✅ Volumen gegenüber derselben Stunde: **1.1×** (Regel: über dem Median der letzten 20 Tage)
-- ✅ Bitcoin in den letzten 24 Stunden: **+2.18 %** (Regel: über −3 %)
-
-**Plan zum Ausstieg:**
-- Start-Stop zwei ATR-Abstände unter dem Kaufkurs (ATR misst die Kursschwankung über 14 Stunden)
-- Verkauf um 20 Uhr UTC
-- Stop-Preis beim Einstieg: 45813.7 (-2.38 %)
-
-**Status:** noch offen, aktuell 46709.3 (-0.47 %)
-
-#### H_040-normal · Trade 1: BTC/USDT · Kauf 2026-12-08 14:50 UTC zu 46961.1
-
-**Einsatz:** 2105.73 USDT, Risiko bis Stop 49.99 USDT · Profil normal · Einsatzmodus score · Bonuspunkte 0 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-08 13:00 UTC · Strategie US-Session-Momentum
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ Kurs in den letzten 24 Stunden: **+2.18 %** (Regel: über 0 %)
-- ✅ Kurs von 13 bis 14 Uhr UTC: **+0.00 %** (Regel: über 0 %)
-- ✅ Volumen gegenüber derselben Stunde: **1.1×** (Regel: über dem Median der letzten 20 Tage)
-- ✅ Bitcoin in den letzten 24 Stunden: **+2.18 %** (Regel: über −3 %)
-
-**Plan zum Ausstieg:**
-- Start-Stop zwei ATR-Abstände unter dem Kaufkurs (ATR misst die Kursschwankung über 14 Stunden)
-- Verkauf um 20 Uhr UTC
-- Stop-Preis beim Einstieg: 45846.2 (-2.37 %)
-
-**Status:** noch offen, aktuell 46709.3 (-0.54 %)
-
-#### H_040-vorsichtig · Trade 1: BTC/USDT · Kauf 2026-12-08 14:50 UTC zu 46878
-
-**Einsatz:** 1051.01 USDT, Risiko bis Stop 25.00 USDT · Profil vorsichtig · Einsatzmodus score · Bonuspunkte 0 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-08 13:00 UTC · Strategie US-Session-Momentum
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ Kurs in den letzten 24 Stunden: **+2.18 %** (Regel: über 0 %)
-- ✅ Kurs von 13 bis 14 Uhr UTC: **+0.00 %** (Regel: über 0 %)
-- ✅ Volumen gegenüber derselben Stunde: **1.1×** (Regel: über dem Median der letzten 20 Tage)
-- ✅ Bitcoin in den letzten 24 Stunden: **+2.18 %** (Regel: über −3 %)
-
-**Plan zum Ausstieg:**
-- Start-Stop zwei ATR-Abstände unter dem Kaufkurs (ATR misst die Kursschwankung über 14 Stunden)
-- Verkauf um 20 Uhr UTC
-- Stop-Preis beim Einstieg: 45763.1 (-2.38 %)
-
-**Status:** noch offen, aktuell 46709.3 (-0.36 %)
-
+Noch keine Trades.
