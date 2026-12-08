@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 08.12.2026 15:39 (Schweizer Zeit).
+Letzter Check: 08.12.2026 15:43 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,13%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,09%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 8 | META | 1.6× | -0,51% | Short (Wette auf fallend) | 655.20 | 664.20 | wartet |
 | 9 | TSLA | 1.5× | -1,69% | Short (Wette auf fallend) | 351.94 | 361.18 | wartet |
 | 10 | UBER | 1.4× | +0,30% | Long (Kauf) | 62.97 | 62.18 | wartet |
-| 11 | EMR | 1.3× | -0,15% | Short (Wette auf fallend) | 161.53 | 162.55 | wartet |
+| 11 | EMR | 1.3× | -0,15% | Short (Wette auf fallend) | 161.53 | 162.55 | eingestiegen |
 | 12 | HD | 1.3× | -0,90% | Short (Wette auf fallend) | 348.83 | 352.00 | eingestiegen |
 | 13 | QCOM | 1.2× | +0,47% | Long (Kauf) | 157.90 | 156.56 | eingestiegen |
 | 14 | CVS | 1.2× | +1,01% | Long (Kauf) | 85.82 | 83.55 | wartet |
@@ -40,10 +40,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| BAC | Short (Wette auf fallend) | 334 | 46.51 | 46.81 | 46.65 |
-| GS | Short (Wette auf fallend) | 5 | 802.97 | 809.00 | 801.86 |
-| HD | Short (Wette auf fallend) | 1 | 348.76 | 352.00 | 349.35 |
-| VZ | Long (Kauf) | 3 | 48.34 | 47.75 | 48.60 |
+| BAC | Short (Wette auf fallend) | 334 | 46.51 | 46.81 | 46.42 |
+| GS | Short (Wette auf fallend) | 5 | 802.97 | 809.00 | 799.73 |
+| HD | Short (Wette auf fallend) | 1 | 348.76 | 352.00 | 349.31 |
+| VZ | Long (Kauf) | 3 | 48.34 | 47.75 | 48.46 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
