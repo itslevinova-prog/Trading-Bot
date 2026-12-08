@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 07.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 08.12.2026 15:34 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -14,32 +14,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,52%.
 | normal | 1,0% (max. 2× Kapital) | 10’025.50 USD | +0,26% | 5 | 40% | 0 |
 | aggressiv | 2,0% (max. 4× Kapital) | 10’046.38 USD | +0,46% | 6 | 50% | 0 |
 
-## Heutige Auswahl (2026-12-07, US-Datum)
+## Heutige Auswahl (2026-12-08, US-Datum)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
-
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | TSLA | 5.0× | -2,47% | Short (Wette auf fallend) | 358.99 | 371.43 | eingestiegen |
-| 2 | HD | 4.5× | -0,78% | Short (Wette auf fallend) | 356.85 | 359.88 | eingestiegen |
-| 3 | NVDA | 2.7× | -1,15% | Short (Wette auf fallend) | 127.43 | 130.28 | eingestiegen |
-| 4 | PFE | 2.1× | +0,21% | Long (Kauf) | 29.07 | 28.92 | kein Ausbruch |
-| 5 | IBM | 1.9× | -1,59% | Short (Wette auf fallend) | 274.26 | 280.47 | eingestiegen |
-| 6 | VZ | 1.8× | -0,13% | Short (Wette auf fallend) | 49.05 | 49.51 | eingestiegen |
-| 7 | BMY | 1.7× | -0,08% | Short (Wette auf fallend) | 65.06 | 65.54 | eingestiegen |
-| 8 | KO | 1.6× | -0,16% | Short (Wette auf fallend) | 96.23 | 96.81 | eingestiegen |
-| 9 | ORCL | 1.5× | -1,66% | Short (Wette auf fallend) | 92.28 | 94.68 | kein Ausbruch |
-| 10 | ACN | 1.5× | +0,20% | Long (Kauf) | 262.35 | 258.94 | eingestiegen |
-| 11 | CHTR | 1.4× | +1,52% | Long (Kauf) | 154.00 | 150.61 | eingestiegen |
-| 12 | T | 1.3× | +0,19% | Long (Kauf) | 23.47 | 23.25 | eingestiegen |
-| 13 | META | 1.3× | +2,50% | Long (Kauf) | 654.09 | 637.72 | eingestiegen |
-| 14 | MDLZ | 1.3× | -0,01% | Short (Wette auf fallend) | 67.04 | 67.40 | eingestiegen |
-| 15 | GM | 1.2× | +0,71% | Long (Kauf) | 85.36 | 84.03 | kein Ausbruch |
-| 16 | SO | 1.2× | +0,79% | Long (Kauf) | 96.60 | 95.77 | kein Ausbruch |
-| 17 | NOW | 1.2× | -0,03% | Short (Wette auf fallend) | 85.33 | 86.54 | eingestiegen |
-| 18 | BA | 1.2× | +0,65% | Long (Kauf) | 168.44 | 166.07 | kein Ausbruch |
-| 19 | MO | 1.1× | -0,09% | Short (Wette auf fallend) | 79.71 | 80.10 | eingestiegen |
-| 20 | AAPL | 1.1× | +0,67% | Long (Kauf) | 351.14 | 347.45 | eingestiegen |
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil normal)
 
