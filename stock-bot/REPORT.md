@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 08.12.2026 15:37 (Schweizer Zeit).
+Letzter Check: 08.12.2026 15:39 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,11%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,13%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’012.76 USD | +0,13% | 4 | 50% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’012.76 USD | +0,13% | 4 | 50% | 6 |
 | normal | 1,0% (max. 2× Kapital) | 10’025.50 USD | +0,26% | 5 | 40% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 10’046.38 USD | +0,46% | 6 | 50% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 10’046.38 USD | +0,46% | 6 | 50% | 4 |
 
 ## Heutige Auswahl (2026-12-08, US-Datum)
 
@@ -21,9 +21,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | BAC | 4.3× | -0,53% | Short (Wette auf fallend) | 46.52 | 46.81 | eingestiegen |
-| 2 | CHTR | 4.3× | +2,41% | Long (Kauf) | 173.81 | 166.67 | wartet |
-| 3 | T | 3.9× | +0,62% | Long (Kauf) | 22.10 | 21.76 | wartet |
-| 4 | CMCSA | 3.7× | +1,81% | Long (Kauf) | 26.79 | 26.12 | wartet |
+| 2 | CHTR | 4.3× | +2,41% | Long (Kauf) | 173.81 | 166.67 | eingestiegen |
+| 3 | T | 3.9× | +0,62% | Long (Kauf) | 22.10 | 21.76 | eingestiegen |
+| 4 | CMCSA | 3.7× | +1,81% | Long (Kauf) | 26.79 | 26.12 | eingestiegen |
 | 5 | ABBV | 2.1× | +0,18% | Long (Kauf) | 289.69 | 287.45 | wartet |
 | 6 | GS | 1.8× | -0,48% | Short (Wette auf fallend) | 803.40 | 809.00 | eingestiegen |
 | 7 | JNJ | 1.7× | +1,27% | Long (Kauf) | 269.30 | 265.01 | eingestiegen |
@@ -40,10 +40,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| BAC | Short (Wette auf fallend) | 334 | 46.51 | 46.81 | 46.53 |
-| GS | Short (Wette auf fallend) | 5 | 802.97 | 809.00 | 803.43 |
-| HD | Short (Wette auf fallend) | 1 | 348.76 | 352.00 | 348.90 |
-| VZ | Long (Kauf) | 3 | 48.34 | 47.75 | 48.40 |
+| BAC | Short (Wette auf fallend) | 334 | 46.51 | 46.81 | 46.65 |
+| GS | Short (Wette auf fallend) | 5 | 802.97 | 809.00 | 801.86 |
+| HD | Short (Wette auf fallend) | 1 | 348.76 | 352.00 | 349.35 |
+| VZ | Long (Kauf) | 3 | 48.34 | 47.75 | 48.60 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
