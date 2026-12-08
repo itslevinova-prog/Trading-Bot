@@ -2,25 +2,48 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 08.12.2026 15:34 (Schweizer Zeit).
+Letzter Check: 08.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,52%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,14%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’012.76 USD | +0,13% | 4 | 50% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 10’025.50 USD | +0,26% | 5 | 40% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 10’046.38 USD | +0,46% | 6 | 50% | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’012.76 USD | +0,13% | 4 | 50% | 5 |
+| normal | 1,0% (max. 2× Kapital) | 10’025.50 USD | +0,26% | 5 | 40% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 10’046.38 USD | +0,46% | 6 | 50% | 3 |
 
 ## Heutige Auswahl (2026-12-08, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | BAC | 4.3× | -0,53% | Short (Wette auf fallend) | 46.52 | 46.81 | eingestiegen |
+| 2 | CHTR | 4.3× | +2,41% | Long (Kauf) | 173.81 | 166.67 | wartet |
+| 3 | T | 3.9× | +0,62% | Long (Kauf) | 22.10 | 21.76 | wartet |
+| 4 | CMCSA | 3.7× | +1,81% | Long (Kauf) | 26.79 | 26.12 | wartet |
+| 5 | ABBV | 2.1× | +0,18% | Long (Kauf) | 289.69 | 287.45 | wartet |
+| 6 | GS | 1.8× | -0,48% | Short (Wette auf fallend) | 803.40 | 809.00 | eingestiegen |
+| 7 | JNJ | 1.7× | +1,27% | Long (Kauf) | 269.30 | 265.01 | wartet |
+| 8 | META | 1.6× | -0,51% | Short (Wette auf fallend) | 655.20 | 664.20 | wartet |
+| 9 | TSLA | 1.5× | -1,69% | Short (Wette auf fallend) | 351.94 | 361.18 | wartet |
+| 10 | UBER | 1.4× | +0,30% | Long (Kauf) | 62.97 | 62.18 | wartet |
+| 11 | EMR | 1.3× | -0,15% | Short (Wette auf fallend) | 161.53 | 162.55 | wartet |
+| 12 | HD | 1.3× | -0,90% | Short (Wette auf fallend) | 348.83 | 352.00 | eingestiegen |
+| 13 | QCOM | 1.2× | +0,47% | Long (Kauf) | 157.90 | 156.56 | eingestiegen |
+| 14 | CVS | 1.2× | +1,01% | Long (Kauf) | 85.82 | 83.55 | wartet |
+| 15 | VZ | 1.0× | +0,46% | Long (Kauf) | 48.33 | 47.75 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BAC | Short (Wette auf fallend) | 334 | 46.51 | 46.81 | 46.54 |
+| GS | Short (Wette auf fallend) | 5 | 802.97 | 809.00 | 804.48 |
+| HD | Short (Wette auf fallend) | 1 | 348.76 | 352.00 | 348.86 |
+| VZ | Long (Kauf) | 3 | 48.34 | 47.75 | 48.37 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
