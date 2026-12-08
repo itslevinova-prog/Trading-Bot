@@ -2,20 +2,20 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 08.12.2026 09:11 UTC.
+Letzter Check: 08.12.2026 09:16 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’224,83 USDT wert (2,25 %, Kursstand 08.12.2026 09:11 UTC).
+10’000 USDT in Bitcoin wären heute 10’254,50 USDT wert (2,54 %, Kursstand 08.12.2026 09:16 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 10’000,93 USDT | 0,01 % | -2,24 Pp. | 35 | 74,31 USDT | 0,89× |
-| a | normal | 9’903,81 USDT | -0,96 % | -3,21 Pp. | 26 | 92,48 USDT | 0,08× |
-| a | aggressiv | 9’889,54 USDT | -1,10 % | -3,35 Pp. | 21 | 113,94 USDT | 0,27× |
-| b | vorsichtig | 9’974,57 USDT | -0,25 % | -2,50 Pp. | 2 | 4,89 USDT | -7,27× |
-| b | normal | 9’948,89 USDT | -0,51 % | -2,76 Pp. | 2 | 9,78 USDT | -7,29× |
-| b | aggressiv | 9’896,79 USDT | -1,03 % | -3,28 Pp. | 2 | 19,56 USDT | -7,34× |
+| a | vorsichtig | 10’007,42 USDT | 0,07 % | -2,47 Pp. | 35 | 74,31 USDT | 0,89× |
+| a | normal | 9’916,35 USDT | -0,84 % | -3,38 Pp. | 26 | 92,48 USDT | 0,08× |
+| a | aggressiv | 9’900,12 USDT | -1,00 % | -3,54 Pp. | 21 | 113,94 USDT | 0,27× |
+| b | vorsichtig | 9’978,69 USDT | -0,21 % | -2,76 Pp. | 2 | 4,89 USDT | -7,27× |
+| b | normal | 9’957,10 USDT | -0,43 % | -2,97 Pp. | 2 | 9,78 USDT | -7,29× |
+| b | aggressiv | 9’913,10 USDT | -0,87 % | -3,41 Pp. | 2 | 19,56 USDT | -7,34× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -26,16 +26,16 @@ Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald min
 
 ## Offene Positionen
 
-- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 07.12.2026 17:56 UTC, Stop 43,11142857 USDT, Menge 17,87262698. Letzter Kurs 46,09800000 USDT (08.12.2026 09:11 UTC).
-- **SOL (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 07.12.2026 18:36 UTC, Stop 57,54142857 USDT, Menge 16,74096102. Letzter Kurs 59,97000000 USDT (08.12.2026 09:11 UTC).
-- **LINK (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 07.12.2026 19:01 UTC, Stop 7,13664286 USDT, Menge 144,57662913. Letzter Kurs 7,47700000 USDT (08.12.2026 09:11 UTC).
-- **PONS (Krypto, Hyperliquid), fallend · a/vorsichtig**. Einstieg 07.12.2026 21:56 UTC, Stop 0,12649264 USDT, Menge 4’149,19945473. Letzter Kurs 0,11169500 USDT (08.12.2026 09:11 UTC).
-- **SOL (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 07.12.2026 18:36 UTC, Stop 57,54142857 USDT, Menge 33,24465660. Letzter Kurs 59,97000000 USDT (08.12.2026 09:11 UTC).
-- **LINK (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 07.12.2026 19:01 UTC, Stop 7,13664286 USDT, Menge 286,78043295. Letzter Kurs 7,47700000 USDT (08.12.2026 09:11 UTC).
-- **SOL (Krypto, Binance-Kurs), steigend · a/aggressiv**. Einstieg 07.12.2026 18:36 UTC, Stop 57,54142857 USDT, Menge 62,23478622. Letzter Kurs 59,97000000 USDT (08.12.2026 09:11 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · b/vorsichtig**. Einstieg 08.12.2026 07:41 UTC, Stop 45’999,09142857 USDT, Menge 0,02970034. Letzter Kurs 47’743,69000000 USDT (08.12.2026 09:11 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · b/normal**. Einstieg 08.12.2026 07:41 UTC, Stop 45’999,09142857 USDT, Menge 0,05922802. Letzter Kurs 47’743,69000000 USDT (08.12.2026 09:11 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · b/aggressiv**. Einstieg 08.12.2026 07:41 UTC, Stop 45’999,09142857 USDT, Menge 0,11775719. Letzter Kurs 47’743,69000000 USDT (08.12.2026 09:11 UTC).
+- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 07.12.2026 17:56 UTC, Stop 43,11142857 USDT, Menge 17,87262698. Letzter Kurs 46,24800000 USDT (08.12.2026 09:16 UTC).
+- **SOL (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 07.12.2026 18:36 UTC, Stop 57,54142857 USDT, Menge 16,74096102. Letzter Kurs 60,14000000 USDT (08.12.2026 09:16 UTC).
+- **LINK (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 07.12.2026 19:01 UTC, Stop 7,13664286 USDT, Menge 144,57662913. Letzter Kurs 7,50100000 USDT (08.12.2026 09:16 UTC).
+- **PONS (Krypto, Hyperliquid), fallend · a/vorsichtig**. Einstieg 07.12.2026 21:56 UTC, Stop 0,12649264 USDT, Menge 4’149,19945473. Letzter Kurs 0,11230000 USDT (08.12.2026 09:16 UTC).
+- **SOL (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 07.12.2026 18:36 UTC, Stop 57,54142857 USDT, Menge 33,24465660. Letzter Kurs 60,14000000 USDT (08.12.2026 09:16 UTC).
+- **LINK (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 07.12.2026 19:01 UTC, Stop 7,13664286 USDT, Menge 286,78043295. Letzter Kurs 7,50100000 USDT (08.12.2026 09:16 UTC).
+- **SOL (Krypto, Binance-Kurs), steigend · a/aggressiv**. Einstieg 07.12.2026 18:36 UTC, Stop 57,54142857 USDT, Menge 62,23478622. Letzter Kurs 60,14000000 USDT (08.12.2026 09:16 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · b/vorsichtig**. Einstieg 08.12.2026 07:41 UTC, Stop 45’999,09142857 USDT, Menge 0,02970034. Letzter Kurs 47’882,21000000 USDT (08.12.2026 09:16 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · b/normal**. Einstieg 08.12.2026 07:41 UTC, Stop 45’999,09142857 USDT, Menge 0,05922802. Letzter Kurs 47’882,21000000 USDT (08.12.2026 09:16 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · b/aggressiv**. Einstieg 08.12.2026 07:41 UTC, Stop 45’999,09142857 USDT, Menge 0,11775719. Letzter Kurs 47’882,21000000 USDT (08.12.2026 09:16 UTC).
 
 ## Letzte 15 Trades
 
