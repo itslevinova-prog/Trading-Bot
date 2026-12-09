@@ -45,9 +45,15 @@ class Helpers:
 
 
 class EngineTests(Helpers, unittest.TestCase):
-    def test_single_new_long_enters_at_the_next_price_and_only_in_variant_a(self):
+    def test_single_new_long_enters_at_the_next_price_and_only_in_variants_a_and_c(self):
         self.enter("long", WALLETS[:1])
-        self.assertTrue(all(bool(trades) == key.startswith("a/") for key, trades in self.entries().items()))
+        self.assertTrue(all(bool(trades) == (key[0] in "ac") for key, trades in self.entries().items()))
+        for profile in ("vorsichtig", "normal", "aggressiv"):
+            a = self.state["accounts"][f"a/{profile}"]["open"]["ETH:long"]
+            c = self.state["accounts"][f"c/{profile}"]["open"]["ETH:long"]
+            self.assertEqual(c["stop"], 88)  # 6x ATR instead of 3x
+            self.assertAlmostEqual(c["risk"], a["risk"])  # same money at risk, smaller position
+            self.assertLess(c["quantity"], a["quantity"])
         for profile, max_loss in (("vorsichtig", 50), ("normal", 100), ("aggressiv", 200)):
             account = self.state["accounts"][f"a/{profile}"]
             trade = account["open"]["ETH:long"]
