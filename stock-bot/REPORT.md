@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 15:44 (Schweizer Zeit).
+Letzter Check: 09.12.2026 15:46 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,13%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,22%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 5 |
 | normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 5 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
@@ -28,7 +28,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 6 | USB | 1.5× | +0,64% | Long (Kauf) | 56.92 | 55.85 | wartet |
 | 7 | NVDA | 1.3× | +1,25% | Long (Kauf) | 132.08 | 129.71 | eingestiegen |
 | 8 | AXP | 1.3× | +1,06% | Long (Kauf) | 315.00 | 310.83 | eingestiegen |
-| 9 | WFC | 1.3× | +0,83% | Long (Kauf) | 80.67 | 79.50 | wartet |
+| 9 | WFC | 1.3× | +0,83% | Long (Kauf) | 80.67 | 79.50 | eingestiegen |
 | 10 | ORCL | 1.1× | +1,40% | Long (Kauf) | 99.40 | 97.22 | eingestiegen |
 | 11 | EMR | 1.1× | -0,02% | Short (Wette auf fallend) | 160.02 | 161.73 | wartet |
 | 12 | NFLX | 1.0× | -0,28% | Short (Wette auf fallend) | 59.61 | 60.10 | wartet |
@@ -37,10 +37,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.57 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 212.16 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.63 |
-| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.91 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.56 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 213.51 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.31 |
+| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.51 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
