@@ -2,25 +2,42 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 15:33 (Schweizer Zeit).
+Letzter Check: 09.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,06%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,12%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 1 |
+| normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 1 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 1 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | ADBE | 2.0× | -1,96% | Short (Wette auf fallend) | 212.12 | 218.51 | wartet |
+| 2 | CHTR | 1.9× | -0,34% | Short (Wette auf fallend) | 173.40 | 177.08 | wartet |
+| 3 | XOM | 1.7× | +0,20% | Long (Kauf) | 163.40 | 162.35 | wartet |
+| 4 | UNH | 1.6× | +0,20% | Long (Kauf) | 361.77 | 358.51 | wartet |
+| 5 | GOOGL | 1.6× | +0,01% | Long (Kauf) | 285.12 | 283.80 | wartet |
+| 6 | USB | 1.5× | +0,64% | Long (Kauf) | 56.92 | 55.85 | wartet |
+| 7 | NVDA | 1.3× | +1,25% | Long (Kauf) | 132.08 | 129.71 | wartet |
+| 8 | AXP | 1.3× | +1,06% | Long (Kauf) | 315.00 | 310.83 | wartet |
+| 9 | WFC | 1.3× | +0,83% | Long (Kauf) | 80.67 | 79.50 | wartet |
+| 10 | ORCL | 1.1× | +1,40% | Long (Kauf) | 99.40 | 97.22 | eingestiegen |
+| 11 | EMR | 1.1× | -0,02% | Short (Wette auf fallend) | 160.02 | 161.73 | wartet |
+| 12 | NFLX | 1.0× | -0,28% | Short (Wette auf fallend) | 59.61 | 60.10 | wartet |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.23 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
