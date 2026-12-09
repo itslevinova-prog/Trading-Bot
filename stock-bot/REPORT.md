@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 21:20 (Schweizer Zeit).
+Letzter Check: 09.12.2026 21:21 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,02%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,25%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’976.06 USD | -0,24% | 13 | 31% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’954.98 USD | -0,45% | 11 | 27% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’901.34 USD | -0,99% | 13 | 38% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’927.61 USD | -0,72% | 14 | 29% | 2 |
+| normal | 1,0% (max. 2× Kapital) | 9’855.67 USD | -1,44% | 12 | 25% | 2 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’700.29 USD | -3,00% | 14 | 36% | 2 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
@@ -37,13 +37,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 97.90 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 208.30 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 129.76 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 97.40 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 208.03 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### NVDA · Long (Kauf) · -99.32 USD
+
+- **Einstieg:** 09.12.2026 15:37, 41 Stück zu 132.11 USD
+- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gestiegen (+1.25%). Kauf über dem Hoch der ersten 5 Minuten (132.08 USD), Einstieg 132.11 USD, Stop 129.71 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 09.12.2026 21:21 zu 129.68 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### XOM · Long (Kauf) · -46.83 USD
 
