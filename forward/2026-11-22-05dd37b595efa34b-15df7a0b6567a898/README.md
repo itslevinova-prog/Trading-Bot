@@ -2,7 +2,7 @@
 
 Serie 2026-11-22-05dd37b595efa34b-15df7a0b6567a898; seit 2026-11-22.
 
-16 Tage; 5 simulierte Fills. Sparplan mit zusätzlichen monatlichen Einzahlungen; Endvermögen nicht direkt vergleichbar.
+17 Tage; 5 simulierte Fills. Sparplan mit zusätzlichen monatlichen Einzahlungen; Endvermögen nicht direkt vergleichbar.
 
 ## Gesamtstand
 
@@ -12,14 +12,14 @@ Serie 2026-11-22-05dd37b595efa34b-15df7a0b6567a898; seit 2026-11-22.
 | Profil vorsichtig | 10000.00 | +0.00 % | -0.00 % | – (ab 30 Tagen) | 0 | 0.00 |
 | Profil normal | 10000.00 | +0.00 % | -0.00 % | – (ab 30 Tagen) | 0 | 0.00 |
 | Profil aggressiv | 10000.00 | +0.00 % | -0.00 % | – (ab 30 Tagen) | 0 | 0.00 |
-| BTC kaufen und halten | 7860.72 | -21.39 % | -29.69 % | – (ab 30 Tagen) | 1 | 19.97 |
-| Sparplan 70/30 BTC/ETH | 16217.58 | -19.42 % | -27.71 % | – (ab 30 Tagen) | 4 | 39.94 |
+| BTC kaufen und halten | 7844.15 | -21.56 % | -29.69 % | – (ab 30 Tagen) | 1 | 19.97 |
+| Sparplan 70/30 BTC/ETH | 16145.02 | -19.79 % | -27.71 % | – (ab 30 Tagen) | 4 | 39.94 |
 
 ## Letzte Begründung
 
-2026-12-07: BTC unter 200d EMA; Cash-Regime
+2026-12-08: BTC unter 200d EMA; Cash-Regime
 
-- BTC-Schluss Vortag 46428.74 USDT, 200-Tage-EMA 70426.31 USDT, Abstand -34.07 % (unter EMA: nur Cash; Kaufsignal erst bei Schluss über 70426.31 USDT, also +51.69 %).
+- BTC-Schluss Vortag 47428.06 USDT, 200-Tage-EMA 70170.11 USDT, Abstand -32.41 % (unter EMA: nur Cash; Kaufsignal erst bei Schluss über 70170.11 USDT, also +47.95 %).
 - Als Stablecoin erkannt und ausgeschlossen (30 Tage zwischen 0.90 und 1.10 USDT, kaum Schwankung): BFUSDUSDT, RLUSDUSDT, USDSUSDT, UUSDT, XUSDUSDT.
 - Rangliste: kein Coin erfüllt Trend-, Qualitäts- und Kostenfilter.
 - Basis (Vol-Ziel 20.0 %, max. 3 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).
@@ -31,14 +31,14 @@ Serie 2026-11-22-05dd37b595efa34b-15df7a0b6567a898; seit 2026-11-22.
 
 | Tag | Basis-Strategie | Profil vorsichtig | Profil normal | Profil aggressiv | BTC kaufen und halten | Sparplan 70/30 BTC/ETH | Entscheidung |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 2026-12-01 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 9893.94 | 19866.78 | BTC unter 200d EMA; Cash-Regime |
 | 2026-12-02 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 9767.74 | 19630.73 | BTC unter 200d EMA; Cash-Regime |
 | 2026-12-03 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 8759.82 | 18095.62 | BTC unter 200d EMA; Cash-Regime |
 | 2026-12-04 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 7541.18 | 15666.00 | BTC unter 200d EMA; Cash-Regime |
 | 2026-12-05 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 7139.90 | 14798.83 | BTC unter 200d EMA; Cash-Regime |
 | 2026-12-06 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 7695.10 | 15945.23 | BTC unter 200d EMA; Cash-Regime |
 | 2026-12-07 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 7860.72 | 16217.58 | BTC unter 200d EMA; Cash-Regime |
+| 2026-12-08 | 10000.00 | 10000.00 | 10000.00 | 10000.00 | 7844.15 | 16145.02 | BTC unter 200d EMA; Cash-Regime |
 
-Wochenveränderung: Basis-Strategie +0.00 %, Profil vorsichtig +0.00 %, Profil normal +0.00 %, Profil aggressiv +0.00 %, BTC kaufen und halten -20.44 %.
+Wochenveränderung: Basis-Strategie +0.00 %, Profil vorsichtig +0.00 %, Profil normal +0.00 %, Profil aggressiv +0.00 %, BTC kaufen und halten -20.72 %.
 
 Profile sind vorregistrierte, gedeckelte Papier-Risikoprofile (keine Freigabe). Gleiche Signale, gleiches BTC-Regime, gleiche Kosten; nur Volatilitätsziel, Positionsanzahl und Investitionsgrenze unterscheiden sich.
