@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 09.12.2026 15:37 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,12%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,00%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 1 |
-| normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 1 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 1 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 3 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
@@ -20,13 +20,13 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | ADBE | 2.0× | -1,96% | Short (Wette auf fallend) | 212.12 | 218.51 | wartet |
+| 1 | ADBE | 2.0× | -1,96% | Short (Wette auf fallend) | 212.12 | 218.51 | eingestiegen |
 | 2 | CHTR | 1.9× | -0,34% | Short (Wette auf fallend) | 173.40 | 177.08 | wartet |
 | 3 | XOM | 1.7× | +0,20% | Long (Kauf) | 163.40 | 162.35 | wartet |
 | 4 | UNH | 1.6× | +0,20% | Long (Kauf) | 361.77 | 358.51 | wartet |
 | 5 | GOOGL | 1.6× | +0,01% | Long (Kauf) | 285.12 | 283.80 | wartet |
 | 6 | USB | 1.5× | +0,64% | Long (Kauf) | 56.92 | 55.85 | wartet |
-| 7 | NVDA | 1.3× | +1,25% | Long (Kauf) | 132.08 | 129.71 | wartet |
+| 7 | NVDA | 1.3× | +1,25% | Long (Kauf) | 132.08 | 129.71 | eingestiegen |
 | 8 | AXP | 1.3× | +1,06% | Long (Kauf) | 315.00 | 310.83 | wartet |
 | 9 | WFC | 1.3× | +0,83% | Long (Kauf) | 80.67 | 79.50 | wartet |
 | 10 | ORCL | 1.1× | +1,40% | Long (Kauf) | 99.40 | 97.22 | eingestiegen |
@@ -37,7 +37,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.23 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.40 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 212.40 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 133.37 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
