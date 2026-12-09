@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 20:14 (Schweizer Zeit).
+Letzter Check: 09.12.2026 20:20 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,83%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,94%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’000.59 USD | +0,01% | 12 | 33% | 4 |
-| normal | 1,0% (max. 2× Kapital) | 10’001.81 USD | +0,02% | 10 | 30% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’992.78 USD | -0,07% | 12 | 42% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’976.06 USD | -0,24% | 13 | 31% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’954.98 USD | -0,45% | 11 | 27% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’901.34 USD | -0,99% | 13 | 38% | 3 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
@@ -37,14 +37,19 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 98.28 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 209.21 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 131.10 |
-| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 162.68 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 97.96 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 208.84 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 130.96 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### XOM · Long (Kauf) · -46.83 USD
+
+- **Einstieg:** 09.12.2026 15:38, 42 Stück zu 163.43 USD
+- **Warum:** Aktie im Fokus (Rang 3/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gestiegen (+0.20%). Kauf über dem Hoch der ersten 5 Minuten (163.40 USD), Einstieg 163.43 USD, Stop 162.35 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 09.12.2026 20:20 zu 162.32 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### NFLX · Short (Wette auf fallend) · -0.51 USD
 
