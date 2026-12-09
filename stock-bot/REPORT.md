@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 16:49 (Schweizer Zeit).
+Letzter Check: 09.12.2026 16:55 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -38,9 +38,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
 | ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.81 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 212.27 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 133.26 |
-| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.38 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 212.26 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.91 |
+| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.51 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
