@@ -2,26 +2,26 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 09.12.2026 14:46 UTC.
+Letzter Check: 09.12.2026 14:51 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’750,08 USDT wert (7,50 %, Kursstand 09.12.2026 14:46 UTC).
+10’000 USDT in Bitcoin wären heute 10’815,12 USDT wert (8,15 %, Kursstand 09.12.2026 14:51 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’948,78 USDT | -0,51 % | -8,01 Pp. | 66 | 118,97 USDT | 0,18× |
-| a | normal | 9’631,82 USDT | -3,68 % | -11,18 Pp. | 35 | 124,30 USDT | -1,18× |
-| a | aggressiv | 9’628,00 USDT | -3,72 % | -11,22 Pp. | 25 | 150,36 USDT | -0,61× |
-| b | vorsichtig | 9’978,43 USDT | -0,22 % | -7,72 Pp. | 4 | 8,71 USDT | -1,48× |
-| b | normal | 9’956,65 USDT | -0,43 % | -7,93 Pp. | 4 | 17,39 USDT | -1,49× |
-| b | aggressiv | 9’925,10 USDT | -0,75 % | -8,25 Pp. | 4 | 34,09 USDT | -1,20× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’913,51 USDT | -0,86 % | -4,27 Pp. | 5 | 15,37 USDT | -4,48× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’879,14 USDT | -1,21 % | -4,61 Pp. | 5 | 18,29 USDT | -5,08× |
-| c (ab 09.12.2026 12:01 UTC) | aggressiv | 9’825,98 USDT | -1,74 % | -5,15 Pp. | 0 | 8,99 USDT | — |
-| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’968,06 USDT | -0,32 % | -3,72 Pp. | 0 | 0,74 USDT | — |
-| d (ab 09.12.2026 12:01 UTC) | normal | 9’936,12 USDT | -0,64 % | -4,04 Pp. | 0 | 1,48 USDT | — |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 9’872,24 USDT | -1,28 % | -4,68 Pp. | 0 | 2,95 USDT | — |
+| a | vorsichtig | 9’935,92 USDT | -0,64 % | -8,79 Pp. | 67 | 122,38 USDT | -0,36× |
+| a | normal | 9’604,95 USDT | -3,95 % | -12,10 Pp. | 36 | 131,11 USDT | -2,11× |
+| a | aggressiv | 9’599,72 USDT | -4,00 % | -12,15 Pp. | 26 | 157,65 USDT | -1,46× |
+| b | vorsichtig | 9’978,43 USDT | -0,22 % | -8,37 Pp. | 4 | 8,71 USDT | -1,48× |
+| b | normal | 9’956,65 USDT | -0,43 % | -8,58 Pp. | 4 | 17,39 USDT | -1,49× |
+| b | aggressiv | 9’925,10 USDT | -0,75 % | -8,90 Pp. | 4 | 34,09 USDT | -1,20× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’908,59 USDT | -0,91 % | -4,95 Pp. | 6 | 16,60 USDT | -6,72× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’870,77 USDT | -1,29 % | -5,32 Pp. | 6 | 20,77 USDT | -7,86× |
+| c (ab 09.12.2026 12:01 UTC) | aggressiv | 9’798,01 USDT | -2,02 % | -6,05 Pp. | 1 | 13,61 USDT | -19,22× |
+| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’962,21 USDT | -0,38 % | -4,41 Pp. | 0 | 0,74 USDT | — |
+| d (ab 09.12.2026 12:01 UTC) | normal | 9’924,42 USDT | -0,76 % | -4,79 Pp. | 0 | 1,48 USDT | — |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 9’848,84 USDT | -1,51 % | -5,54 Pp. | 0 | 2,95 USDT | — |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -34,96 +34,97 @@ Variante c kauft wie a, Variante d wie b. Beide setzen den Stop doppelt so weit 
 
 ## Offene Positionen
 
-- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 07.12.2026 17:56 UTC, Stop 43,11142857 USDT, Menge 17,87262698. Letzter Kurs 50,95600000 USDT (09.12.2026 14:46 UTC).
-- **XRP (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 08.12.2026 11:26 UTC, Stop 0,82077143 USDT, Menge 2’140,21160796. Letzter Kurs 0,82060000 USDT (09.12.2026 14:46 UTC).
-- **io:NVDA (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/vorsichtig**. Einstieg 08.12.2026 15:46 UTC, Stop 134,66071429 USDT, Menge 12,11164109. Letzter Kurs 131,55000000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 08.12.2026 15:51 UTC, Stop 135,05214286 USDT, Menge 11,86967675. Letzter Kurs 131,31500000 USDT (09.12.2026 14:46 UTC).
-- **ENA (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 09.12.2026 02:06 UTC, Stop 0,12065000 USDT, Menge 3’765,99466871. Letzter Kurs 0,10610000 USDT (09.12.2026 14:46 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 08:26 UTC, Stop 109,62285714 USDT, Menge 0,00342866. Letzter Kurs 117,14500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:SPCX (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 09.12.2026 08:31 UTC, Stop 135,04857143 USDT, Menge 5,95472418. Letzter Kurs 133,15500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:SNXX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 10:51 UTC, Stop 13,76871429 USDT, Menge 26,30961444. Letzter Kurs 15,84350000 USDT (09.12.2026 14:46 UTC).
-- **xyz:CRWD (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 13:26 UTC, Stop 246,38357143 USDT, Menge 5,68617977. Letzter Kurs 251,82000000 USDT (09.12.2026 14:46 UTC).
-- **SOL (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 09.12.2026 13:41 UTC, Stop 64,68214286 USDT, Menge 0,15135140. Letzter Kurs 62,63000000 USDT (09.12.2026 14:46 UTC).
-- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · a/vorsichtig**. Einstieg 09.12.2026 14:06 UTC, Stop 88,71900000 USDT, Menge 0,03353177. Letzter Kurs 94,82850000 USDT (09.12.2026 14:46 UTC).
-- **xyz:PANW (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 09.12.2026 14:31 UTC, Stop 468,40428571 USDT, Menge 1,32396415. Letzter Kurs 465,46500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NET (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 14:36 UTC, Stop 345,43357143 USDT, Menge 1,10010270. Letzter Kurs 361,32500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 09.12.2026 14:46 UTC, Stop 581,93928571 USDT, Menge 0,01176232. Letzter Kurs 566,09500000 USDT (09.12.2026 14:46 UTC).
-- **XRP (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 08.12.2026 11:26 UTC, Stop 0,82077143 USDT, Menge 4’242,03215708. Letzter Kurs 0,82060000 USDT (09.12.2026 14:46 UTC).
-- **io:NVDA (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/normal**. Einstieg 08.12.2026 15:46 UTC, Stop 134,66071429 USDT, Menge 24,13916512. Letzter Kurs 131,55000000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/normal**. Einstieg 08.12.2026 15:51 UTC, Stop 135,05214286 USDT, Menge 1,14076457. Letzter Kurs 131,31500000 USDT (09.12.2026 14:46 UTC).
-- **ENA (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 09.12.2026 02:06 UTC, Stop 0,12065000 USDT, Menge 70,18838325. Letzter Kurs 0,10610000 USDT (09.12.2026 14:46 UTC).
-- **xyz:CRWD (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/normal**. Einstieg 09.12.2026 13:26 UTC, Stop 246,38357143 USDT, Menge 11,26648070. Letzter Kurs 251,82000000 USDT (09.12.2026 14:46 UTC).
-- **SOL (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 09.12.2026 13:41 UTC, Stop 64,68214286 USDT, Menge 0,33012721. Letzter Kurs 62,63000000 USDT (09.12.2026 14:46 UTC).
-- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · a/normal**. Einstieg 09.12.2026 14:06 UTC, Stop 88,71900000 USDT, Menge 0,15785943. Letzter Kurs 94,82850000 USDT (09.12.2026 14:46 UTC).
-- **XRP (Krypto, Binance-Kurs), fallend · a/aggressiv**. Einstieg 08.12.2026 11:26 UTC, Stop 0,82077143 USDT, Menge 4’594,62657741. Letzter Kurs 0,82060000 USDT (09.12.2026 14:46 UTC).
-- **io:NVDA (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/aggressiv**. Einstieg 08.12.2026 15:46 UTC, Stop 134,66071429 USDT, Menge 46,54790186. Letzter Kurs 131,55000000 USDT (09.12.2026 14:46 UTC).
-- **xyz:SNDK (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 12:26 UTC, Stop 92,58471429 USDT, Menge 7,39052140. Letzter Kurs 88,54100000 USDT (09.12.2026 14:46 UTC).
-- **xyz:XYZ100 (Index, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 12:31 UTC, Stop 26’989,35714286 USDT, Menge 0,08156697. Letzter Kurs 26’741,50000000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 13:01 UTC, Stop 124,10642857 USDT, Menge 6,08824772. Letzter Kurs 131,31500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NATGAS (Rohstoff, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 13:16 UTC, Stop 3,17920000 USDT, Menge 325,73492770. Letzter Kurs 3,38815000 USDT (09.12.2026 14:46 UTC).
-- **xyz:CRWD (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 13:26 UTC, Stop 241,21714286 USDT, Menge 4,61709363. Letzter Kurs 251,82000000 USDT (09.12.2026 14:46 UTC).
-- **SOL (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 09.12.2026 13:41 UTC, Stop 66,90428571 USDT, Menge 10,86821468. Letzter Kurs 62,63000000 USDT (09.12.2026 14:46 UTC).
-- **io:SOXL (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · c/vorsichtig**. Einstieg 09.12.2026 13:56 UTC, Stop 36,42335714 USDT, Menge 12,27203513. Letzter Kurs 33,98300000 USDT (09.12.2026 14:46 UTC).
-- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · c/vorsichtig**. Einstieg 09.12.2026 14:06 UTC, Stop 85,03650000 USDT, Menge 6,61150135. Letzter Kurs 94,82850000 USDT (09.12.2026 14:46 UTC).
-- **xyz:PANW (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:31 UTC, Stop 478,38357143 USDT, Menge 1,78029110. Letzter Kurs 465,46500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NET (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 14:36 UTC, Stop 327,80214286 USDT, Menge 1,38394536. Letzter Kurs 361,32500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:AMD (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:41 UTC, Stop 446,71357143 USDT, Menge 2,07384926. Letzter Kurs 420,54500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:41 UTC, Stop 53,97028571 USDT, Menge 1,15551416. Letzter Kurs 50,95600000 USDT (09.12.2026 14:46 UTC).
-- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:46 UTC, Stop 597,78357143 USDT, Menge 0,02541140. Letzter Kurs 566,09500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:SNDK (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 12:26 UTC, Stop 92,58471429 USDT, Menge 14,78104281. Letzter Kurs 88,54100000 USDT (09.12.2026 14:46 UTC).
-- **xyz:XYZ100 (Index, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 12:31 UTC, Stop 26’989,35714286 USDT, Menge 0,16311702. Letzter Kurs 26’741,50000000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/normal**. Einstieg 09.12.2026 13:01 UTC, Stop 124,10642857 USDT, Menge 1,77825892. Letzter Kurs 131,31500000 USDT (09.12.2026 14:46 UTC).
-- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · c/normal**. Einstieg 09.12.2026 14:06 UTC, Stop 85,03650000 USDT, Menge 12,05153228. Letzter Kurs 94,82850000 USDT (09.12.2026 14:46 UTC).
-- **xyz:NET (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/normal**. Einstieg 09.12.2026 14:36 UTC, Stop 327,80214286 USDT, Menge 2,75172698. Letzter Kurs 361,32500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:AMD (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 14:41 UTC, Stop 446,71357143 USDT, Menge 4,12458887. Letzter Kurs 420,54500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 14:41 UTC, Stop 53,97028571 USDT, Menge 0,76086804. Letzter Kurs 50,95600000 USDT (09.12.2026 14:46 UTC).
-- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 14:46 UTC, Stop 597,78357143 USDT, Menge 0,08076284. Letzter Kurs 566,09500000 USDT (09.12.2026 14:46 UTC).
-- **xyz:SNDK (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/aggressiv**. Einstieg 09.12.2026 12:26 UTC, Stop 92,58471429 USDT, Menge 29,56208561. Letzter Kurs 88,54100000 USDT (09.12.2026 14:46 UTC).
-- **xyz:XYZ100 (Index, Hyperliquid-Markt xyz), fallend · c/aggressiv**. Einstieg 09.12.2026 12:31 UTC, Stop 26’989,35714286 USDT, Menge 0,28176649. Letzter Kurs 26’741,50000000 USDT (09.12.2026 14:46 UTC).
-- **GRAM (Krypto, Binance-Kurs), fallend · d/vorsichtig**. Einstieg 09.12.2026 12:01 UTC, Stop 0,80671429 USDT, Menge 975,07703109. Letzter Kurs 0,78900000 USDT (09.12.2026 14:46 UTC).
-- **GRAM (Krypto, Binance-Kurs), fallend · d/normal**. Einstieg 09.12.2026 12:01 UTC, Stop 0,80671429 USDT, Menge 1’950,15406217. Letzter Kurs 0,78900000 USDT (09.12.2026 14:46 UTC).
-- **GRAM (Krypto, Binance-Kurs), fallend · d/aggressiv**. Einstieg 09.12.2026 12:01 UTC, Stop 0,80671429 USDT, Menge 3’900,30812434. Letzter Kurs 0,78900000 USDT (09.12.2026 14:46 UTC).
+- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 07.12.2026 17:56 UTC, Stop 43,11142857 USDT, Menge 17,87262698. Letzter Kurs 50,87900000 USDT (09.12.2026 14:51 UTC).
+- **io:NVDA (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/vorsichtig**. Einstieg 08.12.2026 15:46 UTC, Stop 134,66071429 USDT, Menge 12,11164109. Letzter Kurs 131,31000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 08.12.2026 15:51 UTC, Stop 135,05214286 USDT, Menge 11,86967675. Letzter Kurs 131,26500000 USDT (09.12.2026 14:51 UTC).
+- **ENA (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 09.12.2026 02:06 UTC, Stop 0,12065000 USDT, Menge 3’765,99466871. Letzter Kurs 0,10610000 USDT (09.12.2026 14:51 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 08:26 UTC, Stop 109,62285714 USDT, Menge 0,00342866. Letzter Kurs 117,90500000 USDT (09.12.2026 14:51 UTC).
+- **xyz:SPCX (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 09.12.2026 08:31 UTC, Stop 135,04857143 USDT, Menge 5,95472418. Letzter Kurs 134,10500000 USDT (09.12.2026 14:51 UTC).
+- **xyz:SNXX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 10:51 UTC, Stop 13,76871429 USDT, Menge 26,30961444. Letzter Kurs 16,01550000 USDT (09.12.2026 14:51 UTC).
+- **xyz:CRWD (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 13:26 UTC, Stop 246,38357143 USDT, Menge 5,68617977. Letzter Kurs 252,16500000 USDT (09.12.2026 14:51 UTC).
+- **SOL (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 09.12.2026 13:41 UTC, Stop 64,68214286 USDT, Menge 0,15135140. Letzter Kurs 62,96000000 USDT (09.12.2026 14:51 UTC).
+- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · a/vorsichtig**. Einstieg 09.12.2026 14:06 UTC, Stop 88,71900000 USDT, Menge 0,03353177. Letzter Kurs 94,84850000 USDT (09.12.2026 14:51 UTC).
+- **xyz:PANW (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 09.12.2026 14:31 UTC, Stop 468,40428571 USDT, Menge 1,32396415. Letzter Kurs 465,43000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NET (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 14:36 UTC, Stop 345,43357143 USDT, Menge 1,10010270. Letzter Kurs 363,66500000 USDT (09.12.2026 14:51 UTC).
+- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**. Einstieg 09.12.2026 14:46 UTC, Stop 581,93928571 USDT, Menge 0,01176232. Letzter Kurs 565,63500000 USDT (09.12.2026 14:51 UTC).
+- **MET (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 09.12.2026 14:51 UTC, Stop 0,17632857 USDT, Menge 7’334,20612563. Letzter Kurs 0,16990000 USDT (09.12.2026 14:51 UTC).
+- **xyz:USAR (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**. Einstieg 09.12.2026 14:51 UTC, Stop 6,82598571 USDT, Menge 62,46186874. Letzter Kurs 7,00620000 USDT (09.12.2026 14:51 UTC).
+- **io:NVDA (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/normal**. Einstieg 08.12.2026 15:46 UTC, Stop 134,66071429 USDT, Menge 24,13916512. Letzter Kurs 131,31000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/normal**. Einstieg 08.12.2026 15:51 UTC, Stop 135,05214286 USDT, Menge 1,14076457. Letzter Kurs 131,26500000 USDT (09.12.2026 14:51 UTC).
+- **ENA (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 09.12.2026 02:06 UTC, Stop 0,12065000 USDT, Menge 70,18838325. Letzter Kurs 0,10610000 USDT (09.12.2026 14:51 UTC).
+- **xyz:CRWD (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/normal**. Einstieg 09.12.2026 13:26 UTC, Stop 246,38357143 USDT, Menge 11,26648070. Letzter Kurs 252,16500000 USDT (09.12.2026 14:51 UTC).
+- **SOL (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 09.12.2026 13:41 UTC, Stop 64,68214286 USDT, Menge 0,33012721. Letzter Kurs 62,96000000 USDT (09.12.2026 14:51 UTC).
+- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · a/normal**. Einstieg 09.12.2026 14:06 UTC, Stop 88,71900000 USDT, Menge 0,15785943. Letzter Kurs 94,84850000 USDT (09.12.2026 14:51 UTC).
+- **MET (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 09.12.2026 14:51 UTC, Stop 0,17632857 USDT, Menge 14’182,33697115. Letzter Kurs 0,16990000 USDT (09.12.2026 14:51 UTC).
+- **xyz:USAR (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/normal**. Einstieg 09.12.2026 14:51 UTC, Stop 6,82598571 USDT, Menge 141,53042172. Letzter Kurs 7,00620000 USDT (09.12.2026 14:51 UTC).
+- **io:NVDA (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/aggressiv**. Einstieg 08.12.2026 15:46 UTC, Stop 134,66071429 USDT, Menge 46,54790186. Letzter Kurs 131,31000000 USDT (09.12.2026 14:51 UTC).
+- **MET (Krypto, Binance-Kurs), fallend · a/aggressiv**. Einstieg 09.12.2026 14:51 UTC, Stop 0,17632857 USDT, Menge 20’526,86600803. Letzter Kurs 0,16990000 USDT (09.12.2026 14:51 UTC).
+- **xyz:XYZ100 (Index, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 12:31 UTC, Stop 26’989,35714286 USDT, Menge 0,08156697. Letzter Kurs 26’775,50000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 13:01 UTC, Stop 124,10642857 USDT, Menge 6,08824772. Letzter Kurs 131,26500000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NATGAS (Rohstoff, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 13:16 UTC, Stop 3,17920000 USDT, Menge 325,73492770. Letzter Kurs 3,39685000 USDT (09.12.2026 14:51 UTC).
+- **xyz:CRWD (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 13:26 UTC, Stop 241,21714286 USDT, Menge 4,61709363. Letzter Kurs 252,16500000 USDT (09.12.2026 14:51 UTC).
+- **SOL (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 09.12.2026 13:41 UTC, Stop 66,90428571 USDT, Menge 10,86821468. Letzter Kurs 62,96000000 USDT (09.12.2026 14:51 UTC).
+- **io:SOXL (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · c/vorsichtig**. Einstieg 09.12.2026 13:56 UTC, Stop 36,42335714 USDT, Menge 12,27203513. Letzter Kurs 34,10300000 USDT (09.12.2026 14:51 UTC).
+- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · c/vorsichtig**. Einstieg 09.12.2026 14:06 UTC, Stop 85,03650000 USDT, Menge 6,61150135. Letzter Kurs 94,84850000 USDT (09.12.2026 14:51 UTC).
+- **xyz:PANW (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:31 UTC, Stop 478,38357143 USDT, Menge 1,78029110. Letzter Kurs 465,43000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NET (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**. Einstieg 09.12.2026 14:36 UTC, Stop 327,80214286 USDT, Menge 1,38394536. Letzter Kurs 363,66500000 USDT (09.12.2026 14:51 UTC).
+- **xyz:AMD (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:41 UTC, Stop 446,71357143 USDT, Menge 2,07384926. Letzter Kurs 420,58000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:41 UTC, Stop 53,97028571 USDT, Menge 1,15551416. Letzter Kurs 50,87900000 USDT (09.12.2026 14:51 UTC).
+- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:46 UTC, Stop 597,78357143 USDT, Menge 0,02541140. Letzter Kurs 565,63500000 USDT (09.12.2026 14:51 UTC).
+- **MET (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 09.12.2026 14:51 UTC, Stop 0,18275714 USDT, Menge 3’745,56936706. Letzter Kurs 0,16990000 USDT (09.12.2026 14:51 UTC).
+- **xyz:XYZ100 (Index, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 12:31 UTC, Stop 26’989,35714286 USDT, Menge 0,16311702. Letzter Kurs 26’775,50000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NVDA (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/normal**. Einstieg 09.12.2026 13:01 UTC, Stop 124,10642857 USDT, Menge 1,77825892. Letzter Kurs 131,26500000 USDT (09.12.2026 14:51 UTC).
+- **io:NBIS (Aktie/Sonstiges, Hyperliquid-Markt io), steigend · c/normal**. Einstieg 09.12.2026 14:06 UTC, Stop 85,03650000 USDT, Menge 12,05153228. Letzter Kurs 94,84850000 USDT (09.12.2026 14:51 UTC).
+- **xyz:NET (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/normal**. Einstieg 09.12.2026 14:36 UTC, Stop 327,80214286 USDT, Menge 2,75172698. Letzter Kurs 363,66500000 USDT (09.12.2026 14:51 UTC).
+- **xyz:AMD (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 14:41 UTC, Stop 446,71357143 USDT, Menge 4,12458887. Letzter Kurs 420,58000000 USDT (09.12.2026 14:51 UTC).
+- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 14:41 UTC, Stop 53,97028571 USDT, Menge 0,76086804. Letzter Kurs 50,87900000 USDT (09.12.2026 14:51 UTC).
+- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**. Einstieg 09.12.2026 14:46 UTC, Stop 597,78357143 USDT, Menge 0,08076284. Letzter Kurs 565,63500000 USDT (09.12.2026 14:51 UTC).
+- **MET (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 09.12.2026 14:51 UTC, Stop 0,18275714 USDT, Menge 7’473,28763382. Letzter Kurs 0,16990000 USDT (09.12.2026 14:51 UTC).
+- **xyz:USAR (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/normal**. Einstieg 09.12.2026 14:51 UTC, Stop 6,64577143 USDT, Menge 3,32151020. Letzter Kurs 7,00620000 USDT (09.12.2026 14:51 UTC).
+- **xyz:XYZ100 (Index, Hyperliquid-Markt xyz), fallend · c/aggressiv**. Einstieg 09.12.2026 12:31 UTC, Stop 26’989,35714286 USDT, Menge 0,28176649. Letzter Kurs 26’775,50000000 USDT (09.12.2026 14:51 UTC).
+- **MET (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 09.12.2026 14:51 UTC, Stop 0,18275714 USDT, Menge 13’264,07746752. Letzter Kurs 0,16990000 USDT (09.12.2026 14:51 UTC).
+- **GRAM (Krypto, Binance-Kurs), fallend · d/vorsichtig**. Einstieg 09.12.2026 12:01 UTC, Stop 0,80671429 USDT, Menge 975,07703109. Letzter Kurs 0,79500000 USDT (09.12.2026 14:51 UTC).
+- **GRAM (Krypto, Binance-Kurs), fallend · d/normal**. Einstieg 09.12.2026 12:01 UTC, Stop 0,80671429 USDT, Menge 1’950,15406217. Letzter Kurs 0,79500000 USDT (09.12.2026 14:51 UTC).
+- **GRAM (Krypto, Binance-Kurs), fallend · d/aggressiv**. Einstieg 09.12.2026 12:01 UTC, Stop 0,80671429 USDT, Menge 3’900,30812434. Letzter Kurs 0,79500000 USDT (09.12.2026 14:51 UTC).
 
 ## Letzte 15 Trades
 
-- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · a/vorsichtig**
-  - Einstieg 09.12.2026 14:46 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 566,09500000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 581,93928571 USDT aus 3 × ATR (5,28142857), Menge 0,01176232, Einsatz 6,66 USDT, geplantes Verlustrisiko 0,20 USDT, Einstiegsgebühr 0,01 USDT.
-- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**
-  - Einstieg 09.12.2026 14:46 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 566,09500000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 597,78357143 USDT aus 3 × ATR (5,28142857), Menge 0,02541140, Einsatz 14,39 USDT, geplantes Verlustrisiko 0,83 USDT, Einstiegsgebühr 0,01 USDT.
-- **xyz:LITE (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**
-  - Einstieg 09.12.2026 14:46 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 566,09500000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 597,78357143 USDT aus 3 × ATR (5,28142857), Menge 0,08076284, Einsatz 45,72 USDT, geplantes Verlustrisiko 2,64 USDT, Einstiegsgebühr 0,04 USDT.
-- **GRAM (Krypto, Binance-Kurs), fallend · b/vorsichtig**
-  - Einstieg 09.12.2026 00:21 UTC. 3 Konten setzten neu auf fallende Kurse, mindestens 3 verlangt (`0x2d7db2…6730`, `0x6b8792…9898`, `0x8717fc…6a97`). Beim Folgecheck: Binance-Kurs 0,75500000, Hyperliquid-Kurs 0,75410500 USDT. Stop 0,78628571 USDT aus 3 × ATR (0,01042857), Menge 1’517,76863711, Einsatz 1’145,92 USDT, geplantes Verlustrisiko 49,82 USDT, Einstiegsgebühr 1,15 USDT.
-  - Ausstieg 09.12.2026 14:41 UTC. Stop erreicht. Kurs 0,78700000 USDT, Gebühr 1,19 USDT, Ergebnis vor Gebühren -48,57 USDT, nach Gebühren -50,91 USDT.
-- **GRAM (Krypto, Binance-Kurs), fallend · b/normal**
-  - Einstieg 09.12.2026 00:21 UTC. 3 Konten setzten neu auf fallende Kurse, mindestens 3 verlangt (`0x2d7db2…6730`, `0x6b8792…9898`, `0x8717fc…6a97`). Beim Folgecheck: Binance-Kurs 0,75500000, Hyperliquid-Kurs 0,75410500 USDT. Stop 0,78628571 USDT aus 3 × ATR (0,01042857), Menge 3’024,74304970, Einsatz 2’283,68 USDT, geplantes Verlustrisiko 99,29 USDT, Einstiegsgebühr 2,28 USDT.
-  - Ausstieg 09.12.2026 14:41 UTC. Stop erreicht. Kurs 0,78700000 USDT, Gebühr 2,38 USDT, Ergebnis vor Gebühren -96,79 USDT, nach Gebühren -101,46 USDT.
-- **GRAM (Krypto, Binance-Kurs), fallend · b/aggressiv**
-  - Einstieg 09.12.2026 00:21 UTC. 3 Konten setzten neu auf fallende Kurse, mindestens 3 verlangt (`0x2d7db2…6730`, `0x6b8792…9898`, `0x8717fc…6a97`). Beim Folgecheck: Binance-Kurs 0,75500000, Hyperliquid-Kurs 0,75410500 USDT. Stop 0,78628571 USDT aus 3 × ATR (0,01042857), Menge 5’629,47571584, Einsatz 4’250,25 USDT, geplantes Verlustrisiko 184,80 USDT, Einstiegsgebühr 4,25 USDT.
-  - Ausstieg 09.12.2026 14:41 UTC. Stop erreicht. Kurs 0,78700000 USDT, Gebühr 4,43 USDT, Ergebnis vor Gebühren -180,14 USDT, nach Gebühren -188,82 USDT.
-- **xyz:PURRDAT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**
-  - Einstieg 09.12.2026 12:41 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 7,41130000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 7,92892857 USDT aus 3 × ATR (0,08627143), Menge 93,89179883, Einsatz 695,86 USDT, geplantes Verlustrisiko 49,90 USDT, Einstiegsgebühr 0,63 USDT.
-  - Ausstieg 09.12.2026 14:41 UTC. Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen). Kurs 7,82515000 USDT, Gebühr 0,66 USDT, Ergebnis vor Gebühren -38,86 USDT, nach Gebühren -40,14 USDT.
-- **xyz:PURRDAT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**
-  - Einstieg 09.12.2026 12:41 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 7,41130000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 7,92892857 USDT aus 3 × ATR (0,08627143), Menge 187,39738814, Einsatz 1’388,86 USDT, geplantes Verlustrisiko 99,59 USDT, Einstiegsgebühr 1,25 USDT.
-  - Ausstieg 09.12.2026 14:41 UTC. Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen). Kurs 7,82515000 USDT, Gebühr 1,32 USDT, Ergebnis vor Gebühren -77,55 USDT, nach Gebühren -80,12 USDT.
-- **xyz:AMD (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**
-  - Einstieg 09.12.2026 14:41 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 423,60500000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 446,71357143 USDT aus 3 × ATR (3,85142857), Menge 2,07384926, Einsatz 878,49 USDT, geplantes Verlustrisiko 49,55 USDT, Einstiegsgebühr 0,79 USDT.
-- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**
-  - Einstieg 09.12.2026 14:41 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 50,43200000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 53,97028571 USDT aus 3 × ATR (0,58971429), Menge 1,15551416, Einsatz 58,27 USDT, geplantes Verlustrisiko 4,20 USDT, Einstiegsgebühr 0,05 USDT.
-- **xyz:AMD (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**
-  - Einstieg 09.12.2026 14:41 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 423,60500000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 446,71357143 USDT aus 3 × ATR (3,85142857), Menge 4,12458887, Einsatz 1’747,20 USDT, geplantes Verlustrisiko 98,54 USDT, Einstiegsgebühr 1,57 USDT.
-- **xyz:CRCL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**
-  - Einstieg 09.12.2026 14:41 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 50,43200000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 53,97028571 USDT aus 3 × ATR (0,58971429), Menge 0,76086804, Einsatz 38,37 USDT, geplantes Verlustrisiko 2,76 USDT, Einstiegsgebühr 0,03 USDT.
-- **io:DRAM (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/vorsichtig**
-  - Einstieg 09.12.2026 03:36 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 39,27850000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 40,55607143 USDT aus 3 × ATR (0,42585714), Menge 11,27161461, Einsatz 442,73 USDT, geplantes Verlustrisiko 15,21 USDT, Einstiegsgebühr 0,40 USDT.
-  - Ausstieg 09.12.2026 14:36 UTC. Stop erreicht. Kurs 40,89950000 USDT, Gebühr 0,41 USDT, Ergebnis vor Gebühren -18,27 USDT, nach Gebühren -19,08 USDT.
-- **io:SOXL (Aktie/Sonstiges, Hyperliquid-Markt io), fallend · a/vorsichtig**
-  - Einstieg 09.12.2026 13:56 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 32,42650000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 34,42492857 USDT aus 3 × ATR (0,66614286), Menge 0,00000000, Einsatz 0,00 USDT, geplantes Verlustrisiko 0,00 USDT, Einstiegsgebühr 0,00 USDT.
-  - Ausstieg 09.12.2026 14:36 UTC. Stop erreicht. Kurs 34,43800000 USDT, Gebühr 0,00 USDT, Ergebnis vor Gebühren -0,00 USDT, nach Gebühren -0,00 USDT.
-- **xyz:HYUNDAI (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/vorsichtig**
-  - Einstieg 09.12.2026 13:01 UTC. 1 Konten setzten neu auf steigende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 209,42500000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 195,58642857 USDT aus 3 × ATR (2,30642857), Menge 3,51055745, Einsatz 735,20 USDT, geplantes Verlustrisiko 49,86 USDT, Einstiegsgebühr 0,66 USDT.
-  - Ausstieg 09.12.2026 14:36 UTC. Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen). Kurs 211,73000000 USDT, Gebühr 0,67 USDT, Ergebnis vor Gebühren 8,09 USDT, nach Gebühren 6,76 USDT.
+- **XRP (Krypto, Binance-Kurs), fallend · a/vorsichtig**
+  - Einstieg 08.12.2026 11:26 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0xd1df0d…b413`). Beim Folgecheck: Binance-Kurs 0,79900000, Hyperliquid-Kurs 0,79841500 USDT. Stop 0,82077143 USDT aus 3 × ATR (0,00725714), Menge 2’140,21160796, Einsatz 1’710,03 USDT, geplantes Verlustrisiko 50,06 USDT, Einstiegsgebühr 1,71 USDT.
+  - Ausstieg 09.12.2026 14:51 UTC. Stop erreicht. Kurs 0,82760000 USDT, Gebühr 1,77 USDT, Ergebnis vor Gebühren -61,21 USDT, nach Gebühren -64,69 USDT.
+- **XRP (Krypto, Binance-Kurs), fallend · a/normal**
+  - Einstieg 08.12.2026 11:26 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0xd1df0d…b413`). Beim Folgecheck: Binance-Kurs 0,79900000, Hyperliquid-Kurs 0,79841500 USDT. Stop 0,82077143 USDT aus 3 × ATR (0,00725714), Menge 4’242,03215708, Einsatz 3’389,38 USDT, geplantes Verlustrisiko 99,23 USDT, Einstiegsgebühr 3,39 USDT.
+  - Ausstieg 09.12.2026 14:51 UTC. Stop erreicht. Kurs 0,82760000 USDT, Gebühr 3,51 USDT, Ergebnis vor Gebühren -121,32 USDT, nach Gebühren -128,22 USDT.
+- **XRP (Krypto, Binance-Kurs), fallend · a/aggressiv**
+  - Einstieg 08.12.2026 11:26 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0xd1df0d…b413`). Beim Folgecheck: Binance-Kurs 0,79900000, Hyperliquid-Kurs 0,79841500 USDT. Stop 0,82077143 USDT aus 3 × ATR (0,00725714), Menge 4’594,62657741, Einsatz 3’671,11 USDT, geplantes Verlustrisiko 107,47 USDT, Einstiegsgebühr 3,67 USDT.
+  - Ausstieg 09.12.2026 14:51 UTC. Stop erreicht. Kurs 0,82760000 USDT, Gebühr 3,80 USDT, Ergebnis vor Gebühren -131,41 USDT, nach Gebühren -138,88 USDT.
+- **xyz:SNDK (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/vorsichtig**
+  - Einstieg 09.12.2026 12:26 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 85,98000000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 92,58471429 USDT aus 3 × ATR (1,10078571), Menge 7,39052140, Einsatz 635,44 USDT, geplantes Verlustrisiko 50,00 USDT, Einstiegsgebühr 0,57 USDT.
+  - Ausstieg 09.12.2026 14:51 UTC. Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen). Kurs 89,00700000 USDT, Gebühr 0,59 USDT, Ergebnis vor Gebühren -22,37 USDT, nach Gebühren -23,54 USDT.
+- **xyz:SNDK (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/normal**
+  - Einstieg 09.12.2026 12:26 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 85,98000000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 92,58471429 USDT aus 3 × ATR (1,10078571), Menge 14,78104281, Einsatz 1’270,87 USDT, geplantes Verlustrisiko 100,00 USDT, Einstiegsgebühr 1,14 USDT.
+  - Ausstieg 09.12.2026 14:51 UTC. Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen). Kurs 89,00700000 USDT, Gebühr 1,18 USDT, Ergebnis vor Gebühren -44,74 USDT, nach Gebühren -47,07 USDT.
+- **xyz:SNDK (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · c/aggressiv**
+  - Einstieg 09.12.2026 12:26 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 85,98000000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 92,58471429 USDT aus 3 × ATR (1,10078571), Menge 29,56208561, Einsatz 2’541,75 USDT, geplantes Verlustrisiko 200,00 USDT, Einstiegsgebühr 2,29 USDT.
+  - Ausstieg 09.12.2026 14:51 UTC. Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen). Kurs 89,00700000 USDT, Gebühr 2,37 USDT, Ergebnis vor Gebühren -89,48 USDT, nach Gebühren -94,14 USDT.
+- **MET (Krypto, Binance-Kurs), fallend · a/vorsichtig**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Binance-Kurs 0,16990000, Hyperliquid-Kurs 0,16973000 USDT. Stop 0,17632857 USDT aus 3 × ATR (0,00214286), Menge 7’334,20612563, Einsatz 1’246,08 USDT, geplantes Verlustrisiko 49,69 USDT, Einstiegsgebühr 1,25 USDT.
+- **xyz:USAR (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/vorsichtig**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf steigende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 7,00620000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 6,82598571 USDT aus 3 × ATR (0,06007143), Menge 62,46186874, Einsatz 437,62 USDT, geplantes Verlustrisiko 12,03 USDT, Einstiegsgebühr 0,39 USDT.
+- **MET (Krypto, Binance-Kurs), fallend · a/normal**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Binance-Kurs 0,16990000, Hyperliquid-Kurs 0,16973000 USDT. Stop 0,17632857 USDT aus 3 × ATR (0,00214286), Menge 14’182,33697115, Einsatz 2’409,58 USDT, geplantes Verlustrisiko 96,08 USDT, Einstiegsgebühr 2,41 USDT.
+- **xyz:USAR (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · a/normal**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf steigende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 7,00620000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 6,82598571 USDT aus 3 × ATR (0,06007143), Menge 141,53042172, Einsatz 991,59 USDT, geplantes Verlustrisiko 27,27 USDT, Einstiegsgebühr 0,89 USDT.
+- **MET (Krypto, Binance-Kurs), fallend · a/aggressiv**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Binance-Kurs 0,16990000, Hyperliquid-Kurs 0,16973000 USDT. Stop 0,17632857 USDT aus 3 × ATR (0,00214286), Menge 20’526,86600803, Einsatz 3’487,51 USDT, geplantes Verlustrisiko 139,07 USDT, Einstiegsgebühr 3,49 USDT.
+- **MET (Krypto, Binance-Kurs), fallend · c/vorsichtig**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Binance-Kurs 0,16990000, Hyperliquid-Kurs 0,16973000 USDT. Stop 0,18275714 USDT aus 3 × ATR (0,00214286), Menge 3’745,56936706, Einsatz 636,37 USDT, geplantes Verlustrisiko 49,48 USDT, Einstiegsgebühr 0,64 USDT.
+- **MET (Krypto, Binance-Kurs), fallend · c/normal**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Binance-Kurs 0,16990000, Hyperliquid-Kurs 0,16973000 USDT. Stop 0,18275714 USDT aus 3 × ATR (0,00214286), Menge 7’473,28763382, Einsatz 1’269,71 USDT, geplantes Verlustrisiko 98,72 USDT, Einstiegsgebühr 1,27 USDT.
+- **xyz:USAR (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · c/normal**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf steigende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Hyperliquid-Kurs 7,00620000 USDT (Ausführung dort, Gebühr 0,090 % je Seite). Stop 6,64577143 USDT aus 3 × ATR (0,06007143), Menge 3,32151020, Einsatz 23,27 USDT, geplantes Verlustrisiko 1,24 USDT, Einstiegsgebühr 0,02 USDT.
+- **MET (Krypto, Binance-Kurs), fallend · c/aggressiv**
+  - Einstieg 09.12.2026 14:51 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x6b8792…9898`). Beim Folgecheck: Binance-Kurs 0,16990000, Hyperliquid-Kurs 0,16973000 USDT. Stop 0,18275714 USDT aus 3 × ATR (0,00214286), Menge 13’264,07746752, Einsatz 2’253,57 USDT, geplantes Verlustrisiko 175,22 USDT, Einstiegsgebühr 2,25 USDT.
 
 ## Aktuell kopierte Konten
 
