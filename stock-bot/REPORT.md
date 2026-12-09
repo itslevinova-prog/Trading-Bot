@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 19:02 (Schweizer Zeit).
+Letzter Check: 09.12.2026 19:08 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,28%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,30%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -37,11 +37,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 98.90 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 210.39 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.20 |
-| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.29 |
-| NFLX | Short (Wette auf fallend) | 1 | 59.60 | 60.10 | 59.74 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 98.83 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 209.95 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.13 |
+| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.38 |
+| NFLX | Short (Wette auf fallend) | 1 | 59.60 | 60.10 | 59.92 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
