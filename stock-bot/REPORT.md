@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 19:20 (Schweizer Zeit).
+Letzter Check: 09.12.2026 19:26 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,28%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,31%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’001.11 USD | +0,01% | 11 | 36% | 5 |
-| normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 5 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’993.29 USD | -0,07% | 11 | 45% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’000.59 USD | +0,01% | 12 | 33% | 4 |
+| normal | 1,0% (max. 2× Kapital) | 10’001.81 USD | +0,02% | 10 | 30% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’992.78 USD | -0,07% | 12 | 42% | 4 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
@@ -37,15 +37,20 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.49 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 210.19 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.34 |
-| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.07 |
-| NFLX | Short (Wette auf fallend) | 1 | 59.60 | 60.10 | 60.00 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.47 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 210.29 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.16 |
+| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 162.86 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### NFLX · Short (Wette auf fallend) · -0.51 USD
+
+- **Einstieg:** 09.12.2026 18:32, 1 Stück zu 59.60 USD
+- **Warum:** Aktie im Fokus (Rang 12/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gefallen (-0.28%). Short unter dem Tief der ersten 5 Minuten (59.61 USD), Einstieg 59.60 USD, Stop 60.10 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 09.12.2026 19:26 zu 60.11 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### VZ · Long (Kauf) · 2.24 USD
 
