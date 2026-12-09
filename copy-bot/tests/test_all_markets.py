@@ -102,5 +102,48 @@ class AllMarketEngineTests(unittest.TestCase):
         self.assertEqual(state["accounts"]["a/normal"]["open"], {})
 
 
+class ExitRuleTests(unittest.TestCase):
+    def setUp(self):
+        self.state = new_state()
+        self.state["traders"] = [
+            {"wallet": w, "account_value": 1, "monthly_roi": 0.1, "volatility": 0.1, "trades": 30} for w in WALLETS]
+        self.now = NOW
+
+    def tick(self, holders, price=100.0):
+        self.now += CHECK_SECONDS
+        positions = {w: ({"ETH": "long"} if w in holders else {}) for w in WALLETS}
+        check(self.state, self.now, positions, {"BTCUSDT": 90000, "ETHUSDT": price},
+              {"ETH": "ETHUSDT"}, {"ETH": price}, {"ETHUSDT": 2})
+
+    def test_majority_variants_differ_in_when_they_leave(self):
+        self.tick(WALLETS)
+        for variant in "bd":
+            trade = self.state["accounts"][f"{variant}/normal"]["open"]["ETH:long"]
+            self.assertEqual(trade["stop"], 100 - (6 if variant == "b" else 12))
+        self.tick(WALLETS[:2])  # one trader leaves: no majority any more
+        self.assertEqual(self.state["accounts"]["b/normal"]["open"], {})
+        self.assertIn("ETH:long", self.state["accounts"]["d/normal"]["open"])
+        self.tick([])  # all out: d follows
+        self.assertEqual(self.state["accounts"]["d/normal"]["open"], {})
+        self.assertIn("ETH:long", self.state["accounts"]["d/normal"]["cooldown"])
+
+    def test_wide_stop_survives_a_dip_that_stops_the_tight_one(self):
+        self.tick(WALLETS)
+        self.tick(WALLETS, price=93)  # below 3x ATR (94), above 6x ATR (88)
+        self.assertEqual(self.state["accounts"]["b/normal"]["open"], {})
+        self.assertIn("ETH:long", self.state["accounts"]["d/normal"]["open"])
+        self.assertEqual(self.state["closed"][-1]["exit"]["reason"], "stop")
+
+    def test_old_state_gets_new_accounts_with_their_own_start(self):
+        state = new_state()
+        for profile in ("vorsichtig", "normal", "aggressiv"):
+            del state["accounts"][f"c/{profile}"], state["accounts"][f"d/{profile}"]
+        state["accounts"]["a/normal"]["balance"] = 9_900
+        check(state, NOW, {}, {"BTCUSDT": 90000}, {}, {}, {})
+        self.assertEqual(state["accounts"]["a/normal"]["balance"], 9_900)
+        self.assertEqual(state["accounts"]["c/normal"], {"balance": 10_000, "open": {}, "since": NOW, "btc_start": 90000})
+        self.assertIn("c (ab ", render(state))
+
+
 if __name__ == "__main__":
     unittest.main()

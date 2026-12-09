@@ -13,11 +13,18 @@ HIP3_FEE = 0.0009  # HIP-3 markets (stocks, indices, commodities): about twice t
 # Marks a state whose trader snapshots cover every Hyperliquid perp dex.
 MARKETS = "alle"
 PROFILES = {"vorsichtig": 0.005, "normal": 0.01, "aggressiv": 0.02}
-# a: copy a single new position. b: majority, at least three selected traders
-# currently hold the same coin and direction (no matter when they entered).
-VARIANTS = {"a": 1, "b": 3}
-CONSENSUS = VARIANTS["b"]
-COOLDOWN = DAY  # after an exit, variant b waits a day before re-entering the same position
+# Traders needed to enter. a/c: copy a single new position. b/d: majority, at
+# least three selected traders currently hold the same coin and direction.
+VARIANTS = {"a": 1, "b": 3, "c": 1, "d": 3}
+CONSENSUS = 3
+CONSENSUS_VARIANTS = {"b", "d"}
+# Stop distance in hourly ATRs. c/d give positions room to follow the trader;
+# the risk per trade stays the same, so their positions are smaller.
+STOP_ATR = {"a": 3, "b": 3, "c": 6, "d": 6}
+# Exit once fewer than this many of the copied traders still hold the position.
+# d stays in until all of its traders are out.
+EXIT_BELOW = {"a": 1, "b": 3, "c": 1, "d": 1}
+COOLDOWN = DAY  # after an exit, b and d wait a day before re-entering the same position
 BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05
 
@@ -26,6 +33,23 @@ def fee_rate(symbol):
     if not symbol.startswith(HL_PREFIX):
         return FEE
     return HIP3_FEE if ":" in symbol[len(HL_PREFIX):] else HYPERLIQUID_FEE
+
+
+def new_account(now=None, btc=None):
+    account = {"balance": START_BALANCE, "open": {}}
+    if now is not None:  # added later: compare with Bitcoin from its own start
+        account["since"] = now
+        account["btc_start"] = btc
+    return account
+
+
+def ensure_accounts(state, now, prices):
+    """Add accounts of new variants to an existing state without touching the others."""
+    for variant in VARIANTS:
+        for profile in PROFILES:
+            account_id = f"{variant}/{profile}"
+            if account_id not in state["accounts"]:
+                state["accounts"][account_id] = new_account(now, prices.get(BTC))
 
 
 def new_state():
@@ -41,7 +65,7 @@ def new_state():
         "marks": {},
         "btc_start": None,
         "accounts": {
-            f"{variant}/{profile}": {"balance": START_BALANCE, "open": {}}
+            f"{variant}/{profile}": new_account()
             for variant in VARIANTS
             for profile in PROFILES
         },
@@ -141,7 +165,7 @@ def settle_exits(state, now, positions, prices):
                 "gross": gross, "net": gross - fee - trade["entry_fee"],
             }
             state["closed"].append(account["open"].pop(key))
-            if trade["required"] > 1:
+            if trade["account"].split("/")[0] in CONSENSUS_VARIANTS:
                 account.setdefault("cooldown", {})[key] = now + COOLDOWN
 
 
@@ -154,7 +178,7 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
         return
     price = prices[signal["symbol"]]
     rate = fee_rate(signal["symbol"])
-    distance = 3 * atr
+    distance = STOP_ATR[variant] * atr
     stop = price - distance if signal["side"] == "long" else price + distance
     if stop <= 0:
         return
@@ -171,7 +195,7 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
     entry_fee = quantity * price * rate
     account["balance"] -= entry_fee
     account["open"][key] = {
-        **signal, "account": account_id, "required": VARIANTS[variant],
+        **signal, "account": account_id, "required": EXIT_BELOW[variant],
         "remaining": list(signal["wallets"]), "entered_at": now, "entry": price,
         "mid": mid, "atr": atr, "stop": stop, "quantity": quantity, "entry_fee": entry_fee,
         "risk": quantity * per_unit_risk,
@@ -185,13 +209,14 @@ def usable(signal, prices, mids, atrs):
 
 def check(state, now, positions, prices, pairs, mids, atrs):
     """Process current observations, then save new signals for the next check."""
+    ensure_accounts(state, now, prices)
     settle_exits(state, now, positions, prices)
     for signal in consensus(state, now, positions, pairs).values():
         if not usable(signal, prices, mids, atrs):
             continue
         key = f"{signal['coin']}:{signal['side']}"
         for account_id, account in state["accounts"].items():
-            if not account_id.startswith("b/"):
+            if account_id.split("/")[0] not in CONSENSUS_VARIANTS:
                 continue
             cooldown = account.setdefault("cooldown", {})
             if cooldown.get(key, 0) > now:
@@ -210,7 +235,7 @@ def check(state, now, positions, prices, pairs, mids, atrs):
         ]
         for account_id, account in state["accounts"].items():
             variant, _ = account_id.split("/")
-            if variant == "a" and len(still_open) >= VARIANTS[variant]:
+            if variant not in CONSENSUS_VARIANTS and len(still_open) >= VARIANTS[variant]:
                 open_trade(account, account_id, {**signal, "wallets": still_open}, now, prices, atr, mid)
 
     if state.get("markets") == MARKETS:

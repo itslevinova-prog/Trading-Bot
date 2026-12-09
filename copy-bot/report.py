@@ -8,7 +8,7 @@ from market import HL_PREFIX, TRADER_COUNT
 EXIT_REASONS = {
     "stop": "Stop erreicht",
     "time": "Drei Tage Haltedauer erreicht",
-    "sources": "Kopierte Konten ausgestiegen (Variante a: alle Konten, Variante b: Mehrheit nicht mehr gegeben)",
+    "sources": "Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen)",
 }
 
 
@@ -129,10 +129,17 @@ def render(state):
             trade["symbol"] in prices for trade in account["open"].values()
         ) else None
         change = balance / START_BALANCE - 1 if balance is not None else None
+        own_btc = btc_return
+        if account.get("btc_start") and BTC in prices:
+            own_btc = prices[BTC] / account["btc_start"] - 1
+        elif "since" in account:
+            own_btc = None
         difference = (
-            f"{amount((change - btc_return) * 100)} Pp."
-            if change is not None and btc_return is not None else "—"
+            f"{amount((change - own_btc) * 100)} Pp."
+            if change is not None and own_btc is not None else "—"
         )
+        if "since" in account:
+            variant = f"{variant} (ab {stamp(account['since'])})"
         closed = [trade for trade in state["closed"] if trade["account"] == account_id]
         closed_fees = sum(trade["entry_fee"] + trade["exit"]["fee"] for trade in closed)
         fees = closed_fees + sum(trade["entry_fee"] for trade in account["open"].values())
@@ -153,7 +160,12 @@ def render(state):
         "Kopiert werden alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indizes, Rohstoffe und Devisen (HIP-3). "
         "Krypto mit Binance-Spotpaar wird zum Binance-Kurs gerechnet, alles andere zum Hyperliquid-Kurs mit dessen Gebühren.",
         "",
-        "Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald mindestens drei der ausgewählten Konten gerade dieselbe Position halten (Mehrheit), und verkauft, sobald eines davon aussteigt.",
+        "Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald mindestens drei der ausgewählten Konten gerade dieselbe Position halten (Mehrheit), und verkauft, sobald weniger als drei davon sie noch halten. "
+        "Beide setzen den Stop beim 3-Fachen der Stundenschwankung (ATR).",
+        "",
+        "Variante c kauft wie a, Variante d wie b. Beide setzen den Stop doppelt so weit weg (6× ATR), damit kurze Schwankungen sie nicht aus Positionen werfen, die die kopierten Konten weiter halten. "
+        "Das Risiko pro Trade bleibt gleich, die Positionen sind dafür kleiner. d verkauft erst, wenn keines seiner kopierten Konten die Position mehr hält. "
+        "c und d sind später gestartet; ihr Abstand zu BTC zählt ab ihrem eigenen Start.",
         "",
         "## Offene Positionen",
         "",
