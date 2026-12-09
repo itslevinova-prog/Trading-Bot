@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 09.12.2026 15:46 (Schweizer Zeit).
+Letzter Check: 09.12.2026 15:47 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,22%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,13%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 10’002.30 USD | +0,02% | 10 | 40% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 10’001.11 USD | +0,01% | 11 | 36% | 4 |
 | normal | 1,0% (max. 2× Kapital) | 10’002.33 USD | +0,02% | 9 | 33% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’994.49 USD | -0,06% | 10 | 50% | 5 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’993.29 USD | -0,07% | 11 | 45% | 4 |
 
 ## Heutige Auswahl (2026-12-09, US-Datum)
 
@@ -37,10 +37,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.56 |
-| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 213.51 |
-| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 132.31 |
-| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.51 |
+| ORCL | Long (Kauf) | 45 | 99.42 | 97.22 | 99.22 |
+| ADBE | Short (Wette auf fallend) | 15 | 212.08 | 218.51 | 213.93 |
+| NVDA | Long (Kauf) | 41 | 132.11 | 129.71 | 131.23 |
+| XOM | Long (Kauf) | 42 | 163.43 | 162.35 | 163.45 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
