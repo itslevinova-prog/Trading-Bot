@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 60.5016 (-1.22 %)
 
-**Status:** noch offen, aktuell 61.19 (-0.10 %)
+**Status:** noch offen, aktuell 61.26 (+0.02 %)
 
 #### H_036-aggressiv · Trade 2: XAUT/USDT · Kauf 2026-12-09 19:06 UTC zu 3719.52
 
@@ -75,7 +75,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 3697.2 (-0.60 %)
 
-**Status:** noch offen, aktuell 3710.85 (-0.23 %)
+**Status:** noch offen, aktuell 3712.32 (-0.19 %)
 
 #### H_036-aggressiv · Trade 1: SOL/USDT · Kauf 2026-12-09 19:06 UTC zu 61.36
 
@@ -100,7 +100,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 60.6103 (-1.22 %)
 
-**Status:** noch offen, aktuell 61.19 (-0.28 %)
+**Status:** noch offen, aktuell 61.26 (-0.16 %)
 
 #### H_036-normal · Trade 1: SOL/USDT · Kauf 2026-12-09 19:06 UTC zu 61.36
 
@@ -125,5 +125,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 60.6103 (-1.22 %)
 
-**Status:** noch offen, aktuell 61.19 (-0.28 %)
+**Status:** noch offen, aktuell 61.26 (-0.16 %)
 

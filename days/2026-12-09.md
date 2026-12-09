@@ -26,13 +26,13 @@ Stand: 2026-12-09 19:14 UTC · Turnier seit 2026-12-02 (7.0 Tage) · Start je Bo
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,970.51 | -0.29 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,956.80 | -0.43 % | 1 | 1 | 0.00 % | 0.00 | 0.24 % | 15.96 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,953.55 | -0.46 % | 0 | 2 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 19 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,981.81 | -0.18 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,963.56 | -0.36 % | 0 | 2 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 21 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,961.47 | -0.39 % | 1 | 1 | 0.00 % | 0.00 | 0.24 % | 15.96 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -16.94 % (≙ 8,306.13 USDT)
+- BTC kaufen und halten seit Turnierstart: -16.87 % (≙ 8,312.92 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 60.5016 (-1.22 %)
 
-**Status:** noch offen, aktuell 61.19 (-0.10 %)
+**Status:** noch offen, aktuell 61.26 (+0.02 %)
 
 #### H_036-aggressiv · Trade 2: XAUT/USDT · Kauf 2026-12-09 19:06 UTC zu 3719.52
 
@@ -134,7 +134,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 3697.2 (-0.60 %)
 
-**Status:** noch offen, aktuell 3710.85 (-0.23 %)
+**Status:** noch offen, aktuell 3712.32 (-0.19 %)
 
 #### H_036-aggressiv · Trade 1: SOL/USDT · Kauf 2026-12-09 19:06 UTC zu 61.36
 
@@ -159,7 +159,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 60.6103 (-1.22 %)
 
-**Status:** noch offen, aktuell 61.19 (-0.28 %)
+**Status:** noch offen, aktuell 61.26 (-0.16 %)
 
 #### H_036-normal · Trade 1: SOL/USDT · Kauf 2026-12-09 19:06 UTC zu 61.36
 
@@ -184,5 +184,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 60.6103 (-1.22 %)
 
-**Status:** noch offen, aktuell 61.19 (-0.28 %)
+**Status:** noch offen, aktuell 61.26 (-0.16 %)
 
