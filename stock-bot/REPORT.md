@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 19:04 (Schweizer Zeit).
+Letzter Check: 10.12.2026 19:06 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,48%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,56%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’828.81 USD | -1,71% | 18 | 28% | 1 |
-| normal | 1,0% (max. 2× Kapital) | 9’664.96 USD | -3,35% | 16 | 25% | 1 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’334.47 USD | -6,66% | 18 | 33% | 1 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’788.09 USD | -2,12% | 19 | 26% | 0 |
+| normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 0 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 0 |
 
 ## Heutige Auswahl (2026-12-10, US-Datum)
 
@@ -38,13 +38,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 323.94 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### AVGO · Long (Kauf) · -91.63 USD
+
+- **Einstieg:** 10.12.2026 15:36, 9 Stück zu 333.62 USD
+- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 5.3× so hoch wie normal; erste Kerze gestiegen (+0.31%). Kauf über dem Hoch der ersten 5 Minuten (333.55 USD), Einstieg 333.62 USD, Stop 323.50 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 10.12.2026 19:06 zu 323.44 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### GM · Short (Wette auf fallend) · -41.27 USD
 
@@ -129,12 +133,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 07.12.2026 15:36, 30 Stück zu 356.78 USD
 - **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 4.5× so hoch wie normal; erste Kerze gefallen (-0.78%). Short unter dem Tief der ersten 5 Minuten (356.85 USD), Einstieg 356.78 USD, Stop 359.88 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 07.12.2026 21:55 zu 351.98 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### AAPL · Long (Kauf) · -99.70 USD
-
-- **Einstieg:** 07.12.2026 15:36, 26 Stück zu 351.21 USD
-- **Warum:** Aktie im Fokus (Rang 20/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.67%). Kauf über dem Hoch der ersten 5 Minuten (351.14 USD), Einstieg 351.21 USD, Stop 347.45 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 07.12.2026 16:50 zu 347.38 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ## Regeln
 
