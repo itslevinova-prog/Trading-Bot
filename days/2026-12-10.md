@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-10 00:53 UTC · Turnier seit 2026-12-02 (7.2 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-10 06:23 UTC · Turnier seit 2026-12-02 (7.4 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -17,35 +17,35 @@ Stand: 2026-12-10 00:53 UTC · Turnier seit 2026-12-02 (7.2 Tage) · Start je Bo
 | 7 | H_035 Funding-Squeeze (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
 | 8 | H_035 Funding-Squeeze (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
 | 9 | H_035 Funding-Squeeze (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
-| 10 | H_037 Swing-Ausbruch (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 11 | H_037 Swing-Ausbruch (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 12 | H_037 Swing-Ausbruch (v2, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 13 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 14 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 15 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,966.98 | -0.33 % | 0 | 1 | – | – | 0.00 % | 9.46 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,943.40 | -0.57 % | 0 | 1 | – | – | 0.00 % | 18.90 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,930.90 | -0.69 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 10 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 11 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 12 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 13 | H_037 Swing-Ausbruch (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 14 | H_037 Swing-Ausbruch (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 15 | H_037 Swing-Ausbruch (v2, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 16 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 17 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 18 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 19 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 20 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 21 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -16.74 % (≙ 8,325.57 USDT)
+- BTC kaufen und halten seit Turnierstart: -18.48 % (≙ 8,151.57 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 93.9 % seit Start · 98.8 % in den letzten 24 h
-- H_033: 88.7 % seit Start · 98.8 % in den letzten 24 h
-- H_035: 93.8 % seit Start · 98.8 % in den letzten 24 h
-- H_036: 93.7 % seit Start · 98.8 % in den letzten 24 h
-- H_037: 94.0 % seit Start · 98.8 % in den letzten 24 h
-- H_040: 99.2 % seit Start · 98.8 % in den letzten 24 h
-- H_041: 99.2 % seit Start · 98.8 % in den letzten 24 h
+- H_032: 94.3 % seit Start · 99.4 % in den letzten 24 h
+- H_033: 89.3 % seit Start · 99.5 % in den letzten 24 h
+- H_035: 94.3 % seit Start · 99.4 % in den letzten 24 h
+- H_036: 94.1 % seit Start · 99.4 % in den letzten 24 h
+- H_037: 94.4 % seit Start · 99.4 % in den letzten 24 h
+- H_040: 99.4 % seit Start · 99.4 % in den letzten 24 h
+- H_041: 99.4 % seit Start · 99.4 % in den letzten 24 h
 
 ## Pausiert
 
@@ -61,78 +61,4 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 
 Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 
-#### H_036-fix2 · Trade 1: ENA/USDT · Kauf 2026-12-10 00:45 UTC zu 0.1003
-
-**Einsatz:** 9900.00 USDT, Risiko bis Stop 104.74 USDT · Profil fix2 · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-10 00:30 UTC · Strategie H-036 Trend-Rücksetzer
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ Coin-Auswahl: **ENA** (Regel: Top 20 nach Volumen, keine Wrapped-/Gold-Tokens)
-- ✅ Markt: BTC 4h über EMA 50: **50433 vs. 50191** (Regel: BTC-Schluss über EMA 50)
-- ✅ Markt: BTC letzte Stunde: **+0.13 %** (Regel: nicht mehr als −1 %)
-- ✅ Coin-Trend 1h: EMA 20 über EMA 50: **0.101687 vs. 0.099794** (Regel: EMA 20 > EMA 50)
-- ✅ Coin-Kurs 1h über EMA 50: **0.100200** (Regel: über 0.099794)
-- ✅ Rücksetzer in der letzten Stunde (15m): **Tief 0.099600, RSI 51** (Regel: Tief an/unter EMA 20 oder RSI < 40)
-- ✅ Umkehr: 15m-Schluss über Hoch der Vorkerze: **0.100200** (Regel: über 0.100100)
-- ✅ Kursziel lohnt sich nach Gebühren: **+2.12 %** (Regel: mindestens +1 %)
-
-**Plan zum Ausstieg:**
-- Stop unter dem Rücksetzer-Tief − 0,5 ATR (-1.06 %, 0,6–3 %)
-- Ziel: 2 × Risiko (+2.12 %)
-- Ab +1 × Risiko: Stop auf Einstieg + Gebühren (kein Verlust mehr möglich)
-- Zeit-Stop nach 8 Stunden
-- Stop-Preis beim Einstieg: 0.0992388 (-1.06 %)
-
-**Status:** noch offen, aktuell 0.0998 (-0.50 %)
-
-#### H_036-aggressiv · Trade 1: ENA/USDT · Kauf 2026-12-10 00:45 UTC zu 0.1002
-
-**Einsatz:** 9451.78 USDT, Risiko bis Stop 100.00 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-10 00:30 UTC · Strategie H-036 Trend-Rücksetzer
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ Coin-Auswahl: **ENA** (Regel: Top 20 nach Volumen, keine Wrapped-/Gold-Tokens)
-- ✅ Markt: BTC 4h über EMA 50: **50433 vs. 50191** (Regel: BTC-Schluss über EMA 50)
-- ✅ Markt: BTC letzte Stunde: **+0.13 %** (Regel: nicht mehr als −1 %)
-- ✅ Coin-Trend 1h: EMA 20 über EMA 50: **0.101687 vs. 0.099794** (Regel: EMA 20 > EMA 50)
-- ✅ Coin-Kurs 1h über EMA 50: **0.100200** (Regel: über 0.099794)
-- ✅ Rücksetzer in der letzten Stunde (15m): **Tief 0.099600, RSI 51** (Regel: Tief an/unter EMA 20 oder RSI < 40)
-- ✅ Umkehr: 15m-Schluss über Hoch der Vorkerze: **0.100200** (Regel: über 0.100100)
-- ✅ Kursziel lohnt sich nach Gebühren: **+2.12 %** (Regel: mindestens +1 %)
-
-**Plan zum Ausstieg:**
-- Stop unter dem Rücksetzer-Tief − 0,5 ATR (-1.06 %, 0,6–3 %)
-- Ziel: 2 × Risiko (+2.12 %)
-- Ab +1 × Risiko: Stop auf Einstieg + Gebühren (kein Verlust mehr möglich)
-- Zeit-Stop nach 8 Stunden
-- Stop-Preis beim Einstieg: 0.0991399 (-1.06 %)
-
-**Status:** noch offen, aktuell 0.0998 (-0.40 %)
-
-#### H_036-normal · Trade 1: ENA/USDT · Kauf 2026-12-10 00:45 UTC zu 0.1003
-
-**Einsatz:** 4730.61 USDT, Risiko bis Stop 50.05 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-10 00:30 UTC · Strategie H-036 Trend-Rücksetzer
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ Coin-Auswahl: **ENA** (Regel: Top 20 nach Volumen, keine Wrapped-/Gold-Tokens)
-- ✅ Markt: BTC 4h über EMA 50: **50433 vs. 50191** (Regel: BTC-Schluss über EMA 50)
-- ✅ Markt: BTC letzte Stunde: **+0.13 %** (Regel: nicht mehr als −1 %)
-- ✅ Coin-Trend 1h: EMA 20 über EMA 50: **0.101687 vs. 0.099794** (Regel: EMA 20 > EMA 50)
-- ✅ Coin-Kurs 1h über EMA 50: **0.100200** (Regel: über 0.099794)
-- ✅ Rücksetzer in der letzten Stunde (15m): **Tief 0.099600, RSI 51** (Regel: Tief an/unter EMA 20 oder RSI < 40)
-- ✅ Umkehr: 15m-Schluss über Hoch der Vorkerze: **0.100200** (Regel: über 0.100100)
-- ✅ Kursziel lohnt sich nach Gebühren: **+2.12 %** (Regel: mindestens +1 %)
-
-**Plan zum Ausstieg:**
-- Stop unter dem Rücksetzer-Tief − 0,5 ATR (-1.06 %, 0,6–3 %)
-- Ziel: 2 × Risiko (+2.12 %)
-- Ab +1 × Risiko: Stop auf Einstieg + Gebühren (kein Verlust mehr möglich)
-- Zeit-Stop nach 8 Stunden
-- Stop-Preis beim Einstieg: 0.0992388 (-1.06 %)
-
-**Status:** noch offen, aktuell 0.0998 (-0.50 %)
-
+Noch keine Trades.
