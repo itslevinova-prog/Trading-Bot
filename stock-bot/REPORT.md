@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 21:50 (Schweizer Zeit).
+Letzter Check: 10.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,71%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,87%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 8 | GM | 1.4× | -0,97% | Short (Wette auf fallend) | 81.13 | 82.08 | eingestiegen |
 | 9 | UPS | 1.4× | -0,86% | Short (Wette auf fallend) | 110.16 | 111.15 | eingestiegen |
 | 10 | PEP | 1.4× | +0,28% | Long (Kauf) | 135.35 | 134.61 | eingestiegen |
-| 11 | PFE | 1.3× | +0,97% | Long (Kauf) | 28.97 | 28.43 | wartet |
+| 11 | PFE | 1.3× | +0,97% | Long (Kauf) | 28.97 | 28.43 | kein Ausbruch |
 | 12 | GILD | 1.2× | +0,31% | Long (Kauf) | 170.54 | 169.57 | eingestiegen |
 | 13 | COF | 1.1× | +0,06% | Long (Kauf) | 173.15 | 171.40 | eingestiegen |
 | 14 | IBM | 1.1× | -0,53% | Short (Wette auf fallend) | 282.88 | 286.09 | eingestiegen |
