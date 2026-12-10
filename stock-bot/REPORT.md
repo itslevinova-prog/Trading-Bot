@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 16:43 (Schweizer Zeit).
+Letzter Check: 10.12.2026 16:46 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,36%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,22%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’851.41 USD | -1,49% | 17 | 29% | 2 |
-| normal | 1,0% (max. 2× Kapital) | 9’706.23 USD | -2,94% | 15 | 27% | 2 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’409.15 USD | -5,91% | 17 | 35% | 2 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’828.81 USD | -1,71% | 18 | 28% | 1 |
+| normal | 1,0% (max. 2× Kapital) | 9’664.96 USD | -3,35% | 16 | 25% | 1 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’334.47 USD | -6,66% | 18 | 33% | 1 |
 
 ## Heutige Auswahl (2026-12-10, US-Datum)
 
@@ -40,12 +40,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 330.00 |
-| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.75 |
+| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 331.31 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### GM · Short (Wette auf fallend) · -41.27 USD
+
+- **Einstieg:** 10.12.2026 15:36, 42 Stück zu 81.11 USD
+- **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 1.4× so hoch wie normal; erste Kerze gefallen (-0.97%). Short unter dem Tief der ersten 5 Minuten (81.13 USD), Einstieg 81.11 USD, Stop 82.08 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 10.12.2026 16:46 zu 82.10 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### BKNG · Long (Kauf) · -108.10 USD
 
@@ -130,12 +135,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 07.12.2026 15:36, 26 Stück zu 351.21 USD
 - **Warum:** Aktie im Fokus (Rang 20/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.67%). Kauf über dem Hoch der ersten 5 Minuten (351.14 USD), Einstieg 351.21 USD, Stop 347.45 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 07.12.2026 16:50 zu 347.38 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### T · Long (Kauf) · -0.23 USD
-
-- **Einstieg:** 07.12.2026 15:37, 1 Stück zu 23.47 USD
-- **Warum:** Aktie im Fokus (Rang 12/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gestiegen (+0.19%). Kauf über dem Hoch der ersten 5 Minuten (23.47 USD), Einstieg 23.47 USD, Stop 23.25 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 07.12.2026 16:02 zu 23.25 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ## Regeln
 
