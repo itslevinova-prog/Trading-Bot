@@ -72,8 +72,25 @@ class AllMarketEngineTests(unittest.TestCase):
             check(state, now, positions, {"BTCUSDT": 90000, symbol: price}, pairs, {coin: price}, {symbol: 5})
         return state
 
-    def test_hip3_short_is_copied_with_hyperliquid_fee_and_labelled(self):
+    def test_single_trader_variants_skip_hip3_markets(self):
         state = self.run_checks(new_state())
+        for variant in "ac":
+            self.assertEqual(state["accounts"][f"{variant}/normal"]["open"], {})
+        crypto = self.run_checks(new_state(), coin="HYPE", price=40.0)
+        for variant in "ac":
+            self.assertIn("HYPE:short", crypto["accounts"][f"{variant}/normal"]["open"])
+            self.assertAlmostEqual(crypto["accounts"][f"{variant}/normal"]["open"]["HYPE:short"]["entry_fee"] /
+                                   crypto["accounts"][f"{variant}/normal"]["open"]["HYPE:short"]["quantity"] / 40,
+                                   HYPERLIQUID_FEE)
+
+    def test_hip3_short_is_copied_with_hyperliquid_fee_and_labelled(self):
+        import engine
+        saved = set(engine.CRYPTO_ONLY)
+        engine.CRYPTO_ONLY.clear()
+        try:
+            state = self.run_checks(new_state())
+        finally:
+            engine.CRYPTO_ONLY.update(saved)
         trade = state["accounts"]["a/normal"]["open"]["xyz:TSLA:short"]
         self.assertAlmostEqual(trade["entry_fee"], trade["quantity"] * 250 * HIP3_FEE)
         self.assertEqual(state["accounts"]["b/normal"]["open"], {})

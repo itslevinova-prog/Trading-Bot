@@ -24,6 +24,9 @@ STOP_ATR = {"a": 3, "b": 3, "c": 6, "d": 6}
 # Exit once fewer than this many of the copied traders still hold the position.
 # d stays in until all of its traders are out.
 EXIT_BELOW = {"a": 1, "b": 3, "c": 1, "d": 1}
+# a and c copy only crypto: on HIP-3 markets (stocks, indices, ...) single traders
+# mostly jumped in and out within the hour, which lost money after fees.
+CRYPTO_ONLY = {"a", "c"}
 COOLDOWN = DAY  # after an exit, b and d wait a day before re-entering the same position
 BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05
@@ -235,6 +238,8 @@ def check(state, now, positions, prices, pairs, mids, atrs):
         ]
         for account_id, account in state["accounts"].items():
             variant, _ = account_id.split("/")
+            if variant in CRYPTO_ONLY and ":" in coin:
+                continue
             if variant not in CONSENSUS_VARIANTS and len(still_open) >= VARIANTS[variant]:
                 open_trade(account, account_id, {**signal, "wallets": still_open}, now, prices, atr, mid)
 
