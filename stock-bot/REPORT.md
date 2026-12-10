@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 16:06 (Schweizer Zeit).
+Letzter Check: 10.12.2026 16:07 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,93%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,90%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -25,7 +25,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 3 | TMUS | 2.4× | -0,59% | Short (Wette auf fallend) | 160.03 | 162.39 | eingestiegen |
 | 4 | CAT | 1.8× | -0,93% | Short (Wette auf fallend) | 547.09 | 555.89 | eingestiegen |
 | 5 | BKNG | 1.7× | +0,12% | Long (Kauf) | 155.07 | 153.95 | eingestiegen |
-| 6 | TGT | 1.7× | -0,01% | Short (Wette auf fallend) | 165.21 | 167.48 | wartet |
+| 6 | TGT | 1.7× | -0,01% | Short (Wette auf fallend) | 165.21 | 167.48 | eingestiegen |
 | 7 | GOOGL | 1.5× | +0,11% | Long (Kauf) | 280.20 | 277.70 | eingestiegen |
 | 8 | GM | 1.4× | -0,97% | Short (Wette auf fallend) | 81.13 | 82.08 | eingestiegen |
 | 9 | UPS | 1.4× | -0,86% | Short (Wette auf fallend) | 110.16 | 111.15 | eingestiegen |
@@ -40,9 +40,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 337.59 |
-| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 154.37 |
-| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.57 |
+| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 336.53 |
+| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 154.46 |
+| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.48 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
