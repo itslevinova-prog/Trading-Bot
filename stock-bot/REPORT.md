@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 15:37 (Schweizer Zeit).
+Letzter Check: 10.12.2026 15:41 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,30%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,01%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -31,7 +31,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 9 | UPS | 1.4× | -0,86% | Short (Wette auf fallend) | 110.16 | 111.15 | wartet |
 | 10 | PEP | 1.4× | +0,28% | Long (Kauf) | 135.35 | 134.61 | eingestiegen |
 | 11 | PFE | 1.3× | +0,97% | Long (Kauf) | 28.97 | 28.43 | wartet |
-| 12 | GILD | 1.2× | +0,31% | Long (Kauf) | 170.54 | 169.57 | wartet |
+| 12 | GILD | 1.2× | +0,31% | Long (Kauf) | 170.54 | 169.57 | eingestiegen |
 | 13 | COF | 1.1× | +0,06% | Long (Kauf) | 173.15 | 171.40 | eingestiegen |
 | 14 | IBM | 1.1× | -0,53% | Short (Wette auf fallend) | 282.88 | 286.09 | wartet |
 | 15 | ISRG | 1.0× | -0,24% | Short (Wette auf fallend) | 401.83 | 407.50 | wartet |
@@ -40,8 +40,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 334.23 |
-| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 156.55 |
+| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 338.20 |
+| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 156.50 |
 | GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.09 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
