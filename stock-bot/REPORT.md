@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 16:24 (Schweizer Zeit).
+Letzter Check: 10.12.2026 16:25 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,31%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,50%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’906.10 USD | -0,94% | 16 | 31% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’814.33 USD | -1,86% | 14 | 29% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’621.54 USD | -3,78% | 16 | 38% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’851.41 USD | -1,49% | 17 | 29% | 2 |
+| normal | 1,0% (max. 2× Kapital) | 9’706.23 USD | -2,94% | 15 | 27% | 2 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’409.15 USD | -5,91% | 17 | 35% | 2 |
 
 ## Heutige Auswahl (2026-12-10, US-Datum)
 
@@ -40,13 +40,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 329.30 |
-| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 154.03 |
-| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.15 |
+| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 327.87 |
+| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 80.88 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### BKNG · Long (Kauf) · -108.10 USD
+
+- **Einstieg:** 10.12.2026 15:36, 85 Stück zu 155.10 USD
+- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gestiegen (+0.12%). Kauf über dem Hoch der ersten 5 Minuten (155.07 USD), Einstieg 155.10 USD, Stop 153.95 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 10.12.2026 16:25 zu 153.83 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### ADBE · Short (Wette auf fallend) · 58.74 USD
 
