@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 16:00 (Schweizer Zeit).
+Letzter Check: 10.12.2026 16:06 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,39%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,93%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -20,7 +20,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | ADBE | 13.0× | +3,27% | Long (Kauf) | 205.00 | 197.42 | wartet |
+| 1 | ADBE | 13.0× | +3,27% | Long (Kauf) | 205.00 | 197.42 | eingestiegen |
 | 2 | AVGO | 5.3× | +0,31% | Long (Kauf) | 333.55 | 323.50 | eingestiegen |
 | 3 | TMUS | 2.4× | -0,59% | Short (Wette auf fallend) | 160.03 | 162.39 | eingestiegen |
 | 4 | CAT | 1.8× | -0,93% | Short (Wette auf fallend) | 547.09 | 555.89 | eingestiegen |
@@ -40,9 +40,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 342.21 |
-| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 155.26 |
-| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.85 |
+| AVGO | Long (Kauf) | 9 | 333.62 | 323.50 | 337.59 |
+| BKNG | Long (Kauf) | 85 | 155.10 | 153.95 | 154.37 |
+| GM | Short (Wette auf fallend) | 42 | 81.11 | 82.08 | 81.57 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
