@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 11.12.2026 15:37 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,70%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,80%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’788.09 USD | -2,12% | 19 | 26% | 1 |
-| normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 1 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 1 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’788.09 USD | -2,12% | 19 | 26% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 3 |
 
 ## Heutige Auswahl (2026-12-11, US-Datum)
 
@@ -34,18 +34,20 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | wartet |
 | 13 | UBER | 1.2× | +1,74% | Long (Kauf) | 61.21 | 59.92 | wartet |
 | 14 | INTU | 1.2× | +0,29% | Long (Kauf) | 277.94 | 274.02 | eingestiegen |
-| 15 | NKE | 1.1× | +0,98% | Long (Kauf) | 34.65 | 34.24 | wartet |
+| 15 | NKE | 1.1× | +0,98% | Long (Kauf) | 34.65 | 34.24 | eingestiegen |
 | 16 | NOW | 1.1× | -0,82% | Short (Wette auf fallend) | 78.30 | 79.26 | wartet |
 | 17 | ORCL | 1.1× | +1,75% | Long (Kauf) | 98.16 | 95.53 | wartet |
 | 18 | MDLZ | 1.1× | +0,83% | Long (Kauf) | 66.33 | 65.59 | wartet |
 | 19 | BA | 1.0× | +0,33% | Long (Kauf) | 160.10 | 158.94 | wartet |
-| 20 | GE | 1.0× | +0,49% | Long (Kauf) | 342.59 | 340.01 | wartet |
+| 20 | GE | 1.0× | +0,49% | Long (Kauf) | 342.59 | 340.01 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 278.66 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 277.54 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 343.01 |
+| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.74 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
