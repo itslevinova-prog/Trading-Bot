@@ -2,25 +2,50 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 15:32 (Schweizer Zeit).
+Letzter Check: 11.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,95%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,70%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’788.09 USD | -2,12% | 19 | 26% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’788.09 USD | -2,12% | 19 | 26% | 1 |
+| normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 1 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 1 |
 
 ## Heutige Auswahl (2026-12-11, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | BAC | 2.3× | +0,61% | Long (Kauf) | 45.43 | 45.03 | wartet |
+| 2 | CVX | 2.1× | -0,47% | Short (Wette auf fallend) | 199.37 | 202.15 | wartet |
+| 3 | UNH | 1.8× | -0,37% | Short (Wette auf fallend) | 343.23 | 345.52 | wartet |
+| 4 | AVGO | 1.8× | +1,66% | Long (Kauf) | 337.86 | 329.58 | wartet |
+| 5 | GOOGL | 1.6× | +0,14% | Long (Kauf) | 269.40 | 266.70 | wartet |
+| 6 | META | 1.6× | +0,35% | Long (Kauf) | 677.44 | 666.36 | wartet |
+| 7 | GOOG | 1.6× | +0,51% | Long (Kauf) | 266.09 | 262.75 | wartet |
+| 8 | COP | 1.5× | -0,53% | Short (Wette auf fallend) | 127.83 | 129.95 | wartet |
+| 9 | C | 1.4× | -0,23% | Short (Wette auf fallend) | 107.62 | 108.76 | wartet |
+| 10 | MET | 1.4× | +1,20% | Long (Kauf) | 91.19 | 89.83 | wartet |
+| 11 | XOM | 1.3× | -0,44% | Short (Wette auf fallend) | 152.85 | 154.75 | wartet |
+| 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | wartet |
+| 13 | UBER | 1.2× | +1,74% | Long (Kauf) | 61.21 | 59.92 | wartet |
+| 14 | INTU | 1.2× | +0,29% | Long (Kauf) | 277.94 | 274.02 | eingestiegen |
+| 15 | NKE | 1.1× | +0,98% | Long (Kauf) | 34.65 | 34.24 | wartet |
+| 16 | NOW | 1.1× | -0,82% | Short (Wette auf fallend) | 78.30 | 79.26 | wartet |
+| 17 | ORCL | 1.1× | +1,75% | Long (Kauf) | 98.16 | 95.53 | wartet |
+| 18 | MDLZ | 1.1× | +0,83% | Long (Kauf) | 66.33 | 65.59 | wartet |
+| 19 | BA | 1.0× | +0,33% | Long (Kauf) | 160.10 | 158.94 | wartet |
+| 20 | GE | 1.0× | +0,49% | Long (Kauf) | 342.59 | 340.01 | wartet |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 278.66 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
