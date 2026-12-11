@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 15:53 (Schweizer Zeit).
+Letzter Check: 11.12.2026 15:55 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -38,16 +38,16 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 16 | NOW | 1.1× | -0,82% | Short (Wette auf fallend) | 78.30 | 79.26 | eingestiegen |
 | 17 | ORCL | 1.1× | +1,75% | Long (Kauf) | 98.16 | 95.53 | eingestiegen |
 | 18 | MDLZ | 1.1× | +0,83% | Long (Kauf) | 66.33 | 65.59 | eingestiegen |
-| 19 | BA | 1.0× | +0,33% | Long (Kauf) | 160.10 | 158.94 | wartet |
+| 19 | BA | 1.0× | +0,33% | Long (Kauf) | 160.10 | 158.94 | eingestiegen |
 | 20 | GE | 1.0× | +0,49% | Long (Kauf) | 342.59 | 340.01 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 279.72 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 342.34 |
-| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.66 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 280.46 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 343.56 |
+| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.81 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
