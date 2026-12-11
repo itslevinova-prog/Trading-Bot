@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 10.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 11.12.2026 15:32 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -14,27 +14,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,95%.
 | normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 0 |
 | aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 0 |
 
-## Heutige Auswahl (2026-12-10, US-Datum)
+## Heutige Auswahl (2026-12-11, US-Datum)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
-
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | ADBE | 13.0× | +3,27% | Long (Kauf) | 205.00 | 197.42 | eingestiegen |
-| 2 | AVGO | 5.3× | +0,31% | Long (Kauf) | 333.55 | 323.50 | eingestiegen |
-| 3 | TMUS | 2.4× | -0,59% | Short (Wette auf fallend) | 160.03 | 162.39 | eingestiegen |
-| 4 | CAT | 1.8× | -0,93% | Short (Wette auf fallend) | 547.09 | 555.89 | eingestiegen |
-| 5 | BKNG | 1.7× | +0,12% | Long (Kauf) | 155.07 | 153.95 | eingestiegen |
-| 6 | TGT | 1.7× | -0,01% | Short (Wette auf fallend) | 165.21 | 167.48 | eingestiegen |
-| 7 | GOOGL | 1.5× | +0,11% | Long (Kauf) | 280.20 | 277.70 | eingestiegen |
-| 8 | GM | 1.4× | -0,97% | Short (Wette auf fallend) | 81.13 | 82.08 | eingestiegen |
-| 9 | UPS | 1.4× | -0,86% | Short (Wette auf fallend) | 110.16 | 111.15 | eingestiegen |
-| 10 | PEP | 1.4× | +0,28% | Long (Kauf) | 135.35 | 134.61 | eingestiegen |
-| 11 | PFE | 1.3× | +0,97% | Long (Kauf) | 28.97 | 28.43 | kein Ausbruch |
-| 12 | GILD | 1.2× | +0,31% | Long (Kauf) | 170.54 | 169.57 | eingestiegen |
-| 13 | COF | 1.1× | +0,06% | Long (Kauf) | 173.15 | 171.40 | eingestiegen |
-| 14 | IBM | 1.1× | -0,53% | Short (Wette auf fallend) | 282.88 | 286.09 | eingestiegen |
-| 15 | ISRG | 1.0× | -0,24% | Short (Wette auf fallend) | 401.83 | 407.50 | eingestiegen |
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil normal)
 
