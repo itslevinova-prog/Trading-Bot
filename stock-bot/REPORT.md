@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 21:50 (Schweizer Zeit).
+Letzter Check: 11.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,52%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,64%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’772.41 USD | -2,28% | 20 | 25% | 2 |
-| normal | 1,0% (max. 2× Kapital) | 9’550.87 USD | -4,49% | 18 | 22% | 2 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’094.40 USD | -9,06% | 20 | 30% | 2 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’806.63 USD | -1,93% | 22 | 27% | 0 |
+| normal | 1,0% (max. 2× Kapital) | 9’622.43 USD | -3,78% | 20 | 25% | 0 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’231.31 USD | -7,69% | 22 | 32% | 0 |
 
 ## Heutige Auswahl (2026-12-11, US-Datum)
 
@@ -26,13 +26,13 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 4 | AVGO | 1.8× | +1,66% | Long (Kauf) | 337.86 | 329.58 | eingestiegen |
 | 5 | GOOGL | 1.6× | +0,14% | Long (Kauf) | 269.40 | 266.70 | eingestiegen |
 | 6 | META | 1.6× | +0,35% | Long (Kauf) | 677.44 | 666.36 | eingestiegen |
-| 7 | GOOG | 1.6× | +0,51% | Long (Kauf) | 266.09 | 262.75 | wartet |
+| 7 | GOOG | 1.6× | +0,51% | Long (Kauf) | 266.09 | 262.75 | kein Ausbruch |
 | 8 | COP | 1.5× | -0,53% | Short (Wette auf fallend) | 127.83 | 129.95 | eingestiegen |
 | 9 | C | 1.4× | -0,23% | Short (Wette auf fallend) | 107.62 | 108.76 | eingestiegen |
-| 10 | MET | 1.4× | +1,20% | Long (Kauf) | 91.19 | 89.83 | wartet |
+| 10 | MET | 1.4× | +1,20% | Long (Kauf) | 91.19 | 89.83 | kein Ausbruch |
 | 11 | XOM | 1.3× | -0,44% | Short (Wette auf fallend) | 152.85 | 154.75 | eingestiegen |
-| 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | wartet |
-| 13 | UBER | 1.2× | +1,74% | Long (Kauf) | 61.21 | 59.92 | wartet |
+| 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | kein Ausbruch |
+| 13 | UBER | 1.2× | +1,74% | Long (Kauf) | 61.21 | 59.92 | kein Ausbruch |
 | 14 | INTU | 1.2× | +0,29% | Long (Kauf) | 277.94 | 274.02 | eingestiegen |
 | 15 | NKE | 1.1× | +0,98% | Long (Kauf) | 34.65 | 34.24 | eingestiegen |
 | 16 | NOW | 1.1× | -0,82% | Short (Wette auf fallend) | 78.30 | 79.26 | eingestiegen |
@@ -43,14 +43,23 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 277.24 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 345.43 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### GE · Long (Kauf) · 96.79 USD
+
+- **Einstieg:** 11.12.2026 15:37, 31 Stück zu 343.08 USD
+- **Warum:** Aktie im Fokus (Rang 20/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gestiegen (+0.49%). Kauf über dem Hoch der ersten 5 Minuten (342.59 USD), Einstieg 343.08 USD, Stop 340.01 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 11.12.2026 21:55 zu 346.20 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### INTU · Long (Kauf) · -25.22 USD
+
+- **Einstieg:** 11.12.2026 15:36, 24 Stück zu 278.00 USD
+- **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gestiegen (+0.29%). Kauf über dem Hoch der ersten 5 Minuten (277.94 USD), Einstieg 278.00 USD, Stop 274.02 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 11.12.2026 21:55 zu 276.94 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### NKE · Long (Kauf) · -22.46 USD
 
@@ -129,18 +138,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 08.12.2026 15:36, 334 Stück zu 46.51 USD
 - **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 4.3× so hoch wie normal; erste Kerze gefallen (-0.53%). Short unter dem Tief der ersten 5 Minuten (46.52 USD), Einstieg 46.51 USD, Stop 46.81 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 08.12.2026 21:55 zu 46.53 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### KO · Short (Wette auf fallend) · -19.86 USD
-
-- **Einstieg:** 07.12.2026 17:00, 93 Stück zu 96.21 USD
-- **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 1.6× so hoch wie normal; erste Kerze gefallen (-0.16%). Short unter dem Tief der ersten 5 Minuten (96.23 USD), Einstieg 96.21 USD, Stop 96.81 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 07.12.2026 21:55 zu 96.42 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### MDLZ · Short (Wette auf fallend) · 1.35 USD
-
-- **Einstieg:** 07.12.2026 15:36, 2 Stück zu 67.03 USD
-- **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.01%). Short unter dem Tief der ersten 5 Minuten (67.04 USD), Einstieg 67.03 USD, Stop 67.40 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 07.12.2026 21:55 zu 66.35 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
