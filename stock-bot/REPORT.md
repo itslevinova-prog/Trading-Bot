@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 15:56 (Schweizer Zeit).
+Letzter Check: 11.12.2026 16:01 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,83%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,10%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 8 | COP | 1.5× | -0,53% | Short (Wette auf fallend) | 127.83 | 129.95 | eingestiegen |
 | 9 | C | 1.4× | -0,23% | Short (Wette auf fallend) | 107.62 | 108.76 | eingestiegen |
 | 10 | MET | 1.4× | +1,20% | Long (Kauf) | 91.19 | 89.83 | wartet |
-| 11 | XOM | 1.3× | -0,44% | Short (Wette auf fallend) | 152.85 | 154.75 | wartet |
+| 11 | XOM | 1.3× | -0,44% | Short (Wette auf fallend) | 152.85 | 154.75 | eingestiegen |
 | 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | wartet |
 | 13 | UBER | 1.2× | +1,74% | Long (Kauf) | 61.21 | 59.92 | wartet |
 | 14 | INTU | 1.2× | +0,29% | Long (Kauf) | 277.94 | 274.02 | eingestiegen |
@@ -45,8 +45,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 280.86 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 344.07 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 279.48 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 343.23 |
 | NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.81 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
