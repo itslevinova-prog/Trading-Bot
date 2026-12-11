@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 15:37 (Schweizer Zeit).
+Letzter Check: 11.12.2026 15:38 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,80%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,96%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -27,8 +27,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 5 | GOOGL | 1.6× | +0,14% | Long (Kauf) | 269.40 | 266.70 | wartet |
 | 6 | META | 1.6× | +0,35% | Long (Kauf) | 677.44 | 666.36 | wartet |
 | 7 | GOOG | 1.6× | +0,51% | Long (Kauf) | 266.09 | 262.75 | wartet |
-| 8 | COP | 1.5× | -0,53% | Short (Wette auf fallend) | 127.83 | 129.95 | wartet |
-| 9 | C | 1.4× | -0,23% | Short (Wette auf fallend) | 107.62 | 108.76 | wartet |
+| 8 | COP | 1.5× | -0,53% | Short (Wette auf fallend) | 127.83 | 129.95 | eingestiegen |
+| 9 | C | 1.4× | -0,23% | Short (Wette auf fallend) | 107.62 | 108.76 | eingestiegen |
 | 10 | MET | 1.4× | +1,20% | Long (Kauf) | 91.19 | 89.83 | wartet |
 | 11 | XOM | 1.3× | -0,44% | Short (Wette auf fallend) | 152.85 | 154.75 | wartet |
 | 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | wartet |
@@ -45,9 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 277.54 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 343.01 |
-| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.74 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 277.10 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 343.83 |
+| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.70 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
