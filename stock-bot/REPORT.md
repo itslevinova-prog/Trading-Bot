@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 15:51 (Schweizer Zeit).
+Letzter Check: 11.12.2026 15:52 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,93%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,91%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -36,7 +36,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 14 | INTU | 1.2× | +0,29% | Long (Kauf) | 277.94 | 274.02 | eingestiegen |
 | 15 | NKE | 1.1× | +0,98% | Long (Kauf) | 34.65 | 34.24 | eingestiegen |
 | 16 | NOW | 1.1× | -0,82% | Short (Wette auf fallend) | 78.30 | 79.26 | eingestiegen |
-| 17 | ORCL | 1.1× | +1,75% | Long (Kauf) | 98.16 | 95.53 | wartet |
+| 17 | ORCL | 1.1× | +1,75% | Long (Kauf) | 98.16 | 95.53 | eingestiegen |
 | 18 | MDLZ | 1.1× | +0,83% | Long (Kauf) | 66.33 | 65.59 | eingestiegen |
 | 19 | BA | 1.0× | +0,33% | Long (Kauf) | 160.10 | 158.94 | wartet |
 | 20 | GE | 1.0× | +0,49% | Long (Kauf) | 342.59 | 340.01 | eingestiegen |
@@ -45,9 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 279.35 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 342.76 |
-| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.62 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 279.36 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 342.06 |
+| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.64 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
