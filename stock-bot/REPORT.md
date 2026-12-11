@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 18:59 (Schweizer Zeit).
+Letzter Check: 11.12.2026 19:05 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -45,8 +45,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 278.92 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 347.38 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 279.58 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 347.31 |
 | NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.74 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
