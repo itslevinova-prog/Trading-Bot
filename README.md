@@ -42,9 +42,9 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 - H_032: 95.5 % seit Start · 98.8 % in den letzten 24 h
 - H_033: 91.9 % seit Start · 98.8 % in den letzten 24 h
 - H_035: 95.5 % seit Start · 98.8 % in den letzten 24 h
-- H_036: 95.5 % seit Start · 98.8 % in den letzten 24 h
-- H_037: 95.7 % seit Start · 98.8 % in den letzten 24 h
-- H_040: 99.3 % seit Start · 98.8 % in den letzten 24 h
+- H_036: 95.4 % seit Start · 98.8 % in den letzten 24 h
+- H_037: 95.7 % seit Start · 98.7 % in den letzten 24 h
+- H_040: 99.3 % seit Start · 98.7 % in den letzten 24 h
 - H_041: 94.8 % seit Start · 75.4 % in den letzten 24 h
 
 ## Pausiert
