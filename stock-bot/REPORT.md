@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 21:05 (Schweizer Zeit).
+Letzter Check: 11.12.2026 21:08 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,51%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,60%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’788.09 USD | -2,12% | 19 | 26% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’573.33 USD | -4,27% | 17 | 24% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’141.02 USD | -8,59% | 19 | 32% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’772.41 USD | -2,28% | 20 | 25% | 2 |
+| normal | 1,0% (max. 2× Kapital) | 9’550.87 USD | -4,49% | 18 | 22% | 2 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’094.40 USD | -9,06% | 20 | 30% | 2 |
 
 ## Heutige Auswahl (2026-12-11, US-Datum)
 
@@ -45,13 +45,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 277.39 |
-| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 345.22 |
-| NKE | Long (Kauf) | 53 | 34.66 | 34.24 | 34.28 |
+| INTU | Long (Kauf) | 24 | 278.00 | 274.02 | 277.36 |
+| GE | Long (Kauf) | 31 | 343.08 | 340.01 | 344.73 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### NKE · Long (Kauf) · -22.46 USD
+
+- **Einstieg:** 11.12.2026 15:37, 53 Stück zu 34.66 USD
+- **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.98%). Kauf über dem Hoch der ersten 5 Minuten (34.65 USD), Einstieg 34.66 USD, Stop 34.24 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 11.12.2026 21:08 zu 34.23 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### AVGO · Long (Kauf) · -91.63 USD
 
@@ -136,12 +141,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 07.12.2026 15:36, 2 Stück zu 67.03 USD
 - **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.01%). Short unter dem Tief der ersten 5 Minuten (67.04 USD), Einstieg 67.03 USD, Stop 67.40 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 07.12.2026 21:55 zu 66.35 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### HD · Short (Wette auf fallend) · 143.95 USD
-
-- **Einstieg:** 07.12.2026 15:36, 30 Stück zu 356.78 USD
-- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 4.5× so hoch wie normal; erste Kerze gefallen (-0.78%). Short unter dem Tief der ersten 5 Minuten (356.85 USD), Einstieg 356.78 USD, Stop 359.88 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 07.12.2026 21:55 zu 351.98 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
