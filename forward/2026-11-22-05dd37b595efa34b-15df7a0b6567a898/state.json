@@ -1,7 +1,7 @@
 {
   "label": "Forschungs-Forward-Test, nicht freigegeben, keine Gewinnprognose",
   "start": 1795305600000,
-  "lastDay": 1796774400000,
+  "lastDay": 1796860800000,
   "configHash": "05dd37b595efa34b6d74180cb32791b1adbce4be05257a6dba2ea4b04f180a5c",
   "codeHash": "15df7a0b6567a89896ea6cfcc922dce76c9ce236040fa3cb1621c9afbf22ae0c",
   "lotRules": {
@@ -3075,6 +3075,25 @@
         "BTC-Schluss Vortag 47328.08 USDT, 200-Tage-EMA 69934.57 USDT, Abstand -32.33 % (unter EMA: nur Cash; Kaufsignal erst bei Schluss über 69934.57 USDT, also +47.77 %).",
         "Als Stablecoin erkannt und ausgeschlossen (30 Tage zwischen 0.90 und 1.10 USDT, kaum Schwankung): BFUSDUSDT, RLUSDUSDT, USDSUSDT, UUSDT, XUSDUSDT.",
         "Rangliste (Momentum/Volatilität): INITUSDT Trendstärke 100.0 %, Vol 432.7 %, Zielgewicht 0.0 %.",
+        "Basis (Vol-Ziel 20.0 %, max. 3 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
+        "vorsichtig (Vol-Ziel 15.0 %, max. 3 Positionen, max. investiert 50.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
+        "normal (Vol-Ziel 25.0 %, max. 4 Positionen, max. investiert 80.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
+        "aggressiv (Vol-Ziel 30.0 %, max. 4 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime)."
+      ]
+    },
+    {
+      "day": 1796860800000,
+      "strategy": 10000,
+      "vorsichtig": 10000,
+      "normal": 10000,
+      "aggressiv": 10000,
+      "hold": 7776.562711099981,
+      "dca": 16122.031801949608,
+      "reason": "BTC unter 200d EMA; Cash-Regime",
+      "details": [
+        "BTC-Schluss Vortag 50433.05 USDT, 200-Tage-EMA 69722.26 USDT, Abstand -27.67 % (unter EMA: nur Cash; Kaufsignal erst bei Schluss über 69722.26 USDT, also +38.25 %).",
+        "Als Stablecoin erkannt und ausgeschlossen (30 Tage zwischen 0.90 und 1.10 USDT, kaum Schwankung): BFUSDUSDT, RLUSDUSDT, USDSUSDT, UUSDT, XUSDUSDT.",
+        "Rangliste (Momentum/Volatilität): INITUSDT Trendstärke 100.0 %, Vol 401.0 %, Zielgewicht 0.0 %.",
         "Basis (Vol-Ziel 20.0 %, max. 3 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
         "vorsichtig (Vol-Ziel 15.0 %, max. 3 Positionen, max. investiert 50.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
         "normal (Vol-Ziel 25.0 %, max. 4 Positionen, max. investiert 80.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
