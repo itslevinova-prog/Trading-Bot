@@ -2,16 +2,16 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 15:39 (Schweizer Zeit).
+Letzter Check: 14.12.2026 15:42 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,03%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,00%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’806.63 USD | -1,93% | 22 | 27% | 6 |
-| normal | 1,0% (max. 2× Kapital) | 9’622.43 USD | -3,78% | 20 | 25% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’805.94 USD | -1,94% | 23 | 26% | 5 |
+| normal | 1,0% (max. 2× Kapital) | 9’621.74 USD | -3,78% | 21 | 24% | 4 |
 | aggressiv | 2,0% (max. 4× Kapital) | 9’231.31 USD | -7,69% | 22 | 32% | 4 |
 
 ## Heutige Auswahl (2026-12-14, US-Datum)
@@ -45,15 +45,20 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 53.90 |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 535.48 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 342.31 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 161.46 |
-| MET | Long (Kauf) | 1 | 89.79 | 89.12 | 89.33 |
+| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 55.13 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 537.66 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 342.30 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 160.99 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### MET · Long (Kauf) · -0.69 USD
+
+- **Einstieg:** 14.12.2026 15:36, 1 Stück zu 89.79 USD
+- **Warum:** Aktie im Fokus (Rang 16/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gestiegen (+0.36%). Kauf über dem Hoch der ersten 5 Minuten (89.67 USD), Einstieg 89.79 USD, Stop 89.12 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 14.12.2026 15:42 zu 89.11 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### GE · Long (Kauf) · 96.79 USD
 
@@ -138,12 +143,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 08.12.2026 15:36, 5 Stück zu 802.97 USD
 - **Warum:** Aktie im Fokus (Rang 6/20): Volumen der ersten 5 Minuten 1.8× so hoch wie normal; erste Kerze gefallen (-0.48%). Short unter dem Tief der ersten 5 Minuten (803.40 USD), Einstieg 802.97 USD, Stop 809.00 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 08.12.2026 21:55 zu 806.43 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### BAC · Short (Wette auf fallend) · -7.89 USD
-
-- **Einstieg:** 08.12.2026 15:36, 334 Stück zu 46.51 USD
-- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 4.3× so hoch wie normal; erste Kerze gefallen (-0.53%). Short unter dem Tief der ersten 5 Minuten (46.52 USD), Einstieg 46.51 USD, Stop 46.81 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 08.12.2026 21:55 zu 46.53 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
