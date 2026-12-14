@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 21:53 (Schweizer Zeit).
+Letzter Check: 14.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,9 +10,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,46%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’756.73 USD | -2,43% | 24 | 25% | 6 |
-| normal | 1,0% (max. 2× Kapital) | 9’525.02 USD | -4,75% | 22 | 23% | 5 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’046.35 USD | -9,54% | 23 | 30% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’765.53 USD | -2,34% | 30 | 33% | 0 |
+| normal | 1,0% (max. 2× Kapital) | 9’519.22 USD | -4,81% | 27 | 30% | 0 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’018.30 USD | -9,82% | 28 | 36% | 0 |
 
 ## Heutige Auswahl (2026-12-14, US-Datum)
 
@@ -21,7 +21,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | BMY | 18.8× | -2,61% | Short (Wette auf fallend) | 53.90 | 55.58 | eingestiegen |
-| 2 | BA | 10.3× | -1,37% | Short (Wette auf fallend) | 150.09 | 154.00 | wartet |
+| 2 | BA | 10.3× | -1,37% | Short (Wette auf fallend) | 150.09 | 154.00 | kein Ausbruch |
 | 3 | GM | 5.0× | -1,67% | Short (Wette auf fallend) | 83.60 | 85.97 | eingestiegen |
 | 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | eingestiegen |
 | 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | eingestiegen |
@@ -43,17 +43,41 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 534.16 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 338.36 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 159.80 |
-| META | Short (Wette auf fallend) | 4 | 678.27 | 689.58 | 661.50 |
-| PYPL | Short (Wette auf fallend) | 4 | 54.99 | 56.23 | 54.58 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### PYPL · Short (Wette auf fallend) · 1.63 USD
+
+- **Einstieg:** 14.12.2026 18:18, 4 Stück zu 54.99 USD
+- **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 1.9× so hoch wie normal; erste Kerze gefallen (-1.71%). Short unter dem Tief der ersten 5 Minuten (55.00 USD), Einstieg 54.99 USD, Stop 56.23 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 14.12.2026 21:55 zu 54.58 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### META · Short (Wette auf fallend) · 63.41 USD
+
+- **Einstieg:** 14.12.2026 16:50, 4 Stück zu 678.27 USD
+- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 2.6× so hoch wie normal; erste Kerze gefallen (-0.12%). Short unter dem Tief der ersten 5 Minuten (678.41 USD), Einstieg 678.27 USD, Stop 689.58 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 14.12.2026 21:55 zu 662.42 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### GILD · Short (Wette auf fallend) · 39.05 USD
+
+- **Einstieg:** 14.12.2026 15:36, 16 Stück zu 162.27 USD
+- **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.51%). Short unter dem Tief der ersten 5 Minuten (162.30 USD), Einstieg 162.27 USD, Stop 165.33 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 14.12.2026 21:55 zu 159.83 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### GE · Long (Kauf) · -63.81 USD
+
+- **Einstieg:** 14.12.2026 15:36, 19 Stück zu 342.11 USD
+- **Warum:** Aktie im Fokus (Rang 6/20): Volumen der ersten 5 Minuten 2.3× so hoch wie normal; erste Kerze gestiegen (+0.42%). Kauf über dem Hoch der ersten 5 Minuten (342.04 USD), Einstieg 342.11 USD, Stop 337.10 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 14.12.2026 21:55 zu 338.75 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### CAT · Long (Kauf) · -46.08 USD
+
+- **Einstieg:** 14.12.2026 15:36, 13 Stück zu 537.43 USD
+- **Warum:** Aktie im Fokus (Rang 19/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+1.20%). Kauf über dem Hoch der ersten 5 Minuten (537.32 USD), Einstieg 537.43 USD, Stop 530.35 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 14.12.2026 21:55 zu 533.88 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### BMY · Short (Wette auf fallend) · -96.72 USD
 
@@ -114,36 +138,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 09.12.2026 15:36, 45 Stück zu 99.42 USD
 - **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+1.40%). Kauf über dem Hoch der ersten 5 Minuten (99.40 USD), Einstieg 99.42 USD, Stop 97.22 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 09.12.2026 21:22 zu 97.20 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### NVDA · Long (Kauf) · -99.32 USD
-
-- **Einstieg:** 09.12.2026 15:37, 41 Stück zu 132.11 USD
-- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gestiegen (+1.25%). Kauf über dem Hoch der ersten 5 Minuten (132.08 USD), Einstieg 132.11 USD, Stop 129.71 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 09.12.2026 21:21 zu 129.68 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### XOM · Long (Kauf) · -46.83 USD
-
-- **Einstieg:** 09.12.2026 15:38, 42 Stück zu 163.43 USD
-- **Warum:** Aktie im Fokus (Rang 3/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gestiegen (+0.20%). Kauf über dem Hoch der ersten 5 Minuten (163.40 USD), Einstieg 163.43 USD, Stop 162.35 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 09.12.2026 20:20 zu 162.32 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### NFLX · Short (Wette auf fallend) · -0.51 USD
-
-- **Einstieg:** 09.12.2026 18:32, 1 Stück zu 59.60 USD
-- **Warum:** Aktie im Fokus (Rang 12/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gefallen (-0.28%). Short unter dem Tief der ersten 5 Minuten (59.61 USD), Einstieg 59.60 USD, Stop 60.10 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 09.12.2026 19:26 zu 60.11 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### VZ · Long (Kauf) · 2.24 USD
-
-- **Einstieg:** 08.12.2026 15:36, 3 Stück zu 48.34 USD
-- **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gestiegen (+0.46%). Kauf über dem Hoch der ersten 5 Minuten (48.33 USD), Einstieg 48.34 USD, Stop 47.75 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 08.12.2026 21:55 zu 49.09 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### HD · Short (Wette auf fallend) · -0.22 USD
-
-- **Einstieg:** 08.12.2026 15:36, 1 Stück zu 348.76 USD
-- **Warum:** Aktie im Fokus (Rang 12/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.90%). Short unter dem Tief der ersten 5 Minuten (348.83 USD), Einstieg 348.76 USD, Stop 352.00 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 08.12.2026 21:55 zu 348.98 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
