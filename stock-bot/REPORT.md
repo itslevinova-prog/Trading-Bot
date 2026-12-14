@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 15:38 (Schweizer Zeit).
+Letzter Check: 14.12.2026 15:39 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,10%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,03%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’806.63 USD | -1,93% | 22 | 27% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’806.63 USD | -1,93% | 22 | 27% | 6 |
 | normal | 1,0% (max. 2× Kapital) | 9’622.43 USD | -3,78% | 20 | 25% | 5 |
 | aggressiv | 2,0% (max. 4× Kapital) | 9’231.31 USD | -7,69% | 22 | 32% | 4 |
 
@@ -22,7 +22,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | BMY | 18.8× | -2,61% | Short (Wette auf fallend) | 53.90 | 55.58 | eingestiegen |
 | 2 | BA | 10.3× | -1,37% | Short (Wette auf fallend) | 150.09 | 154.00 | wartet |
-| 3 | GM | 5.0× | -1,67% | Short (Wette auf fallend) | 83.60 | 85.97 | wartet |
+| 3 | GM | 5.0× | -1,67% | Short (Wette auf fallend) | 83.60 | 85.97 | eingestiegen |
 | 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | wartet |
 | 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | wartet |
 | 6 | GE | 2.3× | +0,42% | Long (Kauf) | 342.04 | 337.10 | eingestiegen |
@@ -32,7 +32,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 10 | ISRG | 1.5× | +0,29% | Long (Kauf) | 412.30 | 404.98 | wartet |
 | 11 | NOW | 1.5× | +0,60% | Long (Kauf) | 77.42 | 76.72 | eingestiegen |
 | 12 | ORCL | 1.5× | +1,65% | Long (Kauf) | 101.83 | 99.51 | eingestiegen |
-| 13 | MDLZ | 1.4× | -2,11% | Short (Wette auf fallend) | 63.13 | 64.80 | wartet |
+| 13 | MDLZ | 1.4× | -2,11% | Short (Wette auf fallend) | 63.13 | 64.80 | eingestiegen |
 | 14 | TSLA | 1.4× | +2,24% | Long (Kauf) | 365.71 | 355.58 | eingestiegen |
 | 15 | GILD | 1.3× | -0,51% | Short (Wette auf fallend) | 162.30 | 165.33 | eingestiegen |
 | 16 | MET | 1.3× | +0,36% | Long (Kauf) | 89.67 | 89.12 | eingestiegen |
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 54.03 |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 536.93 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 343.63 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 160.95 |
-| MET | Long (Kauf) | 1 | 89.79 | 89.12 | 89.31 |
+| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 53.90 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 535.48 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 342.31 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 161.46 |
+| MET | Long (Kauf) | 1 | 89.79 | 89.12 | 89.33 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
