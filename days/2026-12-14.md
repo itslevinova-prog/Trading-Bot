@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-14 21:40 UTC · Turnier seit 2026-12-02 (12.1 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-14 23:28 UTC · Turnier seit 2026-12-02 (12.2 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -32,20 +32,20 @@ Stand: 2026-12-14 21:40 UTC · Turnier seit 2026-12-02 (12.1 Tage) · Start je B
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -22.46 % (≙ 7,754.03 USDT)
+- BTC kaufen und halten seit Turnierstart: -23.72 % (≙ 7,628.12 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 95.1 % seit Start · 83.5 % in den letzten 24 h
-- H_033: 92.6 % seit Start · 83.6 % in den letzten 24 h
-- H_035: 95.1 % seit Start · 83.5 % in den letzten 24 h
-- H_036: 95.0 % seit Start · 83.5 % in den letzten 24 h
-- H_037: 95.2 % seit Start · 83.5 % in den letzten 24 h
-- H_040: 97.4 % seit Start · 83.5 % in den letzten 24 h
-- H_041: 94.6 % seit Start · 83.5 % in den letzten 24 h
+- H_032: 96.8 % seit Start · 99.4 % in den letzten 24 h
+- H_033: 94.4 % seit Start · 99.5 % in den letzten 24 h
+- H_035: 96.8 % seit Start · 99.4 % in den letzten 24 h
+- H_036: 96.8 % seit Start · 99.4 % in den letzten 24 h
+- H_037: 97.0 % seit Start · 99.4 % in den letzten 24 h
+- H_040: 99.4 % seit Start · 99.4 % in den letzten 24 h
+- H_041: 96.6 % seit Start · 99.4 % in den letzten 24 h
 
 ## Pausiert
 
