@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 15:48 (Schweizer Zeit).
+Letzter Check: 14.12.2026 15:49 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,89%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,88%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -29,7 +29,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 7 | LLY | 2.2× | -0,81% | Short (Wette auf fallend) | 1360.48 | 1374.89 | eingestiegen |
 | 8 | PYPL | 1.9× | -1,71% | Short (Wette auf fallend) | 55.00 | 56.23 | wartet |
 | 9 | PEP | 1.8× | +0,09% | Long (Kauf) | 136.39 | 135.15 | eingestiegen |
-| 10 | ISRG | 1.5× | +0,29% | Long (Kauf) | 412.30 | 404.98 | wartet |
+| 10 | ISRG | 1.5× | +0,29% | Long (Kauf) | 412.30 | 404.98 | eingestiegen |
 | 11 | NOW | 1.5× | +0,60% | Long (Kauf) | 77.42 | 76.72 | eingestiegen |
 | 12 | ORCL | 1.5× | +1,65% | Long (Kauf) | 101.83 | 99.51 | eingestiegen |
 | 13 | MDLZ | 1.4× | -2,11% | Short (Wette auf fallend) | 63.13 | 64.80 | eingestiegen |
@@ -45,10 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 54.47 |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 537.13 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 341.54 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 159.30 |
+| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 54.40 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 535.87 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 341.64 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 159.51 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
