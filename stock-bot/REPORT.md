@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 20:29 (Schweizer Zeit).
+Letzter Check: 14.12.2026 20:35 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,21%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,10%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,7 +23,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 1 | BMY | 18.8× | -2,61% | Short (Wette auf fallend) | 53.90 | 55.58 | eingestiegen |
 | 2 | BA | 10.3× | -1,37% | Short (Wette auf fallend) | 150.09 | 154.00 | wartet |
 | 3 | GM | 5.0× | -1,67% | Short (Wette auf fallend) | 83.60 | 85.97 | eingestiegen |
-| 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | wartet |
+| 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | eingestiegen |
 | 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | eingestiegen |
 | 6 | GE | 2.3× | +0,42% | Long (Kauf) | 342.04 | 337.10 | eingestiegen |
 | 7 | LLY | 2.2× | -0,81% | Short (Wette auf fallend) | 1360.48 | 1374.89 | eingestiegen |
@@ -45,10 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 536.65 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 340.92 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 160.04 |
-| META | Short (Wette auf fallend) | 4 | 678.27 | 689.58 | 661.41 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 537.60 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 341.23 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 160.16 |
+| META | Short (Wette auf fallend) | 4 | 678.27 | 689.58 | 662.54 |
 | PYPL | Short (Wette auf fallend) | 4 | 54.99 | 56.23 | 55.03 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
