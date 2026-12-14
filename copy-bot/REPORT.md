@@ -2,26 +2,26 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 14.12.2026 17:51 UTC.
+Letzter Check: 14.12.2026 17:56 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’005,15 USDT wert (0,05 %, Kursstand 14.12.2026 17:51 UTC).
+10’000 USDT in Bitcoin wären heute 9’984,50 USDT wert (-0,16 %, Kursstand 14.12.2026 17:56 UTC).
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 10’174,06 USDT | 1,74 % | 1,69 Pp. | 205 | 274,78 USDT | 0,76× |
-| a | normal | 8’903,28 USDT | -10,97 % | -11,02 Pp. | 134 | 276,41 USDT | -3,20× |
-| a | aggressiv | 8’342,31 USDT | -16,58 % | -16,63 Pp. | 91 | 323,73 USDT | -4,32× |
-| b | vorsichtig | 9’805,44 USDT | -1,95 % | -2,00 Pp. | 11 | 36,09 USDT | -4,01× |
-| b | normal | 9’713,90 USDT | -2,86 % | -2,91 Pp. | 11 | 57,02 USDT | -3,93× |
-| b | aggressiv | 9’433,07 USDT | -5,67 % | -5,72 Pp. | 10 | 92,92 USDT | -5,10× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’000,75 USDT | 0,01 % | 3,77 Pp. | 170 | 134,96 USDT | -0,09× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’457,97 USDT | -5,42 % | -1,66 Pp. | 136 | 174,09 USDT | -2,99× |
-| c (ab 09.12.2026 12:01 UTC) | aggressiv | 9’122,66 USDT | -8,77 % | -5,01 Pp. | 106 | 218,32 USDT | -3,44× |
-| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’978,56 USDT | -0,21 % | 3,55 Pp. | 4 | 10,28 USDT | -11,06× |
-| d (ab 09.12.2026 12:01 UTC) | normal | 9’967,71 USDT | -0,32 % | 3,44 Pp. | 4 | 19,98 USDT | -11,06× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’094,86 USDT | 0,95 % | 4,71 Pp. | 6 | 31,42 USDT | -9,61× |
+| a | vorsichtig | 10’178,89 USDT | 1,79 % | 1,94 Pp. | 205 | 274,78 USDT | 0,76× |
+| a | normal | 8’901,62 USDT | -10,98 % | -10,83 Pp. | 134 | 276,41 USDT | -3,20× |
+| a | aggressiv | 8’338,80 USDT | -16,61 % | -16,46 Pp. | 91 | 323,73 USDT | -4,32× |
+| b | vorsichtig | 9’809,22 USDT | -1,91 % | -1,75 Pp. | 11 | 36,09 USDT | -4,01× |
+| b | normal | 9’715,19 USDT | -2,85 % | -2,69 Pp. | 11 | 57,02 USDT | -3,93× |
+| b | aggressiv | 9’433,07 USDT | -5,67 % | -5,51 Pp. | 10 | 92,92 USDT | -5,10× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’001,35 USDT | 0,01 % | 3,97 Pp. | 170 | 134,96 USDT | -0,09× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’459,07 USDT | -5,41 % | -1,45 Pp. | 136 | 174,09 USDT | -2,99× |
+| c (ab 09.12.2026 12:01 UTC) | aggressiv | 9’122,51 USDT | -8,77 % | -4,82 Pp. | 106 | 218,32 USDT | -3,44× |
+| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’979,75 USDT | -0,20 % | 3,76 Pp. | 4 | 10,28 USDT | -11,06× |
+| d (ab 09.12.2026 12:01 UTC) | normal | 9’971,19 USDT | -0,29 % | 3,67 Pp. | 4 | 19,98 USDT | -11,06× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’094,84 USDT | 0,95 % | 4,91 Pp. | 6 | 31,42 USDT | -9,61× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -34,42 +34,42 @@ Variante c kauft wie a, Variante d wie b. Beide setzen den Stop doppelt so weit 
 
 ## Offene Positionen
 
-- **UMA (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 12.12.2026 02:06 UTC, Stop 0,19814286 USDT, Menge 3’572,59152186. Letzter Kurs 0,21600000 USDT (14.12.2026 17:51 UTC).
-- **GRIFFAIN (Krypto, Hyperliquid), fallend · a/vorsichtig**. Einstieg 12.12.2026 11:11 UTC, Stop 0,00897171 USDT, Menge 44’004,92463727. Letzter Kurs 0,00805700 USDT (14.12.2026 17:51 UTC).
-- **DYM (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01268643 USDT, Menge 38’709,40581924. Letzter Kurs 0,00876000 USDT (14.12.2026 17:51 UTC).
-- **AZTEC (Krypto, Hyperliquid), fallend · a/vorsichtig**. Einstieg 12.12.2026 15:16 UTC, Stop 0,00875600 USDT, Menge 170’474,57255846. Letzter Kurs 0,00811500 USDT (14.12.2026 17:51 UTC).
-- **ETH (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 14.12.2026 08:16 UTC, Stop 1’520,81928571 USDT, Menge 1,23192734. Letzter Kurs 1’443,45000000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 14.12.2026 15:41 UTC, Stop 45’996,21785714 USDT, Menge 0,04071799. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **UMA (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 12.12.2026 02:06 UTC, Stop 0,19814286 USDT, Menge 2’959,62967231. Letzter Kurs 0,21600000 USDT (14.12.2026 17:51 UTC).
-- **GRIFFAIN (Krypto, Hyperliquid), fallend · a/normal**. Einstieg 12.12.2026 11:11 UTC, Stop 0,00897171 USDT, Menge 34’070,14227589. Letzter Kurs 0,00805700 USDT (14.12.2026 17:51 UTC).
-- **DYM (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01268643 USDT, Menge 3’992,82982360. Letzter Kurs 0,00876000 USDT (14.12.2026 17:51 UTC).
-- **ETH (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 14.12.2026 08:16 UTC, Stop 1’520,81928571 USDT, Menge 0,76274517. Letzter Kurs 1’443,45000000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 14.12.2026 15:41 UTC, Stop 45’996,21785714 USDT, Menge 0,07152263. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **ETH (Krypto, Binance-Kurs), fallend · a/aggressiv**. Einstieg 14.12.2026 08:16 UTC, Stop 1’520,81928571 USDT, Menge 1,79299828. Letzter Kurs 1’443,45000000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · a/aggressiv**. Einstieg 14.12.2026 15:41 UTC, Stop 45’996,21785714 USDT, Menge 0,09135898. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · b/vorsichtig**. Einstieg 12.12.2026 00:16 UTC, Stop 78,59185714 USDT, Menge 21,82607903. Letzter Kurs 77,34900000 USDT (14.12.2026 17:51 UTC).
-- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · b/normal**. Einstieg 12.12.2026 00:16 UTC, Stop 78,59185714 USDT, Menge 7,48182297. Letzter Kurs 77,34900000 USDT (14.12.2026 17:51 UTC).
-- **GRIFFAIN (Krypto, Hyperliquid), fallend · c/vorsichtig**. Einstieg 12.12.2026 11:11 UTC, Stop 0,00927043 USDT, Menge 70’977,03604095. Letzter Kurs 0,00805700 USDT (14.12.2026 17:51 UTC).
-- **DYM (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01395286 USDT, Menge 19’548,35461479. Letzter Kurs 0,00876000 USDT (14.12.2026 17:51 UTC).
-- **AZTEC (Krypto, Hyperliquid), fallend · c/vorsichtig**. Einstieg 12.12.2026 15:16 UTC, Stop 0,00902600 USDT, Menge 91’308,75336724. Letzter Kurs 0,00811500 USDT (14.12.2026 17:51 UTC).
-- **ETH (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 14.12.2026 08:16 UTC, Stop 1’556,65857143 USDT, Menge 0,66483013. Letzter Kurs 1’443,45000000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · c/vorsichtig**. Einstieg 14.12.2026 15:41 UTC, Stop 44’843,55571429 USDT, Menge 0,02080152. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **DYM (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01395286 USDT, Menge 37’042,74859219. Letzter Kurs 0,00876000 USDT (14.12.2026 17:51 UTC).
-- **AZTEC (Krypto, Hyperliquid), fallend · c/normal**. Einstieg 12.12.2026 15:16 UTC, Stop 0,00902600 USDT, Menge 15’575,76937971. Letzter Kurs 0,00811500 USDT (14.12.2026 17:51 UTC).
-- **ETH (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 14.12.2026 08:16 UTC, Stop 1’556,65857143 USDT, Menge 1,26258382. Letzter Kurs 1’443,45000000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · c/normal**. Einstieg 14.12.2026 15:41 UTC, Stop 44’843,55571429 USDT, Menge 0,03940929. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **ETH (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 14.12.2026 08:16 UTC, Stop 1’556,65857143 USDT, Menge 2,42382170. Letzter Kurs 1’443,45000000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · c/aggressiv**. Einstieg 14.12.2026 15:41 UTC, Stop 44’843,55571429 USDT, Menge 0,07596952. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **xyz:BRENTOIL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 12.12.2026 00:16 UTC, Stop 87,12278571 USDT, Menge 11,50714351. Letzter Kurs 83,69950000 USDT (14.12.2026 17:51 UTC).
-- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 12.12.2026 00:16 UTC, Stop 80,74071429 USDT, Menge 11,23183244. Letzter Kurs 77,34900000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · d/vorsichtig**. Einstieg 13.12.2026 00:31 UTC, Stop 46’075,99142857 USDT, Menge 0,02891758. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **xyz:EWY (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 14.12.2026 00:16 UTC, Stop 143,87571429 USDT, Menge 13,29576057. Letzter Kurs 133,02500000 USDT (14.12.2026 17:51 UTC).
-- **xyz:BRENTOIL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 12.12.2026 00:16 UTC, Stop 87,12278571 USDT, Menge 22,95167811. Letzter Kurs 83,69950000 USDT (14.12.2026 17:51 UTC).
-- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 12.12.2026 00:16 UTC, Stop 80,74071429 USDT, Menge 22,40062416. Letzter Kurs 77,34900000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · d/normal**. Einstieg 13.12.2026 00:31 UTC, Stop 46’075,99142857 USDT, Menge 0,04609863. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **xyz:EWY (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 14.12.2026 00:16 UTC, Stop 143,87571429 USDT, Menge 26,38281531. Letzter Kurs 133,02500000 USDT (14.12.2026 17:51 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · d/aggressiv**. Einstieg 13.12.2026 00:31 UTC, Stop 46’075,99142857 USDT, Menge 0,00012608. Letzter Kurs 46’717,93000000 USDT (14.12.2026 17:51 UTC).
-- **xyz:EWY (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/aggressiv**. Einstieg 14.12.2026 00:16 UTC, Stop 143,87571429 USDT, Menge 49,84755459. Letzter Kurs 133,02500000 USDT (14.12.2026 17:51 UTC).
+- **UMA (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 12.12.2026 02:06 UTC, Stop 0,19814286 USDT, Menge 3’572,59152186. Letzter Kurs 0,21700000 USDT (14.12.2026 17:56 UTC).
+- **GRIFFAIN (Krypto, Hyperliquid), fallend · a/vorsichtig**. Einstieg 12.12.2026 11:11 UTC, Stop 0,00897171 USDT, Menge 44’004,92463727. Letzter Kurs 0,00806000 USDT (14.12.2026 17:56 UTC).
+- **DYM (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01268643 USDT, Menge 38’709,40581924. Letzter Kurs 0,00873000 USDT (14.12.2026 17:56 UTC).
+- **AZTEC (Krypto, Hyperliquid), fallend · a/vorsichtig**. Einstieg 12.12.2026 15:16 UTC, Stop 0,00875600 USDT, Menge 170’474,57255846. Letzter Kurs 0,00811200 USDT (14.12.2026 17:56 UTC).
+- **ETH (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 14.12.2026 08:16 UTC, Stop 1’520,81928571 USDT, Menge 1,23192734. Letzter Kurs 1’440,49000000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · a/vorsichtig**. Einstieg 14.12.2026 15:41 UTC, Stop 45’996,21785714 USDT, Menge 0,04071799. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **UMA (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 12.12.2026 02:06 UTC, Stop 0,19814286 USDT, Menge 2’959,62967231. Letzter Kurs 0,21700000 USDT (14.12.2026 17:56 UTC).
+- **GRIFFAIN (Krypto, Hyperliquid), fallend · a/normal**. Einstieg 12.12.2026 11:11 UTC, Stop 0,00897171 USDT, Menge 34’070,14227589. Letzter Kurs 0,00806000 USDT (14.12.2026 17:56 UTC).
+- **DYM (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01268643 USDT, Menge 3’992,82982360. Letzter Kurs 0,00873000 USDT (14.12.2026 17:56 UTC).
+- **ETH (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 14.12.2026 08:16 UTC, Stop 1’520,81928571 USDT, Menge 0,76274517. Letzter Kurs 1’440,49000000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · a/normal**. Einstieg 14.12.2026 15:41 UTC, Stop 45’996,21785714 USDT, Menge 0,07152263. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **ETH (Krypto, Binance-Kurs), fallend · a/aggressiv**. Einstieg 14.12.2026 08:16 UTC, Stop 1’520,81928571 USDT, Menge 1,79299828. Letzter Kurs 1’440,49000000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · a/aggressiv**. Einstieg 14.12.2026 15:41 UTC, Stop 45’996,21785714 USDT, Menge 0,09135898. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · b/vorsichtig**. Einstieg 12.12.2026 00:16 UTC, Stop 78,59185714 USDT, Menge 21,82607903. Letzter Kurs 77,17600000 USDT (14.12.2026 17:56 UTC).
+- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · b/normal**. Einstieg 12.12.2026 00:16 UTC, Stop 78,59185714 USDT, Menge 7,48182297. Letzter Kurs 77,17600000 USDT (14.12.2026 17:56 UTC).
+- **GRIFFAIN (Krypto, Hyperliquid), fallend · c/vorsichtig**. Einstieg 12.12.2026 11:11 UTC, Stop 0,00927043 USDT, Menge 70’977,03604095. Letzter Kurs 0,00806000 USDT (14.12.2026 17:56 UTC).
+- **DYM (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01395286 USDT, Menge 19’548,35461479. Letzter Kurs 0,00873000 USDT (14.12.2026 17:56 UTC).
+- **AZTEC (Krypto, Hyperliquid), fallend · c/vorsichtig**. Einstieg 12.12.2026 15:16 UTC, Stop 0,00902600 USDT, Menge 91’308,75336724. Letzter Kurs 0,00811200 USDT (14.12.2026 17:56 UTC).
+- **ETH (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 14.12.2026 08:16 UTC, Stop 1’556,65857143 USDT, Menge 0,66483013. Letzter Kurs 1’440,49000000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · c/vorsichtig**. Einstieg 14.12.2026 15:41 UTC, Stop 44’843,55571429 USDT, Menge 0,02080152. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **DYM (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 12.12.2026 14:11 UTC, Stop 0,01395286 USDT, Menge 37’042,74859219. Letzter Kurs 0,00873000 USDT (14.12.2026 17:56 UTC).
+- **AZTEC (Krypto, Hyperliquid), fallend · c/normal**. Einstieg 12.12.2026 15:16 UTC, Stop 0,00902600 USDT, Menge 15’575,76937971. Letzter Kurs 0,00811200 USDT (14.12.2026 17:56 UTC).
+- **ETH (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 14.12.2026 08:16 UTC, Stop 1’556,65857143 USDT, Menge 1,26258382. Letzter Kurs 1’440,49000000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · c/normal**. Einstieg 14.12.2026 15:41 UTC, Stop 44’843,55571429 USDT, Menge 0,03940929. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **ETH (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 14.12.2026 08:16 UTC, Stop 1’556,65857143 USDT, Menge 2,42382170. Letzter Kurs 1’440,49000000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · c/aggressiv**. Einstieg 14.12.2026 15:41 UTC, Stop 44’843,55571429 USDT, Menge 0,07596952. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **xyz:BRENTOIL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 12.12.2026 00:16 UTC, Stop 87,12278571 USDT, Menge 11,50714351. Letzter Kurs 83,52300000 USDT (14.12.2026 17:56 UTC).
+- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 12.12.2026 00:16 UTC, Stop 80,74071429 USDT, Menge 11,23183244. Letzter Kurs 77,17600000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · d/vorsichtig**. Einstieg 13.12.2026 00:31 UTC, Stop 46’075,99142857 USDT, Menge 0,02891758. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **xyz:EWY (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 14.12.2026 00:16 UTC, Stop 143,87571429 USDT, Menge 13,29576057. Letzter Kurs 133,02500000 USDT (14.12.2026 17:56 UTC).
+- **xyz:BRENTOIL (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 12.12.2026 00:16 UTC, Stop 87,12278571 USDT, Menge 22,95167811. Letzter Kurs 83,52300000 USDT (14.12.2026 17:56 UTC).
+- **xyz:CL (Rohstoff, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 12.12.2026 00:16 UTC, Stop 80,74071429 USDT, Menge 22,40062416. Letzter Kurs 77,17600000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · d/normal**. Einstieg 13.12.2026 00:31 UTC, Stop 46’075,99142857 USDT, Menge 0,04609863. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **xyz:EWY (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 14.12.2026 00:16 UTC, Stop 143,87571429 USDT, Menge 26,38281531. Letzter Kurs 133,02500000 USDT (14.12.2026 17:56 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · d/aggressiv**. Einstieg 13.12.2026 00:31 UTC, Stop 46’075,99142857 USDT, Menge 0,00012608. Letzter Kurs 46’621,47000000 USDT (14.12.2026 17:56 UTC).
+- **xyz:EWY (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/aggressiv**. Einstieg 14.12.2026 00:16 UTC, Stop 143,87571429 USDT, Menge 49,84755459. Letzter Kurs 133,02500000 USDT (14.12.2026 17:56 UTC).
 
 ## Letzte 15 Trades
 
