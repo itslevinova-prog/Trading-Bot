@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 16:47 (Schweizer Zeit).
+Letzter Check: 14.12.2026 16:50 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,16%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,26%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’756.73 USD | -2,43% | 24 | 25% | 4 |
-| normal | 1,0% (max. 2× Kapital) | 9’525.02 USD | -4,75% | 22 | 23% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’046.35 USD | -9,54% | 23 | 30% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’756.73 USD | -2,43% | 24 | 25% | 5 |
+| normal | 1,0% (max. 2× Kapital) | 9’525.02 USD | -4,75% | 22 | 23% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’046.35 USD | -9,54% | 23 | 30% | 4 |
 
 ## Heutige Auswahl (2026-12-14, US-Datum)
 
@@ -24,7 +24,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 2 | BA | 10.3× | -1,37% | Short (Wette auf fallend) | 150.09 | 154.00 | wartet |
 | 3 | GM | 5.0× | -1,67% | Short (Wette auf fallend) | 83.60 | 85.97 | eingestiegen |
 | 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | wartet |
-| 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | wartet |
+| 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | eingestiegen |
 | 6 | GE | 2.3× | +0,42% | Long (Kauf) | 342.04 | 337.10 | eingestiegen |
 | 7 | LLY | 2.2× | -0,81% | Short (Wette auf fallend) | 1360.48 | 1374.89 | eingestiegen |
 | 8 | PYPL | 1.9× | -1,71% | Short (Wette auf fallend) | 55.00 | 56.23 | wartet |
@@ -45,9 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 540.44 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 340.80 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 160.62 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 540.27 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 339.64 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 160.51 |
+| META | Short (Wette auf fallend) | 4 | 678.27 | 689.58 | 677.85 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
