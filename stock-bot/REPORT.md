@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 21:23 (Schweizer Zeit).
+Letzter Check: 14.12.2026 21:29 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,37%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,40%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 534.98 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 340.16 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 159.90 |
-| META | Short (Wette auf fallend) | 4 | 678.27 | 689.58 | 661.88 |
-| PYPL | Short (Wette auf fallend) | 4 | 54.99 | 56.23 | 54.73 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 534.99 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 339.46 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 159.79 |
+| META | Short (Wette auf fallend) | 4 | 678.27 | 689.58 | 662.47 |
+| PYPL | Short (Wette auf fallend) | 4 | 54.99 | 56.23 | 54.76 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
