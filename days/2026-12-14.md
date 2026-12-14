@@ -32,7 +32,7 @@ Stand: 2026-12-14 12:19 UTC · Turnier seit 2026-12-02 (11.7 Tage) · Start je B
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.69 % (≙ 7,831.27 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.72 % (≙ 7,828.27 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -40,7 +40,7 @@ Stand: 2026-12-14 12:19 UTC · Turnier seit 2026-12-02 (11.7 Tage) · Start je B
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
 - H_032: 96.6 % seit Start · 98.8 % in den letzten 24 h
-- H_033: 94.0 % seit Start · 98.9 % in den letzten 24 h
+- H_033: 94.0 % seit Start · 98.8 % in den letzten 24 h
 - H_035: 96.6 % seit Start · 98.8 % in den letzten 24 h
 - H_036: 96.6 % seit Start · 98.8 % in den letzten 24 h
 - H_037: 96.8 % seit Start · 98.8 % in den letzten 24 h
