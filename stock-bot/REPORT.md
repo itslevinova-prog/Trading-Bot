@@ -2,25 +2,54 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 15:34 (Schweizer Zeit).
+Letzter Check: 14.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,69%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,10%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’806.63 USD | -1,93% | 22 | 27% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 9’622.43 USD | -3,78% | 20 | 25% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’231.31 USD | -7,69% | 22 | 32% | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’806.63 USD | -1,93% | 22 | 27% | 5 |
+| normal | 1,0% (max. 2× Kapital) | 9’622.43 USD | -3,78% | 20 | 25% | 5 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’231.31 USD | -7,69% | 22 | 32% | 4 |
 
 ## Heutige Auswahl (2026-12-14, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | BMY | 18.8× | -2,61% | Short (Wette auf fallend) | 53.90 | 55.58 | eingestiegen |
+| 2 | BA | 10.3× | -1,37% | Short (Wette auf fallend) | 150.09 | 154.00 | wartet |
+| 3 | GM | 5.0× | -1,67% | Short (Wette auf fallend) | 83.60 | 85.97 | wartet |
+| 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | wartet |
+| 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | wartet |
+| 6 | GE | 2.3× | +0,42% | Long (Kauf) | 342.04 | 337.10 | eingestiegen |
+| 7 | LLY | 2.2× | -0,81% | Short (Wette auf fallend) | 1360.48 | 1374.89 | wartet |
+| 8 | PYPL | 1.9× | -1,71% | Short (Wette auf fallend) | 55.00 | 56.23 | wartet |
+| 9 | PEP | 1.8× | +0,09% | Long (Kauf) | 136.39 | 135.15 | wartet |
+| 10 | ISRG | 1.5× | +0,29% | Long (Kauf) | 412.30 | 404.98 | wartet |
+| 11 | NOW | 1.5× | +0,60% | Long (Kauf) | 77.42 | 76.72 | eingestiegen |
+| 12 | ORCL | 1.5× | +1,65% | Long (Kauf) | 101.83 | 99.51 | wartet |
+| 13 | MDLZ | 1.4× | -2,11% | Short (Wette auf fallend) | 63.13 | 64.80 | wartet |
+| 14 | TSLA | 1.4× | +2,24% | Long (Kauf) | 365.71 | 355.58 | eingestiegen |
+| 15 | GILD | 1.3× | -0,51% | Short (Wette auf fallend) | 162.30 | 165.33 | eingestiegen |
+| 16 | MET | 1.3× | +0,36% | Long (Kauf) | 89.67 | 89.12 | eingestiegen |
+| 17 | JNJ | 1.3× | -0,49% | Short (Wette auf fallend) | 254.28 | 256.59 | wartet |
+| 18 | DIS | 1.2× | +0,17% | Long (Kauf) | 132.96 | 132.13 | wartet |
+| 19 | CAT | 1.1× | +1,20% | Long (Kauf) | 537.32 | 530.35 | eingestiegen |
+| 20 | CSCO | 1.1× | +1,73% | Long (Kauf) | 121.40 | 118.52 | wartet |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 53.59 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 537.77 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 343.11 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 161.60 |
+| MET | Long (Kauf) | 1 | 89.79 | 89.12 | 89.42 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
