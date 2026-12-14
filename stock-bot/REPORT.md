@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 11.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 14.12.2026 15:34 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -14,32 +14,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,69%.
 | normal | 1,0% (max. 2× Kapital) | 9’622.43 USD | -3,78% | 20 | 25% | 0 |
 | aggressiv | 2,0% (max. 4× Kapital) | 9’231.31 USD | -7,69% | 22 | 32% | 0 |
 
-## Heutige Auswahl (2026-12-11, US-Datum)
+## Heutige Auswahl (2026-12-14, US-Datum)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
-
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | BAC | 2.3× | +0,61% | Long (Kauf) | 45.43 | 45.03 | eingestiegen |
-| 2 | CVX | 2.1× | -0,47% | Short (Wette auf fallend) | 199.37 | 202.15 | eingestiegen |
-| 3 | UNH | 1.8× | -0,37% | Short (Wette auf fallend) | 343.23 | 345.52 | eingestiegen |
-| 4 | AVGO | 1.8× | +1,66% | Long (Kauf) | 337.86 | 329.58 | eingestiegen |
-| 5 | GOOGL | 1.6× | +0,14% | Long (Kauf) | 269.40 | 266.70 | eingestiegen |
-| 6 | META | 1.6× | +0,35% | Long (Kauf) | 677.44 | 666.36 | eingestiegen |
-| 7 | GOOG | 1.6× | +0,51% | Long (Kauf) | 266.09 | 262.75 | kein Ausbruch |
-| 8 | COP | 1.5× | -0,53% | Short (Wette auf fallend) | 127.83 | 129.95 | eingestiegen |
-| 9 | C | 1.4× | -0,23% | Short (Wette auf fallend) | 107.62 | 108.76 | eingestiegen |
-| 10 | MET | 1.4× | +1,20% | Long (Kauf) | 91.19 | 89.83 | kein Ausbruch |
-| 11 | XOM | 1.3× | -0,44% | Short (Wette auf fallend) | 152.85 | 154.75 | eingestiegen |
-| 12 | MS | 1.3× | -0,01% | Short (Wette auf fallend) | 160.66 | 161.89 | kein Ausbruch |
-| 13 | UBER | 1.2× | +1,74% | Long (Kauf) | 61.21 | 59.92 | kein Ausbruch |
-| 14 | INTU | 1.2× | +0,29% | Long (Kauf) | 277.94 | 274.02 | eingestiegen |
-| 15 | NKE | 1.1× | +0,98% | Long (Kauf) | 34.65 | 34.24 | eingestiegen |
-| 16 | NOW | 1.1× | -0,82% | Short (Wette auf fallend) | 78.30 | 79.26 | eingestiegen |
-| 17 | ORCL | 1.1× | +1,75% | Long (Kauf) | 98.16 | 95.53 | eingestiegen |
-| 18 | MDLZ | 1.1× | +0,83% | Long (Kauf) | 66.33 | 65.59 | eingestiegen |
-| 19 | BA | 1.0× | +0,33% | Long (Kauf) | 160.10 | 158.94 | eingestiegen |
-| 20 | GE | 1.0× | +0,49% | Long (Kauf) | 342.59 | 340.01 | eingestiegen |
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil normal)
 
