@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 14.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 14.12.2026 15:37 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,10%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,07%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -26,30 +26,30 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 4 | SBUX | 2.8× | +0,10% | Long (Kauf) | 104.04 | 103.13 | wartet |
 | 5 | META | 2.6× | -0,12% | Short (Wette auf fallend) | 678.41 | 689.58 | wartet |
 | 6 | GE | 2.3× | +0,42% | Long (Kauf) | 342.04 | 337.10 | eingestiegen |
-| 7 | LLY | 2.2× | -0,81% | Short (Wette auf fallend) | 1360.48 | 1374.89 | wartet |
+| 7 | LLY | 2.2× | -0,81% | Short (Wette auf fallend) | 1360.48 | 1374.89 | eingestiegen |
 | 8 | PYPL | 1.9× | -1,71% | Short (Wette auf fallend) | 55.00 | 56.23 | wartet |
-| 9 | PEP | 1.8× | +0,09% | Long (Kauf) | 136.39 | 135.15 | wartet |
+| 9 | PEP | 1.8× | +0,09% | Long (Kauf) | 136.39 | 135.15 | eingestiegen |
 | 10 | ISRG | 1.5× | +0,29% | Long (Kauf) | 412.30 | 404.98 | wartet |
 | 11 | NOW | 1.5× | +0,60% | Long (Kauf) | 77.42 | 76.72 | eingestiegen |
-| 12 | ORCL | 1.5× | +1,65% | Long (Kauf) | 101.83 | 99.51 | wartet |
+| 12 | ORCL | 1.5× | +1,65% | Long (Kauf) | 101.83 | 99.51 | eingestiegen |
 | 13 | MDLZ | 1.4× | -2,11% | Short (Wette auf fallend) | 63.13 | 64.80 | wartet |
 | 14 | TSLA | 1.4× | +2,24% | Long (Kauf) | 365.71 | 355.58 | eingestiegen |
 | 15 | GILD | 1.3× | -0,51% | Short (Wette auf fallend) | 162.30 | 165.33 | eingestiegen |
 | 16 | MET | 1.3× | +0,36% | Long (Kauf) | 89.67 | 89.12 | eingestiegen |
-| 17 | JNJ | 1.3× | -0,49% | Short (Wette auf fallend) | 254.28 | 256.59 | wartet |
+| 17 | JNJ | 1.3× | -0,49% | Short (Wette auf fallend) | 254.28 | 256.59 | eingestiegen |
 | 18 | DIS | 1.2× | +0,17% | Long (Kauf) | 132.96 | 132.13 | wartet |
 | 19 | CAT | 1.1× | +1,20% | Long (Kauf) | 537.32 | 530.35 | eingestiegen |
-| 20 | CSCO | 1.1× | +1,73% | Long (Kauf) | 121.40 | 118.52 | wartet |
+| 20 | CSCO | 1.1× | +1,73% | Long (Kauf) | 121.40 | 118.52 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 53.59 |
-| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 537.77 |
-| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 343.11 |
-| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 161.60 |
-| MET | Long (Kauf) | 1 | 89.79 | 89.12 | 89.42 |
+| BMY | Short (Wette auf fallend) | 57 | 53.89 | 55.58 | 53.75 |
+| CAT | Long (Kauf) | 13 | 537.43 | 530.35 | 538.86 |
+| GE | Long (Kauf) | 19 | 342.11 | 337.10 | 344.02 |
+| GILD | Short (Wette auf fallend) | 16 | 162.27 | 165.33 | 161.32 |
+| MET | Long (Kauf) | 1 | 89.79 | 89.12 | 89.46 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
