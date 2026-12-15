@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Abhängigkeiten
-        run: python -m pip install -q -r ldn-nq/requirements.txt
+        run: python -m pip install -q -r ldn-nq/requirements.txt -r ldn-nq/requirements-ml.txt
       - name: Python-Tests ausführen
         working-directory: ldn-nq
         run: python -m unittest discover -s tests -v
