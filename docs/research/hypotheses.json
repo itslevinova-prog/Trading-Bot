@@ -1354,7 +1354,7 @@
       "Muster handelbar ab 5 Beobachtungen und 55 % Zieltreffer; 1 % Risiko pro Trade",
       "Kosten: 1 Tick Slippage je Markt-Ausführung, 0,75 USD Kommission je Kontrakt und Ausführung; keine Bid/Ask-Daten"
     ],
-    "result": "Vorregistriert vor dem ersten Live-Lauf.",
+    "result": "Vorregistriert vor dem ersten Live-Lauf. Walk-forward-Backtest 15.12.2026 (Dukascopy-Indexdaten, 2021-01-04 bis 2026-12-14, 1535 London-Sessions, Kosten wie Paper): vorwoche und 3wochen 0 Trades (kein Muster erreicht je 5 Beobachtungen); ohne-filter 485 Trades, Profit-Faktor 0,72, Ø -0,09 R, -36 %, Max-Drawdown 38 %, Brutto-Vorteil negativ; nur 2025 knapp positiv. ohne-SMT 1495 Trades, Profit-Faktor 0,80, -63 %. Yahoo-Futures 19 Sessions: ohne-filter 7 Trades, -244 USD. Ergebnis negativ; Paper-Betrieb läuft auf Wunsch weiter.",
     "evidence": [
       "ldn-nq/engine.py",
       "ldn-nq/README.md"
