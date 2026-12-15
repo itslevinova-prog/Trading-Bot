@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 15.12.2026 11:40 (Schweizer Zeit).
+Letzter Check: 15.12.2026 11:45 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -14,7 +14,7 @@ Letzter Check: 15.12.2026 11:40 (Schweizer Zeit).
 
 ## Heutige Session (2026-12-15)
 
-Status: läuft, Stand 11:40. Vollständige Setups (Sweep + SMT + BOS): 0.
+Status: läuft, Stand 11:45. Vollständige Setups (Sweep + SMT + BOS): 0.
 
 
 <details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
