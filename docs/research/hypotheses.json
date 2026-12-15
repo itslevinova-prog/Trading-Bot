@@ -1350,7 +1350,7 @@
       "Kein Backtest-Marathon auf Wunsch des Repo-Besitzers; bewertet wird live (Paper), alle 5 Minuten nachgespielt",
       "Wichtiges Level: Swing (2 Kerzen links/rechts) als Extrem der letzten 20 Kerzen mit mindestens durchschnittlichem Volumen",
       "Sweep: mindestens 1 Tick dahinter, zurück innerhalb von 3 Kerzen; 2 Schlusskurse dahinter = Ausbruch",
-      "BOS innerhalb von 15 Kerzen, Stop 2 Ticks hinter dem Sweep, Stop-Abstand 5–40 Punkte",
+      "BOS innerhalb von 15 Kerzen, Stop 2 Ticks hinter dem Sweep, Stop-Abstand 5–100 Punkte",
       "Muster handelbar ab 5 Beobachtungen und 55 % Zieltreffer; 1 % Risiko pro Trade",
       "Kosten: 1 Tick Slippage je Markt-Ausführung, 0,75 USD Kommission je Kontrakt und Ausführung; keine Bid/Ask-Daten"
     ],

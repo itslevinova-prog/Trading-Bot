@@ -41,7 +41,7 @@ CONFIG = {
     # Stop / target / break-even (specification + trader)
     "stop_margin_ticks": 2,         # assumption
     "min_risk_points": 5.0,         # assumption
-    "max_risk_points": 40.0,        # assumption
+    "max_risk_points": 100.0,       # assumption (real NQ sweeps were 40–75 points away)
     "rr": 1.0,
     "be_trigger": 0.5,              # more than 50 % of the way to the target
     "be_offset": 0.05,              # 5 % of the stop distance (trader confirmed)
@@ -59,7 +59,7 @@ CONFIG = {
     "min_tp_rate": 0.55,
 }
 
-START_BALANCE = 10_000.0
+START_BALANCE = 25_000.0
 # Variants compared side by side. "vorwoche" follows the specification exactly.
 VARIANTS = {
     "vorwoche": {"weeks": 1, "filter": True},

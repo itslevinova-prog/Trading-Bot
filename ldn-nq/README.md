@@ -12,13 +12,13 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 4. **Liquidity Sweep (Annahme):** Docht mindestens 1 Tick hinter das Level, Schlusskurs innerhalb von 3 Kerzen wieder davor. 2 Schlusskurse dahinter gelten als Ausbruch, nicht als Sweep.
 5. **SMT (Trader):** Nur wenn ES im gleichen Moment sein entsprechendes Hoch/Tief **nicht** nimmt (Divergenz). Ohne ES-Daten kein Trade.
 6. **BOS (Trader):** Eine 1-Minuten-Kerze schliesst hinter dem letzten bestätigten Swing (innerhalb von 15 Kerzen, Annahme). Einstieg sofort mit der nächsten Kerze, kein Pullback.
-7. **Stop/Ziel (Vorlage):** Stop hinter dem Sweep-Extrem plus 2 Ticks (Annahme), Ziel genau 1:1. Stop-Abstand 5–40 Punkte (Annahme), sonst kein Trade.
+7. **Stop/Ziel (Vorlage):** Stop hinter dem Sweep-Extrem plus 2 Ticks (Annahme), Ziel genau 1:1. Stop-Abstand 5–100 Punkte (Annahme), sonst kein Trade.
 8. **Break-Even (Vorlage + Trader):** Läuft der Kurs mehr als 50 % Richtung Ziel, wandert der Stop auf Einstieg + 5 % des Stop-Abstands. Innerhalb einer Kerze rechnet der Bot vorsichtig: Stop vor Ziel, neuer Stop erst ab der nächsten Kerze.
 9. **Muster aus der Vergangenheit (Vorlage):** Jedes Setup wird eingeordnet nach Richtung, Anzahl Kerzen zwischen Sweep und BOS (0–2 / 3–5 / 6+) und ob 3 oder mehr Kerzen in das Level gelaufen sind. Gehandelt wird ein Muster nur, wenn es in den Vergleichs-Sessions mindestens 5× vorkam und in mindestens 55 % der Fälle das Ziel erreichte (Annahme).
 10. **Risiko:** 1 % des Kontos pro Trade, höchstens 3 Trades pro Session, 1 Position gleichzeitig, Tagesverlust höchstens 2 %. Positionen werden spätestens um 12:00 Uhr Londoner Zeit geschlossen.
 11. **Kosten (Annahme):** 1 Tick Slippage je Markt-Ausführung (Einstieg, Stop, Sessionende), 0,75 USD Kommission je Kontrakt und Ausführung. Das Ziel wird als Limit ohne Slippage gefüllt.
 
-## Varianten (je 10’000 USD Startkapital)
+## Varianten (je 25’000 USD Startkapital)
 
 | Variante | Vergleichs-Sessions |
 | --- | --- |

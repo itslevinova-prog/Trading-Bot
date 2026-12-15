@@ -154,7 +154,7 @@ class TradeTest(unittest.TestCase):
         self.assertEqual(trade["exit_reason"], "stop")
 
     def test_stop_too_wide_is_skipped(self):
-        event = self.event(sweep=(ts(DAY, 8, 30), 21017.0, 21040.0, 21014.0, 21016.0, 200.0))
+        event = self.event(sweep=(ts(DAY, 8, 30), 21017.0, 21100.0, 21014.0, 21016.0, 200.0))
         self.assertIn("skip", simulate(event, CONFIG, session_bounds(DAY)[1]))
 
     def test_session_end_closes_position(self):
