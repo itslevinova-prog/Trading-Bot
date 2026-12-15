@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 15.12.2026 15:58 (Schweizer Zeit).
+Letzter Check: 15.12.2026 15:59 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,71%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,72%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -37,7 +37,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 15 | META | 1.4× | -0,70% | Short (Wette auf fallend) | 668.77 | 678.41 | eingestiegen |
 | 16 | BA | 1.4× | -0,01% | Short (Wette auf fallend) | 151.08 | 152.73 | wartet |
 | 17 | XOM | 1.4× | +0,91% | Long (Kauf) | 150.00 | 148.24 | eingestiegen |
-| 18 | DIS | 1.4× | -0,22% | Short (Wette auf fallend) | 133.16 | 134.33 | wartet |
+| 18 | DIS | 1.4× | -0,22% | Short (Wette auf fallend) | 133.16 | 134.33 | eingestiegen |
 | 19 | COP | 1.2× | +0,12% | Long (Kauf) | 125.22 | 123.39 | eingestiegen |
 | 20 | MSFT | 1.2× | -0,12% | Short (Wette auf fallend) | 432.02 | 436.30 | eingestiegen |
 
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 226.79 |
-| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 149.07 |
-| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 54.05 |
-| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 195.93 |
-| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 27.12 |
+| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 226.38 |
+| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 149.19 |
+| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.96 |
+| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 196.04 |
+| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 27.15 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
