@@ -1317,5 +1317,47 @@
       "stock-bot/engine.py",
       "stock-bot/README.md"
     ]
+  },
+  {
+    "id": "H-044",
+    "title": "London-Session NQ: Liquidity Sweep, SMT-Divergenz mit ES und 1-Minuten-BOS (Wunsch Repo-Besitzer, 15.12.2026)",
+    "idea": "Nasdaq-Futures (NQ, gerechnet in MNQ) nur 08:00–12:00 Uhr Londoner Zeit, 1-Minuten-Kerzen. Ein wichtiges Swing-Hoch/-Tief wird kurz durchstochen und sofort zurückerobert (Sweep), ES nimmt sein entsprechendes Level nicht (SMT-Divergenz), danach schliesst eine Kerze hinter dem letzten Swing (BOS): sofortiger Einstieg gegen den Sweep. Stop hinter dem Sweep, Ziel 1:1, Break-Even +5 % ab 50 % Weg. Gehandelt werden nur Muster, die in den Di–Fr-Sessions der Vorwoche zuverlässig waren.",
+    "economicRationale": "Stopps über Hochs bzw. unter Tiefs liefern Liquidität für grosse Gegenorders; nimmt nur einer der eng verbundenen Indizes das Level, deutet das auf ein Liquiditätsmanöver statt eines echten Ausbruchs hin. Die Annahme stammt von einem Trader, nicht aus einer Studie, und ist unbelegt.",
+    "data": "Yahoo Finance über yfinance (gratis, ohne Key): 1-Minuten-Kerzen NQ=F und ES=F der letzten 30 Tage.",
+    "metric": "Live-Paper-Ergebnis je Variante (vorwoche, 3wochen, ohne-filter) nach Slippage und Kommission; Nachspielen der letzten Session nur als Plausibilitätstest.",
+    "successThreshold": "Nach mindestens 50 Paper-Trades in einer Variante: Profit-Faktor >= 1,2 nach Kosten und durchschnittlicher Brutto-Vorteil je Trade >= 2× Roundtrip-Kosten.",
+    "killCriterion": "Profit-Faktor < 1,0 nach 50 Paper-Trades in allen Varianten oder Drawdown > 15 %: rejected.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "vorwoche",
+        "historyWeeks": 1,
+        "patternFilter": true
+      },
+      {
+        "id": "3wochen",
+        "historyWeeks": 3,
+        "patternFilter": true
+      },
+      {
+        "id": "ohne-filter",
+        "historyWeeks": 1,
+        "patternFilter": false
+      }
+    ],
+    "researchAssumptions": [
+      "Kein Backtest-Marathon auf Wunsch des Repo-Besitzers; bewertet wird live (Paper), alle 5 Minuten nachgespielt",
+      "Wichtiges Level: Swing (2 Kerzen links/rechts) als Extrem der letzten 20 Kerzen mit mindestens durchschnittlichem Volumen",
+      "Sweep: mindestens 1 Tick dahinter, zurück innerhalb von 3 Kerzen; 2 Schlusskurse dahinter = Ausbruch",
+      "BOS innerhalb von 15 Kerzen, Stop 2 Ticks hinter dem Sweep, Stop-Abstand 5–40 Punkte",
+      "Muster handelbar ab 5 Beobachtungen und 55 % Zieltreffer; 1 % Risiko pro Trade",
+      "Kosten: 1 Tick Slippage je Markt-Ausführung, 0,75 USD Kommission je Kontrakt und Ausführung; keine Bid/Ask-Daten"
+    ],
+    "result": "Vorregistriert vor dem ersten Live-Lauf.",
+    "evidence": [
+      "ldn-nq/engine.py",
+      "ldn-nq/README.md"
+    ]
   }
 ]
