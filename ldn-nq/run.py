@@ -160,6 +160,28 @@ def replay(directory):
     for name, balance in state["balances"].items():
         trades = result["variants"][name]["trades"]
         print(f"{name:12s} {balance:10.2f} USD  {balance / START_BALANCE - 1:+.2%}  {len(trades)} Trades")
+    diagnose(day, now)
+
+
+NOTE_KINDS = (("Ausbruch statt Sweep", "Ausbruch"), ("Kein bestätigter Sweep", "nicht zurück"),
+              ("keine SMT-Divergenz", "keine SMT"), ("ES-Daten fehlen", "ES fehlt"),
+              ("Kein bestätigter Swing", "kein Swing"), ("SMT-Divergenz mit ES bestätigt", "Sweep+SMT"),
+              ("Setup verworfen", "verworfen"), ("Setup verfallen", "kein BOS"))
+
+
+def diagnose(day, now):
+    """Per history session: data coverage and where setups get filtered (printed only)."""
+    days = history_days(day, max(variant["weeks"] for variant in VARIANTS.values())) + [day]
+    first, _ = session_bounds(days[0])
+    data = market.download(first - CONFIG["preload_minutes"] * 60 - 600, session_bounds(day)[1] + 60, now)
+    print("\nTag         NQ   ES  Setups  " + "  ".join(label for _, label in NOTE_KINDS))
+    for each in days:
+        start, end = session_bounds(each)
+        nq = sum(start <= bar[0] < end for bar in data["nq"])
+        es = sum(start <= bar[0] < end for bar in data["es"])
+        events, notes = engine.find_setups(data["nq"], data["es"], each)
+        counts = [sum(text in note["text"] for note in notes) for text, _ in NOTE_KINDS]
+        print(f"{each}  {nq:4d} {es:4d}  {len(events):6d}  " + "  ".join(f"{c:{len(label)}d}" for c, (_, label) in zip(counts, NOTE_KINDS)))
 
 
 if __name__ == "__main__":
