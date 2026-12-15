@@ -15,10 +15,13 @@ import math
 from zoneinfo import ZoneInfo
 
 LONDON = ZoneInfo("Europe/London")
+NEW_YORK = ZoneInfo("America/New_York")
 ZURICH = ZoneInfo("Europe/Zurich")  # all times in texts are Swiss time
 
 CONFIG = {
-    # Session (London local time, DST handled by zoneinfo)
+    # Session (local time of session_tz, DST handled by zoneinfo)
+    "session_name": "London",
+    "session_tz": LONDON,
     "session_start": dtime(8, 0),
     "session_end": dtime(12, 0),
     "preload_minutes": 60,          # assumption: bars before the open that may form liquidity levels
@@ -59,6 +62,9 @@ CONFIG = {
     "min_tp_rate": 0.55,
 }
 
+# US session as suggested by the trader after the London backtest (New York morning).
+US_SESSION = {"session_name": "US", "session_tz": NEW_YORK, "session_start": dtime(9, 30), "session_end": dtime(12, 0)}
+
 START_BALANCE = 25_000.0
 # Variants compared side by side. "vorwoche" follows the specification exactly.
 VARIANTS = {
@@ -73,13 +79,18 @@ def london(ts):
     return datetime.fromtimestamp(ts, LONDON)
 
 
+def local(ts, cfg=None):
+    """Time in the session's own time zone."""
+    return datetime.fromtimestamp(ts, (cfg or CONFIG)["session_tz"])
+
+
 def hm(ts):
     return datetime.fromtimestamp(ts, ZURICH).strftime("%H:%M")
 
 
 def session_bounds(day, cfg=CONFIG):
-    start = int(datetime.combine(day, cfg["session_start"], LONDON).timestamp())
-    end = int(datetime.combine(day, cfg["session_end"], LONDON).timestamp())
+    start = int(datetime.combine(day, cfg["session_start"], cfg["session_tz"]).timestamp())
+    end = int(datetime.combine(day, cfg["session_end"], cfg["session_tz"]).timestamp())
     return start, end
 
 

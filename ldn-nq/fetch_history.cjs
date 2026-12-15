@@ -1,7 +1,7 @@
 // Download free one-minute index data from Dukascopy (no key) for long backtests.
 // USATECH.IDX (Nasdaq 100) stands in for NQ, USA500.IDX (S&P 500) for ES.
-// Only weekday candles around the London morning are kept (05:50–12:10 UTC).
-// Usage: node fetch_history.cjs <from YYYY-MM-DD> <to YYYY-MM-DD> <out dir>
+// Only weekday candles inside a UTC window are kept (default 05:50–12:10 = London morning).
+// Usage: node fetch_history.cjs <from YYYY-MM-DD> <to YYYY-MM-DD> <out dir> [first HH:MM UTC] [last HH:MM UTC]
 // Requires the npm package dukascopy-node (installed by the workflow, not part of the pnpm workspace).
 
 const fs = require('node:fs');
@@ -10,7 +10,10 @@ const zlib = require('node:zlib');
 const { getHistoricalRates } = require('dukascopy-node');
 
 const INSTRUMENTS = { nq: 'usatechidxusd', es: 'usa500idxusd' };
-const [from, to, outDir] = process.argv.slice(2);
+const [from, to, outDir, first = '05:50', last = '12:10'] = process.argv.slice(2);
+const toMinutes = (text) => Number(text.slice(0, 2)) * 60 + Number(text.slice(3, 5));
+const FIRST = toMinutes(first);
+const LAST = toMinutes(last);
 if (!from || !to || !outDir) {
   console.error('usage: node fetch_history.cjs <from> <to> <out dir>');
   process.exit(2);
@@ -20,7 +23,7 @@ function keep(ts) {
   const d = new Date(ts);
   const day = d.getUTCDay();
   const minute = d.getUTCHours() * 60 + d.getUTCMinutes();
-  return day >= 1 && day <= 5 && minute >= 5 * 60 + 50 && minute < 12 * 60 + 10;
+  return day >= 1 && day <= 5 && minute >= FIRST && minute < LAST;
 }
 
 async function month(instrument, start, end) {
