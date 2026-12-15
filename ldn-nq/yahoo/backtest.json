@@ -1,0 +1,64 @@
+{
+ "source": "Yahoo Finance NQ=F / ES=F (Futures, 1 Minute, letzte ~29 Tage)",
+ "sessions": 19,
+ "funnel": {
+  "sweep_smt": 37,
+  "invalidated": 26,
+  "no_smt": 66,
+  "breakout": 74,
+  "setups": 7,
+  "no_bos": 2
+ },
+ "balances": {
+  "vorwoche": 25000.0,
+  "3wochen": 25000.0,
+  "ohne-filter": 24756.225000000006,
+  "ohne-SMT": 24243.250000000007
+ },
+ "metrics": {
+  "ohne-filter": {
+   "trades": 7,
+   "wins": 3,
+   "losses": 4,
+   "win_rate": 0.42857142857142855,
+   "target_rate": 0.14285714285714285,
+   "breakeven": 4,
+   "exits": {
+    "target": 1,
+    "breakeven": 3,
+    "stop": 3,
+    "session_end": 0
+   },
+   "profit_factor": 0.4963326446281112,
+   "avg_r": -0.13849872288941992,
+   "net": -243.77499999999418,
+   "costs": 35.5,
+   "gross": -208.27499999999418,
+   "edge_vs_costs": -5.86690140845054,
+   "max_drawdown": 0.018950999999999767,
+   "avg_minutes": 21.0
+  },
+  "ohne-SMT": {
+   "trades": 16,
+   "wins": 8,
+   "losses": 8,
+   "win_rate": 0.5,
+   "target_rate": 0.1875,
+   "breakeven": 9,
+   "exits": {
+    "target": 3,
+    "breakeven": 6,
+    "stop": 7,
+    "session_end": 0
+   },
+   "profit_factor": 0.42364813404417917,
+   "avg_r": -0.1910965785841629,
+   "net": -756.7499999999927,
+   "costs": 101.5,
+   "gross": -655.2499999999927,
+   "edge_vs_costs": -6.45566502463047,
+   "max_drawdown": 0.039765228172618995,
+   "avg_minutes": 19.5
+  }
+ }
+}
