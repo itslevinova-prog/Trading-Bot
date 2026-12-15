@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 15.12.2026 15:38 (Schweizer Zeit).
+Letzter Check: 15.12.2026 15:41 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,33%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,34%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -39,17 +39,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 17 | XOM | 1.4× | +0,91% | Long (Kauf) | 150.00 | 148.24 | eingestiegen |
 | 18 | DIS | 1.4× | -0,22% | Short (Wette auf fallend) | 133.16 | 134.33 | wartet |
 | 19 | COP | 1.2× | +0,12% | Long (Kauf) | 125.22 | 123.39 | wartet |
-| 20 | MSFT | 1.2× | -0,12% | Short (Wette auf fallend) | 432.02 | 436.30 | wartet |
+| 20 | MSFT | 1.2× | -0,12% | Short (Wette auf fallend) | 432.02 | 436.30 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 228.82 |
-| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 151.61 |
-| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.94 |
-| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 195.59 |
-| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.92 |
+| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 228.97 |
+| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 152.10 |
+| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 54.11 |
+| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 195.60 |
+| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.99 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
