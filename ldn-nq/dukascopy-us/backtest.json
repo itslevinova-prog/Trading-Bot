@@ -1,0 +1,64 @@
+{
+ "source": "Dukascopy USATECH.IDX / USA500.IDX (Indizes, 1 Minute, gratis)",
+ "sessions": 1534,
+ "funnel": {
+  "breakout": 4040,
+  "no_smt": 3295,
+  "sweep_smt": 2356,
+  "invalidated": 1608,
+  "setups": 458,
+  "no_bos": 153
+ },
+ "balances": {
+  "vorwoche": 25000.0,
+  "3wochen": 25000.0,
+  "ohne-filter": 20544.069199999838,
+  "ohne-SMT": 17502.950500000097
+ },
+ "metrics": {
+  "ohne-filter": {
+   "trades": 429,
+   "wins": 271,
+   "losses": 158,
+   "win_rate": 0.6317016317016317,
+   "target_rate": 0.25874125874125875,
+   "breakeven": 263,
+   "exits": {
+    "target": 111,
+    "breakeven": 152,
+    "stop": 136,
+    "session_end": 30
+   },
+   "profit_factor": 0.8304607661305462,
+   "avg_r": -0.043796176990222375,
+   "net": -4455.930800000162,
+   "costs": 2740.0,
+   "gross": -1715.930800000162,
+   "edge_vs_costs": -0.6262521167883803,
+   "max_drawdown": 0.2414740817109284,
+   "avg_minutes": 15.885780885780886
+  },
+  "ohne-SMT": {
+   "trades": 1041,
+   "wins": 652,
+   "losses": 389,
+   "win_rate": 0.6263208453410183,
+   "target_rate": 0.28530259365994237,
+   "breakeven": 641,
+   "exits": {
+    "target": 297,
+    "breakeven": 349,
+    "stop": 332,
+    "session_end": 63
+   },
+   "profit_factor": 0.8756616033581995,
+   "avg_r": -0.03223939522567941,
+   "net": -7497.049499999903,
+   "costs": 6000.0,
+   "gross": -1497.0494999999028,
+   "edge_vs_costs": -0.2495082499999838,
+   "max_drawdown": 0.334822673373766,
+   "avg_minutes": 16.719500480307396
+  }
+ }
+}
