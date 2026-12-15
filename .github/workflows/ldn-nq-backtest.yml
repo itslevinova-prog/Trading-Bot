@@ -16,6 +16,11 @@ on:
       to:
         description: 'Ende (nur dukascopy, JJJJ-MM-TT)'
         default: '2026-12-15'
+      session:
+        description: 'Session'
+        type: choice
+        options: [london, us]
+        default: london
 
 permissions:
   contents: read
@@ -52,32 +57,36 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/history
-          key: ldn-nq-dukascopy-${{ inputs.from }}-${{ inputs.to }}-v1
+          key: ldn-nq-dukascopy-${{ inputs.session }}-${{ inputs.from }}-${{ inputs.to }}-v1
       - name: Dukascopy-Daten laden (gratis, ohne Key)
         if: ${{ inputs.source == 'dukascopy' && steps.cache.outputs.cache-hit != 'true' }}
         env:
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}
+          SESSION: ${{ inputs.session }}
         run: |
+          # UTC window incl. 1 h preload and both DST offsets: London 05:50–12:10, New York 12:20–17:10
+          if [ "$SESSION" = "us" ]; then WINDOW="12:20 17:10"; else WINDOW="05:50 12:10"; fi
           mkdir -p "$RUNNER_TEMP/dk" && cd "$RUNNER_TEMP/dk"
           npm init -y >/dev/null
           npm install --no-audit --no-fund dukascopy-node@1.52.0
-          NODE_PATH="$RUNNER_TEMP/dk/node_modules" node "$GITHUB_WORKSPACE/ldn-nq/fetch_history.cjs" "$FROM" "$TO" "$RUNNER_TEMP/history"
+          NODE_PATH="$RUNNER_TEMP/dk/node_modules" node "$GITHUB_WORKSPACE/ldn-nq/fetch_history.cjs" "$FROM" "$TO" "$RUNNER_TEMP/history" $WINDOW
       - name: Backtest
         env:
+          SESSION: ${{ inputs.session }}
           SOURCE: ${{ inputs.source }}
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}
         run: |
           if [ "$SOURCE" = "dukascopy" ]; then
-            python ldn-nq/backtest.py --source csv --data "$RUNNER_TEMP/history" --from "$FROM" --to "$TO" --out "$RUNNER_TEMP/out"
+            python ldn-nq/backtest.py --source csv --data "$RUNNER_TEMP/history" --from "$FROM" --to "$TO" --session "$SESSION" --out "$RUNNER_TEMP/out"
           else
-            python ldn-nq/backtest.py --source yahoo --out "$RUNNER_TEMP/out"
+            python ldn-nq/backtest.py --source yahoo --session "$SESSION" --out "$RUNNER_TEMP/out"
           fi
           cat "$RUNNER_TEMP/out/BACKTEST.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Ergebnis im Branch ldn-nq-backtest sichern
         env:
-          SOURCE: ${{ inputs.source }}
+          SOURCE: ${{ inputs.source }}-${{ inputs.session }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/publish"

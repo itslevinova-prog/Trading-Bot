@@ -17,7 +17,7 @@ from pathlib import Path
 import time
 
 import engine
-from engine import CONFIG, START_BALANCE, VARIANTS, history_days, london, session_bounds
+from engine import CONFIG, START_BALANCE, US_SESSION, VARIANTS, history_days, local, session_bounds
 
 SIDE = {"long": "Long", "short": "Short"}
 EXIT = {"target": "Ziel 1:1", "breakeven": "Break-Even", "stop": "Stop", "session_end": "Sessionende"}
@@ -63,7 +63,7 @@ def costs(trade, cfg):
 
 def backtest(data, first=None, last=None, cfg=CONFIG):
     nq, es = Series(data["nq"]), Series(data["es"])
-    days = sorted({london(ts).date() for ts in nq.stamps if london(ts).weekday() < 5})
+    days = sorted({local(ts, cfg).date() for ts in nq.stamps if local(ts, cfg).weekday() < 5})
     if first:
         days = [d for d in days if d >= first]
     if last:
@@ -77,7 +77,7 @@ def backtest(data, first=None, last=None, cfg=CONFIG):
         start, end = session_bounds(day, cfg)
         lo = start - cfg["preload_minutes"] * 60
         day_nq, day_es = nq.window(lo, end), es.window(lo, end)
-        if sum(bar[0] >= start for bar in day_nq) < 200:
+        if sum(bar[0] >= start for bar in day_nq) < 0.8 * (end - start) / 60:
             continue  # holiday or incomplete data
         sessions.append(day)
         events, notes = engine.find_setups(day_nq, day_es, day, cfg)
@@ -157,12 +157,13 @@ def table_by(trades, label, key):
     return lines
 
 
-def render(source, sessions, trades, balances, funnel, seconds):
+def render(source, sessions, trades, balances, funnel, seconds, cfg=CONFIG):
     first, last = (sessions[0], sessions[-1]) if sessions else ("–", "–")
     lines = [
-        "# Backtest London-Session NQ (H-044)",
+        f"# Backtest {cfg['session_name']}-Session NQ (H-044)",
         "",
-        f"Quelle: {source}. Zeitraum {first} bis {last}, {len(sessions)} London-Sessions. "
+        f"Quelle: {source}. Zeitraum {first} bis {last}, {len(sessions)} {cfg['session_name']}-Sessions "
+        f"({cfg['session_start']:%H:%M}–{cfg['session_end']:%H:%M} Ortszeit). "
         f"Je Variante {money(START_BALANCE)} Startkapital, 1 % Risiko pro Trade, Kosten wie im Paper-Bot "
         "(1 Tick Slippage je Markt-Ausführung, 0,75 USD Kommission je Kontrakt und Ausführung). "
         "Jede Session wird nur mit Mustern aus den Wochen davor entschieden (Walk-forward, kein Blick in die Zukunft).",
@@ -204,7 +205,7 @@ def render(source, sessions, trades, balances, funnel, seconds):
     for title, label, key in (
         ("Nach Jahr", "Jahr", lambda t: t["day"][:4]),
         ("Nach Wochentag", "Tag", lambda t: f"{date.fromisoformat(t['day']).weekday()} {WEEKDAYS[date.fromisoformat(t['day']).weekday()]}"),
-        ("Nach Uhrzeit (Londoner Zeit, Einstieg)", "Stunde", lambda t: f"{london(t['entry_ts']).hour:02d}:00"),
+        ("Nach Uhrzeit (Ortszeit der Session, Einstieg)", "Stunde", lambda t: f"{local(t['entry_ts'], cfg).hour:02d}:00"),
         ("Nach Richtung", "Richtung", lambda t: SIDE[t["side"]]),
         ("Nach Muster", "Muster", lambda t: t["pattern"]),
     ):
@@ -239,15 +240,17 @@ def main():
     parser.add_argument("--from", dest="first", type=date.fromisoformat)
     parser.add_argument("--to", dest="last", type=date.fromisoformat)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--session", choices=("london", "us"), default="london")
     args = parser.parse_args()
     started = time.time()
     if args.source == "yahoo":
         data, source = load_yahoo(int(started)), "Yahoo Finance NQ=F / ES=F (Futures, 1 Minute, letzte ~29 Tage)"
     else:
         data, source = load_csv(args.data), "Dukascopy USATECH.IDX / USA500.IDX (Indizes, 1 Minute, gratis)"
-    sessions, trades, balances, funnel = backtest(data, args.first, args.last)
+    cfg = CONFIG | US_SESSION if args.session == "us" else CONFIG
+    sessions, trades, balances, funnel = backtest(data, args.first, args.last, cfg)
     args.out.mkdir(parents=True, exist_ok=True)
-    report = render(source, sessions, trades, balances, funnel, time.time() - started)
+    report = render(source, sessions, trades, balances, funnel, time.time() - started, cfg)
     (args.out / "BACKTEST.md").write_text(report, encoding="utf-8")
     summary = {name: metrics(items) for name, items in trades.items()}
     (args.out / "backtest.json").write_text(json.dumps({"source": source, "sessions": len(sessions), "funnel": funnel,
