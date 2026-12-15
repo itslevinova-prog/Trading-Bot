@@ -17,6 +17,7 @@ from pathlib import Path
 import time
 
 import engine
+from features import features
 from engine import CONFIG, START_BALANCE, US_SESSION, VARIANTS, history_days, local, session_bounds
 
 SIDE = {"long": "Long", "short": "Short"}
@@ -61,7 +62,7 @@ def costs(trade, cfg):
     return trade["qty"] * (2 * cfg["commission_per_side"] + fills * cfg["slippage_ticks"] * cfg["tick"] * cfg["point_value"])
 
 
-def backtest(data, first=None, last=None, cfg=CONFIG):
+def backtest(data, first=None, last=None, cfg=CONFIG, export=None):
     nq, es = Series(data["nq"]), Series(data["es"])
     days = sorted({local(ts, cfg).date() for ts in nq.stamps if local(ts, cfg).weekday() < 5})
     if first:
@@ -96,6 +97,13 @@ def backtest(data, first=None, last=None, cfg=CONFIG):
                 balances[name] += trade["pnl"]
                 trades[name].append(trade | {"day": str(day), "balance": balances[name]})
         loose, _ = engine.find_setups(day_nq, day_es, day, no_smt)
+        if export is not None:
+            for event in loose:
+                single, _ = engine.run_session([event], {}, False, START_BALANCE, no_smt, end, final=True)
+                if single:
+                    row = {"day": str(day)} | features(event, start, cfg["session_name"] == "US")
+                    export.append(row | {"exit": single[0]["exit_reason"], "r": single[0]["r"],
+                                         "target": int(single[0]["exit_reason"] == "target")})
         made, _ = engine.run_session(loose, {}, False, balances["ohne-SMT"], no_smt, end, final=True)
         for trade in made:
             balances["ohne-SMT"] += trade["pnl"]
@@ -241,6 +249,7 @@ def main():
     parser.add_argument("--to", dest="last", type=date.fromisoformat)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--session", choices=("london", "us"), default="london")
+    parser.add_argument("--export", type=Path, help="CSV with features and outcome of every setup (for ml.py)")
     args = parser.parse_args()
     started = time.time()
     if args.source == "yahoo":
@@ -248,7 +257,14 @@ def main():
     else:
         data, source = load_csv(args.data), "Dukascopy USATECH.IDX / USA500.IDX (Indizes, 1 Minute, gratis)"
     cfg = CONFIG | US_SESSION if args.session == "us" else CONFIG
-    sessions, trades, balances, funnel = backtest(data, args.first, args.last, cfg)
+    rows = [] if args.export else None
+    sessions, trades, balances, funnel = backtest(data, args.first, args.last, cfg, rows)
+    if args.export:
+        args.export.parent.mkdir(parents=True, exist_ok=True)
+        with args.export.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["day"])
+            writer.writeheader()
+            writer.writerows(rows)
     args.out.mkdir(parents=True, exist_ok=True)
     report = render(source, sessions, trades, balances, funnel, time.time() - started, cfg)
     (args.out / "BACKTEST.md").write_text(report, encoding="utf-8")

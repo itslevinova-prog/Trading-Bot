@@ -277,6 +277,7 @@ def _arm(bars, j, level, es_map, swing_highs, swing_lows, cfg, note):
         "side": side, "level": level["price"], "level_ts": level["ts"], "sweep_ts": bars[pierce["idx"]][0],
         "sweep_idx": j, "confirm_ts": ts, "extreme": pierce["extreme"],
         "penetration": abs(pierce["extreme"] - level["price"]), "smt": smt, "es_ref": level["es_ref"],
+        "es_extreme": es_extreme,
         "structure": structure["price"], "structure_ts": structure["ts"], "run": run,
     }
 

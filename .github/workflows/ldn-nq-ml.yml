@@ -1,0 +1,103 @@
+name: ldn-nq-ml
+
+# H-044 AI filter test on request: walk-forward by year, free (scikit-learn on GitHub runners),
+# free Dukascopy one-minute index data for London and US sessions. Paper research only.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Start (JJJJ-MM-TT)'
+        default: '2021-01-01'
+      to:
+        description: 'Ende (JJJJ-MM-TT)'
+        default: '2026-12-15'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ldn-nq-backtest
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  ml:
+    name: KI-Filter-Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r ldn-nq/requirements.txt -r ldn-nq/requirements-ml.txt
+      - name: London-Daten aus dem Cache
+        id: london
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/history-london
+          key: ldn-nq-dukascopy-london-${{ inputs.from }}-${{ inputs.to }}-v1
+      - name: US-Daten aus dem Cache
+        id: us
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/history
+          key: ldn-nq-dukascopy-us-${{ inputs.from }}-${{ inputs.to }}-v1
+      - name: Fehlende Dukascopy-Daten laden (gratis, ohne Key)
+        if: ${{ steps.london.outputs.cache-hit != 'true' || steps.us.outputs.cache-hit != 'true' }}
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+          LONDON_HIT: ${{ steps.london.outputs.cache-hit }}
+          US_HIT: ${{ steps.us.outputs.cache-hit }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dk" && cd "$RUNNER_TEMP/dk"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund dukascopy-node@1.52.0
+          export NODE_PATH="$RUNNER_TEMP/dk/node_modules"
+          if [ "$LONDON_HIT" != "true" ]; then
+            node "$GITHUB_WORKSPACE/ldn-nq/fetch_history.cjs" "$FROM" "$TO" "$RUNNER_TEMP/history-london" 05:50 12:10
+          fi
+          if [ "$US_HIT" != "true" ]; then
+            node "$GITHUB_WORKSPACE/ldn-nq/fetch_history.cjs" "$FROM" "$TO" "$RUNNER_TEMP/history" 12:20 17:10
+          fi
+      - name: Setups exportieren und KI testen
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          python ldn-nq/backtest.py --source csv --data "$RUNNER_TEMP/history-london" --from "$FROM" --to "$TO" \
+            --session london --out "$RUNNER_TEMP/bt-london" --export "$RUNNER_TEMP/ml/london.csv" > /dev/null
+          python ldn-nq/backtest.py --source csv --data "$RUNNER_TEMP/history" --from "$FROM" --to "$TO" \
+            --session us --out "$RUNNER_TEMP/bt-us" --export "$RUNNER_TEMP/ml/us.csv" > /dev/null
+          python ldn-nq/ml.py "$RUNNER_TEMP/ml/london.csv" "$RUNNER_TEMP/ml/us.csv" --out "$RUNNER_TEMP/ml/KI.md"
+          cat "$RUNNER_TEMP/ml/KI.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Ergebnis im Branch ldn-nq-backtest sichern
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/publish"
+          if git ls-remote --exit-code --heads origin refs/heads/ldn-nq-backtest >/dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/ldn-nq-backtest
+            git worktree add --detach "$dir" FETCH_HEAD
+          else
+            git worktree add --detach --no-checkout "$dir" HEAD
+            git -C "$dir" switch --orphan ldn-nq-backtest
+          fi
+          mkdir -p "$dir/ldn-nq/ki"
+          cp "$RUNNER_TEMP/ml/KI.md" "$dir/ldn-nq/ki/"
+          cd "$dir"
+          git add -- ldn-nq/ki
+          git diff --cached --quiet && exit 0
+          git config user.name "itslevinova-prog"
+          git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
+          git commit -qm "London-NQ: KI-Filter-Test"
+          git push -q origin HEAD:refs/heads/ldn-nq-backtest

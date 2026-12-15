@@ -43,6 +43,10 @@ Workflow `ldn-nq-backtest` (Actions → Run workflow) mit derselben Engine, Tag 
 
 Ergebnis `BACKTEST.md` (Kennzahlen laut Vorlage: Trefferquote, Profit-Faktor, Drawdown, nach Jahr, Wochentag, Uhrzeit, Muster) liegt im Branch `ldn-nq-backtest`. Zusätzlich wird eine Variante `ohne-SMT` gerechnet, die zeigt, was die SMT-Bedingung bringt.
 
+## KI-Filter-Test (auf Wunsch)
+
+Workflow `ldn-nq-ml`: Jedes Setup (London und US, mit und ohne SMT) bekommt Merkmale, die nur bis zum Einstieg bekannt sind (`features.py`): Sweep-Tiefe, Stop-Abstand und Volumen im Verhältnis zur Schwankung, Uhrzeit, Bewegung seit Sessionbeginn, SMT-Abstand und mehr. `ml.py` (scikit-learn, gratis) trainiert pro Testjahr nur auf früheren Jahren und handelt die besten 30 % bzw. 15 %. Jede Auswahl wird mit 1000 Zufallsauswahlen gleicher Grösse verglichen. Ergebnis `ldn-nq/ki/KI.md` im Branch `ldn-nq-backtest`.
+
 ## Bekannte Grenzen
 
 - Gratis-Daten haben keine Bid/Ask-Kurse; Spread und Slippage sind geschätzt.
