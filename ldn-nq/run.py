@@ -182,6 +182,12 @@ def diagnose(day, now):
         events, notes = engine.find_setups(data["nq"], data["es"], each)
         counts = [sum(text in note["text"] for note in notes) for text, _ in NOTE_KINDS]
         print(f"{each}  {nq:4d} {es:4d}  {len(events):6d}  " + "  ".join(f"{c:{len(label)}d}" for c, (_, label) in zip(counts, NOTE_KINDS)))
+        for event in events:
+            trade = engine.simulate(event, CONFIG, end, final=True)
+            entry = event["entry_open"]
+            risk = abs(entry - event["extreme"])
+            print(f"    {engine.hm(event['bos_ts'])} {event['side']:5s} k={event['k']:2d} Risiko {risk:6.2f} Punkte -> "
+                  f"{trade.get('skip') or trade['exit_reason']}")
 
 
 if __name__ == "__main__":
