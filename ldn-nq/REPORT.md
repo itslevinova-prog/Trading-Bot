@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 15.12.2026 13:05 (Schweizer Zeit).
+Letzter Check: 15.12.2026 13:10 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,11 +10,11 @@ Letzter Check: 15.12.2026 13:05 (Schweizer Zeit).
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | vorwoche | Muster aus Di–Fr der Vorwoche (wie in der Vorlage) | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
 | 3wochen | Muster aus Di–Fr der letzten 3 Wochen | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
-| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
+| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’230.00 USD | +0,92% | 1 | 1 | 0 | 0 |
 
 ## Heutige Session (2026-12-15)
 
-Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 1.
+Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 1.
 
 - 11:55 · vorwoche · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
 - 11:55 · 3wochen · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: 1×, Ziel in 0%; nötig ≥ 5× und ≥ 55%)
@@ -58,7 +58,13 @@ Vergleichs-Sessions: 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-12-01,
 
 ## Letzte 15 Trades mit Begründung
 
-Noch keine abgeschlossenen Trades.
+### 2026-12-15 · ohne-filter · Long (Kauf) · 230.00 USD (+0.92 R)
+
+- **Einstieg:** 15.12.2026 11:55, 4 MNQ zu 26369.75
+- **Warum:** Liquidity Sweep am wichtigen Tief bei 26342.75 (11:45), Extrem 26340.75, Kurs um 11:52 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 11:54: Schlusskurs 26369.50 über dem letzten Swing 26365.00, 2 Kerzen nach dem Sweep. Muster «long|BOS nach 0-2 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 26369.75, Stop 26340.25 (hinter dem Sweep), Ziel 26399.25 (1:1), Break-Even ab 26384.50 → Stop auf 26371.22.
+- **Break-Even:** aktiviert 11:58, Stop auf 26371.22
+- **Ausstieg:** 15.12.2026 12:01 zu 26399.25 – Ziel 1:1 erreicht
+
 ## Regeln
 
 1. Nur London-Session, nur 1-Minuten-Kerzen. Ein Swing-Hoch/-Tief braucht 2 Kerzen links und rechts.
