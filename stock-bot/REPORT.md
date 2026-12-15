@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 15.12.2026 17:48 (Schweizer Zeit).
+Letzter Check: 15.12.2026 17:51 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,20%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,12%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’765.53 USD | -2,34% | 30 | 33% | 6 |
-| normal | 1,0% (max. 2× Kapital) | 9’519.22 USD | -4,81% | 27 | 30% | 5 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’018.30 USD | -9,82% | 28 | 36% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’727.41 USD | -2,73% | 31 | 32% | 5 |
+| normal | 1,0% (max. 2× Kapital) | 9’445.71 USD | -5,54% | 28 | 29% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’882.16 USD | -11,18% | 29 | 34% | 3 |
 
 ## Heutige Auswahl (2026-12-15, US-Datum)
 
@@ -45,15 +45,20 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 227.04 |
-| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 147.20 |
-| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.59 |
-| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 193.27 |
-| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.74 |
+| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 227.52 |
+| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 147.34 |
+| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.68 |
+| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.77 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### CVX · Long (Kauf) · -73.52 USD
+
+- **Einstieg:** 15.12.2026 15:36, 27 Stück zu 195.84 USD
+- **Warum:** Aktie im Fokus (Rang 9/20): Volumen der ersten 5 Minuten 1.9× so hoch wie normal; erste Kerze gestiegen (+0.75%). Kauf über dem Hoch der ersten 5 Minuten (195.80 USD), Einstieg 195.84 USD, Stop 193.17 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 15.12.2026 17:51 zu 193.12 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### PYPL · Short (Wette auf fallend) · 1.63 USD
 
@@ -138,12 +143,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 09.12.2026 15:37, 15 Stück zu 212.08 USD
 - **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gefallen (-1.96%). Short unter dem Tief der ersten 5 Minuten (212.12 USD), Einstieg 212.08 USD, Stop 218.51 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 09.12.2026 21:55 zu 208.16 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### ORCL · Long (Kauf) · -100.07 USD
-
-- **Einstieg:** 09.12.2026 15:36, 45 Stück zu 99.42 USD
-- **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+1.40%). Kauf über dem Hoch der ersten 5 Minuten (99.40 USD), Einstieg 99.42 USD, Stop 97.22 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 09.12.2026 21:22 zu 97.20 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ## Regeln
 
