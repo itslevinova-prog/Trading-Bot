@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 15.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 15.12.2026 15:38 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,40%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,33%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -29,7 +29,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 7 | MDLZ | 2.2× | +0,92% | Long (Kauf) | 63.62 | 62.94 | wartet |
 | 8 | NEE | 1.9× | +0,65% | Long (Kauf) | 80.86 | 80.23 | wartet |
 | 9 | CVX | 1.9× | +0,75% | Long (Kauf) | 195.80 | 193.17 | eingestiegen |
-| 10 | ADBE | 1.8× | -0,83% | Short (Wette auf fallend) | 199.92 | 203.90 | wartet |
+| 10 | ADBE | 1.8× | -0,83% | Short (Wette auf fallend) | 199.92 | 203.90 | eingestiegen |
 | 11 | ACN | 1.5× | -2,43% | Short (Wette auf fallend) | 227.12 | 233.46 | eingestiegen |
 | 12 | SBUX | 1.5× | -0,23% | Short (Wette auf fallend) | 104.21 | 104.82 | wartet |
 | 13 | AXP | 1.5× | +0,05% | Long (Kauf) | 300.66 | 299.01 | wartet |
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 228.68 |
-| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 152.02 |
-| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.80 |
-| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 195.87 |
-| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.83 |
+| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 228.82 |
+| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 151.61 |
+| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.94 |
+| CVX | Long (Kauf) | 27 | 195.84 | 193.17 | 195.59 |
+| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.92 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
