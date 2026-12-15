@@ -1,0 +1,41 @@
+# London-Session NQ (H-044)
+
+Paper-Bot für Nasdaq-Futures (NQ/MNQ) in der London-Session. Nur Simulation: gratis 1-Minuten-Kurse von Yahoo Finance (`NQ=F`, `ES=F`, ohne Key), keine Orders, kein Echtgeld. Positionen werden in MNQ gerechnet (2 USD pro Punkt).
+
+Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus die Antworten des Traders auf Rückfragen. Was die Vorlage offen lässt, ist unten als **Annahme** markiert und in `engine.py` (`CONFIG`) einstellbar.
+
+## Ablauf
+
+1. **Session:** 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit), Sommer- und Winterzeit automatisch. Nur 1-Minuten-Kerzen.
+2. **Swing:** Ein Hoch/Tief mit 2 Kerzen links und rechts (Trader). Bestätigt erst 2 Minuten später, also ohne Blick in die Zukunft.
+3. **Wichtiges Level (Annahme):** Der Swing ist zugleich das Extrem der letzten 20 Kerzen und das Volumen rund um den Swing ist mindestens durchschnittlich. Der Trader achtet auf «wichtige» Hochs/Tiefs nach Volumen und nach Ausprägung, nicht auf Asia-Hoch/-Tief. Swings ab 1 Stunde vor der Session zählen mit.
+4. **Liquidity Sweep (Annahme):** Docht mindestens 1 Tick hinter das Level, Schlusskurs innerhalb von 3 Kerzen wieder davor. 2 Schlusskurse dahinter gelten als Ausbruch, nicht als Sweep.
+5. **SMT (Trader):** Nur wenn ES im gleichen Moment sein entsprechendes Hoch/Tief **nicht** nimmt (Divergenz). Ohne ES-Daten kein Trade.
+6. **BOS (Trader):** Eine 1-Minuten-Kerze schliesst hinter dem letzten bestätigten Swing (innerhalb von 15 Kerzen, Annahme). Einstieg sofort mit der nächsten Kerze, kein Pullback.
+7. **Stop/Ziel (Vorlage):** Stop hinter dem Sweep-Extrem plus 2 Ticks (Annahme), Ziel genau 1:1. Stop-Abstand 5–100 Punkte (Annahme), sonst kein Trade.
+8. **Break-Even (Vorlage + Trader):** Läuft der Kurs mehr als 50 % Richtung Ziel, wandert der Stop auf Einstieg + 5 % des Stop-Abstands. Innerhalb einer Kerze rechnet der Bot vorsichtig: Stop vor Ziel, neuer Stop erst ab der nächsten Kerze.
+9. **Muster aus der Vergangenheit (Vorlage):** Jedes Setup wird eingeordnet nach Richtung, Anzahl Kerzen zwischen Sweep und BOS (0–2 / 3–5 / 6+) und ob 3 oder mehr Kerzen in das Level gelaufen sind. Gehandelt wird ein Muster nur, wenn es in den Vergleichs-Sessions mindestens 5× vorkam und in mindestens 55 % der Fälle das Ziel erreichte (Annahme).
+10. **Risiko:** 1 % des Kontos pro Trade, höchstens 3 Trades pro Session, 1 Position gleichzeitig, Tagesverlust höchstens 2 %. Positionen werden spätestens um 12:00 Uhr Londoner Zeit geschlossen.
+11. **Kosten (Annahme):** 1 Tick Slippage je Markt-Ausführung (Einstieg, Stop, Sessionende), 0,75 USD Kommission je Kontrakt und Ausführung. Das Ziel wird als Limit ohne Slippage gefüllt.
+
+## Varianten (je 25’000 USD Startkapital)
+
+| Variante | Vergleichs-Sessions |
+| --- | --- |
+| `vorwoche` | Di–Fr der Vorwoche, genau wie in der Vorlage |
+| `3wochen` | Di–Fr der letzten 3 Wochen (grössere Stichprobe) |
+| `ohne-filter` | jedes Setup wird gehandelt (zeigt, ob der Musterfilter etwas bringt) |
+
+## Betrieb
+
+- Workflow `.github/workflows/ldn-nq.yml`: Start an Werktagen kurz vor der London-Session, danach **alle 5 Minuten** ein Durchgang. Jeder Durchgang lädt die abgeschlossenen 1-Minuten-Kerzen und spielt die Session Minute für Minute in zeitlicher Reihenfolge nach, als wäre der Bot live dabei. Yahoo liefert Futures-Kurse teils einige Minuten verzögert; die Einstiegspreise bleiben trotzdem die der jeweiligen Kerze.
+- 10 Minuten nach Sessionende wird der Tag eingefroren. Zustand und Bericht `REPORT.md` liegen im Branch `ldn-nq-state`.
+- **Not-Aus:** Eine Datei `ldn-nq/STOP` auf `main` verhindert neue Einstiege. Offene Positionen laufen nach ihren Regeln weiter.
+
+Lokal: `python ldn-nq/run.py --replay --state-dir /tmp/ldn` spielt die letzte London-Session nach. Tests: `cd ldn-nq && python -m unittest discover -s tests`.
+
+## Bekannte Grenzen
+
+- Gratis-Daten haben keine Bid/Ask-Kurse; Spread und Slippage sind geschätzt.
+- Mit 4 Vergleichs-Sessions sind Muster selten oft genug da, um den Filter zu bestehen. Die Variante `vorwoche` handelt deshalb selten. Das ist so gewollt («kein Trade ist eine gültige Entscheidung»).
+- Bei 1:1 ohne Kosten braucht es über 50 % Treffer, mit Kosten je nach Stop-Abstand grob 52–55 %.
