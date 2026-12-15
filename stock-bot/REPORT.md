@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 15.12.2026 21:51 (Schweizer Zeit).
+Letzter Check: 15.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,69%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,71%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’727.41 USD | -2,73% | 31 | 32% | 5 |
-| normal | 1,0% (max. 2× Kapital) | 9’445.71 USD | -5,54% | 28 | 29% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’882.16 USD | -11,18% | 29 | 34% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’797.98 USD | -2,02% | 36 | 42% | 0 |
+| normal | 1,0% (max. 2× Kapital) | 9’590.44 USD | -4,10% | 32 | 38% | 0 |
+| aggressiv | 2,0% (max. 4× Kapital) | 9’155.00 USD | -8,45% | 32 | 41% | 0 |
 
 ## Heutige Auswahl (2026-12-15, US-Datum)
 
@@ -24,15 +24,15 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 2 | BKNG | 4.5× | -1,66% | Short (Wette auf fallend) | 152.14 | 157.00 | eingestiegen |
 | 3 | VZ | 4.1× | +0,76% | Long (Kauf) | 48.37 | 47.84 | eingestiegen |
 | 4 | PFE | 4.0× | -2,27% | Short (Wette auf fallend) | 26.96 | 27.77 | eingestiegen |
-| 5 | GM | 2.9× | -1,97% | Short (Wette auf fallend) | 80.92 | 83.20 | wartet |
-| 6 | JPM | 2.3× | +0,30% | Long (Kauf) | 293.98 | 291.45 | wartet |
-| 7 | MDLZ | 2.2× | +0,92% | Long (Kauf) | 63.62 | 62.94 | wartet |
-| 8 | NEE | 1.9× | +0,65% | Long (Kauf) | 80.86 | 80.23 | wartet |
+| 5 | GM | 2.9× | -1,97% | Short (Wette auf fallend) | 80.92 | 83.20 | kein Ausbruch |
+| 6 | JPM | 2.3× | +0,30% | Long (Kauf) | 293.98 | 291.45 | kein Ausbruch |
+| 7 | MDLZ | 2.2× | +0,92% | Long (Kauf) | 63.62 | 62.94 | kein Ausbruch |
+| 8 | NEE | 1.9× | +0,65% | Long (Kauf) | 80.86 | 80.23 | kein Ausbruch |
 | 9 | CVX | 1.9× | +0,75% | Long (Kauf) | 195.80 | 193.17 | eingestiegen |
 | 10 | ADBE | 1.8× | -0,83% | Short (Wette auf fallend) | 199.92 | 203.90 | eingestiegen |
 | 11 | ACN | 1.5× | -2,43% | Short (Wette auf fallend) | 227.12 | 233.46 | eingestiegen |
 | 12 | SBUX | 1.5× | -0,23% | Short (Wette auf fallend) | 104.21 | 104.82 | eingestiegen |
-| 13 | AXP | 1.5× | +0,05% | Long (Kauf) | 300.66 | 299.01 | wartet |
+| 13 | AXP | 1.5× | +0,05% | Long (Kauf) | 300.66 | 299.01 | kein Ausbruch |
 | 14 | BMY | 1.4× | -0,62% | Short (Wette auf fallend) | 53.89 | 54.55 | eingestiegen |
 | 15 | META | 1.4× | -0,70% | Short (Wette auf fallend) | 668.77 | 678.41 | eingestiegen |
 | 16 | BA | 1.4× | -0,01% | Short (Wette auf fallend) | 151.08 | 152.73 | eingestiegen |
@@ -43,16 +43,35 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| ACN | Short (Wette auf fallend) | 14 | 227.08 | 233.46 | 226.90 |
-| BKNG | Short (Wette auf fallend) | 19 | 152.11 | 157.00 | 146.52 |
-| BMY | Short (Wette auf fallend) | 141 | 53.88 | 54.55 | 53.74 |
-| PFE | Short (Wette auf fallend) | 3 | 26.95 | 27.77 | 26.57 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### PFE · Short (Wette auf fallend) · 0.87 USD
+
+- **Einstieg:** 15.12.2026 15:36, 3 Stück zu 26.95 USD
+- **Warum:** Aktie im Fokus (Rang 4/20): Volumen der ersten 5 Minuten 4.0× so hoch wie normal; erste Kerze gefallen (-2.27%). Short unter dem Tief der ersten 5 Minuten (26.96 USD), Einstieg 26.95 USD, Stop 27.77 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 15.12.2026 21:55 zu 26.67 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### BMY · Short (Wette auf fallend) · 35.74 USD
+
+- **Einstieg:** 15.12.2026 15:36, 141 Stück zu 53.88 USD
+- **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.4× so hoch wie normal; erste Kerze gefallen (-0.62%). Short unter dem Tief der ersten 5 Minuten (53.89 USD), Einstieg 53.88 USD, Stop 54.55 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 15.12.2026 21:55 zu 53.63 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### BKNG · Short (Wette auf fallend) · 107.64 USD
+
+- **Einstieg:** 15.12.2026 15:36, 19 Stück zu 152.11 USD
+- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 4.5× so hoch wie normal; erste Kerze gefallen (-1.66%). Short unter dem Tief der ersten 5 Minuten (152.14 USD), Einstieg 152.11 USD, Stop 157.00 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 15.12.2026 21:55 zu 146.44 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### ACN · Short (Wette auf fallend) · 0.48 USD
+
+- **Einstieg:** 15.12.2026 15:36, 14 Stück zu 227.08 USD
+- **Warum:** Aktie im Fokus (Rang 11/20): Volumen der ersten 5 Minuten 1.5× so hoch wie normal; erste Kerze gefallen (-2.43%). Short unter dem Tief der ersten 5 Minuten (227.12 USD), Einstieg 227.08 USD, Stop 233.46 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 15.12.2026 21:55 zu 227.05 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### CVX · Long (Kauf) · -73.52 USD
 
@@ -119,30 +138,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 11.12.2026 15:37, 53 Stück zu 34.66 USD
 - **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.98%). Kauf über dem Hoch der ersten 5 Minuten (34.65 USD), Einstieg 34.66 USD, Stop 34.24 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 11.12.2026 21:08 zu 34.23 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### AVGO · Long (Kauf) · -91.63 USD
-
-- **Einstieg:** 10.12.2026 15:36, 9 Stück zu 333.62 USD
-- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 5.3× so hoch wie normal; erste Kerze gestiegen (+0.31%). Kauf über dem Hoch der ersten 5 Minuten (333.55 USD), Einstieg 333.62 USD, Stop 323.50 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 10.12.2026 19:06 zu 323.44 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### GM · Short (Wette auf fallend) · -41.27 USD
-
-- **Einstieg:** 10.12.2026 15:36, 42 Stück zu 81.11 USD
-- **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 1.4× so hoch wie normal; erste Kerze gefallen (-0.97%). Short unter dem Tief der ersten 5 Minuten (81.13 USD), Einstieg 81.11 USD, Stop 82.08 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 10.12.2026 16:46 zu 82.10 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### BKNG · Long (Kauf) · -108.10 USD
-
-- **Einstieg:** 10.12.2026 15:36, 85 Stück zu 155.10 USD
-- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gestiegen (+0.12%). Kauf über dem Hoch der ersten 5 Minuten (155.07 USD), Einstieg 155.10 USD, Stop 153.95 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 10.12.2026 16:25 zu 153.83 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### ADBE · Short (Wette auf fallend) · 58.74 USD
-
-- **Einstieg:** 09.12.2026 15:37, 15 Stück zu 212.08 USD
-- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gefallen (-1.96%). Short unter dem Tief der ersten 5 Minuten (212.12 USD), Einstieg 212.08 USD, Stop 218.51 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 09.12.2026 21:55 zu 208.16 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
