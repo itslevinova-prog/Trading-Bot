@@ -329,26 +329,40 @@ def simulate(event, cfg=CONFIG, end=None, final=False):
     return trade
 
 
-def learn(nq, es, days, cfg=CONFIG):
-    """Statistics per pattern from complete past London sessions (every setup counted on its own)."""
+def outcomes_for_day(events, day, cfg=CONFIG):
+    """Outcome of every setup of a complete past session, each counted on its own."""
+    _, end = session_bounds(day, cfg)
+    found = []
+    for event in events:
+        result = simulate(event, cfg, end, final=True)
+        if "skip" in result or result["status"] != "geschlossen":
+            continue
+        found.append({"key": pattern_key(event), "exit": result["exit_reason"], "day": str(day), "bos": hm(event["bos_ts"])})
+    return found
+
+
+def summarize(outcomes, cfg=CONFIG):
+    """Statistics per pattern from outcomes (see outcomes_for_day)."""
     stats = {}
-    for day in days:
-        _, end = session_bounds(day, cfg)
-        events, _ = find_setups(nq, es, day, cfg)
-        for event in events:
-            result = simulate(event, cfg, end, final=True)
-            if "skip" in result or result["status"] != "geschlossen":
-                continue
-            entry = stats.setdefault(pattern_key(event), {"n": 0, "target": 0, "breakeven": 0, "stop": 0,
-                                                           "session_end": 0, "examples": []})
-            entry["n"] += 1
-            entry[result["exit_reason"]] += 1
-            entry["examples"].append({"day": str(day), "bos": hm(event["bos_ts"]),
-                                      "exit": result["exit_reason"]})
+    for outcome in outcomes:
+        entry = stats.setdefault(outcome["key"], {"n": 0, "target": 0, "breakeven": 0, "stop": 0,
+                                                  "session_end": 0, "examples": []})
+        entry["n"] += 1
+        entry[outcome["exit"]] += 1
+        entry["examples"].append({"day": outcome["day"], "bos": outcome["bos"], "exit": outcome["exit"]})
     for entry in stats.values():
         entry["tp_rate"] = entry["target"] / entry["n"]
         entry["eligible"] = entry["n"] >= cfg["min_samples"] and entry["tp_rate"] >= cfg["min_tp_rate"]
     return stats
+
+
+def learn(nq, es, days, cfg=CONFIG):
+    """Statistics per pattern from complete past London sessions."""
+    outcomes = []
+    for day in days:
+        events, _ = find_setups(nq, es, day, cfg)
+        outcomes += outcomes_for_day(events, day, cfg)
+    return summarize(outcomes, cfg)
 
 
 def explain(event, trade, key, stat, filtered):
