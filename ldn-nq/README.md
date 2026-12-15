@@ -34,6 +34,15 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 
 Lokal: `python ldn-nq/run.py --replay --state-dir /tmp/ldn` spielt die letzte London-Session nach. Tests: `cd ldn-nq && python -m unittest discover -s tests`.
 
+## Backtest (auf Wunsch)
+
+Workflow `ldn-nq-backtest` (Actions → Run workflow) mit derselben Engine, Tag für Tag mit Mustern nur aus den Wochen davor (Walk-forward):
+
+- `yahoo`: die letzten ~29 Tage NQ/ES-Futures.
+- `dukascopy`: Jahre zurück mit gratis 1-Minuten-Daten von Dukascopy (Nasdaq 100 und S&P 500 als Index, ohne Key). Download mit `fetch_history.cjs`.
+
+Ergebnis `BACKTEST.md` (Kennzahlen laut Vorlage: Trefferquote, Profit-Faktor, Drawdown, nach Jahr, Wochentag, Uhrzeit, Muster) liegt im Branch `ldn-nq-backtest`. Zusätzlich wird eine Variante `ohne-SMT` gerechnet, die zeigt, was die SMT-Bedingung bringt.
+
 ## Bekannte Grenzen
 
 - Gratis-Daten haben keine Bid/Ask-Kurse; Spread und Slippage sind geschätzt.
