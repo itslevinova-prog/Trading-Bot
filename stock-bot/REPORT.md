@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 15:44 (Schweizer Zeit).
+Letzter Check: 16.12.2026 15:45 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,59%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,65%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’797.98 USD | -2,02% | 36 | 42% | 4 |
-| normal | 1,0% (max. 2× Kapital) | 9’590.44 USD | -4,10% | 32 | 38% | 5 |
-| aggressiv | 2,0% (max. 4× Kapital) | 9’155.00 USD | -8,45% | 32 | 41% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’749.52 USD | -2,50% | 37 | 41% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’493.52 USD | -5,06% | 33 | 36% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’969.98 USD | -10,30% | 33 | 39% | 4 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -38,22 +38,27 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 16 | WFC | 1.6× | -0,81% | Short (Wette auf fallend) | 72.71 | 73.48 | wartet |
 | 17 | CSCO | 1.5× | +0,81% | Long (Kauf) | 121.83 | 120.41 | eingestiegen |
 | 18 | SCHW | 1.5× | -0,20% | Short (Wette auf fallend) | 88.73 | 89.83 | wartet |
-| 19 | AMD | 1.5× | -0,79% | Short (Wette auf fallend) | 437.09 | 445.78 | wartet |
+| 19 | AMD | 1.5× | -0,79% | Short (Wette auf fallend) | 437.09 | 445.78 | eingestiegen |
 | 20 | QCOM | 1.5× | +1,26% | Long (Kauf) | 152.98 | 150.30 | wartet |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 550.80 |
-| CSCO | Long (Kauf) | 66 | 121.85 | 120.41 | 120.66 |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 290.76 |
-| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.32 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.85 |
+| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 550.73 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 290.55 |
+| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.76 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.84 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### CSCO · Long (Kauf) · -96.92 USD
+
+- **Einstieg:** 16.12.2026 15:36, 66 Stück zu 121.85 USD
+- **Warum:** Aktie im Fokus (Rang 17/20): Volumen der ersten 5 Minuten 1.5× so hoch wie normal; erste Kerze gestiegen (+0.81%). Kauf über dem Hoch der ersten 5 Minuten (121.83 USD), Einstieg 121.85 USD, Stop 120.41 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 16.12.2026 15:45 zu 120.39 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### PFE · Short (Wette auf fallend) · 0.87 USD
 
@@ -138,12 +143,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 11.12.2026 15:36, 24 Stück zu 278.00 USD
 - **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gestiegen (+0.29%). Kauf über dem Hoch der ersten 5 Minuten (277.94 USD), Einstieg 278.00 USD, Stop 274.02 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 11.12.2026 21:55 zu 276.94 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### NKE · Long (Kauf) · -22.46 USD
-
-- **Einstieg:** 11.12.2026 15:37, 53 Stück zu 34.66 USD
-- **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.98%). Kauf über dem Hoch der ersten 5 Minuten (34.65 USD), Einstieg 34.66 USD, Stop 34.24 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 11.12.2026 21:08 zu 34.23 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ## Regeln
 
