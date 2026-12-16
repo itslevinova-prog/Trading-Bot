@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 19:45 (Schweizer Zeit).
+Letzter Check: 16.12.2026 19:48 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,20%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,98%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’654.42 USD | -3,46% | 41 | 37% | 2 |
-| normal | 1,0% (max. 2× Kapital) | 9’295.40 USD | -7,05% | 37 | 32% | 2 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’597.39 USD | -14,03% | 37 | 35% | 2 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’630.36 USD | -3,70% | 42 | 36% | 1 |
+| normal | 1,0% (max. 2× Kapital) | 9’256.30 USD | -7,44% | 38 | 32% | 1 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’522.20 USD | -14,78% | 38 | 34% | 1 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -45,12 +45,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 294.49 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.62 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.67 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### FDX · Short (Wette auf fallend) · -39.10 USD
+
+- **Einstieg:** 16.12.2026 15:36, 13 Stück zu 291.87 USD
+- **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 2.5× so hoch wie normal; erste Kerze gefallen (-0.14%). Short unter dem Tief der ersten 5 Minuten (291.93 USD), Einstieg 291.87 USD, Stop 294.79 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 16.12.2026 19:48 zu 294.88 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### AXP · Short (Wette auf fallend) · -71.96 USD
 
@@ -135,12 +140,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 14.12.2026 15:36, 19 Stück zu 342.11 USD
 - **Warum:** Aktie im Fokus (Rang 6/20): Volumen der ersten 5 Minuten 2.3× so hoch wie normal; erste Kerze gestiegen (+0.42%). Kauf über dem Hoch der ersten 5 Minuten (342.04 USD), Einstieg 342.11 USD, Stop 337.10 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 14.12.2026 21:55 zu 338.75 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### CAT · Long (Kauf) · -46.08 USD
-
-- **Einstieg:** 14.12.2026 15:36, 13 Stück zu 537.43 USD
-- **Warum:** Aktie im Fokus (Rang 19/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+1.20%). Kauf über dem Hoch der ersten 5 Minuten (537.32 USD), Einstieg 537.43 USD, Stop 530.35 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 14.12.2026 21:55 zu 533.88 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
