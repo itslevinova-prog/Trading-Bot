@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 15:45 (Schweizer Zeit).
+Letzter Check: 16.12.2026 15:48 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,65%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,74%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’749.52 USD | -2,50% | 37 | 41% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’493.52 USD | -5,06% | 33 | 36% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’969.98 USD | -10,30% | 33 | 39% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’749.52 USD | -2,50% | 37 | 41% | 4 |
+| normal | 1,0% (max. 2× Kapital) | 9’493.52 USD | -5,06% | 33 | 36% | 5 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’969.98 USD | -10,30% | 33 | 39% | 5 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -29,7 +29,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 7 | MS | 2.6× | +0,34% | Long (Kauf) | 160.56 | 159.00 | wartet |
 | 8 | FDX | 2.5× | -0,14% | Short (Wette auf fallend) | 291.93 | 294.79 | eingestiegen |
 | 9 | DIS | 2.3× | -1,24% | Short (Wette auf fallend) | 124.18 | 126.72 | eingestiegen |
-| 10 | AXP | 2.3× | -0,43% | Short (Wette auf fallend) | 286.95 | 289.50 | wartet |
+| 10 | AXP | 2.3× | -0,43% | Short (Wette auf fallend) | 286.95 | 289.50 | eingestiegen |
 | 11 | PFE | 2.1× | -0,73% | Short (Wette auf fallend) | 25.80 | 26.20 | eingestiegen |
 | 12 | ACN | 2.1× | -1,10% | Short (Wette auf fallend) | 217.07 | 223.19 | wartet |
 | 13 | ORCL | 2.0× | +2,28% | Long (Kauf) | 115.50 | 111.77 | eingestiegen |
@@ -45,10 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 550.73 |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 290.55 |
-| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.76 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.84 |
+| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 544.88 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 289.20 |
+| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.86 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.77 |
+| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 287.00 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
