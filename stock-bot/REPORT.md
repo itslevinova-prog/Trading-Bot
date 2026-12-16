@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 15:59 (Schweizer Zeit).
+Letzter Check: 16.12.2026 16:05 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,94%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,89%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’702.25 USD | -2,98% | 39 | 38% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’395.51 USD | -6,04% | 35 | 34% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’784.98 USD | -12,15% | 35 | 37% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’702.25 USD | -2,98% | 39 | 38% | 4 |
+| normal | 1,0% (max. 2× Kapital) | 9’395.51 USD | -6,04% | 35 | 34% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’784.98 USD | -12,15% | 35 | 37% | 4 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -20,7 +20,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | SO | 13.6× | -0,02% | Short (Wette auf fallend) | 90.65 | 90.97 | wartet |
+| 1 | SO | 13.6× | -0,02% | Short (Wette auf fallend) | 90.65 | 90.97 | eingestiegen |
 | 2 | CAT | 4.0× | +0,15% | Long (Kauf) | 551.00 | 543.97 | eingestiegen |
 | 3 | NVDA | 3.7× | +1,34% | Long (Kauf) | 123.66 | 121.51 | eingestiegen |
 | 4 | IBM | 3.5× | +0,26% | Long (Kauf) | 266.92 | 264.33 | wartet |
@@ -45,9 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 289.13 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.73 |
-| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 286.63 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 288.86 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.69 |
+| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 286.53 |
+| SO | Short (Wette auf fallend) | 79 | 90.63 | 90.97 | 90.65 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
