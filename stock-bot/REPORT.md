@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 15:48 (Schweizer Zeit).
+Letzter Check: 16.12.2026 15:50 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,74%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,89%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’749.52 USD | -2,50% | 37 | 41% | 4 |
-| normal | 1,0% (max. 2× Kapital) | 9’493.52 USD | -5,06% | 33 | 36% | 5 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’969.98 USD | -10,30% | 33 | 39% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’706.03 USD | -2,94% | 38 | 39% | 4 |
+| normal | 1,0% (max. 2× Kapital) | 9’399.28 USD | -6,01% | 34 | 35% | 4 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’788.75 USD | -12,11% | 34 | 38% | 4 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -31,7 +31,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 9 | DIS | 2.3× | -1,24% | Short (Wette auf fallend) | 124.18 | 126.72 | eingestiegen |
 | 10 | AXP | 2.3× | -0,43% | Short (Wette auf fallend) | 286.95 | 289.50 | eingestiegen |
 | 11 | PFE | 2.1× | -0,73% | Short (Wette auf fallend) | 25.80 | 26.20 | eingestiegen |
-| 12 | ACN | 2.1× | -1,10% | Short (Wette auf fallend) | 217.07 | 223.19 | wartet |
+| 12 | ACN | 2.1× | -1,10% | Short (Wette auf fallend) | 217.07 | 223.19 | eingestiegen |
 | 13 | ORCL | 2.0× | +2,28% | Long (Kauf) | 115.50 | 111.77 | eingestiegen |
 | 14 | PEP | 1.8× | +0,34% | Long (Kauf) | 135.46 | 134.43 | eingestiegen |
 | 15 | UNH | 1.6× | +0,92% | Long (Kauf) | 332.45 | 325.30 | eingestiegen |
@@ -45,15 +45,20 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 544.88 |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 289.20 |
-| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.86 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.77 |
-| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 287.00 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 288.63 |
+| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 112.69 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.80 |
+| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 286.60 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### CAT · Long (Kauf) · -94.24 USD
+
+- **Einstieg:** 16.12.2026 15:36, 13 Stück zu 551.11 USD
+- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 4.0× so hoch wie normal; erste Kerze gestiegen (+0.15%). Kauf über dem Hoch der ersten 5 Minuten (551.00 USD), Einstieg 551.11 USD, Stop 543.97 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 16.12.2026 15:50 zu 543.86 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### CSCO · Long (Kauf) · -96.92 USD
 
@@ -138,12 +143,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 11.12.2026 15:37, 31 Stück zu 343.08 USD
 - **Warum:** Aktie im Fokus (Rang 20/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gestiegen (+0.49%). Kauf über dem Hoch der ersten 5 Minuten (342.59 USD), Einstieg 343.08 USD, Stop 340.01 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 11.12.2026 21:55 zu 346.20 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### INTU · Long (Kauf) · -25.22 USD
-
-- **Einstieg:** 11.12.2026 15:36, 24 Stück zu 278.00 USD
-- **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gestiegen (+0.29%). Kauf über dem Hoch der ersten 5 Minuten (277.94 USD), Einstieg 278.00 USD, Stop 274.02 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 11.12.2026 21:55 zu 276.94 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
