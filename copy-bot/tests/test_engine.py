@@ -1,3 +1,4 @@
+from unittest import mock
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,19 @@ from engine import CHECK_SECONDS, FEE, START_BALANCE, check, new_state, tracked_
 from market import DAY
 from report import render
 from run import load, save
+
+
+# These tests cover the original rules of a, b and c; their retirement is tested in test_variants.py.
+_ACTIVE = mock.patch("engine.RETIRED", set())
+
+
+def setUpModule():
+    _ACTIVE.start()
+
+
+def tearDownModule():
+    _ACTIVE.stop()
+
 
 NOW = 1_800_000_000
 WALLETS = [f"0x{i + 1:040x}" for i in range(6)]

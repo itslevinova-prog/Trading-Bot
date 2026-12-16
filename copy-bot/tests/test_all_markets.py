@@ -1,3 +1,4 @@
+from unittest import mock
 import unittest
 from unittest.mock import patch
 
@@ -6,6 +7,19 @@ from engine import FEE, HIP3_FEE, HYPERLIQUID_FEE, CHECK_SECONDS, check, fee_rat
 from market import HL_PREFIX, Market, dex_mids, hourly_atr, hyperliquid_candles
 from report import market_kind, render
 from run import market_pairs
+
+
+# These tests cover the original rules of a, b and c; their retirement is tested in test_variants.py.
+_ACTIVE = mock.patch("engine.RETIRED", set())
+
+
+def setUpModule():
+    _ACTIVE.start()
+
+
+def tearDownModule():
+    _ACTIVE.stop()
+
 
 NOW = 1_800_000_000
 WALLETS = [f"0x{i + 1:040x}" for i in range(3)]
