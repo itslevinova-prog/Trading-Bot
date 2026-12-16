@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 20:38 (Schweizer Zeit).
+Letzter Check: 16.12.2026 20:44 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,86%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,93%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,8 +45,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.61 |
-| MS | Long (Kauf) | 57 | 160.60 | 159.00 | 160.96 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.67 |
+| MS | Long (Kauf) | 57 | 160.60 | 159.00 | 160.81 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
