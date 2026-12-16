@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 17:41 (Schweizer Zeit).
+Letzter Check: 16.12.2026 17:43 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,79%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,76%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’702.25 USD | -2,98% | 39 | 38% | 4 |
-| normal | 1,0% (max. 2× Kapital) | 9’395.51 USD | -6,04% | 35 | 34% | 4 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’784.98 USD | -12,15% | 35 | 37% | 4 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’689.07 USD | -3,11% | 40 | 38% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’367.36 USD | -6,33% | 36 | 33% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’733.31 USD | -12,67% | 36 | 36% | 3 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -45,14 +45,19 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 291.48 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.73 |
-| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 288.99 |
-| SO | Short (Wette auf fallend) | 79 | 90.63 | 90.97 | 90.92 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 291.40 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.70 |
+| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 288.81 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### SO · Short (Wette auf fallend) · -28.15 USD
+
+- **Einstieg:** 16.12.2026 16:05, 79 Stück zu 90.63 USD
+- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 13.6× so hoch wie normal; erste Kerze gefallen (-0.02%). Short unter dem Tief der ersten 5 Minuten (90.65 USD), Einstieg 90.63 USD, Stop 90.97 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 16.12.2026 17:43 zu 90.99 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### ORCL · Long (Kauf) · -3.78 USD
 
@@ -137,12 +142,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 14.12.2026 15:36, 57 Stück zu 53.89 USD
 - **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 18.8× so hoch wie normal; erste Kerze gefallen (-2.61%). Short unter dem Tief der ersten 5 Minuten (53.90 USD), Einstieg 53.89 USD, Stop 55.58 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 14.12.2026 16:17 zu 55.59 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### MET · Long (Kauf) · -0.69 USD
-
-- **Einstieg:** 14.12.2026 15:36, 1 Stück zu 89.79 USD
-- **Warum:** Aktie im Fokus (Rang 16/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gestiegen (+0.36%). Kauf über dem Hoch der ersten 5 Minuten (89.67 USD), Einstieg 89.79 USD, Stop 89.12 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 14.12.2026 15:42 zu 89.11 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ## Regeln
 
