@@ -30,3 +30,7 @@ Die Tests laufen mit Beispieldaten in CI. Lokal ab der Repo-Wurzel:
 cd copy-bot
 python3 -m unittest discover -s tests -v
 ```
+
+## Ausstiegs-Labor
+
+`exit_lab.py` rechnet alle bisherigen Einstiege des Paper-Bots mit verschiedenen Ausstiegsregeln nach (Stops, Ziele, nachziehender Stop, Zeitlimits, Ausstieg wie die kopierten Trader). Grundlage sind 5-Minuten-Kerzen und die echten Ausführungen der Trader, Gebühren wie im Bot. Start: Actions → `copy-exit-lab` → Run workflow. Das Ergebnis landet auf dem Branch `copy-bot-lab` (`copy-bot/EXIT_LAB.md`, `copy-bot/exit_lab.json`). Der Lauf liest den Paper-Zustand nur und schreibt nie auf `copy-bot-state`.
