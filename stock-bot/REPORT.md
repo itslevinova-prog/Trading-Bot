@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 21:50 (Schweizer Zeit).
+Letzter Check: 16.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,92%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,75%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’630.36 USD | -3,70% | 42 | 36% | 2 |
-| normal | 1,0% (max. 2× Kapital) | 9’256.30 USD | -7,44% | 38 | 32% | 2 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’522.20 USD | -14,78% | 38 | 34% | 2 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’653.01 USD | -3,47% | 44 | 36% | 0 |
+| normal | 1,0% (max. 2× Kapital) | 9’306.43 USD | -6,94% | 40 | 35% | 0 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’614.99 USD | -13,85% | 40 | 38% | 0 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -25,7 +25,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 3 | NVDA | 3.7× | +1,34% | Long (Kauf) | 123.66 | 121.51 | eingestiegen |
 | 4 | IBM | 3.5× | +0,26% | Long (Kauf) | 266.92 | 264.33 | eingestiegen |
 | 5 | BKNG | 3.3× | +0,56% | Long (Kauf) | 146.77 | 144.86 | eingestiegen |
-| 6 | GM | 3.2× | -0,21% | Short (Wette auf fallend) | 80.33 | 81.44 | wartet |
+| 6 | GM | 3.2× | -0,21% | Short (Wette auf fallend) | 80.33 | 81.44 | kein Ausbruch |
 | 7 | MS | 2.6× | +0,34% | Long (Kauf) | 160.56 | 159.00 | eingestiegen |
 | 8 | FDX | 2.5× | -0,14% | Short (Wette auf fallend) | 291.93 | 294.79 | eingestiegen |
 | 9 | DIS | 2.3× | -1,24% | Short (Wette auf fallend) | 124.18 | 126.72 | eingestiegen |
@@ -35,22 +35,31 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 13 | ORCL | 2.0× | +2,28% | Long (Kauf) | 115.50 | 111.77 | eingestiegen |
 | 14 | PEP | 1.8× | +0,34% | Long (Kauf) | 135.46 | 134.43 | eingestiegen |
 | 15 | UNH | 1.6× | +0,92% | Long (Kauf) | 332.45 | 325.30 | eingestiegen |
-| 16 | WFC | 1.6× | -0,81% | Short (Wette auf fallend) | 72.71 | 73.48 | wartet |
+| 16 | WFC | 1.6× | -0,81% | Short (Wette auf fallend) | 72.71 | 73.48 | kein Ausbruch |
 | 17 | CSCO | 1.5× | +0,81% | Long (Kauf) | 121.83 | 120.41 | eingestiegen |
-| 18 | SCHW | 1.5× | -0,20% | Short (Wette auf fallend) | 88.73 | 89.83 | wartet |
+| 18 | SCHW | 1.5× | -0,20% | Short (Wette auf fallend) | 88.73 | 89.83 | kein Ausbruch |
 | 19 | AMD | 1.5× | -0,79% | Short (Wette auf fallend) | 437.09 | 445.78 | eingestiegen |
 | 20 | QCOM | 1.5× | +1,26% | Long (Kauf) | 152.98 | 150.30 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.49 |
-| MS | Long (Kauf) | 57 | 160.60 | 159.00 | 161.44 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### MS · Long (Kauf) · 49.62 USD
+
+- **Einstieg:** 16.12.2026 19:49, 57 Stück zu 160.60 USD
+- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 2.6× so hoch wie normal; erste Kerze gestiegen (+0.34%). Kauf über dem Hoch der ersten 5 Minuten (160.56 USD), Einstieg 160.60 USD, Stop 159.00 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 16.12.2026 21:55 zu 161.47 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### PFE · Short (Wette auf fallend) · 0.51 USD
+
+- **Einstieg:** 16.12.2026 15:36, 2 Stück zu 25.79 USD
+- **Warum:** Aktie im Fokus (Rang 11/20): Volumen der ersten 5 Minuten 2.1× so hoch wie normal; erste Kerze gefallen (-0.73%). Short unter dem Tief der ersten 5 Minuten (25.80 USD), Einstieg 25.79 USD, Stop 26.20 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 16.12.2026 21:55 zu 25.54 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### FDX · Short (Wette auf fallend) · -39.10 USD
 
@@ -129,18 +138,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 14.12.2026 16:50, 4 Stück zu 678.27 USD
 - **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 2.6× so hoch wie normal; erste Kerze gefallen (-0.12%). Short unter dem Tief der ersten 5 Minuten (678.41 USD), Einstieg 678.27 USD, Stop 689.58 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 14.12.2026 21:55 zu 662.42 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### GILD · Short (Wette auf fallend) · 39.05 USD
-
-- **Einstieg:** 14.12.2026 15:36, 16 Stück zu 162.27 USD
-- **Warum:** Aktie im Fokus (Rang 15/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.51%). Short unter dem Tief der ersten 5 Minuten (162.30 USD), Einstieg 162.27 USD, Stop 165.33 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 14.12.2026 21:55 zu 159.83 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### GE · Long (Kauf) · -63.81 USD
-
-- **Einstieg:** 14.12.2026 15:36, 19 Stück zu 342.11 USD
-- **Warum:** Aktie im Fokus (Rang 6/20): Volumen der ersten 5 Minuten 2.3× so hoch wie normal; erste Kerze gestiegen (+0.42%). Kauf über dem Hoch der ersten 5 Minuten (342.04 USD), Einstieg 342.11 USD, Stop 337.10 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 14.12.2026 21:55 zu 338.75 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
