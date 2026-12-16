@@ -2,14 +2,34 @@
 
 from datetime import datetime, timezone
 
-from engine import BTC, START_BALANCE, equity, fee_rate
+from engine import BTC, F_RULE, RETIRED, RETIRED_SINCE, START_BALANCE, STOP_ATR, equity, fee_rate
 from market import HL_PREFIX, TRADER_COUNT
 
 EXIT_REASONS = {
     "stop": "Stop erreicht",
-    "time": "Drei Tage Haltedauer erreicht",
-    "sources": "Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d: alle drei draussen)",
+    "time": "Maximale Haltedauer erreicht",
+    "sources": "Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d/e/f: alle kopierten Konten draussen)",
+    "target": "Ziel erreicht",
+    "trail": "Nachziehender Stop erreicht",
 }
+LAB = "https://github.com/itslevinova-prog/Trading-Bot/blob/copy-bot-lab/copy-bot/EXIT_LAB.md"
+
+
+def stop_text(trade):
+    variant = trade["account"].split("/")[0]
+    if trade.get("stop") is None:
+        return "kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen"
+    if trade.get("trailed"):
+        return f"nachziehender Stop {amount(trade['stop'], 8)} USDT"
+    return f"Stop {amount(trade['stop'], 8)} USDT aus {STOP_ATR.get(variant) or trade.get('trail_atr')} × ATR"
+
+
+def size_text(trade):
+    if trade.get("stake") is not None:
+        return f"Einsatz {percent(trade['stake'])} des Kontos"
+    if trade.get("risk") is None:
+        return "ohne geplantes Verlustrisiko"
+    return f"geplantes Verlustrisiko {amount(trade['risk'])} USDT"
 
 
 def stamp(epoch):
@@ -76,10 +96,9 @@ def signal_reason(trade):
             f"Beim Folgecheck: Binance-Kurs {amount(trade['entry'], 8)}, "
             f"Hyperliquid-Kurs {amount(trade['mid'], 8)} USDT. "
         ) +
-        f"Stop {amount(trade['stop'], 8)} USDT aus 3 × ATR "
-        f"({amount(trade['atr'], 8)}), Menge {amount(trade['quantity'], 8)}, "
+        f"{stop_text(trade)} (ATR {amount(trade['atr'], 8)}), Menge {amount(trade['quantity'], 8)}, "
         f"Einsatz {amount(trade['quantity'] * trade['entry'])} USDT, "
-        f"geplantes Verlustrisiko {amount(trade['risk'])} USDT, "
+        f"{size_text(trade)}, "
         f"Einstiegsgebühr {amount(trade['entry_fee'])} USDT."
     )
 
@@ -118,10 +137,11 @@ def render(state):
         ]
     else:
         lines += ["Der Bitcoin-Vergleich beginnt mit dem ersten verfügbaren Kurs.", ""]
-    lines += [
+    header = [
         "| Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
+    active, retired = [], []
     open_trades = []
     for account_id, account in state["accounts"].items():
         variant, profile = account_id.split("/")
@@ -147,25 +167,30 @@ def render(state):
         cost_multiple = f"{amount(gross / closed_fees)}×" if closed_fees else "—"
         balance_text = f"{amount(balance)} USDT" if balance is not None else "Kurs fehlt"
         change_text = percent(change) if change is not None else "—"
-        lines.append(
+        (retired if account_id.split("/")[0] in RETIRED else active).append(
             f"| {variant} | {profile} | {balance_text} | {change_text} | {difference} | "
             f"{len(closed)} | {amount(fees)} USDT | {cost_multiple} |"
         )
         open_trades.extend(account["open"].values())
-    lines += [
+    lines += ["### Aktive Varianten", ""] + header + active + ["", f"### Stillgelegt (seit {RETIRED_SINCE}, keine neuen Trades)", ""]
+    lines += header + retired + [
         "",
         "¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.",
         "² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.",
         "",
-        "b und d kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indizes, Rohstoffe und Devisen (HIP-3); a und c seit 10.12.2026 nur Krypto. "
+        "b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indizes, Rohstoffe und Devisen (HIP-3); a und c seit 10.12.2026 nur Krypto. "
         "Krypto mit Binance-Spotpaar wird zum Binance-Kurs gerechnet, alles andere zum Hyperliquid-Kurs mit dessen Gebühren.",
         "",
-        "Variante a kopiert jede neue Position eines Kontos. Variante b kauft, sobald mindestens drei der ausgewählten Konten gerade dieselbe Position halten (Mehrheit), und verkauft, sobald weniger als drei davon sie noch halten. "
-        "Beide setzen den Stop beim 3-Fachen der Stundenschwankung (ATR).",
+        "**e**: kauft wie d (mindestens drei der ausgewählten Konten halten gerade dieselbe Position). Kein eigener Stop, kein Zeitlimit: "
+        "e verkauft erst, wenn alle kopierten Konten ausgestiegen sind. Einsatz 3 % bzw. 5 % des Kontos pro Position.",
         "",
-        "Variante c kauft wie a, Variante d wie b. Beide setzen den Stop doppelt so weit weg (6× ATR), damit kurze Schwankungen sie nicht aus Positionen werfen, die die kopierten Konten weiter halten. "
-        "Das Risiko pro Trade bleibt gleich, die Positionen sind dafür kleiner. d verkauft erst, wenn keines seiner kopierten Konten die Position mehr hält. "
-        "c und d sind später gestartet; ihr Abstand zu BTC zählt ab ihrem eigenen Start.",
+        f"**f**: kauft wie d und e, Einsatz 3 % bzw. 5 %. Ausstieg nach der Regel aus dem [Ausstiegs-Labor]({LAB}): {F_RULE}.",
+        "",
+        "**d**: kauft per Mehrheit wie e, setzt den Stop beim 6-Fachen der Stundenschwankung (ATR), höchstens drei Tage, "
+        "verkauft spätestens, wenn keines seiner kopierten Konten die Position mehr hält. Grösse über das Risiko bis zum Stop.",
+        "",
+        f"**Stillgelegt seit {RETIRED_SINCE}**: a (jede neue Position eines Kontos, Stop 3× ATR), b (Mehrheit, Stop 3× ATR) und "
+        "c (wie a, Stop 6× ATR) machten Minus, vor allem durch die eigenen Stops. Sie eröffnen keine neuen Trades mehr; offene laufen nach den alten Regeln aus.",
         "",
         "## Offene Positionen",
         "",
@@ -177,7 +202,7 @@ def render(state):
         direction = "steigend" if trade["side"] == "long" else "fallend"
         lines.append(
             f"- **{coin} ({market_kind(trade, native)}), {direction} · {trade['account']}**. "
-            f"Einstieg {stamp(trade['entered_at'])}, Stop {amount(trade['stop'], 8)} USDT, "
+            f"Einstieg {stamp(trade['entered_at'])}, {stop_text(trade)}, "
             f"Menge {amount(trade['quantity'], 8)}."
         )
         if symbol in marks:

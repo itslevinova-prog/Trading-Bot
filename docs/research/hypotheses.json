@@ -1251,7 +1251,7 @@
         "minimumCurrentHolders": 3
       }
     ],
-    "result": "Vorregistriert vor dem ersten Paper-Versuch.",
+    "result": "Vorregistriert vor dem ersten Paper-Versuch. Am 16.12.2026 a, b, c stillgelegt (keine neuen Trades), d läuft weiter; Nachfolger H-045.",
     "evidence": [
       "copy-bot/REPORT.md",
       "https://github.com/itslevinova-prog/Trading-Bot/blob/copy-bot-state/copy-bot/REPORT.md"
@@ -1358,6 +1358,42 @@
     "evidence": [
       "ldn-nq/engine.py",
       "ldn-nq/README.md"
+    ]
+  },
+  {
+    "id": "H-045",
+    "title": "Copy-Bot: Ausstieg nur über die kopierten Trader (e) und Labor-Regel (f)",
+    "idea": "Einstieg wie H-042 Variante d (mindestens drei ausgewählte Konten halten dieselbe Position, 24 Stunden Sperre nach einem Ausstieg), Grösse als fester Einsatz von 3 % bzw. 5 % des Kontos. e: kein eigener Stop, kein Zeitlimit, Ausstieg erst, wenn alle kopierten Konten draussen sind. f: Ausstieg nach der besten Regel aus dem Ausstiegs-Labor (Trader + Stop 6× ATR + max. 3 Tage).",
+    "economicRationale": "Auswertung aller 1853 Paper-Trades aus H-042 bis 16.12.2026: Ausstiege durch eigene Stops -7’010 USD (112 Trades), Ausstiege der kopierten Konten +1’337 USD (1665 Trades), Drei-Tage-Limit +117 USD (76 Trades). Die eigenen Stops könnten Positionen beenden, die die Konten danach mit Gewinn schliessen.",
+    "data": "Öffentliche Hyperliquid-Info-API und Binance-Spotkurse wie H-042; Ausstiegs-Labor mit 5-Minuten-Kerzen und userFillsByTime der kopierten Konten.",
+    "metric": "Paper-Rendite je Konto nach Gebühren im Vergleich zu d und BTC; Brutto / Gebühren.",
+    "successThreshold": "Nach mindestens 30 abgeschlossenen Trades: Rendite über d und über BTC, Brutto / Gebühren >= 2.",
+    "killCriterion": "Nach 30 abgeschlossenen Trades Rendite unter d oder Kontoverlust > 15 %: rejected.",
+    "status": "open",
+    "variantsTested": [],
+    "plannedVariants": [
+      {
+        "id": "e",
+        "exit": "alle kopierten Konten draussen",
+        "stakes": [
+          0.03,
+          0.05
+        ]
+      },
+      {
+        "id": "f",
+        "exit": "Trader + Stop 6× ATR + max. 3 Tage",
+        "stakes": [
+          0.03,
+          0.05
+        ]
+      }
+    ],
+    "result": "Vorregistriert vor dem ersten Paper-Trade. Ausstiegs-Labor 16.12.2026 (Mehrheits-Einstiege, 15 nachrechenbare, Kontorendite bei 5 % Einsatz): Trader + Stop 6× ATR + max. 3 Tage +0,31 % (Hälften +0,11 % / +0,20 %, gewählt für f); alle kopierten Konten draussen ohne Stop -0,74 % (Hälften +0,28 % / -1,01 %). Bei Einzel-Einstiegen (726) waren alle 16 Regeln negativ, ohne Stop -6,24 %, Stop 3× ATR -14,38 %. Datenbasis für Mehrheits-Einstiege sehr klein.",
+    "evidence": [
+      "copy-bot/engine.py",
+      "copy-bot/exit_lab.py",
+      "copy-bot/README.md"
     ]
   }
 ]

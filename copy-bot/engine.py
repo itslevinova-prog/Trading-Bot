@@ -12,22 +12,42 @@ HYPERLIQUID_FEE = 0.00045  # Hyperliquid native perps, taker, base tier
 HIP3_FEE = 0.0009  # HIP-3 markets (stocks, indices, commodities): about twice the native rate
 # Marks a state whose trader snapshots cover every Hyperliquid perp dex.
 MARKETS = "alle"
-PROFILES = {"vorsichtig": 0.005, "normal": 0.01, "aggressiv": 0.02}
-# Traders needed to enter. a/c: copy a single new position. b/d: majority, at
+# a-d size by risk up to the stop (share of the account lost if the stop is hit).
+RISK_PROFILES = {"vorsichtig": 0.005, "normal": 0.01, "aggressiv": 0.02}
+PROFILES = RISK_PROFILES
+# e/f size by a fixed stake: share of the account put into the position.
+STAKE_PROFILES = {"3-prozent": 0.03, "5-prozent": 0.05}
+# Traders needed to enter. a/c: copy a single new position. b/d/e/f: majority, at
 # least three selected traders currently hold the same coin and direction.
-VARIANTS = {"a": 1, "b": 3, "c": 1, "d": 3}
+VARIANTS = {"a": 1, "b": 3, "c": 1, "d": 3, "e": 3, "f": 3}
+VARIANT_PROFILES = {
+    "a": RISK_PROFILES, "b": RISK_PROFILES, "c": RISK_PROFILES, "d": RISK_PROFILES,
+    "e": STAKE_PROFILES, "f": STAKE_PROFILES,
+}
 CONSENSUS = 3
-CONSENSUS_VARIANTS = {"b", "d"}
+CONSENSUS_VARIANTS = {"b", "d", "e", "f"}
+# f leaves by the rule that did best in the exit lab (copy-bot/EXIT_LAB.md on copy-bot-lab).
+# Chosen 16.12.2026: best majority-entry rule that was positive overall and in both halves
+# (15 entries, account +0,31 % at 5 % stake, halves +0,11 % / +0,20 %). Same exit as d; f sizes by stake.
+F_RULE = "Trader + Stop 6× ATR + max. 3 Tage"
+F_EXIT = {"trader": "alle", "stop": 6, "hold": 3 * DAY}
 # Stop distance in hourly ATRs. c/d give positions room to follow the trader;
-# the risk per trade stays the same, so their positions are smaller.
-STOP_ATR = {"a": 3, "b": 3, "c": 6, "d": 6}
+# the risk per trade stays the same, so their positions are smaller. e has no stop.
+STOP_ATR = {"a": 3, "b": 3, "c": 6, "d": 6, "e": None, "f": F_EXIT.get("stop")}
+TARGET_ATR = {"f": F_EXIT.get("target")}
+TRAIL_ATR = {"f": F_EXIT.get("trail")}
+# Longest holding time; None = no limit.
+MAX_HOLD = {"a": 3 * DAY, "b": 3 * DAY, "c": 3 * DAY, "d": 3 * DAY, "e": None, "f": F_EXIT.get("hold")}
 # Exit once fewer than this many of the copied traders still hold the position.
-# d stays in until all of its traders are out.
-EXIT_BELOW = {"a": 1, "b": 3, "c": 1, "d": 1}
+# d, e and f stay in until all of their traders are out; 0 = ignore the traders.
+EXIT_BELOW = {"a": 1, "b": 3, "c": 1, "d": 1, "e": 1, "f": 1 if F_EXIT.get("trader") else 0}
 # a and c copy only crypto: on HIP-3 markets (stocks, indices, ...) single traders
 # mostly jumped in and out within the hour, which lost money after fees.
 CRYPTO_ONLY = {"a", "c"}
-COOLDOWN = DAY  # after an exit, b and d wait a day before re-entering the same position
+# a, b and c lost money (mostly through their own stops): no new trades, open ones run out.
+RETIRED = {"a", "b", "c"}
+RETIRED_SINCE = "16.12.2026"
+COOLDOWN = DAY  # after an exit, majority variants wait a day before re-entering the same position
 BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05
 
@@ -49,7 +69,7 @@ def new_account(now=None, btc=None):
 def ensure_accounts(state, now, prices):
     """Add accounts of new variants to an existing state without touching the others."""
     for variant in VARIANTS:
-        for profile in PROFILES:
+        for profile in VARIANT_PROFILES[variant]:
             account_id = f"{variant}/{profile}"
             if account_id not in state["accounts"]:
                 state["accounts"][account_id] = new_account(now, prices.get(BTC))
@@ -70,7 +90,7 @@ def new_state():
         "accounts": {
             f"{variant}/{profile}": new_account()
             for variant in VARIANTS
-            for profile in PROFILES
+            for profile in VARIANT_PROFILES[variant]
         },
         "closed": [],
     }
@@ -151,14 +171,28 @@ def settle_exits(state, now, positions, prices):
             price = prices.get(trade["symbol"])
             if price is None:
                 continue
-            stopped = price <= trade["stop"] if side == "long" else price >= trade["stop"]
-            if stopped:
-                reason = "stop"
-            elif now - trade["entered_at"] >= 3 * DAY:
+            variant = trade["account"].split("/")[0]
+            sign = 1 if side == "long" else -1
+            stop, target = trade.get("stop"), trade.get("target")
+            hold = MAX_HOLD.get(variant, 3 * DAY)
+            if stop is not None and sign * (price - stop) <= 0:
+                reason = "trail" if trade.get("trailed") else "stop"
+            elif target is not None and sign * (price - target) >= 0:
+                reason = "target"
+            elif hold is not None and now - trade["entered_at"] >= hold:
                 reason = "time"
             elif len(trade["remaining"]) < trade["required"]:
                 reason = "sources"
             else:
+                trail = trade.get("trail_atr")
+                if trail:
+                    best = trade.get("best", trade["entry"])
+                    best = max(best, price) if sign > 0 else min(best, price)
+                    trade["best"] = best
+                    level = best - sign * trail * trade["atr"]
+                    if stop is None or sign * (level - stop) > 0:
+                        trade["stop"] = level
+                        trade["trailed"] = True
                 continue
             fee = price * trade["quantity"] * fee_rate(trade["symbol"])
             gross = profit(trade, price)
@@ -181,9 +215,16 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
         return
     price = prices[signal["symbol"]]
     rate = fee_rate(signal["symbol"])
-    distance = STOP_ATR[variant] * atr
-    stop = price - distance if signal["side"] == "long" else price + distance
-    if stop <= 0:
+    sign = 1 if signal["side"] == "long" else -1
+    stop_atr, trail_atr = STOP_ATR.get(variant), TRAIL_ATR.get(variant)
+    stop = price - sign * stop_atr * atr if stop_atr else None
+    if stop is None and trail_atr:
+        stop = price - sign * trail_atr * atr
+    if stop is not None and stop <= 0:
+        return
+    target_atr = TARGET_ATR.get(variant)
+    target = price + sign * target_atr * atr if target_atr else None
+    if target is not None and target <= 0:
         return
     account_equity = equity(account, prices)
     reserved = sum(
@@ -193,16 +234,27 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
     free = min(account["balance"], account_equity) - reserved
     if free <= 0:
         return
-    per_unit_risk = distance + rate * (price + stop)
-    quantity = min(account_equity * PROFILES[profile] / per_unit_risk, free / (price * (1 + rate)))
+    per_unit_risk = None if stop is None else abs(price - stop) + rate * (price + stop)
+    stakes = VARIANT_PROFILES[variant]
+    if stakes is STAKE_PROFILES:
+        quantity = min(account_equity * stakes[profile] / price, free / (price * (1 + rate)))
+    else:
+        quantity = min(account_equity * stakes[profile] / per_unit_risk, free / (price * (1 + rate)))
     entry_fee = quantity * price * rate
     account["balance"] -= entry_fee
-    account["open"][key] = {
+    trade = {
         **signal, "account": account_id, "required": EXIT_BELOW[variant],
         "remaining": list(signal["wallets"]), "entered_at": now, "entry": price,
         "mid": mid, "atr": atr, "stop": stop, "quantity": quantity, "entry_fee": entry_fee,
-        "risk": quantity * per_unit_risk,
+        "risk": None if per_unit_risk is None else quantity * per_unit_risk,
     }
+    if stakes is STAKE_PROFILES:
+        trade["stake"] = stakes[profile]
+    if target is not None:
+        trade["target"] = target
+    if trail_atr:
+        trade["trail_atr"] = trail_atr
+    account["open"][key] = trade
 
 
 def usable(signal, prices, mids, atrs):
@@ -219,7 +271,8 @@ def check(state, now, positions, prices, pairs, mids, atrs):
             continue
         key = f"{signal['coin']}:{signal['side']}"
         for account_id, account in state["accounts"].items():
-            if account_id.split("/")[0] not in CONSENSUS_VARIANTS:
+            variant = account_id.split("/")[0]
+            if variant not in CONSENSUS_VARIANTS or variant in RETIRED:
                 continue
             cooldown = account.setdefault("cooldown", {})
             if cooldown.get(key, 0) > now:
@@ -238,7 +291,7 @@ def check(state, now, positions, prices, pairs, mids, atrs):
         ]
         for account_id, account in state["accounts"].items():
             variant, _ = account_id.split("/")
-            if variant in CRYPTO_ONLY and ":" in coin:
+            if variant in RETIRED or (variant in CRYPTO_ONLY and ":" in coin):
                 continue
             if variant not in CONSENSUS_VARIANTS and len(still_open) >= VARIANTS[variant]:
                 open_trade(account, account_id, {**signal, "wallets": still_open}, now, prices, atr, mid)
