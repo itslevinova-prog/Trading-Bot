@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 19:48 (Schweizer Zeit).
+Letzter Check: 16.12.2026 19:49 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,98%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,94%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’630.36 USD | -3,70% | 42 | 36% | 1 |
-| normal | 1,0% (max. 2× Kapital) | 9’256.30 USD | -7,44% | 38 | 32% | 1 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’522.20 USD | -14,78% | 38 | 34% | 1 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’630.36 USD | -3,70% | 42 | 36% | 2 |
+| normal | 1,0% (max. 2× Kapital) | 9’256.30 USD | -7,44% | 38 | 32% | 2 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’522.20 USD | -14,78% | 38 | 34% | 2 |
 
 ## Heutige Auswahl (2026-12-16, US-Datum)
 
@@ -26,7 +26,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 4 | IBM | 3.5× | +0,26% | Long (Kauf) | 266.92 | 264.33 | eingestiegen |
 | 5 | BKNG | 3.3× | +0,56% | Long (Kauf) | 146.77 | 144.86 | eingestiegen |
 | 6 | GM | 3.2× | -0,21% | Short (Wette auf fallend) | 80.33 | 81.44 | wartet |
-| 7 | MS | 2.6× | +0,34% | Long (Kauf) | 160.56 | 159.00 | wartet |
+| 7 | MS | 2.6× | +0,34% | Long (Kauf) | 160.56 | 159.00 | eingestiegen |
 | 8 | FDX | 2.5× | -0,14% | Short (Wette auf fallend) | 291.93 | 294.79 | eingestiegen |
 | 9 | DIS | 2.3× | -1,24% | Short (Wette auf fallend) | 124.18 | 126.72 | eingestiegen |
 | 10 | AXP | 2.3× | -0,43% | Short (Wette auf fallend) | 286.95 | 289.50 | eingestiegen |
@@ -46,6 +46,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
 | PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.67 |
+| MS | Long (Kauf) | 57 | 160.60 | 159.00 | 160.70 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
