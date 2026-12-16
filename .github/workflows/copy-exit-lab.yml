@@ -1,0 +1,49 @@
+name: copy-exit-lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copy-exit-lab
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  lab:
+    name: Ausstiegs-Labor
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paper-Zustand lesen (nur lesen)
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/copy-bot-state
+          git show FETCH_HEAD:copy-bot/state.json > "$RUNNER_TEMP/state.json"
+      - name: Einstiege mit verschiedenen Ausstiegen nachrechnen
+        working-directory: copy-bot
+        run: python3 exit_lab.py "$RUNNER_TEMP/state.json" "$RUNNER_TEMP/lab"
+      - name: Ergebnis auf copy-bot-lab sichern
+        run: |
+          cat "$RUNNER_TEMP/lab/EXIT_LAB.md" >> "$GITHUB_STEP_SUMMARY"
+          worktree="$RUNNER_TEMP/lab-branch"
+          if git ls-remote --exit-code --heads origin refs/heads/copy-bot-lab >/dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/copy-bot-lab
+            git worktree add --detach "$worktree" FETCH_HEAD
+          else
+            git worktree add --detach --no-checkout "$worktree" HEAD
+            git -C "$worktree" switch --orphan copy-bot-lab
+          fi
+          mkdir -p "$worktree/copy-bot"
+          cp "$RUNNER_TEMP/lab/EXIT_LAB.md" "$RUNNER_TEMP/lab/exit_lab.json" "$worktree/copy-bot/"
+          cd "$worktree"
+          git add -- copy-bot/EXIT_LAB.md copy-bot/exit_lab.json
+          git config user.name "itslevinova-prog"
+          git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
+          git diff --cached --quiet || git commit -qm 'Copy-Bot: Ausstiegs-Labor'
+          git push origin HEAD:refs/heads/copy-bot-lab
