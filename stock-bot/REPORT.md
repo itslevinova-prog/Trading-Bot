@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 15:42 (Schweizer Zeit).
+Letzter Check: 16.12.2026 15:44 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,57%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,59%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -22,7 +22,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | SO | 13.6× | -0,02% | Short (Wette auf fallend) | 90.65 | 90.97 | wartet |
 | 2 | CAT | 4.0× | +0,15% | Long (Kauf) | 551.00 | 543.97 | eingestiegen |
-| 3 | NVDA | 3.7× | +1,34% | Long (Kauf) | 123.66 | 121.51 | wartet |
+| 3 | NVDA | 3.7× | +1,34% | Long (Kauf) | 123.66 | 121.51 | eingestiegen |
 | 4 | IBM | 3.5× | +0,26% | Long (Kauf) | 266.92 | 264.33 | wartet |
 | 5 | BKNG | 3.3× | +0,56% | Long (Kauf) | 146.77 | 144.86 | eingestiegen |
 | 6 | GM | 3.2× | -0,21% | Short (Wette auf fallend) | 80.33 | 81.44 | wartet |
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 550.43 |
-| CSCO | Long (Kauf) | 66 | 121.85 | 120.41 | 120.83 |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 290.52 |
-| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.42 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.94 |
+| CAT | Long (Kauf) | 13 | 551.11 | 543.97 | 550.80 |
+| CSCO | Long (Kauf) | 66 | 121.85 | 120.41 | 120.66 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 290.76 |
+| ORCL | Long (Kauf) | 1 | 115.52 | 111.77 | 113.32 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.85 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
