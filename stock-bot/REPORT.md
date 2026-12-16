@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 16.12.2026 17:35 (Schweizer Zeit).
+Letzter Check: 16.12.2026 17:41 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,89%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -4,79%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,10 +45,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 291.21 |
-| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.72 |
-| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 289.11 |
-| SO | Short (Wette auf fallend) | 79 | 90.63 | 90.97 | 90.87 |
+| FDX | Short (Wette auf fallend) | 13 | 291.87 | 294.79 | 291.48 |
+| PFE | Short (Wette auf fallend) | 2 | 25.79 | 26.20 | 25.73 |
+| AXP | Short (Wette auf fallend) | 27 | 286.89 | 289.50 | 288.99 |
+| SO | Short (Wette auf fallend) | 79 | 90.63 | 90.97 | 90.92 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
