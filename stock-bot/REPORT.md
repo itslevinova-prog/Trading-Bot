@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 16:00 (Schweizer Zeit).
+Letzter Check: 17.12.2026 16:01 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,93%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,03%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -32,7 +32,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 10 | AXP | 1.5× | -0,16% | Short (Wette auf fallend) | 290.22 | 292.35 | eingestiegen |
 | 11 | FDX | 1.4× | +0,22% | Long (Kauf) | 298.00 | 295.49 | eingestiegen |
 | 12 | INTC | 1.4× | +1,68% | Long (Kauf) | 56.59 | 54.87 | eingestiegen |
-| 13 | LIN | 1.4× | +0,50% | Long (Kauf) | 491.99 | 488.66 | wartet |
+| 13 | LIN | 1.4× | +0,50% | Long (Kauf) | 491.99 | 488.66 | eingestiegen |
 | 14 | ABT | 1.3× | +0,41% | Long (Kauf) | 103.80 | 102.59 | eingestiegen |
 | 15 | SBUX | 1.3× | +1,76% | Long (Kauf) | 102.27 | 100.11 | eingestiegen |
 | 16 | LOW | 1.3× | +0,90% | Long (Kauf) | 214.90 | 212.49 | wartet |
@@ -46,11 +46,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
 | ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.53 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 484.95 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.27 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.65 |
-| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.25 |
-| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 118.99 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 482.76 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.01 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.69 |
+| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.08 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.02 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
