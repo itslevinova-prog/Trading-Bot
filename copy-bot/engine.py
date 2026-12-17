@@ -1,6 +1,7 @@
 """Signal tracking and simulated accounts. No exchange orders are generated."""
 
 from collections import defaultdict
+import math
 
 from market import DAY, HL_PREFIX
 
@@ -19,28 +20,45 @@ PROFILES = RISK_PROFILES
 STAKE_PROFILES = {"3-prozent": 0.03, "5-prozent": 0.05}
 # Traders needed to enter. a/c: copy a single new position. b/d/e/f: majority, at
 # least three selected traders currently hold the same coin and direction.
-VARIANTS = {"a": 1, "b": 3, "c": 1, "d": 3, "e": 3, "f": 3}
+VARIANTS = {"a": 1, "b": 3, "c": 1, "d": 3, "e": 3, "f": 3, "d2": 3}
 VARIANT_PROFILES = {
     "a": RISK_PROFILES, "b": RISK_PROFILES, "c": RISK_PROFILES, "d": RISK_PROFILES,
-    "e": STAKE_PROFILES, "f": STAKE_PROFILES,
+    "e": STAKE_PROFILES, "f": STAKE_PROFILES, "d2": RISK_PROFILES,
 }
 CONSENSUS = 3
-CONSENSUS_VARIANTS = {"b", "d", "e", "f"}
+CONSENSUS_VARIANTS = {"b", "d", "e", "f", "d2"}
 # f leaves by the rule that did best in the exit lab (copy-bot/EXIT_LAB.md on copy-bot-lab).
 # Chosen 16.12.2026: best majority-entry rule that was positive overall and in both halves
 # (15 entries, account +0,31 % at 5 % stake, halves +0,11 % / +0,20 %). Same exit as d; f sizes by stake.
 F_RULE = "Trader + Stop 6× ATR + max. 3 Tage"
 F_EXIT = {"trader": "alle", "stop": 6, "hold": 3 * DAY}
+# d2 = d, but leaves as soon as half of the copied traders are out (Levi's idea, 17.12.2026).
+# Exit lab 17.12.2026 (20 majority entries): all rules negative; d's rule -0,68 %, this one -1,19 %.
+# Runs anyway as a live comparison to d; same entry and sizing as d.
+D2_RULE = "Hälfte draussen + Stop 6× ATR + max. 3 Tage"
+D2_EXIT = {"trader": 0.5, "stop": 6, "hold": 3 * DAY}
 # Stop distance in hourly ATRs. c/d give positions room to follow the trader;
 # the risk per trade stays the same, so their positions are smaller. e has no stop.
-STOP_ATR = {"a": 3, "b": 3, "c": 6, "d": 6, "e": None, "f": F_EXIT.get("stop")}
-TARGET_ATR = {"f": F_EXIT.get("target")}
-TRAIL_ATR = {"f": F_EXIT.get("trail")}
+STOP_ATR = {"a": 3, "b": 3, "c": 6, "d": 6, "e": None, "f": F_EXIT.get("stop"), "d2": D2_EXIT.get("stop")}
+TARGET_ATR = {"f": F_EXIT.get("target"), "d2": D2_EXIT.get("target")}
+TRAIL_ATR = {"f": F_EXIT.get("trail"), "d2": D2_EXIT.get("trail")}
 # Longest holding time; None = no limit.
-MAX_HOLD = {"a": 3 * DAY, "b": 3 * DAY, "c": 3 * DAY, "d": 3 * DAY, "e": None, "f": F_EXIT.get("hold")}
+MAX_HOLD = {"a": 3 * DAY, "b": 3 * DAY, "c": 3 * DAY, "d": 3 * DAY, "e": None, "f": F_EXIT.get("hold"),
+            "d2": D2_EXIT.get("hold")}
 # Exit once fewer than this many of the copied traders still hold the position.
 # d, e and f stay in until all of their traders are out; 0 = ignore the traders.
-EXIT_BELOW = {"a": 1, "b": 3, "c": 1, "d": 1, "e": 1, "f": 1 if F_EXIT.get("trader") else 0}
+EXIT_BELOW = {"a": 1, "b": 3, "c": 1, "d": 1, "e": 1, "f": 1 if F_EXIT.get("trader") else 0, "d2": 1}
+# Leave once at least this share of the copied traders is out (overrides EXIT_BELOW).
+EXIT_SHARE = {"d2": D2_EXIT["trader"]} if isinstance(D2_EXIT.get("trader"), float) else {}
+
+
+def required_holders(variant, wallets):
+    """Fewest copied traders that must still hold the position to stay in."""
+    share = EXIT_SHARE.get(variant)
+    if share is None:
+        return EXIT_BELOW[variant]
+    out_needed = max(1, math.ceil(share * len(wallets) - 1e-9))
+    return len(wallets) - out_needed + 1
 # a and c copy only crypto: on HIP-3 markets (stocks, indices, ...) single traders
 # mostly jumped in and out within the hour, which lost money after fees.
 CRYPTO_ONLY = {"a", "c"}
@@ -243,7 +261,7 @@ def open_trade(account, account_id, signal, now, prices, atr, mid):
     entry_fee = quantity * price * rate
     account["balance"] -= entry_fee
     trade = {
-        **signal, "account": account_id, "required": EXIT_BELOW[variant],
+        **signal, "account": account_id, "required": required_holders(variant, signal["wallets"]),
         "remaining": list(signal["wallets"]), "entered_at": now, "entry": price,
         "mid": mid, "atr": atr, "stop": stop, "quantity": quantity, "entry_fee": entry_fee,
         "risk": None if per_unit_risk is None else quantity * per_unit_risk,

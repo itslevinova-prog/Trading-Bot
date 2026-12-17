@@ -163,6 +163,25 @@ class TrailAndTarget(Base):
             self.assertEqual(self.state["closed"][-1]["exit"]["reason"], "time")
 
 
+class VariantD2(Base):
+    def test_d2_leaves_when_half_of_the_traders_are_out(self):
+        self.tick(WALLETS[:3])
+        trade = self.trade("d2/normal")
+        self.assertEqual(trade["required"], 2)
+        self.assertIsNotNone(trade["risk"])
+        self.tick(WALLETS[1:3])
+        self.assertIsNotNone(self.trade("d2/normal"))
+        self.assertIsNotNone(self.trade("d/normal"))
+        self.tick(WALLETS[2:3])
+        self.assertIsNone(self.trade("d2/normal"))
+        self.assertIsNotNone(self.trade("d/normal"))
+        self.assertEqual(self.state["closed"][-1]["exit"]["reason"], "sources")
+
+    def test_four_traders_need_two_out(self):
+        self.assertEqual(engine.required_holders("d2", WALLETS[:4]), 3)
+        self.assertEqual(engine.required_holders("d", WALLETS[:4]), 1)
+
+
 class Report(Base):
     def test_report_with_open_e_trade_and_sections(self):
         self.tick(WALLETS[:3])
@@ -173,6 +192,7 @@ class Report(Base):
         self.assertIn("Einsatz 3,00 % des Kontos", text)
         active = text.split("### Aktive Varianten")[1].split("### Stillgelegt")[0]
         self.assertIn("| e ", active)
+        self.assertIn("| d2 ", active)
         self.assertNotIn("| a ", active)
 
 
