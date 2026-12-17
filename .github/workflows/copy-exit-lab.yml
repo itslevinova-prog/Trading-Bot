@@ -2,6 +2,11 @@ name: copy-exit-lab
 
 on:
   workflow_dispatch:
+    inputs:
+      nur_mehrheit:
+        description: 'Nur Mehrheits-Einstiege (d, e, f) nachrechnen, viel schneller'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -27,7 +32,12 @@ jobs:
           git show FETCH_HEAD:copy-bot/state.json > "$RUNNER_TEMP/state.json"
       - name: Einstiege mit verschiedenen Ausstiegen nachrechnen
         working-directory: copy-bot
-        run: python3 exit_lab.py "$RUNNER_TEMP/state.json" "$RUNNER_TEMP/lab"
+        env:
+          ONLY_MAJORITY: ${{ inputs.nur_mehrheit }}
+        run: |
+          args=()
+          if [[ "$ONLY_MAJORITY" == "true" ]]; then args+=(--nur-mehrheit); fi
+          python3 exit_lab.py "$RUNNER_TEMP/state.json" "$RUNNER_TEMP/lab" "${args[@]}"
       - name: Ergebnis auf copy-bot-lab sichern
         run: |
           cat "$RUNNER_TEMP/lab/EXIT_LAB.md" >> "$GITHUB_STEP_SUMMARY"
