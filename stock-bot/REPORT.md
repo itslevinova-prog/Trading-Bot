@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 18:48 (Schweizer Zeit).
+Letzter Check: 17.12.2026 18:54 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -45,13 +45,13 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.72 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 496.60 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.97 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.89 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.81 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 496.77 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.94 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.90 |
 | SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.03 |
-| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.34 |
-| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.47 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.50 |
+| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.50 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
