@@ -1395,5 +1395,29 @@
       "copy-bot/exit_lab.py",
       "copy-bot/README.md"
     ]
+  },
+  {
+    "id": "H-046",
+    "title": "Copy-Bot: d2 – Ausstieg, sobald die Hälfte der kopierten Konten draussen ist",
+    "idea": "Wie H-042 Variante d (Einstieg per Mehrheit, Stop 6× ATR, höchstens 3 Tage, Grösse über das Risiko 0,5/1/2 %), aber Ausstieg schon, wenn mindestens die Hälfte der kopierten Konten die Position geschlossen hat, statt erst wenn alle draussen sind.",
+    "economicRationale": "Die kopierten Konten steigen selten gleichzeitig aus. Bei d endeten 5 von 9 Trades am 3-Tage-Limit mit kleinem Minus, oft war schon ein Konto draussen. Ein früherer Ausstieg könnte Verluste nach dem Abgang der Mehrheit vermeiden.",
+    "data": "Öffentliche Hyperliquid-Info-API und Binance-Spotkurse wie H-042; Ausstiegs-Labor mit 5-Minuten-Kerzen und userFillsByTime.",
+    "metric": "Paper-Rendite je Profil nach Gebühren im direkten Vergleich zu d (gleiche Einstiege, gleiche Grösse).",
+    "successThreshold": "Nach mindestens 20 abgeschlossenen Trades: Rendite über d in mindestens zwei von drei Profilen.",
+    "killCriterion": "Nach 20 abgeschlossenen Trades Rendite unter d in allen Profilen: rejected.",
+    "status": "open",
+    "variantsTested": [],
+    "plannedVariants": [
+      {
+        "id": "d2",
+        "exit": "Hälfte draussen + Stop 6× ATR + max. 3 Tage"
+      }
+    ],
+    "result": "Vorregistriert vor dem ersten Paper-Trade. Ausstiegs-Labor 17.12.2026 (20 Mehrheits-Einstiege, Kontorendite bei 5 % Einsatz): alle 31 Regeln negativ; Regel von d -0,68 %, d2-Regel -1,19 %, Hälfte draussen ohne Stop -2,51 %, beste Regel 4 Stunden halten -0,37 %. Auf Wunsch des Repo-Besitzers trotzdem als Live-Vergleich gestartet.",
+    "evidence": [
+      "copy-bot/engine.py",
+      "copy-bot/exit_lab.py",
+      "copy-bot/README.md"
+    ]
   }
 ]

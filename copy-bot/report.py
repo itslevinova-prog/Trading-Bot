@@ -2,13 +2,13 @@
 
 from datetime import datetime, timezone
 
-from engine import BTC, F_RULE, RETIRED, RETIRED_SINCE, START_BALANCE, STOP_ATR, equity, fee_rate
+from engine import BTC, D2_RULE, F_RULE, RETIRED, RETIRED_SINCE, START_BALANCE, STOP_ATR, equity, fee_rate
 from market import HL_PREFIX, TRADER_COUNT
 
 EXIT_REASONS = {
     "stop": "Stop erreicht",
     "time": "Maximale Haltedauer erreicht",
-    "sources": "Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d/e/f: alle kopierten Konten draussen)",
+    "sources": "Kopierte Konten ausgestiegen (a/c: das kopierte Konto, b: Mehrheit nicht mehr gegeben, d/e/f: alle kopierten Konten draussen, d2: siehe Regel)",
     "target": "Ziel erreicht",
     "trail": "Nachziehender Stop erreicht",
 }
@@ -185,6 +185,8 @@ def render(state):
         "e verkauft erst, wenn alle kopierten Konten ausgestiegen sind. Einsatz 3 % bzw. 5 % des Kontos pro Position.",
         "",
         f"**f**: kauft wie d und e, Einsatz 3 % bzw. 5 %. Ausstieg nach der Regel aus dem [Ausstiegs-Labor]({LAB}): {F_RULE}.",
+        "",
+        f"**d2**: wie d (gleicher Einstieg, gleiche Grösse), aber anderer Ausstieg aus dem [Ausstiegs-Labor]({LAB}): {D2_RULE}.",
         "",
         "**d**: kauft per Mehrheit wie e, setzt den Stop beim 6-Fachen der Stundenschwankung (ATR), höchstens drei Tage, "
         "verkauft spätestens, wenn keines seiner kopierten Konten die Position mehr hält. Grösse über das Risiko bis zum Stop.",
