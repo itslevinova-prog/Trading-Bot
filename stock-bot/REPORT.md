@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 19:24 (Schweizer Zeit).
+Letzter Check: 17.12.2026 19:29 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,02%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,98%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | vorsichtig | 0,5% (max. 1× Kapital) | 9’623.80 USD | -3,76% | 45 | 36% | 5 |
-| normal | 1,0% (max. 2× Kapital) | 9’252.52 USD | -7,47% | 41 | 34% | 7 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’516.15 USD | -14,84% | 41 | 37% | 6 |
+| normal | 1,0% (max. 2× Kapital) | 9’252.13 USD | -7,48% | 42 | 33% | 6 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’515.76 USD | -14,84% | 42 | 36% | 5 |
 
 ## Heutige Auswahl (2026-12-17, US-Datum)
 
@@ -45,17 +45,22 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.75 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 500.90 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.81 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 34.06 |
-| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.00 |
-| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.39 |
-| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.43 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.81 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 501.38 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.95 |
+| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.10 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.37 |
+| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.44 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### NKE · Short (Wette auf fallend) · -0.39 USD
+
+- **Einstieg:** 17.12.2026 15:36, 1 Stück zu 33.72 USD
+- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gefallen (-0.06%). Short unter dem Tief der ersten 5 Minuten (33.73 USD), Einstieg 33.72 USD, Stop 34.10 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 17.12.2026 19:29 zu 34.11 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### AXP · Short (Wette auf fallend) · -53.91 USD
 
@@ -140,12 +145,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 15.12.2026 15:36, 27 Stück zu 195.84 USD
 - **Warum:** Aktie im Fokus (Rang 9/20): Volumen der ersten 5 Minuten 1.9× so hoch wie normal; erste Kerze gestiegen (+0.75%). Kauf über dem Hoch der ersten 5 Minuten (195.80 USD), Einstieg 195.84 USD, Stop 193.17 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 15.12.2026 17:51 zu 193.12 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### PYPL · Short (Wette auf fallend) · 1.63 USD
-
-- **Einstieg:** 14.12.2026 18:18, 4 Stück zu 54.99 USD
-- **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 1.9× so hoch wie normal; erste Kerze gefallen (-1.71%). Short unter dem Tief der ersten 5 Minuten (55.00 USD), Einstieg 54.99 USD, Stop 56.23 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 14.12.2026 21:55 zu 54.58 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
