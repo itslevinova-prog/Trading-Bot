@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 18:47 (Schweizer Zeit).
+Letzter Check: 17.12.2026 18:48 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,16%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,14%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -35,7 +35,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 13 | LIN | 1.4× | +0,50% | Long (Kauf) | 491.99 | 488.66 | eingestiegen |
 | 14 | ABT | 1.3× | +0,41% | Long (Kauf) | 103.80 | 102.59 | eingestiegen |
 | 15 | SBUX | 1.3× | +1,76% | Long (Kauf) | 102.27 | 100.11 | eingestiegen |
-| 16 | LOW | 1.3× | +0,90% | Long (Kauf) | 214.90 | 212.49 | wartet |
+| 16 | LOW | 1.3× | +0,90% | Long (Kauf) | 214.90 | 212.49 | eingestiegen |
 | 17 | UBER | 1.3× | -0,30% | Short (Wette auf fallend) | 58.42 | 59.06 | wartet |
 | 18 | BA | 1.3× | -0,01% | Short (Wette auf fallend) | 150.00 | 151.61 | wartet |
 | 19 | AMD | 1.2× | +2,00% | Long (Kauf) | 482.95 | 471.96 | eingestiegen |
@@ -46,11 +46,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
 | ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.72 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 496.63 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 58.01 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 496.60 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.97 |
 | NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.89 |
-| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 101.98 |
-| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.31 |
+| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.03 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.34 |
 | MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.47 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
