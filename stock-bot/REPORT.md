@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 15:38 (Schweizer Zeit).
+Letzter Check: 17.12.2026 15:40 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,45%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,37%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -20,7 +20,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | ACN | 14.8× | -3,05% | Short (Wette auf fallend) | 215.75 | 225.63 | wartet |
+| 1 | ACN | 14.8× | -3,05% | Short (Wette auf fallend) | 215.75 | 225.63 | eingestiegen |
 | 2 | MRK | 8.7× | +0,88% | Long (Kauf) | 139.61 | 137.15 | wartet |
 | 3 | UNP | 4.0× | +0,54% | Long (Kauf) | 276.66 | 274.00 | wartet |
 | 4 | WMT | 3.4× | +0,29% | Long (Kauf) | 118.99 | 118.28 | wartet |
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.51 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 480.84 |
-| AXP | Short (Wette auf fallend) | 24 | 290.16 | 292.35 | 291.34 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 56.90 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.79 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.47 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 479.41 |
+| AXP | Short (Wette auf fallend) | 24 | 290.16 | 292.35 | 290.71 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.03 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.76 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
