@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 16.12.2026 20:28 (Schweizer Zeit).
+Letzter Check: 17.12.2026 14:47 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,32 +10,29 @@ Letzter Check: 16.12.2026 20:28 (Schweizer Zeit).
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | vorwoche | Muster aus Di–Fr der Vorwoche (wie in der Vorlage) | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
 | 3wochen | Muster aus Di–Fr der letzten 3 Wochen | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
-| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’234.20 USD | +0,94% | 2 | 1 | 1 | 0 |
+| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’267.20 USD | +1,07% | 3 | 1 | 1 | 0 |
 
-## Heutige Session (2026-12-16)
+## Heutige Session (2026-12-17)
 
 Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 1.
 
-- 09:02 · vorwoche · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
-- 09:02 · 3wochen · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: 1×, Ziel in 0%; nötig ≥ 5× und ≥ 55%)
-- 09:02 · ohne-filter · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ✅ gehandelt
+- 12:50 · vorwoche · Long (Kauf) · long|BOS nach 3-5 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
+- 12:50 · 3wochen · Long (Kauf) · long|BOS nach 3-5 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
+- 12:50 · ohne-filter · Long (Kauf) · long|BOS nach 3-5 Kerzen|Anlauf <3 · ✅ gehandelt
 
 <details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
 
-- 09:01: Sweep von Tief 26235.25 (08:03): Extrem 26231.50 (3.75 Punkte dahinter), zurück innerhalb um 09:01. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 26254.75.
-- 09:12: Sweep von Hoch 26282.25 (09:06): Extrem 26283.50 (1.25 Punkte dahinter), zurück innerhalb um 09:12. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 09:14: Sweep von Hoch 26289.25 (08:25): Extrem 26290.75 (1.50 Punkte dahinter), zurück innerhalb um 09:14. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 09:34: Sweep von Hoch 26290.75 (09:14): Extrem 26294.25 (3.50 Punkte dahinter), zurück innerhalb um 09:34. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 09:45: Ausbruch statt Sweep: Hoch 26294.25 (09:34) – 2 Schlusskurse dahinter.
-- 10:15: Sweep von Hoch 26337.75 (10:04): Extrem 26341.75 (4.00 Punkte dahinter), zurück innerhalb um 10:15. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 11:06: Sweep von Tief 26282.75 (10:56): Extrem 26273.75 (9.00 Punkte dahinter), zurück innerhalb um 11:06. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 11:19: Ausbruch statt Sweep: Tief 26273.75 (11:06) – 2 Schlusskurse dahinter.
-- 11:25: Sweep von Tief 26257.00 (09:31): Extrem 26256.00 (1.00 Punkte dahinter), zurück innerhalb um 11:25. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 11:29: Ausbruch statt Sweep: Tief 26231.50 (09:01) – 2 Schlusskurse dahinter.
-- 11:35: Ausbruch statt Sweep: Tief 26226.50 (11:29) – 2 Schlusskurse dahinter.
-- 12:22: Sweep von Hoch 26272.00 (12:09): Extrem 26274.00 (2.00 Punkte dahinter), zurück innerhalb um 12:22. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 26249.25.
-- 12:24: Setup verworfen: Kurs ging über das Sweep-Extrem 26274.00 hinaus.
-- 12:37: Ausbruch statt Sweep: Hoch 26294.25 (12:25) – 2 Schlusskurse dahinter.
+- 09:38: Sweep von Hoch 26888.00 (09:18): Extrem 26889.50 (1.50 Punkte dahinter), zurück innerhalb um 09:38. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 26864.75.
+- 09:39: Setup verworfen: Kurs ging über das Sweep-Extrem 26889.50 hinaus.
+- 09:46: Sweep von Hoch 26912.25 (09:42): Extrem 26914.50 (2.25 Punkte dahinter), zurück innerhalb um 09:46. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 26885.00.
+- 09:48: Setup verworfen: Kurs ging über das Sweep-Extrem 26914.50 hinaus.
+- 10:07: Ausbruch statt Sweep: Hoch 26924.75 (09:50) – 2 Schlusskurse dahinter.
+- 10:25: Ausbruch statt Sweep: Hoch 26952.75 (10:14) – 2 Schlusskurse dahinter.
+- 10:31: Ausbruch statt Sweep: Hoch 26985.75 (10:27) – 2 Schlusskurse dahinter.
+- 12:27: Ausbruch statt Sweep: Tief 26995.00 (12:15) – 2 Schlusskurse dahinter.
+- 12:31: Ausbruch statt Sweep: Tief 26984.50 (12:27) – 2 Schlusskurse dahinter.
+- 12:41: Ausbruch statt Sweep: Tief 26976.25 (12:32) – 2 Schlusskurse dahinter.
+- 12:44: Sweep von Tief 26965.50 (12:41): Extrem 26963.50 (2.00 Punkte dahinter), zurück innerhalb um 12:44. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 27004.25.
 
 </details>
 
@@ -60,6 +57,13 @@ Vergleichs-Sessions: 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-12-01,
 
 
 ## Letzte 15 Trades mit Begründung
+
+### 2026-12-17 · ohne-filter · Long (Kauf) · 33.00 USD (+0.13 R)
+
+- **Einstieg:** 17.12.2026 12:50, 2 MNQ zu 27020.75
+- **Warum:** Liquidity Sweep am wichtigen Tief bei 26965.50 (12:41), Extrem 26963.50, Kurs um 12:44 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 12:49: Schlusskurs 27021.75 über dem letzten Swing 27004.25, 5 Kerzen nach dem Sweep. Muster «long|BOS nach 3-5 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 27020.75, Stop 26963.00 (hinter dem Sweep), Ziel 27078.50 (1:1), Break-Even ab 27049.62 → Stop auf 27023.64.
+- **Break-Even:** nicht erreicht
+- **Ausstieg:** 17.12.2026 13:00 zu 27029.75 – Ende der London-Session: Position geschlossen
 
 ### 2026-12-16 · ohne-filter · Long (Kauf) · 4.20 USD (+0.02 R)
 
