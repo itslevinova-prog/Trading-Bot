@@ -2,16 +2,16 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 16:07 (Schweizer Zeit).
+Letzter Check: 17.12.2026 16:13 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,80%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,68%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’623.80 USD | -3,76% | 45 | 36% | 4 |
-| normal | 1,0% (max. 2× Kapital) | 9’252.52 USD | -7,47% | 41 | 34% | 6 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’623.80 USD | -3,76% | 45 | 36% | 5 |
+| normal | 1,0% (max. 2× Kapital) | 9’252.52 USD | -7,47% | 41 | 34% | 7 |
 | aggressiv | 2,0% (max. 4× Kapital) | 8’516.15 USD | -14,84% | 41 | 37% | 6 |
 
 ## Heutige Auswahl (2026-12-17, US-Datum)
@@ -39,18 +39,19 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 17 | UBER | 1.3× | -0,30% | Short (Wette auf fallend) | 58.42 | 59.06 | wartet |
 | 18 | BA | 1.3× | -0,01% | Short (Wette auf fallend) | 150.00 | 151.61 | wartet |
 | 19 | AMD | 1.2× | +2,00% | Long (Kauf) | 482.95 | 471.96 | eingestiegen |
-| 20 | MDLZ | 1.2× | +1,29% | Long (Kauf) | 62.57 | 61.70 | wartet |
+| 20 | MDLZ | 1.2× | +1,29% | Long (Kauf) | 62.57 | 61.70 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.72 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 486.94 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.08 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.67 |
-| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.29 |
-| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.03 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.68 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 488.60 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.60 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.66 |
+| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.53 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.17 |
+| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.59 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
