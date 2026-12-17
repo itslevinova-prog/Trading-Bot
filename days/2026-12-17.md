@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-17 14:22 UTC · Turnier seit 2026-12-02 (14.8 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-17 14:23 UTC · Turnier seit 2026-12-02 (14.8 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -26,13 +26,13 @@ Stand: 2026-12-17 14:22 UTC · Turnier seit 2026-12-02 (14.8 Tage) · Start je B
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 9,984.92 | -0.15 % | 0 | 2 | – | – | 0.00 % | 5.08 | 👻 Backtest: open |
-| 20 | H_040 US-Session-Momentum (v1, score) | normal | 9,970.63 | -0.29 % | 0 | 2 | – | – | 0.00 % | 10.15 | 👻 Backtest: open |
-| 21 | H_040 US-Session-Momentum (v1, score) | aggressiv | 9,945.67 | -0.54 % | 0 | 2 | – | – | 0.00 % | 19.80 | 👻 Backtest: open |
+| 19 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 9,985.93 | -0.14 % | 0 | 2 | – | – | 0.00 % | 5.08 | 👻 Backtest: open |
+| 20 | H_040 US-Session-Momentum (v1, score) | normal | 9,972.64 | -0.27 % | 0 | 2 | – | – | 0.00 % | 10.15 | 👻 Backtest: open |
+| 21 | H_040 US-Session-Momentum (v1, score) | aggressiv | 9,949.56 | -0.50 % | 0 | 2 | – | – | 0.00 % | 19.80 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -24.35 % (≙ 7,565.30 USDT)
+- BTC kaufen und halten seit Turnierstart: -24.33 % (≙ 7,566.54 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -78,7 +78,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 55.835 (-1.89 %)
 
-**Status:** noch offen, aktuell 56.8 (-0.19 %)
+**Status:** noch offen, aktuell 56.83 (-0.14 %)
 
 #### H_040-aggressiv · Trade 1: ETH/USDT · Kauf 2026-12-17 14:15 UTC zu 1449.05
 
@@ -97,7 +97,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 1419.24 (-2.06 %)
 
-**Status:** noch offen, aktuell 1441.65 (-0.51 %)
+**Status:** noch offen, aktuell 1442.02 (-0.49 %)
 
 #### H_040-normal · Trade 2: SOL/USDT · Kauf 2026-12-17 14:15 UTC zu 56.95
 
@@ -116,7 +116,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 55.875 (-1.89 %)
 
-**Status:** noch offen, aktuell 56.8 (-0.26 %)
+**Status:** noch offen, aktuell 56.83 (-0.21 %)
 
 #### H_040-normal · Trade 1: ETH/USDT · Kauf 2026-12-17 14:15 UTC zu 1448.96
 
@@ -135,7 +135,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 1419.15 (-2.06 %)
 
-**Status:** noch offen, aktuell 1441.65 (-0.50 %)
+**Status:** noch offen, aktuell 1442.02 (-0.48 %)
 
 #### H_040-vorsichtig · Trade 2: SOL/USDT · Kauf 2026-12-17 14:14 UTC zu 56.95
 
@@ -154,7 +154,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 55.875 (-1.89 %)
 
-**Status:** noch offen, aktuell 56.8 (-0.26 %)
+**Status:** noch offen, aktuell 56.83 (-0.21 %)
 
 #### H_040-vorsichtig · Trade 1: ETH/USDT · Kauf 2026-12-17 14:14 UTC zu 1449.43
 
@@ -173,5 +173,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 1419.62 (-2.06 %)
 
-**Status:** noch offen, aktuell 1441.65 (-0.54 %)
+**Status:** noch offen, aktuell 1442.02 (-0.51 %)
 

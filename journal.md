@@ -19,7 +19,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 55.835 (-1.89 %)
 
-**Status:** noch offen, aktuell 56.8 (-0.19 %)
+**Status:** noch offen, aktuell 56.83 (-0.14 %)
 
 #### H_040-aggressiv · Trade 1: ETH/USDT · Kauf 2026-12-17 14:15 UTC zu 1449.05
 
@@ -38,7 +38,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 1419.24 (-2.06 %)
 
-**Status:** noch offen, aktuell 1441.65 (-0.51 %)
+**Status:** noch offen, aktuell 1442.02 (-0.49 %)
 
 #### H_040-normal · Trade 2: SOL/USDT · Kauf 2026-12-17 14:15 UTC zu 56.95
 
@@ -57,7 +57,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 55.875 (-1.89 %)
 
-**Status:** noch offen, aktuell 56.8 (-0.26 %)
+**Status:** noch offen, aktuell 56.83 (-0.21 %)
 
 #### H_040-normal · Trade 1: ETH/USDT · Kauf 2026-12-17 14:15 UTC zu 1448.96
 
@@ -76,7 +76,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 1419.15 (-2.06 %)
 
-**Status:** noch offen, aktuell 1441.65 (-0.50 %)
+**Status:** noch offen, aktuell 1442.02 (-0.48 %)
 
 #### H_040-vorsichtig · Trade 2: SOL/USDT · Kauf 2026-12-17 14:14 UTC zu 56.95
 
@@ -95,7 +95,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 55.875 (-1.89 %)
 
-**Status:** noch offen, aktuell 56.8 (-0.26 %)
+**Status:** noch offen, aktuell 56.83 (-0.21 %)
 
 #### H_040-vorsichtig · Trade 1: ETH/USDT · Kauf 2026-12-17 14:14 UTC zu 1449.43
 
@@ -114,5 +114,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Verkauf um 20 Uhr UTC
 - Stop-Preis beim Einstieg: 1419.62 (-2.06 %)
 
-**Status:** noch offen, aktuell 1441.65 (-0.54 %)
+**Status:** noch offen, aktuell 1442.02 (-0.51 %)
 
