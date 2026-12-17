@@ -32,7 +32,7 @@ CONSENSUS_VARIANTS = {"b", "d", "e", "f", "d2"}
 # (15 entries, account +0,31 % at 5 % stake, halves +0,11 % / +0,20 %). Same exit as d; f sizes by stake.
 F_RULE = "Trader + Stop 6× ATR + max. 3 Tage"
 F_EXIT = {"trader": "alle", "stop": 6, "hold": 3 * DAY}
-# d2 = d, but leaves as soon as half of the copied traders are out (Levi's idea, 17.12.2026).
+# d2 = d, but leaves as soon as half of the copied traders are out (owner's idea, 17.12.2026).
 # Exit lab 17.12.2026 (20 majority entries): all rules negative; d's rule -0,68 %, this one -1,19 %.
 # Runs anyway as a live comparison to d; same entry and sizing as d.
 D2_RULE = "Hälfte draussen + Stop 6× ATR + max. 3 Tage"
