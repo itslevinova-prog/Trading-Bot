@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 15:37 (Schweizer Zeit).
+Letzter Check: 17.12.2026 15:38 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,50%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,45%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 8 | JPM | 1.9× | -0,22% | Short (Wette auf fallend) | 294.68 | 295.88 | eingestiegen |
 | 9 | NVDA | 1.7× | -0,19% | Short (Wette auf fallend) | 131.57 | 132.98 | wartet |
 | 10 | AXP | 1.5× | -0,16% | Short (Wette auf fallend) | 290.22 | 292.35 | eingestiegen |
-| 11 | FDX | 1.4× | +0,22% | Long (Kauf) | 298.00 | 295.49 | wartet |
+| 11 | FDX | 1.4× | +0,22% | Long (Kauf) | 298.00 | 295.49 | eingestiegen |
 | 12 | INTC | 1.4× | +1,68% | Long (Kauf) | 56.59 | 54.87 | eingestiegen |
 | 13 | LIN | 1.4× | +0,50% | Long (Kauf) | 491.99 | 488.66 | wartet |
 | 14 | ABT | 1.3× | +0,41% | Long (Kauf) | 103.80 | 102.59 | eingestiegen |
@@ -45,11 +45,11 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.50 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 484.26 |
-| AXP | Short (Wette auf fallend) | 24 | 290.16 | 292.35 | 290.70 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.04 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.75 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.51 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 480.84 |
+| AXP | Short (Wette auf fallend) | 24 | 290.16 | 292.35 | 291.34 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 56.90 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.79 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
