@@ -2,25 +2,54 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 15:32 (Schweizer Zeit).
+Letzter Check: 17.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -3,97%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -2,55%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’653.01 USD | -3,47% | 44 | 36% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 9’306.43 USD | -6,94% | 40 | 35% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’614.99 USD | -13,85% | 40 | 38% | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’653.01 USD | -3,47% | 44 | 36% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’306.43 USD | -6,94% | 40 | 35% | 5 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’614.99 USD | -13,85% | 40 | 38% | 5 |
 
 ## Heutige Auswahl (2026-12-17, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | ACN | 14.8× | -3,05% | Short (Wette auf fallend) | 215.75 | 225.63 | wartet |
+| 2 | MRK | 8.7× | +0,88% | Long (Kauf) | 139.61 | 137.15 | wartet |
+| 3 | UNP | 4.0× | +0,54% | Long (Kauf) | 276.66 | 274.00 | wartet |
+| 4 | WMT | 3.4× | +0,29% | Long (Kauf) | 118.99 | 118.28 | wartet |
+| 5 | WFC | 3.1× | -0,77% | Short (Wette auf fallend) | 75.03 | 75.70 | wartet |
+| 6 | CVX | 2.6× | +0,04% | Long (Kauf) | 195.41 | 194.60 | wartet |
+| 7 | NKE | 2.0× | -0,06% | Short (Wette auf fallend) | 33.73 | 34.10 | eingestiegen |
+| 8 | JPM | 1.9× | -0,22% | Short (Wette auf fallend) | 294.68 | 295.88 | eingestiegen |
+| 9 | NVDA | 1.7× | -0,19% | Short (Wette auf fallend) | 131.57 | 132.98 | wartet |
+| 10 | AXP | 1.5× | -0,16% | Short (Wette auf fallend) | 290.22 | 292.35 | eingestiegen |
+| 11 | FDX | 1.4× | +0,22% | Long (Kauf) | 298.00 | 295.49 | wartet |
+| 12 | INTC | 1.4× | +1,68% | Long (Kauf) | 56.59 | 54.87 | eingestiegen |
+| 13 | LIN | 1.4× | +0,50% | Long (Kauf) | 491.99 | 488.66 | wartet |
+| 14 | ABT | 1.3× | +0,41% | Long (Kauf) | 103.80 | 102.59 | eingestiegen |
+| 15 | SBUX | 1.3× | +1,76% | Long (Kauf) | 102.27 | 100.11 | wartet |
+| 16 | LOW | 1.3× | +0,90% | Long (Kauf) | 214.90 | 212.49 | wartet |
+| 17 | UBER | 1.3× | -0,30% | Short (Wette auf fallend) | 58.42 | 59.06 | wartet |
+| 18 | BA | 1.3× | -0,01% | Short (Wette auf fallend) | 150.00 | 151.61 | wartet |
+| 19 | AMD | 1.2× | +2,00% | Long (Kauf) | 482.95 | 471.96 | eingestiegen |
+| 20 | MDLZ | 1.2× | +1,29% | Long (Kauf) | 62.57 | 61.70 | wartet |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.60 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 482.66 |
+| AXP | Short (Wette auf fallend) | 24 | 290.16 | 292.35 | 290.10 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 56.74 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.68 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
