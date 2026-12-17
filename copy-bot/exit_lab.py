@@ -5,10 +5,11 @@ entry onward and the copied traders' own fills, so it knows when each trader rea
 It then applies several exit rules to the same entries and compares the results after fees.
 Free public data only (Hyperliquid info API, Binance spot klines), no keys.
 
-Usage: python exit_lab.py <state.json> <out dir>
+Usage: python exit_lab.py <state.json> <out dir> [--nur-mehrheit]
 """
 
 from collections import defaultdict
+import math
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -118,8 +119,12 @@ def simulate(entry, path, exits, rule, now):
         if rule["trader"] == "erster":
             known = [t for t in times if t is not None]
             trader_at = min(known) if known else None
-        else:  # alle: everyone has to be out
+        elif rule["trader"] == "alle":  # everyone has to be out
             trader_at = None if any(t is None for t in times) else max(times)
+        else:  # share: leave once at least this share of the copied traders is out
+            needed = max(1, math.ceil(rule["trader"] * len(times) - 1e-9))
+            known = sorted(t for t in times if t is not None)
+            trader_at = known[needed - 1] if len(known) >= needed else None
     exit_price, reason, open_at_end = None, None, False
     for start, open_, high, low, close in path:
         if limit and start >= limit:
@@ -159,6 +164,21 @@ RULES = {
     "Trader + max. 1 Tag": {"trader": "alle", "hold": 86_400},
     "Trader + max. 3 Tage": {"trader": "alle", "hold": 3 * 86_400},
     "Trader + Stop 6× ATR + max. 3 Tage (heute bei c/d)": {"trader": "alle", "stop": 6, "hold": 3 * 86_400},
+    "Hälfte der Trader draussen, kein Stop": {"trader": 0.5},
+    "Hälfte draussen + Stop 6× ATR": {"trader": 0.5, "stop": 6},
+    "Hälfte draussen + Stop 6× ATR + max. 3 Tage": {"trader": 0.5, "stop": 6, "hold": 3 * 86_400},
+    "Hälfte draussen + Stop 6× ATR + max. 5 Tage": {"trader": 0.5, "stop": 6, "hold": 5 * 86_400},
+    "Hälfte draussen + max. 3 Tage": {"trader": 0.5, "hold": 3 * 86_400},
+    "Hälfte draussen + max. 5 Tage": {"trader": 0.5, "hold": 5 * 86_400},
+    "Hälfte draussen + Stop 10× ATR + max. 5 Tage": {"trader": 0.5, "stop": 10, "hold": 5 * 86_400},
+    "Erster draussen + Stop 6× ATR + max. 3 Tage": {"trader": "erster", "stop": 6, "hold": 3 * 86_400},
+    "Trader + Stop 4× ATR + max. 3 Tage": {"trader": "alle", "stop": 4, "hold": 3 * 86_400},
+    "Trader + Stop 8× ATR + max. 3 Tage": {"trader": "alle", "stop": 8, "hold": 3 * 86_400},
+    "Trader + Stop 10× ATR + max. 3 Tage": {"trader": "alle", "stop": 10, "hold": 3 * 86_400},
+    "Trader + Stop 6× ATR + max. 2 Tage": {"trader": "alle", "stop": 6, "hold": 2 * 86_400},
+    "Trader + Stop 6× ATR + max. 5 Tage": {"trader": "alle", "stop": 6, "hold": 5 * 86_400},
+    "Trader + Stop 6× ATR + max. 7 Tage": {"trader": "alle", "stop": 6, "hold": 7 * 86_400},
+    "Trader + Stop 6× ATR + Ziel 12× ATR + max. 3 Tage": {"trader": "alle", "stop": 6, "target": 12, "hold": 3 * 86_400},
     "Nur Zeit: 4 Stunden halten": {"hold": 4 * 3600},
     "Nur Zeit: 1 Tag halten": {"hold": 86_400},
     "Nur Zeit: 3 Tage halten": {"hold": 3 * 86_400},
@@ -238,6 +258,8 @@ def main():
     out = Path(sys.argv[2])
     now = int(time.time())
     todo = entries(state)
+    if "--nur-mehrheit" in sys.argv[3:]:  # faster: only majority entries (d, e, f)
+        todo = [e for e in todo if e["rule"] == "mehrheit"]
     if not todo:
         sys.exit("Keine Einstiege im State.")
     wallet_fills = {}

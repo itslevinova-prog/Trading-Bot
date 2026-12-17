@@ -72,6 +72,16 @@ class Simulate(unittest.TestCase):
         result = self.run_rule({"trader": "erster"}, candles, {A: T0 + 60, B: T0 + 4 * FIVE_MINUTES}, wallets=(A, B))
         self.assertAlmostEqual(result["net"], 0.0 - 2 * FEE)
 
+    def test_half_of_three_traders_means_two(self):
+        candles = [(100, 100, 100, 100 + i) for i in range(8)]
+        C = "0xcc"
+        exits = {A: T0 + 60, B: T0 + 3 * FIVE_MINUTES + 10, C: None}
+        result = simulate(entry(wallets=(A, B, C)), path(candles), exits, {"trader": 0.5}, T0)
+        self.assertEqual(result["reason"], "trader")
+        self.assertAlmostEqual(result["net"], 0.03 - 2 * FEE)
+        one_out = simulate(entry(wallets=(A, B, C)), path(candles), {A: T0 + 60, B: None, C: None}, {"trader": 0.5}, T0)
+        self.assertTrue(one_out["open"])
+
     def test_time_limit(self):
         candles = [(100 + i, 100 + i, 100 + i, 100 + i) for i in range(20)]
         result = self.run_rule({"hold": 4 * FIVE_MINUTES}, candles)
