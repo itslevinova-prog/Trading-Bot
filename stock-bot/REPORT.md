@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 16:43 (Schweizer Zeit).
+Letzter Check: 17.12.2026 16:49 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,80%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,71%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,13 +45,13 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.74 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 486.34 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.22 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.65 |
-| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 101.37 |
-| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.11 |
-| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.45 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.58 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 489.16 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.36 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.67 |
+| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 101.07 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 119.04 |
+| MDLZ | Long (Kauf) | 1 | 62.58 | 61.70 | 62.39 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
