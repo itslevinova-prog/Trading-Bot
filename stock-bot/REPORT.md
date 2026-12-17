@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 15:57 (Schweizer Zeit).
+Letzter Check: 17.12.2026 16:00 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,9 +10,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,93%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’623.80 USD | -3,76% | 45 | 36% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’252.52 USD | -7,47% | 41 | 34% | 5 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’516.15 USD | -14,84% | 41 | 37% | 5 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’623.80 USD | -3,76% | 45 | 36% | 4 |
+| normal | 1,0% (max. 2× Kapital) | 9’252.52 USD | -7,47% | 41 | 34% | 6 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’516.15 USD | -14,84% | 41 | 37% | 6 |
 
 ## Heutige Auswahl (2026-12-17, US-Datum)
 
@@ -23,7 +23,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 1 | ACN | 14.8× | -3,05% | Short (Wette auf fallend) | 215.75 | 225.63 | eingestiegen |
 | 2 | MRK | 8.7× | +0,88% | Long (Kauf) | 139.61 | 137.15 | wartet |
 | 3 | UNP | 4.0× | +0,54% | Long (Kauf) | 276.66 | 274.00 | eingestiegen |
-| 4 | WMT | 3.4× | +0,29% | Long (Kauf) | 118.99 | 118.28 | wartet |
+| 4 | WMT | 3.4× | +0,29% | Long (Kauf) | 118.99 | 118.28 | eingestiegen |
 | 5 | WFC | 3.1× | -0,77% | Short (Wette auf fallend) | 75.03 | 75.70 | wartet |
 | 6 | CVX | 2.6× | +0,04% | Long (Kauf) | 195.41 | 194.60 | eingestiegen |
 | 7 | NKE | 2.0× | -0,06% | Short (Wette auf fallend) | 33.73 | 34.10 | eingestiegen |
@@ -45,11 +45,12 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.45 |
-| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 487.27 |
-| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.45 |
-| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.76 |
-| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.15 |
+| ABT | Long (Kauf) | 74 | 103.85 | 102.59 | 103.53 |
+| AMD | Long (Kauf) | 8 | 483.04 | 471.96 | 484.95 |
+| INTC | Long (Kauf) | 1 | 56.60 | 54.87 | 57.27 |
+| NKE | Short (Wette auf fallend) | 1 | 33.72 | 34.10 | 33.65 |
+| SBUX | Long (Kauf) | 42 | 102.29 | 100.11 | 102.25 |
+| WMT | Long (Kauf) | 21 | 119.01 | 118.28 | 118.99 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
