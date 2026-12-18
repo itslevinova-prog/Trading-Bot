@@ -2,25 +2,52 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 15:31 (Schweizer Zeit).
+Letzter Check: 18.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,87%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,18%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’714.24 USD | -2,86% | 50 | 38% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 9’430.59 USD | -5,69% | 48 | 38% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’849.24 USD | -11,51% | 47 | 40% | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’714.24 USD | -2,86% | 50 | 38% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’430.59 USD | -5,69% | 48 | 38% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’849.24 USD | -11,51% | 47 | 40% | 3 |
 
 ## Heutige Auswahl (2026-12-18, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | SPG | 18.2× | -0,30% | Short (Wette auf fallend) | 220.77 | 222.01 | wartet |
+| 2 | PM | 13.0× | +0,40% | Long (Kauf) | 180.33 | 179.31 | eingestiegen |
+| 3 | AMGN | 9.8× | -1,06% | Short (Wette auf fallend) | 468.56 | 477.83 | wartet |
+| 4 | WFC | 9.6× | +0,50% | Long (Kauf) | 78.04 | 77.56 | wartet |
+| 5 | MDLZ | 9.4× | -0,01% | Short (Wette auf fallend) | 62.52 | 62.93 | wartet |
+| 6 | MRK | 9.3× | -0,62% | Short (Wette auf fallend) | 136.76 | 138.12 | wartet |
+| 7 | DE | 9.1× | +0,09% | Long (Kauf) | 618.12 | 615.07 | wartet |
+| 8 | MO | 9.0× | -0,67% | Short (Wette auf fallend) | 75.73 | 76.54 | wartet |
+| 9 | COP | 8.9× | -0,02% | Short (Wette auf fallend) | 127.52 | 128.16 | wartet |
+| 10 | HON | 8.4× | -0,89% | Short (Wette auf fallend) | 220.41 | 223.69 | wartet |
+| 11 | RTX | 8.4× | -0,24% | Short (Wette auf fallend) | 197.21 | 198.32 | wartet |
+| 12 | USB | 8.2× | +0,37% | Long (Kauf) | 52.21 | 51.96 | eingestiegen |
+| 13 | SCHW | 7.9× | +0,11% | Long (Kauf) | 92.70 | 92.25 | wartet |
+| 14 | CVX | 7.9× | +0,08% | Long (Kauf) | 198.73 | 197.68 | eingestiegen |
+| 15 | JPM | 7.7× | -0,44% | Short (Wette auf fallend) | 301.72 | 303.77 | wartet |
+| 16 | MMM | 7.7× | -0,69% | Short (Wette auf fallend) | 182.17 | 185.00 | wartet |
+| 17 | XOM | 7.7× | +0,04% | Long (Kauf) | 152.07 | 151.16 | eingestiegen |
+| 18 | AXP | 7.6× | +0,15% | Long (Kauf) | 301.86 | 299.50 | wartet |
+| 19 | TMUS | 7.4× | +0,75% | Long (Kauf) | 160.38 | 158.89 | eingestiegen |
+| 20 | SBUX | 7.4× | +0,50% | Long (Kauf) | 104.38 | 102.89 | wartet |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.60 |
+| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.46 |
+| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.27 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
