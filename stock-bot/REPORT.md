@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 15:44 (Schweizer Zeit).
+Letzter Check: 18.12.2026 15:46 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,07%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,93%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -32,12 +32,12 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 10 | HON | 8.4× | -0,89% | Short (Wette auf fallend) | 220.41 | 223.69 | wartet |
 | 11 | RTX | 8.4× | -0,24% | Short (Wette auf fallend) | 197.21 | 198.32 | wartet |
 | 12 | USB | 8.2× | +0,37% | Long (Kauf) | 52.21 | 51.96 | eingestiegen |
-| 13 | SCHW | 7.9× | +0,11% | Long (Kauf) | 92.70 | 92.25 | wartet |
+| 13 | SCHW | 7.9× | +0,11% | Long (Kauf) | 92.70 | 92.25 | eingestiegen |
 | 14 | CVX | 7.9× | +0,08% | Long (Kauf) | 198.73 | 197.68 | eingestiegen |
 | 15 | JPM | 7.7× | -0,44% | Short (Wette auf fallend) | 301.72 | 303.77 | wartet |
 | 16 | MMM | 7.7× | -0,69% | Short (Wette auf fallend) | 182.17 | 185.00 | wartet |
 | 17 | XOM | 7.7× | +0,04% | Long (Kauf) | 152.07 | 151.16 | eingestiegen |
-| 18 | AXP | 7.6× | +0,15% | Long (Kauf) | 301.86 | 299.50 | wartet |
+| 18 | AXP | 7.6× | +0,15% | Long (Kauf) | 301.86 | 299.50 | eingestiegen |
 | 19 | TMUS | 7.4× | +0,75% | Long (Kauf) | 160.38 | 158.89 | eingestiegen |
 | 20 | SBUX | 7.4× | +0,50% | Long (Kauf) | 104.38 | 102.89 | wartet |
 
@@ -45,9 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.22 |
-| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 179.57 |
-| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.31 |
+| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.31 |
+| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.25 |
+| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.36 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
