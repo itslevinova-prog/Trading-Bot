@@ -1,13 +1,13 @@
 {
   "mode": "paper",
-  "started_at": "2026-12-17T22:15:56.404854+00:00",
+  "started_at": "2026-12-18T03:42:08.568517+00:00",
   "status": "observed",
   "successful_polls": 646,
-  "last_successful_poll": "2026-12-18T03:40:52.594936+00:00",
+  "last_successful_poll": "2026-12-18T09:06:51.728845+00:00",
   "requested_seconds": 19500,
   "source_commit": "cea20e7a53cabaa776dda2e7b5e16ae2a7179d0b",
   "starting_cash": 1000.0,
-  "ended_at": "2026-12-18T03:40:56.406068+00:00",
+  "ended_at": "2026-12-18T09:07:08.570236+00:00",
   "account": {
     "cash_usdt": 985.4213513938598,
     "open_positions": 0,
