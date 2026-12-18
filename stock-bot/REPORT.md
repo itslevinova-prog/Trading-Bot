@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 15:37 (Schweizer Zeit).
+Letzter Check: 18.12.2026 15:38 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,14%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,13%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -22,10 +22,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | SPG | 18.2× | -0,30% | Short (Wette auf fallend) | 220.77 | 222.01 | wartet |
 | 2 | PM | 13.0× | +0,40% | Long (Kauf) | 180.33 | 179.31 | eingestiegen |
-| 3 | AMGN | 9.8× | -1,06% | Short (Wette auf fallend) | 468.56 | 477.83 | wartet |
+| 3 | AMGN | 9.8× | -1,06% | Short (Wette auf fallend) | 468.56 | 477.83 | eingestiegen |
 | 4 | WFC | 9.6× | +0,50% | Long (Kauf) | 78.04 | 77.56 | eingestiegen |
 | 5 | MDLZ | 9.4× | -0,01% | Short (Wette auf fallend) | 62.52 | 62.93 | wartet |
-| 6 | MRK | 9.3× | -0,62% | Short (Wette auf fallend) | 136.76 | 138.12 | wartet |
+| 6 | MRK | 9.3× | -0,62% | Short (Wette auf fallend) | 136.76 | 138.12 | eingestiegen |
 | 7 | DE | 9.1× | +0,09% | Long (Kauf) | 618.12 | 615.07 | wartet |
 | 8 | MO | 9.0× | -0,67% | Short (Wette auf fallend) | 75.73 | 76.54 | wartet |
 | 9 | COP | 8.9× | -0,02% | Short (Wette auf fallend) | 127.52 | 128.16 | wartet |
@@ -45,9 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.35 |
-| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.73 |
-| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.22 |
+| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.43 |
+| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.45 |
+| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.19 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
