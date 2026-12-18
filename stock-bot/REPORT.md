@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 15:46 (Schweizer Zeit).
+Letzter Check: 18.12.2026 15:50 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,93%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,86%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’714.24 USD | -2,86% | 50 | 38% | 3 |
-| normal | 1,0% (max. 2× Kapital) | 9’430.59 USD | -5,69% | 48 | 38% | 3 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’849.24 USD | -11,51% | 47 | 40% | 3 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’664.56 USD | -3,35% | 51 | 37% | 2 |
+| normal | 1,0% (max. 2× Kapital) | 9’333.47 USD | -6,67% | 49 | 37% | 2 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’666.29 USD | -13,34% | 48 | 40% | 2 |
 
 ## Heutige Auswahl (2026-12-18, US-Datum)
 
@@ -45,13 +45,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.31 |
-| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.25 |
-| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.36 |
+| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.48 |
+| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.29 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+
+### CVX · Long (Kauf) · -97.12 USD
+
+- **Einstieg:** 18.12.2026 15:36, 86 Stück zu 198.77 USD
+- **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 7.9× so hoch wie normal; erste Kerze gestiegen (+0.08%). Kauf über dem Hoch der ersten 5 Minuten (198.73 USD), Einstieg 198.77 USD, Stop 197.68 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 18.12.2026 15:50 zu 197.64 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ### MDLZ · Long (Kauf) · -0.01 USD
 
@@ -136,12 +141,6 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 - **Einstieg:** 16.12.2026 15:36, 1 Stück zu 115.52 USD
 - **Warum:** Aktie im Fokus (Rang 13/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gestiegen (+2.28%). Kauf über dem Hoch der ersten 5 Minuten (115.50 USD), Einstieg 115.52 USD, Stop 111.77 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 16.12.2026 15:59 zu 111.75 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
-
-### CAT · Long (Kauf) · -94.24 USD
-
-- **Einstieg:** 16.12.2026 15:36, 13 Stück zu 551.11 USD
-- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 4.0× so hoch wie normal; erste Kerze gestiegen (+0.15%). Kauf über dem Hoch der ersten 5 Minuten (551.00 USD), Einstieg 551.11 USD, Stop 543.97 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 16.12.2026 15:50 zu 543.86 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
 
 ## Regeln
 
