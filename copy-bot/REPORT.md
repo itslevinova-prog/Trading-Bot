@@ -2,11 +2,11 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 18.12.2026 14:01 UTC.
+Letzter Check: 18.12.2026 14:06 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 9’441,74 USDT wert (-5,58 %, Kursstand 18.12.2026 14:01 UTC).
+10’000 USDT in Bitcoin wären heute 9’441,59 USDT wert (-5,58 %, Kursstand 18.12.2026 14:06 UTC).
 
 ### Aktive Varianten
 
@@ -27,14 +27,14 @@ Letzter Check: 18.12.2026 14:01 UTC.
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’842,11 USDT | -1,58 % | 4,00 Pp. | 399 | 400,92 USDT | 0,61× |
+| a | vorsichtig | 9’842,11 USDT | -1,58 % | 4,01 Pp. | 399 | 400,92 USDT | 0,61× |
 | a | normal | 8’565,41 USDT | -14,35 % | -8,76 Pp. | 313 | 384,00 USDT | -2,74× |
 | a | aggressiv | 8’206,83 USDT | -17,93 % | -12,35 Pp. | 117 | 344,52 USDT | -4,20× |
-| b | vorsichtig | 9’782,09 USDT | -2,18 % | 3,40 Pp. | 14 | 42,56 USDT | -4,12× |
+| b | vorsichtig | 9’782,09 USDT | -2,18 % | 3,41 Pp. | 14 | 42,56 USDT | -4,12× |
 | b | normal | 9’645,29 USDT | -3,55 % | 2,04 Pp. | 14 | 67,38 USDT | -4,26× |
 | b | aggressiv | 9’294,50 USDT | -7,06 % | -1,47 Pp. | 12 | 111,89 USDT | -5,31× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’433,79 USDT | -5,66 % | 3,52 Pp. | 626 | 439,49 USDT | -0,25× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’098,63 USDT | -9,01 % | 0,17 Pp. | 337 | 247,92 USDT | -2,55× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’435,44 USDT | -5,65 % | 3,54 Pp. | 626 | 439,49 USDT | -0,25× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’100,95 USDT | -8,99 % | 0,19 Pp. | 337 | 247,92 USDT | -2,55× |
 | c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -2,57 Pp. | 148 | 236,47 USDT | -3,97× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
@@ -54,8 +54,8 @@ b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indize
 
 ## Offene Positionen
 
-- **ARB (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 4’127,52308853. Letzter Kurs 0,10400000 USDT (18.12.2026 14:01 UTC).
-- **ARB (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 5’798,66880523. Letzter Kurs 0,10400000 USDT (18.12.2026 14:01 UTC).
+- **ARB (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 4’127,52308853. Letzter Kurs 0,10360000 USDT (18.12.2026 14:06 UTC).
+- **ARB (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 5’798,66880523. Letzter Kurs 0,10360000 USDT (18.12.2026 14:06 UTC).
 
 ## Letzte 15 Trades
 
