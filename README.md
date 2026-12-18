@@ -32,7 +32,7 @@ Stand: 2026-12-18 01:41 UTC · Turnier seit 2026-12-02 (15.2 Tage) · Start je B
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -24.06 % (≙ 7,594.47 USDT)
+- BTC kaufen und halten seit Turnierstart: -24.09 % (≙ 7,590.74 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -44,8 +44,8 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 - H_035: 95.3 % seit Start · 93.6 % in den letzten 24 h
 - H_036: 95.3 % seit Start · 93.6 % in den letzten 24 h
 - H_037: 95.4 % seit Start · 93.6 % in den letzten 24 h
-- H_040: 99.1 % seit Start · 98.8 % in den letzten 24 h
-- H_041: 97.1 % seit Start · 98.8 % in den letzten 24 h
+- H_040: 99.1 % seit Start · 98.7 % in den letzten 24 h
+- H_041: 97.1 % seit Start · 98.7 % in den letzten 24 h
 
 ## Pausiert
 
