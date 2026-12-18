@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 17.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 18.12.2026 15:31 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -14,32 +14,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,87%.
 | normal | 1,0% (max. 2× Kapital) | 9’430.59 USD | -5,69% | 48 | 38% | 0 |
 | aggressiv | 2,0% (max. 4× Kapital) | 8’849.24 USD | -11,51% | 47 | 40% | 0 |
 
-## Heutige Auswahl (2026-12-17, US-Datum)
+## Heutige Auswahl (2026-12-18, US-Datum)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
-
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | ACN | 14.8× | -3,05% | Short (Wette auf fallend) | 215.75 | 225.63 | eingestiegen |
-| 2 | MRK | 8.7× | +0,88% | Long (Kauf) | 139.61 | 137.15 | kein Ausbruch |
-| 3 | UNP | 4.0× | +0,54% | Long (Kauf) | 276.66 | 274.00 | eingestiegen |
-| 4 | WMT | 3.4× | +0,29% | Long (Kauf) | 118.99 | 118.28 | eingestiegen |
-| 5 | WFC | 3.1× | -0,77% | Short (Wette auf fallend) | 75.03 | 75.70 | kein Ausbruch |
-| 6 | CVX | 2.6× | +0,04% | Long (Kauf) | 195.41 | 194.60 | eingestiegen |
-| 7 | NKE | 2.0× | -0,06% | Short (Wette auf fallend) | 33.73 | 34.10 | eingestiegen |
-| 8 | JPM | 1.9× | -0,22% | Short (Wette auf fallend) | 294.68 | 295.88 | eingestiegen |
-| 9 | NVDA | 1.7× | -0,19% | Short (Wette auf fallend) | 131.57 | 132.98 | kein Ausbruch |
-| 10 | AXP | 1.5× | -0,16% | Short (Wette auf fallend) | 290.22 | 292.35 | eingestiegen |
-| 11 | FDX | 1.4× | +0,22% | Long (Kauf) | 298.00 | 295.49 | eingestiegen |
-| 12 | INTC | 1.4× | +1,68% | Long (Kauf) | 56.59 | 54.87 | eingestiegen |
-| 13 | LIN | 1.4× | +0,50% | Long (Kauf) | 491.99 | 488.66 | eingestiegen |
-| 14 | ABT | 1.3× | +0,41% | Long (Kauf) | 103.80 | 102.59 | eingestiegen |
-| 15 | SBUX | 1.3× | +1,76% | Long (Kauf) | 102.27 | 100.11 | eingestiegen |
-| 16 | LOW | 1.3× | +0,90% | Long (Kauf) | 214.90 | 212.49 | eingestiegen |
-| 17 | UBER | 1.3× | -0,30% | Short (Wette auf fallend) | 58.42 | 59.06 | kein Ausbruch |
-| 18 | BA | 1.3× | -0,01% | Short (Wette auf fallend) | 150.00 | 151.61 | kein Ausbruch |
-| 19 | AMD | 1.2× | +2,00% | Long (Kauf) | 482.95 | 471.96 | eingestiegen |
-| 20 | MDLZ | 1.2× | +1,29% | Long (Kauf) | 62.57 | 61.70 | eingestiegen |
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil normal)
 
