@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 15:43 (Schweizer Zeit).
+Letzter Check: 18.12.2026 15:44 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,09%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,07%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -26,7 +26,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 4 | WFC | 9.6× | +0,50% | Long (Kauf) | 78.04 | 77.56 | eingestiegen |
 | 5 | MDLZ | 9.4× | -0,01% | Short (Wette auf fallend) | 62.52 | 62.93 | wartet |
 | 6 | MRK | 9.3× | -0,62% | Short (Wette auf fallend) | 136.76 | 138.12 | eingestiegen |
-| 7 | DE | 9.1× | +0,09% | Long (Kauf) | 618.12 | 615.07 | wartet |
+| 7 | DE | 9.1× | +0,09% | Long (Kauf) | 618.12 | 615.07 | eingestiegen |
 | 8 | MO | 9.0× | -0,67% | Short (Wette auf fallend) | 75.73 | 76.54 | eingestiegen |
 | 9 | COP | 8.9× | -0,02% | Short (Wette auf fallend) | 127.52 | 128.16 | wartet |
 | 10 | HON | 8.4× | -0,89% | Short (Wette auf fallend) | 220.41 | 223.69 | wartet |
@@ -45,9 +45,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.10 |
-| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 179.78 |
-| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.26 |
+| CVX | Long (Kauf) | 86 | 198.77 | 197.68 | 198.22 |
+| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 179.57 |
+| USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.31 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
