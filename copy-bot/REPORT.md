@@ -2,40 +2,40 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 18.12.2026 00:06 UTC.
+Letzter Check: 18.12.2026 00:11 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 9’659,71 USDT wert (-3,40 %, Kursstand 18.12.2026 00:06 UTC).
+10’000 USDT in Bitcoin wären heute 9’684,11 USDT wert (-3,16 %, Kursstand 18.12.2026 00:11 UTC).
 
 ### Aktive Varianten
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’083,91 USDT | 0,84 % | 7,92 Pp. | 9 | 16,57 USDT | 5,83× |
-| d (ab 09.12.2026 12:01 UTC) | normal | 10’185,27 USDT | 1,85 % | 8,94 Pp. | 9 | 32,03 USDT | 6,58× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’513,95 USDT | 5,14 % | 12,22 Pp. | 9 | 44,30 USDT | 12,70× |
-| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -0,65 Pp. | 0 | 0,00 USDT | — |
-| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -0,65 Pp. | 0 | 0,00 USDT | — |
-| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -0,65 Pp. | 0 | 0,00 USDT | — |
-| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -0,65 Pp. | 0 | 0,00 USDT | — |
-| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 10’000,00 USDT | 0,00 % | 1,58 Pp. | 0 | 0,00 USDT | — |
-| d2 (ab 17.12.2026 12:31 UTC) | normal | 10’000,00 USDT | 0,00 % | 1,58 Pp. | 0 | 0,00 USDT | — |
-| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 10’000,00 USDT | 0,00 % | 1,58 Pp. | 0 | 0,00 USDT | — |
+| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’082,07 USDT | 0,82 % | 7,67 Pp. | 9 | 16,57 USDT | 5,83× |
+| d (ab 09.12.2026 12:01 UTC) | normal | 10’181,58 USDT | 1,82 % | 8,66 Pp. | 9 | 32,03 USDT | 6,58× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’507,14 USDT | 5,07 % | 11,92 Pp. | 9 | 44,30 USDT | 12,70× |
+| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -0,90 Pp. | 0 | 0,00 USDT | — |
+| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -0,90 Pp. | 0 | 0,00 USDT | — |
+| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -0,90 Pp. | 0 | 0,00 USDT | — |
+| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -0,90 Pp. | 0 | 0,00 USDT | — |
+| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 10’000,00 USDT | 0,00 % | 1,33 Pp. | 0 | 0,00 USDT | — |
+| d2 (ab 17.12.2026 12:31 UTC) | normal | 10’000,00 USDT | 0,00 % | 1,33 Pp. | 0 | 0,00 USDT | — |
+| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 10’000,00 USDT | 0,00 % | 1,33 Pp. | 0 | 0,00 USDT | — |
 
 ### Stillgelegt (seit 16.12.2026, keine neuen Trades)
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’848,66 USDT | -1,51 % | 1,89 Pp. | 398 | 400,57 USDT | 0,49× |
-| a | normal | 8’576,62 USDT | -14,23 % | -10,83 Pp. | 312 | 383,42 USDT | -2,96× |
-| a | aggressiv | 8’213,55 USDT | -17,86 % | -14,46 Pp. | 116 | 344,17 USDT | -4,36× |
-| b | vorsichtig | 9’787,03 USDT | -2,13 % | 1,27 Pp. | 13 | 41,15 USDT | -4,86× |
-| b | normal | 9’655,05 USDT | -3,45 % | -0,05 Pp. | 13 | 64,61 USDT | -5,22× |
-| b | aggressiv | 9’313,45 USDT | -6,87 % | -3,46 Pp. | 11 | 106,50 USDT | -6,55× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’444,00 USDT | -5,56 % | 1,52 Pp. | 623 | 437,96 USDT | -0,16× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’120,32 USDT | -8,80 % | -1,71 Pp. | 334 | 245,01 USDT | -2,29× |
-| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’857,30 USDT | -11,43 % | -4,34 Pp. | 146 | 232,65 USDT | -3,42× |
+| a | vorsichtig | 9’848,66 USDT | -1,51 % | 1,65 Pp. | 398 | 400,57 USDT | 0,49× |
+| a | normal | 8’576,62 USDT | -14,23 % | -11,07 Pp. | 312 | 383,42 USDT | -2,96× |
+| a | aggressiv | 8’213,55 USDT | -17,86 % | -14,71 Pp. | 116 | 344,17 USDT | -4,36× |
+| b | vorsichtig | 9’782,09 USDT | -2,18 % | 0,98 Pp. | 14 | 42,56 USDT | -4,12× |
+| b | normal | 9’645,29 USDT | -3,55 % | -0,39 Pp. | 14 | 67,38 USDT | -4,26× |
+| b | aggressiv | 9’294,50 USDT | -7,06 % | -3,90 Pp. | 12 | 111,89 USDT | -5,31× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’439,20 USDT | -5,61 % | 1,24 Pp. | 623 | 437,96 USDT | -0,16× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’112,02 USDT | -8,88 % | -2,03 Pp. | 334 | 245,01 USDT | -2,29× |
+| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’847,77 USDT | -11,52 % | -4,67 Pp. | 146 | 232,65 USDT | -3,42× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -54,28 +54,34 @@ b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indize
 
 ## Offene Positionen
 
-- **STRK (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05386500 USDT aus 3 × ATR, Menge 8’172,20018371. Letzter Kurs 0,04108000 USDT (18.12.2026 00:06 UTC).
-- **STRK (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05386500 USDT aus 3 × ATR, Menge 13’978,53362590. Letzter Kurs 0,04108000 USDT (18.12.2026 00:06 UTC).
-- **STRK (Krypto, Binance-Kurs), fallend · a/aggressiv**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05386500 USDT aus 3 × ATR, Menge 8’375,74624500. Letzter Kurs 0,04108000 USDT (18.12.2026 00:06 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · b/vorsichtig**. Einstieg 15.12.2026 00:11 UTC, Stop 47’282,99714286 USDT aus 3 × ATR, Menge 0,03099539. Letzter Kurs 45’104,92000000 USDT (18.12.2026 00:06 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · b/normal**. Einstieg 15.12.2026 00:11 UTC, Stop 47’282,99714286 USDT aus 3 × ATR, Menge 0,06134678. Letzter Kurs 45’104,92000000 USDT (18.12.2026 00:06 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · b/aggressiv**. Einstieg 15.12.2026 00:11 UTC, Stop 47’282,99714286 USDT aus 3 × ATR, Menge 0,11907946. Letzter Kurs 45’104,92000000 USDT (18.12.2026 00:06 UTC).
-- **XRP (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 01:16 UTC, Stop 0,79514286 USDT aus 6 × ATR, Menge 1’049,10466159. Letzter Kurs 0,76820000 USDT (18.12.2026 00:06 UTC).
-- **DOT (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 04:01 UTC, Stop 0,59285714 USDT aus 6 × ATR, Menge 952,92000469. Letzter Kurs 0,57600000 USDT (18.12.2026 00:06 UTC).
-- **STRK (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05994000 USDT aus 6 × ATR, Menge 4’075,72659695. Letzter Kurs 0,04108000 USDT (18.12.2026 00:06 UTC).
-- **ARB (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 4’127,52308853. Letzter Kurs 0,10520000 USDT (18.12.2026 00:06 UTC).
-- **XRP (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 01:16 UTC, Stop 0,79514286 USDT aus 6 × ATR, Menge 1’984,30466871. Letzter Kurs 0,76820000 USDT (18.12.2026 00:06 UTC).
-- **DOT (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 04:01 UTC, Stop 0,59285714 USDT aus 6 × ATR, Menge 1’805,30373293. Letzter Kurs 0,57600000 USDT (18.12.2026 00:06 UTC).
-- **STRK (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05994000 USDT aus 6 × ATR, Menge 7’636,47438714. Letzter Kurs 0,04108000 USDT (18.12.2026 00:06 UTC).
-- **ARB (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 5’798,66880523. Letzter Kurs 0,10520000 USDT (18.12.2026 00:06 UTC).
-- **XRP (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 15.12.2026 01:16 UTC, Stop 0,79514286 USDT aus 6 × ATR, Menge 3’835,91873672. Letzter Kurs 0,76820000 USDT (18.12.2026 00:06 UTC).
-- **DOT (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 15.12.2026 04:01 UTC, Stop 0,59285714 USDT aus 6 × ATR, Menge 1’473,78156017. Letzter Kurs 0,57600000 USDT (18.12.2026 00:06 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · d/vorsichtig**. Einstieg 15.12.2026 00:16 UTC, Stop 48’591,70428571 USDT aus 6 × ATR, Menge 0,01620805. Letzter Kurs 45’104,92000000 USDT (18.12.2026 00:06 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · d/normal**. Einstieg 15.12.2026 00:16 UTC, Stop 48’591,70428571 USDT aus 6 × ATR, Menge 0,03240045. Letzter Kurs 45’104,92000000 USDT (18.12.2026 00:06 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · d/aggressiv**. Einstieg 15.12.2026 00:16 UTC, Stop 48’591,70428571 USDT aus 6 × ATR, Menge 0,05976398. Letzter Kurs 45’104,92000000 USDT (18.12.2026 00:06 UTC).
+- **STRK (Krypto, Binance-Kurs), fallend · a/vorsichtig**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05386500 USDT aus 3 × ATR, Menge 8’172,20018371. Letzter Kurs 0,04108000 USDT (18.12.2026 00:11 UTC).
+- **STRK (Krypto, Binance-Kurs), fallend · a/normal**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05386500 USDT aus 3 × ATR, Menge 13’978,53362590. Letzter Kurs 0,04108000 USDT (18.12.2026 00:11 UTC).
+- **STRK (Krypto, Binance-Kurs), fallend · a/aggressiv**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05386500 USDT aus 3 × ATR, Menge 8’375,74624500. Letzter Kurs 0,04108000 USDT (18.12.2026 00:11 UTC).
+- **XRP (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 01:16 UTC, Stop 0,79514286 USDT aus 6 × ATR, Menge 1’049,10466159. Letzter Kurs 0,77030000 USDT (18.12.2026 00:11 UTC).
+- **DOT (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 04:01 UTC, Stop 0,59285714 USDT aus 6 × ATR, Menge 952,92000469. Letzter Kurs 0,57700000 USDT (18.12.2026 00:11 UTC).
+- **STRK (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05994000 USDT aus 6 × ATR, Menge 4’075,72659695. Letzter Kurs 0,04108000 USDT (18.12.2026 00:11 UTC).
+- **ARB (Krypto, Binance-Kurs), fallend · c/vorsichtig**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 4’127,52308853. Letzter Kurs 0,10560000 USDT (18.12.2026 00:11 UTC).
+- **XRP (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 01:16 UTC, Stop 0,79514286 USDT aus 6 × ATR, Menge 1’984,30466871. Letzter Kurs 0,77030000 USDT (18.12.2026 00:11 UTC).
+- **DOT (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 04:01 UTC, Stop 0,59285714 USDT aus 6 × ATR, Menge 1’805,30373293. Letzter Kurs 0,57700000 USDT (18.12.2026 00:11 UTC).
+- **STRK (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 12:46 UTC, Stop 0,05994000 USDT aus 6 × ATR, Menge 7’636,47438714. Letzter Kurs 0,04108000 USDT (18.12.2026 00:11 UTC).
+- **ARB (Krypto, Binance-Kurs), fallend · c/normal**. Einstieg 15.12.2026 18:16 UTC, Stop 0,11195714 USDT aus 6 × ATR, Menge 5’798,66880523. Letzter Kurs 0,10560000 USDT (18.12.2026 00:11 UTC).
+- **XRP (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 15.12.2026 01:16 UTC, Stop 0,79514286 USDT aus 6 × ATR, Menge 3’835,91873672. Letzter Kurs 0,77030000 USDT (18.12.2026 00:11 UTC).
+- **DOT (Krypto, Binance-Kurs), fallend · c/aggressiv**. Einstieg 15.12.2026 04:01 UTC, Stop 0,59285714 USDT aus 6 × ATR, Menge 1’473,78156017. Letzter Kurs 0,57700000 USDT (18.12.2026 00:11 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · d/vorsichtig**. Einstieg 15.12.2026 00:16 UTC, Stop 48’591,70428571 USDT aus 6 × ATR, Menge 0,01620805. Letzter Kurs 45’218,85000000 USDT (18.12.2026 00:11 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · d/normal**. Einstieg 15.12.2026 00:16 UTC, Stop 48’591,70428571 USDT aus 6 × ATR, Menge 0,03240045. Letzter Kurs 45’218,85000000 USDT (18.12.2026 00:11 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · d/aggressiv**. Einstieg 15.12.2026 00:16 UTC, Stop 48’591,70428571 USDT aus 6 × ATR, Menge 0,05976398. Letzter Kurs 45’218,85000000 USDT (18.12.2026 00:11 UTC).
 
 ## Letzte 15 Trades
 
+- **BTC (Krypto, Binance-Kurs), fallend · b/vorsichtig**
+  - Einstieg 15.12.2026 00:11 UTC. 4 Konten setzten neu auf fallende Kurse, mindestens 3 verlangt (`0x8717fc…6a97`, `0xad4e80…67f5`, `0xfcbbdb…28a6`, `0xfff1bb…bd13`). Beim Folgecheck: Binance-Kurs 45’791,74000000, Hyperliquid-Kurs 45’757,50000000 USDT. Stop 47’282,99714286 USDT aus 3 × ATR (ATR 497,08571429), Menge 0,03099539, Einsatz 1’419,33 USDT, geplantes Verlustrisiko 49,11 USDT, Einstiegsgebühr 1,42 USDT.
+  - Ausstieg 18.12.2026 00:11 UTC. Maximale Haltedauer erreicht. Kurs 45’218,85000000 USDT, Gebühr 1,40 USDT, Ergebnis vor Gebühren 17,76 USDT, nach Gebühren 14,94 USDT.
+- **BTC (Krypto, Binance-Kurs), fallend · b/normal**
+  - Einstieg 15.12.2026 00:11 UTC. 4 Konten setzten neu auf fallende Kurse, mindestens 3 verlangt (`0x8717fc…6a97`, `0xad4e80…67f5`, `0xfcbbdb…28a6`, `0xfff1bb…bd13`). Beim Folgecheck: Binance-Kurs 45’791,74000000, Hyperliquid-Kurs 45’757,50000000 USDT. Stop 47’282,99714286 USDT aus 3 × ATR (ATR 497,08571429), Menge 0,06134678, Einsatz 2’809,18 USDT, geplantes Verlustrisiko 97,19 USDT, Einstiegsgebühr 2,81 USDT.
+  - Ausstieg 18.12.2026 00:11 UTC. Maximale Haltedauer erreicht. Kurs 45’218,85000000 USDT, Gebühr 2,77 USDT, Ergebnis vor Gebühren 35,14 USDT, nach Gebühren 29,56 USDT.
+- **BTC (Krypto, Binance-Kurs), fallend · b/aggressiv**
+  - Einstieg 15.12.2026 00:11 UTC. 4 Konten setzten neu auf fallende Kurse, mindestens 3 verlangt (`0x8717fc…6a97`, `0xad4e80…67f5`, `0xfcbbdb…28a6`, `0xfff1bb…bd13`). Beim Folgecheck: Binance-Kurs 45’791,74000000, Hyperliquid-Kurs 45’757,50000000 USDT. Stop 47’282,99714286 USDT aus 3 × ATR (ATR 497,08571429), Menge 0,11907946, Einsatz 5’452,86 USDT, geplantes Verlustrisiko 188,66 USDT, Einstiegsgebühr 5,45 USDT.
+  - Ausstieg 18.12.2026 00:11 UTC. Maximale Haltedauer erreicht. Kurs 45’218,85000000 USDT, Gebühr 5,38 USDT, Ergebnis vor Gebühren 68,22 USDT, nach Gebühren 57,38 USDT.
 - **XRP (Krypto, Binance-Kurs), fallend · a/vorsichtig**
   - Einstieg 15.12.2026 01:16 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x8717fc…6a97`). Beim Folgecheck: Binance-Kurs 0,74860000, Hyperliquid-Kurs 0,74819500 USDT. Stop 0,77187143 USDT aus 3 × ATR (ATR 0,00775714), Menge 2’077,28503571, Einsatz 1’555,06 USDT, geplantes Verlustrisiko 51,50 USDT, Einstiegsgebühr 1,56 USDT.
   - Ausstieg 17.12.2026 14:56 UTC. Stop erreicht. Kurs 0,77390000 USDT, Gebühr 1,61 USDT, Ergebnis vor Gebühren -52,56 USDT, nach Gebühren -55,72 USDT.
@@ -112,21 +118,12 @@ b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indize
 - **ADA (Krypto, Binance-Kurs), fallend · a/vorsichtig**
   - Einstieg 15.12.2026 13:36 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0xfcbbdb…28a6`). Beim Folgecheck: Binance-Kurs 0,12230000, Hyperliquid-Kurs 0,12228500 USDT. Stop 0,12594286 USDT aus 3 × ATR (ATR 0,00121429), Menge 13’044,62511696, Einsatz 1’595,36 USDT, geplantes Verlustrisiko 50,76 USDT, Einstiegsgebühr 1,60 USDT.
   - Ausstieg 17.12.2026 09:31 UTC. Stop erreicht. Kurs 0,12630000 USDT, Gebühr 1,65 USDT, Ergebnis vor Gebühren -52,18 USDT, nach Gebühren -55,42 USDT.
-- **ADA (Krypto, Binance-Kurs), fallend · a/normal**
-  - Einstieg 15.12.2026 13:36 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0xfcbbdb…28a6`). Beim Folgecheck: Binance-Kurs 0,12230000, Hyperliquid-Kurs 0,12228500 USDT. Stop 0,12594286 USDT aus 3 × ATR (ATR 0,00121429), Menge 40,30207650, Einsatz 4,93 USDT, geplantes Verlustrisiko 0,16 USDT, Einstiegsgebühr 0,00 USDT.
-  - Ausstieg 17.12.2026 09:31 UTC. Stop erreicht. Kurs 0,12630000 USDT, Gebühr 0,01 USDT, Ergebnis vor Gebühren -0,16 USDT, nach Gebühren -0,17 USDT.
-- **ADA (Krypto, Binance-Kurs), fallend · a/aggressiv**
-  - Einstieg 15.12.2026 13:36 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0xfcbbdb…28a6`). Beim Folgecheck: Binance-Kurs 0,12230000, Hyperliquid-Kurs 0,12228500 USDT. Stop 0,12594286 USDT aus 3 × ATR (ATR 0,00121429), Menge 11,05225528, Einsatz 1,35 USDT, geplantes Verlustrisiko 0,04 USDT, Einstiegsgebühr 0,00 USDT.
-  - Ausstieg 17.12.2026 09:31 UTC. Stop erreicht. Kurs 0,12630000 USDT, Gebühr 0,00 USDT, Ergebnis vor Gebühren -0,04 USDT, nach Gebühren -0,05 USDT.
-- **ENA (Krypto, Binance-Kurs), fallend · c/vorsichtig**
-  - Einstieg 15.12.2026 03:31 UTC. 1 Konten setzten neu auf fallende Kurse, mindestens 1 verlangt (`0x4ff65e…88d0`). Beim Folgecheck: Binance-Kurs 0,09990000, Hyperliquid-Kurs 0,09990700 USDT. Stop 0,11044286 USDT aus 6 × ATR (ATR 0,00175714), Menge 4’695,42283868, Einsatz 469,07 USDT, geplantes Verlustrisiko 50,49 USDT, Einstiegsgebühr 0,47 USDT.
-  - Ausstieg 17.12.2026 08:36 UTC. Stop erreicht. Kurs 0,11070000 USDT, Gebühr 0,52 USDT, Ergebnis vor Gebühren -50,71 USDT, nach Gebühren -51,70 USDT.
 
 ## Aktuell kopierte Konten
 
 Letzte abgeschlossene Auswahl: 2026-12-17 (UTC).
 
-Die Auswahl für 2026-12-18 (UTC) läuft. 3 von 10 Konten bereits bestätigt.
+Die Auswahl für 2026-12-18 (UTC) läuft. 8 von 10 Konten bereits bestätigt.
 
 - `0x0d5d1c…de2a` · Kontowert 117’318,13 USD · Monatsrendite 89,18 % · Schwankung 0,00 % · 68 Trades in 30 Tagen
 - `0xc6fb21…f115` · Kontowert 118’120,95 USD · Monatsrendite 18,12 % · Schwankung 0,00 % · 40 Trades in 30 Tagen
