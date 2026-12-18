@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 16:02 (Schweizer Zeit).
+Letzter Check: 18.12.2026 16:07 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -0,92%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): -1,01%.
 
 | Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’664.56 USD | -3,35% | 51 | 37% | 2 |
-| normal | 1,0% (max. 2× Kapital) | 9’333.47 USD | -6,67% | 49 | 37% | 2 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’666.29 USD | -13,34% | 48 | 40% | 2 |
+| vorsichtig | 0,5% (max. 1× Kapital) | 9’664.56 USD | -3,35% | 51 | 37% | 3 |
+| normal | 1,0% (max. 2× Kapital) | 9’333.47 USD | -6,67% | 49 | 37% | 3 |
+| aggressiv | 2,0% (max. 4× Kapital) | 8’666.29 USD | -13,34% | 48 | 40% | 3 |
 
 ## Heutige Auswahl (2026-12-18, US-Datum)
 
@@ -39,14 +39,15 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 17 | XOM | 7.7× | +0,04% | Long (Kauf) | 152.07 | 151.16 | eingestiegen |
 | 18 | AXP | 7.6× | +0,15% | Long (Kauf) | 301.86 | 299.50 | eingestiegen |
 | 19 | TMUS | 7.4× | +0,75% | Long (Kauf) | 160.38 | 158.89 | eingestiegen |
-| 20 | SBUX | 7.4× | +0,50% | Long (Kauf) | 104.38 | 102.89 | wartet |
+| 20 | SBUX | 7.4× | +0,50% | Long (Kauf) | 104.38 | 102.89 | eingestiegen |
 
 ## Offene Positionen (Profil normal)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.65 |
+| PM | Long (Kauf) | 9 | 180.52 | 179.31 | 180.70 |
 | USB | Long (Kauf) | 2 | 52.23 | 51.96 | 52.31 |
+| SBUX | Long (Kauf) | 61 | 104.40 | 102.89 | 104.39 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
