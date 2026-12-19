@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-19 17:21 UTC · Turnier seit 2026-12-02 (16.9 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-19 20:22 UTC · Turnier seit 2026-12-02 (17.0 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -8,44 +8,44 @@ Stand: 2026-12-19 17:21 UTC · Turnier seit 2026-12-02 (16.9 Tage) · Start je B
 
 | # | Bot | Profil | Stand (USDT) | Rendite | Trades | offen | Trefferquote | Profit-Faktor | Max-DD | Gebühren | Status |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | H_032 Kapitulations-Rebound (v2, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 2 | H_032 Kapitulations-Rebound (v2, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 3 | H_032 Kapitulations-Rebound (v2, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 4 | H_033 BTC-Lead-Lag (v2, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 5 | H_033 BTC-Lead-Lag (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 6 | H_033 BTC-Lead-Lag (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 7 | H_035 Funding-Squeeze (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
-| 8 | H_035 Funding-Squeeze (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
-| 9 | H_035 Funding-Squeeze (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
-| 10 | H_037 Swing-Ausbruch (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 11 | H_037 Swing-Ausbruch (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 12 | H_037 Swing-Ausbruch (v2, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
-| 13 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 14 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 15 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,966.68 | -0.33 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,965.81 | -0.34 % | 0 | 2 | – | – | 0.00 % | 15.96 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,959.19 | -0.41 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 1 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 10,074.80 | +0.75 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 2 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 10,067.23 | +0.67 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 3 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 10,045.45 | +0.45 % | 0 | 2 | – | – | 0.00 % | 15.96 | 👻 Backtest: rejected |
+| 4 | H_032 Kapitulations-Rebound (v2, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 5 | H_032 Kapitulations-Rebound (v2, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 6 | H_032 Kapitulations-Rebound (v2, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 7 | H_033 BTC-Lead-Lag (v2, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 8 | H_033 BTC-Lead-Lag (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 9 | H_033 BTC-Lead-Lag (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 10 | H_035 Funding-Squeeze (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 11 | H_035 Funding-Squeeze (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 12 | H_035 Funding-Squeeze (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected · ⏸️ pausiert |
+| 13 | H_037 Swing-Ausbruch (v2, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 14 | H_037 Swing-Ausbruch (v2, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 15 | H_037 Swing-Ausbruch (v2, fixed) | fix2 | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: rejected |
+| 16 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 17 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 18 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 19 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 20 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
+| 21 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.49 % (≙ 7,851.33 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.51 % (≙ 7,849.33 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 97.4 % seit Start · 98.4 % in den letzten 24 h
-- H_033: 95.8 % seit Start · 98.4 % in den letzten 24 h
-- H_035: 95.8 % seit Start · 98.4 % in den letzten 24 h
-- H_036: 95.8 % seit Start · 98.4 % in den letzten 24 h
-- H_037: 95.9 % seit Start · 98.4 % in den letzten 24 h
-- H_040: 99.1 % seit Start · 98.4 % in den letzten 24 h
-- H_041: 97.3 % seit Start · 98.4 % in den letzten 24 h
+- H_032: 96.6 % seit Start · 86.0 % in den letzten 24 h
+- H_033: 95.0 % seit Start · 86.1 % in den letzten 24 h
+- H_035: 94.9 % seit Start · 86.0 % in den letzten 24 h
+- H_036: 94.9 % seit Start · 86.0 % in den letzten 24 h
+- H_037: 95.0 % seit Start · 86.0 % in den letzten 24 h
+- H_040: 98.2 % seit Start · 86.0 % in den letzten 24 h
+- H_041: 96.4 % seit Start · 86.0 % in den letzten 24 h
 
 ## Pausiert
 
@@ -84,7 +84,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 663.152 (-0.79 %)
 
-**Status:** noch offen, aktuell 667.2 (-0.18 %)
+**Status:** noch offen, aktuell 671.7 (+0.49 %)
 
 #### H_036-fix2 · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:10 UTC zu 65.92
 
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.3889 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.78 (-0.21 %)
+**Status:** noch offen, aktuell 66.5 (+0.88 %)
 
 #### H_036-aggressiv · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:09 UTC zu 65.87
 
@@ -134,7 +134,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.3393 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.78 (-0.14 %)
+**Status:** noch offen, aktuell 66.5 (+0.96 %)
 
 #### H_036-normal · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:09 UTC zu 65.94
 
@@ -159,5 +159,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.4087 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.78 (-0.24 %)
+**Status:** noch offen, aktuell 66.5 (+0.85 %)
 

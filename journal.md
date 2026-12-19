@@ -25,7 +25,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 663.152 (-0.79 %)
 
-**Status:** noch offen, aktuell 667.2 (-0.18 %)
+**Status:** noch offen, aktuell 671.7 (+0.49 %)
 
 #### H_036-fix2 · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:10 UTC zu 65.92
 
@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.3889 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.78 (-0.21 %)
+**Status:** noch offen, aktuell 66.5 (+0.88 %)
 
 #### H_036-aggressiv · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:09 UTC zu 65.87
 
@@ -75,7 +75,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.3393 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.78 (-0.14 %)
+**Status:** noch offen, aktuell 66.5 (+0.96 %)
 
 #### H_036-normal · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:09 UTC zu 65.94
 
@@ -100,5 +100,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.4087 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.78 (-0.24 %)
+**Status:** noch offen, aktuell 66.5 (+0.85 %)
 
