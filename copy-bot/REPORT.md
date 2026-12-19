@@ -2,40 +2,40 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 19.12.2026 00:13 UTC.
+Letzter Check: 19.12.2026 00:18 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 9’822,42 USDT wert (-1,78 %, Kursstand 19.12.2026 00:13 UTC).
+10’000 USDT in Bitcoin wären heute 9’807,76 USDT wert (-1,92 %, Kursstand 19.12.2026 00:18 UTC).
 
 ### Aktive Varianten
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’077,88 USDT | 0,78 % | 6,30 Pp. | 10 | 17,31 USDT | 5,50× |
-| d (ab 09.12.2026 12:01 UTC) | normal | 10’173,21 USDT | 1,73 % | 7,25 Pp. | 10 | 33,51 USDT | 6,17× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’491,72 USDT | 4,92 % | 10,44 Pp. | 10 | 47,01 USDT | 11,46× |
-| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -2,34 Pp. | 0 | 0,00 USDT | — |
-| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -2,34 Pp. | 0 | 0,00 USDT | — |
-| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -2,34 Pp. | 0 | 0,00 USDT | — |
-| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -2,34 Pp. | 0 | 0,00 USDT | — |
-| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 10’000,00 USDT | 0,00 % | -0,08 Pp. | 0 | 0,00 USDT | — |
-| d2 (ab 17.12.2026 12:31 UTC) | normal | 10’000,00 USDT | 0,00 % | -0,08 Pp. | 0 | 0,00 USDT | — |
-| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 10’000,00 USDT | 0,00 % | -0,08 Pp. | 0 | 0,00 USDT | — |
+| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’077,88 USDT | 0,78 % | 6,44 Pp. | 10 | 17,31 USDT | 5,50× |
+| d (ab 09.12.2026 12:01 UTC) | normal | 10’173,21 USDT | 1,73 % | 7,39 Pp. | 10 | 33,51 USDT | 6,17× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’491,72 USDT | 4,92 % | 10,58 Pp. | 10 | 47,01 USDT | 11,46× |
+| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -2,19 Pp. | 0 | 0,00 USDT | — |
+| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -2,19 Pp. | 0 | 0,00 USDT | — |
+| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -2,19 Pp. | 0 | 0,00 USDT | — |
+| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -2,19 Pp. | 0 | 0,00 USDT | — |
+| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 10’000,00 USDT | 0,00 % | 0,07 Pp. | 0 | 0,00 USDT | — |
+| d2 (ab 17.12.2026 12:31 UTC) | normal | 10’000,00 USDT | 0,00 % | 0,07 Pp. | 0 | 0,00 USDT | — |
+| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 10’000,00 USDT | 0,00 % | 0,07 Pp. | 0 | 0,00 USDT | — |
 
 ### Stillgelegt (seit 16.12.2026, keine neuen Trades)
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’842,11 USDT | -1,58 % | 0,20 Pp. | 399 | 400,92 USDT | 0,61× |
-| a | normal | 8’565,41 USDT | -14,35 % | -12,57 Pp. | 313 | 384,00 USDT | -2,74× |
-| a | aggressiv | 8’206,83 USDT | -17,93 % | -16,16 Pp. | 117 | 344,52 USDT | -4,20× |
-| b | vorsichtig | 9’782,09 USDT | -2,18 % | -0,40 Pp. | 14 | 42,56 USDT | -4,12× |
-| b | normal | 9’645,29 USDT | -3,55 % | -1,77 Pp. | 14 | 67,38 USDT | -4,26× |
-| b | aggressiv | 9’294,50 USDT | -7,06 % | -5,28 Pp. | 12 | 111,89 USDT | -5,31× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -0,31 Pp. | 627 | 439,94 USDT | -0,32× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -3,72 Pp. | 338 | 248,54 USDT | -2,72× |
-| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -6,23 Pp. | 148 | 236,47 USDT | -3,97× |
+| a | vorsichtig | 9’842,11 USDT | -1,58 % | 0,34 Pp. | 399 | 400,92 USDT | 0,61× |
+| a | normal | 8’565,41 USDT | -14,35 % | -12,42 Pp. | 313 | 384,00 USDT | -2,74× |
+| a | aggressiv | 8’206,83 USDT | -17,93 % | -16,01 Pp. | 117 | 344,52 USDT | -4,20× |
+| b | vorsichtig | 9’782,09 USDT | -2,18 % | -0,26 Pp. | 14 | 42,56 USDT | -4,12× |
+| b | normal | 9’645,29 USDT | -3,55 % | -1,62 Pp. | 14 | 67,38 USDT | -4,26× |
+| b | aggressiv | 9’294,50 USDT | -7,06 % | -5,13 Pp. | 12 | 111,89 USDT | -5,31× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -0,16 Pp. | 627 | 439,94 USDT | -0,32× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -3,58 Pp. | 338 | 248,54 USDT | -2,72× |
+| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -6,09 Pp. | 148 | 236,47 USDT | -3,97× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -106,17 +106,15 @@ Aktuell ist keine Position offen.
 
 ## Aktuell kopierte Konten
 
-Letzte abgeschlossene Auswahl: 2026-12-18 (UTC).
+Letzte abgeschlossene Auswahl: 2026-12-19 (UTC).
 
-Die Auswahl für 2026-12-19 (UTC) läuft. 7 von 10 Konten bereits bestätigt.
-
-- `0x1e0242…bf24` · Kontowert 117’517,53 USD · Monatsrendite 24,63 % · Schwankung 0,00 % · 889 Trades in 30 Tagen
-- `0xfd5f30…46d6` · Kontowert 127’812,30 USD · Monatsrendite 1,88 % · Schwankung 0,00 % · 42 Trades in 30 Tagen
-- `0x47f38e…8a82` · Kontowert 243’546,23 USD · Monatsrendite 3,49 % · Schwankung 0,04 % · 477 Trades in 30 Tagen
-- `0x6c5387…4cd2` · Kontowert 150’030,81 USD · Monatsrendite 0,51 % · Schwankung 0,01 % · 48 Trades in 30 Tagen
-- `0xbc3727…5cf1` · Kontowert 150’610,44 USD · Monatsrendite 0,43 % · Schwankung 0,00 % · 609 Trades in 30 Tagen
-- `0x1ad164…e9b9` · Kontowert 13’282’174,55 USD · Monatsrendite 0,68 % · Schwankung 0,02 % · 645 Trades in 30 Tagen
-- `0x99d922…1e17` · Kontowert 331’642,35 USD · Monatsrendite 13,41 % · Schwankung 0,42 % · 154 Trades in 30 Tagen
-- `0x5dc31a…83e6` · Kontowert 825’409,16 USD · Monatsrendite 4,54 % · Schwankung 0,17 % · 314 Trades in 30 Tagen
-- `0xad8c4c…547d` · Kontowert 243’976,85 USD · Monatsrendite 28,60 % · Schwankung 1,39 % · 41 Trades in 30 Tagen
-- `0x769209…c591` · Kontowert 928’525,86 USD · Monatsrendite 23,64 % · Schwankung 1,16 % · 368 Trades in 30 Tagen
+- `0xfbba5b…8149` · Kontowert 525’380,63 USD · Monatsrendite 5,09 % · Schwankung 0,21 % · 457 Trades in 30 Tagen
+- `0xc9272f…059b` · Kontowert 206’892,21 USD · Monatsrendite 54,04 % · Schwankung 3,26 % · 136 Trades in 30 Tagen
+- `0xa67792…f61b` · Kontowert 153’043,48 USD · Monatsrendite 1,90 % · Schwankung 0,15 % · 1732 Trades in 30 Tagen
+- `0x5c6a1d…0ec7` · Kontowert 107’628,53 USD · Monatsrendite 17,23 % · Schwankung 2,27 % · 63 Trades in 30 Tagen
+- `0xce47c6…090e` · Kontowert 536’242,78 USD · Monatsrendite 17,22 % · Schwankung 2,42 % · 1276 Trades in 30 Tagen
+- `0x2ed00e…b850` · Kontowert 162’540,22 USD · Monatsrendite 29,57 % · Schwankung 4,26 % · 46 Trades in 30 Tagen
+- `0xc5069a…f14f` · Kontowert 101’582,96 USD · Monatsrendite 1,55 % · Schwankung 0,23 % · 1028 Trades in 30 Tagen
+- `0xa8a5fc…7ae0` · Kontowert 477’558,83 USD · Monatsrendite 18,51 % · Schwankung 3,21 % · 103 Trades in 30 Tagen
+- `0xa341a9…15c4` · Kontowert 143’181,45 USD · Monatsrendite 3,04 % · Schwankung 0,54 % · 34 Trades in 30 Tagen
+- `0xa5a13b…5089` · Kontowert 124’774,77 USD · Monatsrendite 18,94 % · Schwankung 3,45 % · 30 Trades in 30 Tagen
