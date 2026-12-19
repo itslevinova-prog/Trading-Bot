@@ -25,7 +25,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 1552.51 (-0.98 %)
 
-**Status:** noch offen, aktuell 1568 (+0.01 %)
+**Status:** noch offen, aktuell 1567.36 (-0.04 %)
 
 #### H_036-aggressiv · Trade 1: ETH/USDT · Kauf 2026-12-19 05:51 UTC zu 1567.37
 
@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 1551.97 (-0.98 %)
 
-**Status:** noch offen, aktuell 1568 (+0.04 %)
+**Status:** noch offen, aktuell 1567.36 (-0.00 %)
 
 #### H_036-normal · Trade 1: ETH/USDT · Kauf 2026-12-19 05:50 UTC zu 1569.43
 
@@ -75,5 +75,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 1554.01 (-0.98 %)
 
-**Status:** noch offen, aktuell 1568 (-0.09 %)
+**Status:** noch offen, aktuell 1567.36 (-0.13 %)
 
