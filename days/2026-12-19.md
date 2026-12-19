@@ -26,13 +26,13 @@ Stand: 2026-12-19 17:17 UTC · Turnier seit 2026-12-02 (16.9 Tage) · Start je B
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,952.65 | -0.47 % | 0 | 2 | – | – | 0.00 % | 15.96 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,945.66 | -0.54 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,938.18 | -0.62 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,959.08 | -0.41 % | 0 | 2 | – | – | 0.00 % | 15.96 | 👻 Backtest: rejected |
+| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,954.67 | -0.45 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,947.19 | -0.53 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.38 % (≙ 7,861.91 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.35 % (≙ 7,865.49 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -40,12 +40,12 @@ Stand: 2026-12-19 17:17 UTC · Turnier seit 2026-12-02 (16.9 Tage) · Start je B
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
 - H_032: 97.5 % seit Start · 98.7 % in den letzten 24 h
-- H_033: 95.8 % seit Start · 98.8 % in den letzten 24 h
+- H_033: 95.8 % seit Start · 98.7 % in den letzten 24 h
 - H_035: 95.8 % seit Start · 98.7 % in den letzten 24 h
 - H_036: 95.8 % seit Start · 98.7 % in den letzten 24 h
 - H_037: 95.9 % seit Start · 98.7 % in den letzten 24 h
 - H_040: 99.1 % seit Start · 98.7 % in den letzten 24 h
-- H_041: 97.4 % seit Start · 98.7 % in den letzten 24 h
+- H_041: 97.3 % seit Start · 98.7 % in den letzten 24 h
 
 ## Pausiert
 
@@ -84,7 +84,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 663.152 (-0.79 %)
 
-**Status:** noch offen, aktuell 667.2 (-0.18 %)
+**Status:** noch offen, aktuell 667.5 (-0.13 %)
 
 #### H_036-fix2 · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:10 UTC zu 65.92
 
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.3889 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.64 (-0.42 %)
+**Status:** noch offen, aktuell 65.7 (-0.33 %)
 
 #### H_036-aggressiv · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:09 UTC zu 65.87
 
@@ -134,7 +134,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.3393 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.64 (-0.35 %)
+**Status:** noch offen, aktuell 65.7 (-0.26 %)
 
 #### H_036-normal · Trade 1: HYPE/USDT · Kauf 2026-12-19 17:09 UTC zu 65.94
 
@@ -159,5 +159,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 65.4087 (-0.81 %)
 
-**Status:** noch offen, aktuell 65.64 (-0.45 %)
+**Status:** noch offen, aktuell 65.7 (-0.36 %)
 
