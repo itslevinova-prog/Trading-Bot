@@ -2,11 +2,11 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 19.12.2026 21:28 UTC.
+Letzter Check: 19.12.2026 21:33 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’110,46 USDT wert (1,10 %, Kursstand 19.12.2026 21:28 UTC).
+10’000 USDT in Bitcoin wären heute 10’110,34 USDT wert (1,10 %, Kursstand 19.12.2026 21:33 UTC).
 
 ### Aktive Varianten
 
@@ -14,7 +14,7 @@ Letzter Check: 19.12.2026 21:28 UTC.
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | d (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’077,88 USDT | 0,78 % | 3,53 Pp. | 10 | 17,31 USDT | 5,50× |
 | d (ab 09.12.2026 12:01 UTC) | normal | 10’173,21 USDT | 1,73 % | 4,48 Pp. | 10 | 33,51 USDT | 6,17× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’491,72 USDT | 4,92 % | 7,66 Pp. | 10 | 47,01 USDT | 11,46× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’491,72 USDT | 4,92 % | 7,67 Pp. | 10 | 47,01 USDT | 11,46× |
 | e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -5,34 Pp. | 0 | 0,00 USDT | — |
 | e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -5,34 Pp. | 0 | 0,00 USDT | — |
 | f (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -5,34 Pp. | 0 | 0,00 USDT | — |
