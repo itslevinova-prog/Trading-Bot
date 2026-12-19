@@ -25,7 +25,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 59.788 (-0.63 %)
 
-**Status:** noch offen, aktuell 60.14 (-0.05 %)
+**Status:** noch offen, aktuell 60.12 (-0.08 %)
 
 #### H_036-aggressiv · Trade 1: SOL/USDT · Kauf 2026-12-19 11:30 UTC zu 60.18
 
@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 59.7979 (-0.63 %)
 
-**Status:** noch offen, aktuell 60.14 (-0.07 %)
+**Status:** noch offen, aktuell 60.12 (-0.10 %)
 
 #### H_036-normal · Trade 2: XRP/USDT · Kauf 2026-12-19 11:30 UTC zu 0.7995
 
@@ -100,5 +100,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 59.7582 (-0.63 %)
 
-**Status:** noch offen, aktuell 60.14 (+0.00 %)
+**Status:** noch offen, aktuell 60.12 (-0.03 %)
 
