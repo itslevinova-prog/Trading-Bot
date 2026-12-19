@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-19 11:38 UTC · Turnier seit 2026-12-02 (16.7 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-19 12:49 UTC · Turnier seit 2026-12-02 (16.7 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -26,26 +26,26 @@ Stand: 2026-12-19 11:38 UTC · Turnier seit 2026-12-02 (16.7 Tage) · Start je B
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,981.50 | -0.19 % | 0 | 2 | – | – | 0.00 % | 15.97 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,971.98 | -0.28 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,970.34 | -0.30 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,999.37 | -0.01 % | 0 | 2 | – | – | 0.00 % | 15.97 | 👻 Backtest: rejected |
+| 20 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,994.99 | -0.05 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 21 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,993.35 | -0.07 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.01 % (≙ 7,898.72 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.06 % (≙ 7,893.71 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 97.4 % seit Start · 98.7 % in den letzten 24 h
-- H_033: 95.8 % seit Start · 98.7 % in den letzten 24 h
-- H_035: 95.7 % seit Start · 98.7 % in den letzten 24 h
-- H_036: 95.7 % seit Start · 98.7 % in den letzten 24 h
-- H_037: 95.8 % seit Start · 98.7 % in den letzten 24 h
-- H_040: 99.1 % seit Start · 98.7 % in den letzten 24 h
-- H_041: 97.3 % seit Start · 98.7 % in den letzten 24 h
+- H_032: 97.1 % seit Start · 93.7 % in den letzten 24 h
+- H_033: 95.4 % seit Start · 93.8 % in den letzten 24 h
+- H_035: 95.4 % seit Start · 93.7 % in den letzten 24 h
+- H_036: 95.4 % seit Start · 93.7 % in den letzten 24 h
+- H_037: 95.5 % seit Start · 93.7 % in den letzten 24 h
+- H_040: 98.8 % seit Start · 93.7 % in den letzten 24 h
+- H_041: 96.9 % seit Start · 93.7 % in den letzten 24 h
 
 ## Pausiert
 
@@ -84,7 +84,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 59.788 (-0.63 %)
 
-**Status:** noch offen, aktuell 60.12 (-0.08 %)
+**Status:** noch offen, aktuell 60.26 (+0.15 %)
 
 #### H_036-aggressiv · Trade 1: SOL/USDT · Kauf 2026-12-19 11:30 UTC zu 60.18
 
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 59.7979 (-0.63 %)
 
-**Status:** noch offen, aktuell 60.12 (-0.10 %)
+**Status:** noch offen, aktuell 60.26 (+0.13 %)
 
 #### H_036-normal · Trade 2: XRP/USDT · Kauf 2026-12-19 11:30 UTC zu 0.7995
 
@@ -134,7 +134,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.793439 (-0.76 %)
 
-**Status:** noch offen, aktuell 0.8001 (+0.08 %)
+**Status:** noch offen, aktuell 0.7969 (-0.33 %)
 
 #### H_036-normal · Trade 1: SOL/USDT · Kauf 2026-12-19 11:30 UTC zu 60.14
 
@@ -159,5 +159,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 59.7582 (-0.63 %)
 
-**Status:** noch offen, aktuell 60.12 (-0.03 %)
+**Status:** noch offen, aktuell 60.26 (+0.20 %)
 
