@@ -2,11 +2,11 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 19.12.2026 21:13 UTC.
+Letzter Check: 19.12.2026 21:18 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’119,92 USDT wert (1,20 %, Kursstand 19.12.2026 21:13 UTC).
+10’000 USDT in Bitcoin wären heute 10’119,47 USDT wert (1,19 %, Kursstand 19.12.2026 21:18 UTC).
 
 ### Aktive Varianten
 
@@ -14,7 +14,7 @@ Letzter Check: 19.12.2026 21:13 UTC.
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | d (ab 09.12.2026 12:01 UTC) | vorsichtig | 10’077,88 USDT | 0,78 % | 3,44 Pp. | 10 | 17,31 USDT | 5,50× |
 | d (ab 09.12.2026 12:01 UTC) | normal | 10’173,21 USDT | 1,73 % | 4,39 Pp. | 10 | 33,51 USDT | 6,17× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’491,72 USDT | 4,92 % | 7,57 Pp. | 10 | 47,01 USDT | 11,46× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’491,72 USDT | 4,92 % | 7,58 Pp. | 10 | 47,01 USDT | 11,46× |
 | e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -5,44 Pp. | 0 | 0,00 USDT | — |
 | e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’000,00 USDT | 0,00 % | -5,44 Pp. | 0 | 0,00 USDT | — |
 | f (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’000,00 USDT | 0,00 % | -5,44 Pp. | 0 | 0,00 USDT | — |
@@ -27,13 +27,13 @@ Letzter Check: 19.12.2026 21:13 UTC.
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’842,11 USDT | -1,58 % | -2,78 Pp. | 399 | 400,92 USDT | 0,61× |
-| a | normal | 8’565,41 USDT | -14,35 % | -15,55 Pp. | 313 | 384,00 USDT | -2,74× |
+| a | vorsichtig | 9’842,11 USDT | -1,58 % | -2,77 Pp. | 399 | 400,92 USDT | 0,61× |
+| a | normal | 8’565,41 USDT | -14,35 % | -15,54 Pp. | 313 | 384,00 USDT | -2,74× |
 | a | aggressiv | 8’206,83 USDT | -17,93 % | -19,13 Pp. | 117 | 344,52 USDT | -4,20× |
-| b | vorsichtig | 9’782,09 USDT | -2,18 % | -3,38 Pp. | 14 | 42,56 USDT | -4,12× |
-| b | normal | 9’645,29 USDT | -3,55 % | -4,75 Pp. | 14 | 67,38 USDT | -4,26× |
+| b | vorsichtig | 9’782,09 USDT | -2,18 % | -3,37 Pp. | 14 | 42,56 USDT | -4,12× |
+| b | normal | 9’645,29 USDT | -3,55 % | -4,74 Pp. | 14 | 67,38 USDT | -4,26× |
 | b | aggressiv | 9’294,50 USDT | -7,06 % | -8,25 Pp. | 12 | 111,89 USDT | -5,31× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -3,17 Pp. | 627 | 439,94 USDT | -0,32× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -3,16 Pp. | 627 | 439,94 USDT | -0,32× |
 | c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -6,58 Pp. | 338 | 248,54 USDT | -2,72× |
 | c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -9,09 Pp. | 148 | 236,47 USDT | -3,97× |
 
