@@ -2,11 +2,11 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 20.12.2026 00:28 UTC.
+Letzter Check: 20.12.2026 00:33 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’046,94 USDT wert (0,47 %, Kursstand 20.12.2026 00:28 UTC).
+10’000 USDT in Bitcoin wären heute 10’046,67 USDT wert (0,47 %, Kursstand 20.12.2026 00:33 UTC).
 
 ### Aktive Varianten
 
@@ -28,12 +28,12 @@ Letzter Check: 20.12.2026 00:28 UTC.
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | a | vorsichtig | 9’842,11 USDT | -1,58 % | -2,05 Pp. | 399 | 400,92 USDT | 0,61× |
-| a | normal | 8’565,41 USDT | -14,35 % | -14,82 Pp. | 313 | 384,00 USDT | -2,74× |
+| a | normal | 8’565,41 USDT | -14,35 % | -14,81 Pp. | 313 | 384,00 USDT | -2,74× |
 | a | aggressiv | 8’206,83 USDT | -17,93 % | -18,40 Pp. | 117 | 344,52 USDT | -4,20× |
 | b | vorsichtig | 9’782,09 USDT | -2,18 % | -2,65 Pp. | 14 | 42,56 USDT | -4,12× |
-| b | normal | 9’645,29 USDT | -3,55 % | -4,02 Pp. | 14 | 67,38 USDT | -4,26× |
+| b | normal | 9’645,29 USDT | -3,55 % | -4,01 Pp. | 14 | 67,38 USDT | -4,26× |
 | b | aggressiv | 9’294,50 USDT | -7,06 % | -7,52 Pp. | 12 | 111,89 USDT | -5,31× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -2,47 Pp. | 627 | 439,94 USDT | -0,32× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -2,46 Pp. | 627 | 439,94 USDT | -0,32× |
 | c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -5,88 Pp. | 338 | 248,54 USDT | -2,72× |
 | c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -8,39 Pp. | 148 | 236,47 USDT | -3,97× |
 
@@ -108,7 +108,7 @@ Aktuell ist keine Position offen.
 
 Letzte abgeschlossene Auswahl: 2026-12-19 (UTC).
 
-Die Auswahl für 2026-12-20 (UTC) läuft. 6 von 10 Konten bereits bestätigt.
+Die Auswahl für 2026-12-20 (UTC) läuft. 9 von 10 Konten bereits bestätigt.
 
 - `0xfbba5b…8149` · Kontowert 525’380,63 USD · Monatsrendite 5,09 % · Schwankung 0,21 % · 457 Trades in 30 Tagen
 - `0xc9272f…059b` · Kontowert 206’892,21 USD · Monatsrendite 54,04 % · Schwankung 3,26 % · 136 Trades in 30 Tagen
