@@ -25,7 +25,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 46880.3 (-0.61 %)
 
-**Status:** noch offen, aktuell 46879.7 (-0.61 %)
+**Status:** noch offen, aktuell 47039.3 (-0.28 %)
 
 #### H_036-aggressiv · Trade 1: BTC/USDT · Kauf 2026-12-19 22:49 UTC zu 47179.2
 
@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 46889.8 (-0.61 %)
 
-**Status:** noch offen, aktuell 46879.7 (-0.63 %)
+**Status:** noch offen, aktuell 47039.3 (-0.30 %)
 
 #### H_036-normal · Trade 1: BTC/USDT · Kauf 2026-12-19 22:48 UTC zu 47188.2
 
@@ -75,5 +75,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 46898.8 (-0.61 %)
 
-**Status:** noch offen, aktuell 46879.7 (-0.65 %)
+**Status:** noch offen, aktuell 47039.3 (-0.32 %)
 
