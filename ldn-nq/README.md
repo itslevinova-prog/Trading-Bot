@@ -53,7 +53,31 @@ Auf Wunsch des Repo-Besitzers: eigene Variante, die profitabel sein soll. Die Va
 
 **`claude-trend`** handelt nur in Richtung des 50-Tage-Durchschnitts. Der Filter fiel bei der automatischen Auswahl durch (weniger Gesamtgewinn 2021–2023) und wurde erst nach Blick auf 2024–2026 dazugenommen. Er läuft deshalb nur als Vergleich, seine Rückblick-Zahlen sind geschönt.
 
-**Grenzen:** aus 209 Kandidaten ausgewählt, danach 23 Änderungen geprüft; die Studie benutzt teils denselben Zeitraum; Index- statt Futures-Daten; 1 MNQ riskiert beim aktuellen Kursniveau meist mehr als 1 % des Kontos; Futures-Kontraktwechsel (4× pro Jahr) können die Grenze an diesem Tag verschieben. Kein Gewinnversprechen, es zählt der Vorwärtstest ab 22.12.2026.
+### Grosse Suche (22.12.2026, `deep*.py`, Workflow `ldn-nq-deep`)
+
+Gratis-Minutendaten von Dukascopy 2012–2026: Nasdaq, S&P 500, Dow, DAX, Gold, Öl, EURUSD, GBPUSD. 1 R = eine durchschnittliche Tagesbewegung der letzten 14 Sessions. Kosten 0,5 Basispunkte je Seite beim Nasdaq, mehr bei den anderen.
+
+- **Unberührte Jahre:** `claude` mit unveränderten Regeln auf Nasdaq 2012–2020, die vorher nie angeschaut wurden: 2220 Trades, +86 R, t = 2,3, 7 von 9 Jahren positiv. 2021–2026: +76 R. S&P 500 schwächer positiv, Dow, DAX und Gold ohne Vorteil, Öl und Währungen negativ.
+- **Breite Suche:** 57’765 Strategien aus 9 Familien auf Nasdaq. Nur Momentum übersteht den Zufallstest (Block-Bootstrap über alle Strategien, p ≤ 1 % für die besten Momentum-Regeln). Rückkehr zum Mittelwert, Range-Ausbruch, Gap, Uhrzeit, Vortageslevel und VWAP-Trend fallen durch.
+- **Andere Märkte und Sessions:** nochmals 10 × rund 57’000 Strategien, darunter der Nasdaq am London-Vormittag. Keine übersteht den Zufallstest (bester Fall p = 12 %). Am London-Vormittag sind nur 2 % aller Strategien nach Kosten im Plus.
+- **Einstellungen:** 1260 Kombinationen rund um `claude` (Rückblick, Schwelle, Takt, Ausstieg, Stop) sind in allen drei Zeiträumen im Plus. Jährliches Neu-Optimieren bringt nichts (Sharpe 1,03–1,09 gegen 1,08 unverändert). Die Regeln bleiben deshalb.
+- **`claude-trend`:** 2012–2020 kein klarer Vorteil gegenüber `claude` (Tages-Profit-Faktor 1,24 gegen 1,22, weniger Gewinn). Bleibt nur als Vergleich.
+- **KI-Filter:** Random Forest wählt 70 % der Tage aus: etwa gleicher Gewinn, etwas ruhiger (Sharpe 1,05–1,30 gegen 1,06), kleiner und nicht ganz stabiler Nutzen. Nicht eingebaut.
+- **Empfindlich:** Mit 1 Basispunkt Kosten je Seite und 1 Minute Verspätung bleibt 2012–2018 nichts übrig, später etwa die Hälfte. Echtes Handeln bräuchte schnelle Ausführung und tiefe Gebühren.
+
+**`claude-nacht`** = `claude` am Tag plus NQ Long von 16:00 bis 09:30 Uhr New York, solange der letzte Schluss über dem 200-Tage-Durchschnitt liegt. Keine Nacht-Position rund um den Kontraktwechsel (Montag vor bis Dienstag nach dem Quartalsverfall), weil die Gratis-Kurse dort um rund 1 % springen. Tag und Nacht laufen unabhängig (Korrelation 0,00).
+
+Live-Code, 25’000 USD, nach Kosten, bis 18.12.2026:
+
+| Variante | ab 2015 | Max-Drawdown | ab 2021 | Max-Drawdown |
+| --- | ---: | ---: | ---: | ---: |
+| `claude` | +160 % | 23,0 % | +98 % | 12,6 % |
+| `claude-trend` | +108 % | 13,8 % | +66 % | 6,3 % |
+| `claude-nacht` | +459 % | 31,4 % | +228 % | 10,1 % |
+
+Nasdaq halten zum Vergleich: +558 % ab 2015, +119 % ab 2021. Verlustjahre `claude-nacht`: 2016 (−18 %), 2019 (−3 %). In den Zahlen von `claude-nacht` fehlen die Finanzierungskosten, die in Futures-Preisen stecken (2023–2026 rund 3–4 % des Kontraktwerts pro Jahr); live mit Futures-Kursen sind sie automatisch enthalten. **Risiko:** über Nacht gibt es keinen wirksamen Stop. Schlimmste Nacht: 24.06.2016 (Brexit) mit −9,5 R; beim aktuellen Niveau wären das rund 5’600 USD je MNQ. Für echtes Geld ist ein Konto mit 25’000 USD dafür knapp.
+
+**Grenzen:** aus 209 Kandidaten ausgewählt, danach 23 Änderungen und über 600’000 weitere Strategien geprüft; die Nacht-Regel stammt aus 87 Tagesregeln; die Studie benutzt teils denselben Zeitraum; Index- statt Futures-Daten; 1 MNQ riskiert beim aktuellen Kursniveau meist mehr als 1 % des Kontos; Futures-Kontraktwechsel (4× pro Jahr) können die Grenze an diesem Tag verschieben. Kein Gewinnversprechen, es zählt der Vorwärtstest ab 22.12.2026.
 
 ## Betrieb
 

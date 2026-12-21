@@ -1,0 +1,97 @@
+name: ldn-nq-deep
+
+# Deep research run for the "claude" variants (H-047), on request only.
+# Free Dukascopy data, standard runners on a public repo, no keys, paper only.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ldn-nq/deep-lab']
+    paths: ['ldn-nq/deep*.py', 'ldn-nq/fetch_market.cjs', 'ldn-nq/deep_step.txt']
+
+permissions:
+  contents: read
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        market: [usatechidxusd, usa500idxusd, usa30idxusd, deuidxeur, xauusd, lightcmdusd, eurusd, gbpusd]
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: history/${{ matrix.market }}.csv.gz
+          key: deep-${{ matrix.market }}-2012-01-01-2026-12-19-v1
+      - uses: actions/setup-node@v4
+        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        with:
+          node-version: '22'
+      - name: Kursdaten laden (gratis, ohne Key)
+        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dk" && cd "$RUNNER_TEMP/dk"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund dukascopy-node@1.52.0
+          NODE_PATH="$RUNNER_TEMP/dk/node_modules" node "$GITHUB_WORKSPACE/ldn-nq/fetch_market.cjs" ${{ matrix.market }} 2012-01-01 2026-12-19 "$GITHUB_WORKSPACE/history/${{ matrix.market }}.csv.gz"
+
+  lab:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numba -r ldn-nq/requirements.txt -r ldn-nq/requirements-ml.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/usatechidxusd.csv.gz
+          key: deep-usatechidxusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/usa500idxusd.csv.gz
+          key: deep-usa500idxusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/usa30idxusd.csv.gz
+          key: deep-usa30idxusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/deuidxeur.csv.gz
+          key: deep-deuidxeur-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/xauusd.csv.gz
+          key: deep-xauusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/lightcmdusd.csv.gz
+          key: deep-lightcmdusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/eurusd.csv.gz
+          key: deep-eurusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/gbpusd.csv.gz
+          key: deep-gbpusd-2012-01-01-2026-12-19-v1
+          fail-on-cache-miss: true
+      - name: Labor
+        run: for step in $(cat ldn-nq/deep_step.txt); do echo "##### $step"; python -u "ldn-nq/$step" history; done
