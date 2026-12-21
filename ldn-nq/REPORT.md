@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 21.12.2026 19:57 (Schweizer Zeit).
+Letzter Check: 21.12.2026 22:43 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -11,6 +11,12 @@ Letzter Check: 21.12.2026 19:57 (Schweizer Zeit).
 | vorwoche | Muster aus Di–Fr der Vorwoche (wie in der Vorlage) | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
 | 3wochen | Muster aus Di–Fr der letzten 3 Wochen | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
 | ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’264.75 USD | +1,06% | 4 | 1 | 2 | 0 |
+| **claude** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
+
+## Variante claude (US-Session, H-047)
+
+Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 0, letzte: noch keine.
+
 
 ## Heutige Session (2026-12-21)
 
