@@ -2,44 +2,30 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 18.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 21.12.2026 15:32 (Schweizer Zeit).
 
 ## Kontostand
 
 Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,34%.
 
-| Profil | Risiko pro Trade | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | 9’680.16 USD | -3,20% | 54 | 41% | 0 |
-| normal | 1,0% (max. 2× Kapital) | 9’362.70 USD | -6,37% | 52 | 40% | 0 |
-| aggressiv | 2,0% (max. 4× Kapital) | 8’721.22 USD | -12,79% | 51 | 43% | 0 |
+| Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’680.16 USD | -3,20% | 54 | 41% | 0 |
+| normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’362.70 USD | -6,37% | 52 | 40% | 0 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’000.00 USD | +0,00% | 0 | – | 0 |
+| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’000.00 USD | +0,00% | 0 | – | 0 |
 
-## Heutige Auswahl (2026-12-18, US-Datum)
+### Stillgelegt (keine neuen Trades)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+| Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| aggressiv | 2,0% (max. 4× Kapital) | andere Seite der ersten 5 Min. | 8’721.22 USD | -12,79% | 51 | 43% | 0 |
 
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | SPG | 18.2× | -0,30% | Short (Wette auf fallend) | 220.77 | 222.01 | kein Ausbruch |
-| 2 | PM | 13.0× | +0,40% | Long (Kauf) | 180.33 | 179.31 | eingestiegen |
-| 3 | AMGN | 9.8× | -1,06% | Short (Wette auf fallend) | 468.56 | 477.83 | eingestiegen |
-| 4 | WFC | 9.6× | +0,50% | Long (Kauf) | 78.04 | 77.56 | eingestiegen |
-| 5 | MDLZ | 9.4× | -0,01% | Short (Wette auf fallend) | 62.52 | 62.93 | kein Ausbruch |
-| 6 | MRK | 9.3× | -0,62% | Short (Wette auf fallend) | 136.76 | 138.12 | eingestiegen |
-| 7 | DE | 9.1× | +0,09% | Long (Kauf) | 618.12 | 615.07 | eingestiegen |
-| 8 | MO | 9.0× | -0,67% | Short (Wette auf fallend) | 75.73 | 76.54 | eingestiegen |
-| 9 | COP | 8.9× | -0,02% | Short (Wette auf fallend) | 127.52 | 128.16 | kein Ausbruch |
-| 10 | HON | 8.4× | -0,89% | Short (Wette auf fallend) | 220.41 | 223.69 | kein Ausbruch |
-| 11 | RTX | 8.4× | -0,24% | Short (Wette auf fallend) | 197.21 | 198.32 | kein Ausbruch |
-| 12 | USB | 8.2× | +0,37% | Long (Kauf) | 52.21 | 51.96 | eingestiegen |
-| 13 | SCHW | 7.9× | +0,11% | Long (Kauf) | 92.70 | 92.25 | eingestiegen |
-| 14 | CVX | 7.9× | +0,08% | Long (Kauf) | 198.73 | 197.68 | eingestiegen |
-| 15 | JPM | 7.7× | -0,44% | Short (Wette auf fallend) | 301.72 | 303.77 | kein Ausbruch |
-| 16 | MMM | 7.7× | -0,69% | Short (Wette auf fallend) | 182.17 | 185.00 | kein Ausbruch |
-| 17 | XOM | 7.7× | +0,04% | Long (Kauf) | 152.07 | 151.16 | eingestiegen |
-| 18 | AXP | 7.6× | +0,15% | Long (Kauf) | 301.86 | 299.50 | eingestiegen |
-| 19 | TMUS | 7.4× | +0,75% | Long (Kauf) | 160.38 | 158.89 | eingestiegen |
-| 20 | SBUX | 7.4× | +0,50% | Long (Kauf) | 104.38 | 102.89 | eingestiegen |
+- **aggressiv:** Seit 21.12.2026 stillgelegt: gleiche Trades wie normal, nur mit doppeltem Risiko; verdoppelte bis dahin nur den Verlust.
+
+## Heutige Auswahl (2026-12-21, US-Datum)
+
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil normal)
 
@@ -47,7 +33,7 @@ Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
-Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer oder grösserer Stückzahl.
+Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 ### SBUX · Long (Kauf) · 20.02 USD
 
@@ -71,7 +57,7 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 
 - **Einstieg:** 18.12.2026 15:36, 86 Stück zu 198.77 USD
 - **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 7.9× so hoch wie normal; erste Kerze gestiegen (+0.08%). Kauf über dem Hoch der ersten 5 Minuten (198.73 USD), Einstieg 198.77 USD, Stop 197.68 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 18.12.2026 15:50 zu 197.64 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
+- **Ausstieg:** 18.12.2026 15:50 zu 197.64 USD – Stop erreicht
 
 ### MDLZ · Long (Kauf) · -0.01 USD
 
@@ -113,13 +99,13 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 
 - **Einstieg:** 17.12.2026 15:36, 1 Stück zu 33.72 USD
 - **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gefallen (-0.06%). Short unter dem Tief der ersten 5 Minuten (33.73 USD), Einstieg 33.72 USD, Stop 34.10 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 17.12.2026 19:29 zu 34.11 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
+- **Ausstieg:** 17.12.2026 19:29 zu 34.11 USD – Stop erreicht
 
 ### AXP · Short (Wette auf fallend) · -53.91 USD
 
 - **Einstieg:** 17.12.2026 15:36, 24 Stück zu 290.16 USD
 - **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.5× so hoch wie normal; erste Kerze gefallen (-0.16%). Short unter dem Tief der ersten 5 Minuten (290.22 USD), Einstieg 290.16 USD, Stop 292.35 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 17.12.2026 15:51 zu 292.41 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
+- **Ausstieg:** 17.12.2026 15:51 zu 292.41 USD – Stop erreicht
 
 ### MS · Long (Kauf) · 49.62 USD
 
@@ -137,14 +123,25 @@ Die Profile vorsichtig und aggressiv machen dieselben Trades, nur mit kleinerer 
 
 - **Einstieg:** 16.12.2026 15:36, 13 Stück zu 291.87 USD
 - **Warum:** Aktie im Fokus (Rang 8/20): Volumen der ersten 5 Minuten 2.5× so hoch wie normal; erste Kerze gefallen (-0.14%). Short unter dem Tief der ersten 5 Minuten (291.93 USD), Einstieg 291.87 USD, Stop 294.79 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 16.12.2026 19:48 zu 294.88 USD – Stop erreicht (andere Seite der ersten 5 Minuten)
+- **Ausstieg:** 16.12.2026 19:48 zu 294.88 USD – Stop erreicht
+
+
+## Offene Positionen (Profil atr)
+
+Keine offene Position.
+
+## Letzte 15 Trades mit Begründung (Profil atr)
+
+Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+Noch keine abgeschlossenen Trades.
 
 ## Regeln
 
 1. Jeden Börsentag um 15:36 Uhr: von rund 100 grossen US-Aktien die 20 mit dem höchsten Volumen der ersten 5 Minuten im Vergleich zu den letzten 14 Tagen (mindestens normal), Kurs ≥ 5 USD, ≥ 1 Mio. Aktien pro Tag, Tagesschwankung ≥ 0,50 USD.
 2. Erste 5-Minuten-Kerze gestiegen: Kauf, sobald der Kurs ihr Hoch übersteigt. Gefallen: Short, sobald der Kurs ihr Tief unterschreitet.
-3. Stop auf der anderen Seite der ersten 5 Minuten. Spätestens um 21:55 Uhr wird alles geschlossen.
-4. Grösse: Verlust bis zum Stop höchstens 0,5 % / 1 % / 2 % des Kontos (vorsichtig / normal / aggressiv), Gesamtposition höchstens 1× / 2× / 4× das Kapital.
+3. Stop: vorsichtig und normal auf der anderen Seite der ersten 5 Minuten; atr und atr-fokus wie im Paper 10 % der durchschnittlichen Tagesschwankung (14-Tage-ATR) vom Einstieg. Spätestens um 21:55 Uhr wird alles geschlossen.
+4. Grösse: Verlust bis zum Stop höchstens 0,5 % (vorsichtig) bzw. 1 % (normal, atr, atr-fokus) des Kontos; Gesamtposition höchstens 1× / 2× / 4× / 4× das Kapital. atr-fokus handelt nur Aktien mit mindestens doppeltem Volumen in den ersten 5 Minuten.
 5. Kosten: 0,02 % Slippage pro Kauf und Verkauf, keine Kommission (wie bei gängigen US-Brokern).
 
 Quelle der Idee: Zarattini, Barbon & Aziz (2023), *A Profitable Day Trading Strategy for the U.S. Equity Market*.
