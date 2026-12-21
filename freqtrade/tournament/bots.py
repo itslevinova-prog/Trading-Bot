@@ -32,6 +32,8 @@ DISABLED = {
     "H_039": "Ersetzt durch H-040 US-Session-Momentum.",
     "H_034": "Am 05.12.2026 abgeschaltet: Backtest in jedem Jahr negativ und im Turnier "
              "95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).",
+    "H_035": "Am 21.12.2026 abgeschaltet: Keine kostenlose Live-Funding-Quelle, die von "
+             "GitHub-Runnern erreichbar ist, deshalb konnte der Bot nie einsteigen.",
 }
 MAX_OPEN = {"vorsichtig": 2, "normal": 3, "aggressiv": 4, "fix2": 3}
 # H-041 KI-Bot: fixed list of 20 liquid coins (FreqAI trains one model per coin).
@@ -156,9 +158,7 @@ def bots() -> list[dict]:
                 "hypothesis": hid, "title": meta["title"], "profile": profile, "variant": variant,
                 "sizing": sizing, "status": status, "service": meta.get("service", "lab"),
                 "shadow": status != "passed",
-                "paused_reason": ("Keine kostenlose Live-Funding-Quelle, die von GitHub-Runnern "
-                                  "erreichbar ist; Bot läuft, kann aber nicht einsteigen."
-                                  if strategy == "H_035" else None),
+                "paused_reason": None,
                 "overlay": overlay,
             })
     return out

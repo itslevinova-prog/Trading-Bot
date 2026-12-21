@@ -20,15 +20,49 @@ def _git(*args, cwd, check=True):
 
 
 def _copy_db(src: Path, dst: Path) -> None:
-    # Consistent copy of a database another process is writing to.
-    with sqlite3.connect(f"file:{src}?mode=ro", uri=True) as source, sqlite3.connect(dst) as target:
+    """Consistent single-file copy of a database another process may be writing to.
+
+    Freqtrade keeps its database in WAL mode, so recent trades live in the
+    ``-wal`` side file until a checkpoint. The SQLite backup API reads through
+    the WAL; the copy is switched to rollback journal mode and closed before
+    anyone reads its bytes, so ``dst`` alone holds every trade.
+    """
+    dst.unlink(missing_ok=True)
+    source = sqlite3.connect(src)
+    target = sqlite3.connect(dst)
+    try:
         source.backup(target)
+        target.execute("PRAGMA journal_mode=DELETE")
+    finally:
+        target.close()
+        source.close()
 
 
 def _trades_digest(db: Path) -> str:
-    with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
+    conn = sqlite3.connect(db)
+    try:
         rows = conn.execute("SELECT id, is_open, close_date, close_profit_abs FROM trades ORDER BY id").fetchall()
+    finally:
+        conn.close()
     return hashlib.sha256(repr(rows).encode()).hexdigest()
+
+
+def consolidate(db: Path) -> int:
+    """Fold the WAL side file into the database file itself and return the trade count.
+
+    Without this, only the main ``.sqlite`` file is saved after a run and every
+    trade still sitting in ``-wal`` is lost, so each run restarted empty.
+    """
+    tmp = db.with_name(db.name + ".tmp")
+    _copy_db(db, tmp)
+    tmp.replace(db)
+    for side in ("-wal", "-shm"):
+        db.with_name(db.name + side).unlink(missing_ok=True)
+    conn = sqlite3.connect(db)
+    try:
+        return conn.execute("SELECT count(*) FROM trades").fetchone()[0]
+    finally:
+        conn.close()
 
 
 class Snapshot:
@@ -50,11 +84,13 @@ class Snapshot:
                 src = self.state / f"{name}.sqlite"
                 if not src.exists():
                     continue
-                subprocess.run(["sudo", "-n", "chmod", "a+r", str(src)], capture_output=True)
-                digest = _trades_digest(src)
+                # The container user owns the database and its -wal/-shm files.
+                subprocess.run(["sudo", "-n", "chmod", "-R", "a+rwX", str(self.state)], capture_output=True)
+                copy = tmp / f"{name}.sqlite"
+                _copy_db(src, copy)
+                digest = _trades_digest(copy)
                 if self.digests.get(name) == digest:
                     continue
-                _copy_db(src, tmp / f"{name}.sqlite")
                 self.digests[name] = digest
                 changed.append(name)
             if not changed:

@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from bots import ROOT, bots
-from snapshot import Snapshot
+from snapshot import Snapshot, consolidate
 
 STATE = ROOT / "user_data" / "tournament" / "state"
 CONFIGS = ROOT / "user_data" / "tournament" / "configs"
@@ -75,6 +75,12 @@ def main() -> None:
     # The container user may own the state files now; on GitHub runners sudo is
     # passwordless, locally this silently does nothing.
     subprocess.run(["sudo", "-n", "chmod", "-R", "a+rwX", str(STATE)], capture_output=True)
+    # Freqtrade writes in WAL mode: fold the -wal file into each database, or
+    # the next run starts from an empty database and every trade is lost.
+    for bot in members:
+        db = STATE / f"{bot['name']}.sqlite"
+        if db.exists():
+            print(f"{bot['name']}: {consolidate(db)} Trades gesichert", flush=True)
     with (STATE / f"coverage-{group}.jsonl").open("a") as handle:
         handle.write(json.dumps({"start": start.isoformat(), "end": datetime.now(UTC).isoformat(),
                                  "bots": [b["name"] for b in members]}) + "\n")
