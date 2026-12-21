@@ -1,0 +1,75 @@
+name: freqtrade-backtest-recent
+
+# Look-back backtest of all active tournament bots over a recent window, only on
+# request: commit freqtrade/research/backtest-recent.json on a daytrading/* branch.
+# Free: standard ubuntu-latest runners on a public repo, public Binance data, no keys.
+on:
+  push:
+    branches: ['daytrading/**']
+    paths: ['freqtrade/research/backtest-recent.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freqtrade-backtest-recent-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LIVE_ENABLED: "false"
+  AI_ALLOW_REMOTE: "false"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [h032, h033, h036, h037, h040, h041]
+    defaults:
+      run:
+        working-directory: freqtrade
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fest gepinntes Image laden
+        run: docker compose pull ${{ matrix.group == 'h041' && 'lab-ai' || 'lab' }}
+      - name: Backtest
+        run: |
+          chmod -R a+w user_data
+          mkdir -p user_data/tournament/configs user_data/backtest_results /tmp/out
+          chmod -R a+w user_data
+          START=$(python3 -c "import json;print(json.load(open('research/backtest-recent.json'))['start'])")
+          END=$(python3 -c "import json;print(json.load(open('research/backtest-recent.json'))['end'])")
+          python3 tournament/backtest_recent.py run "${{ matrix.group }}" "$START" "$END" /tmp/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backtest-${{ matrix.group }}
+          path: /tmp/out/*.json
+          retention-days: 7
+
+  report:
+    needs: backtest
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/artifacts
+      - name: Bericht schreiben und committen
+        run: |
+          START=$(python3 -c "import json;print(json.load(open('freqtrade/research/backtest-recent.json'))['start'])")
+          END=$(python3 -c "import json;print(json.load(open('freqtrade/research/backtest-recent.json'))['end'])")
+          OUT="freqtrade/results/backtest-recent/${START}-${END}"
+          mkdir -p "$OUT"
+          find /tmp/artifacts -name 'H_*.json' -exec cp {} "$OUT/" \;
+          (cd freqtrade/tournament && python3 backtest_recent.py report "../../$OUT" "$START" "$END")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git diff --cached --quiet && exit 0
+          git commit -qm "Rückblick-Backtest ${START}-${END}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
