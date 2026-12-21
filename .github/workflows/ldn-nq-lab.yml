@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['ldn-nq/claude-lab']
-    paths: ['ldn-nq/lab.py', 'ldn-nq/claude.py', 'ldn-nq/claude_check.py']
+    paths: ['ldn-nq/lab.py', 'ldn-nq/claude.py', 'ldn-nq/claude_check.py', 'ldn-nq/claude_lab.py']
 
 permissions:
   contents: read
@@ -42,5 +42,5 @@ jobs:
         run: python -m pip install -q -r ldn-nq/requirements.txt
       - name: Variante claude prüfen
         run: python ldn-nq/claude_check.py "$RUNNER_TEMP/history" --yahoo
-      - name: Kandidaten rechnen
-        run: python ldn-nq/lab.py "$RUNNER_TEMP/history"
+      - name: Verbesserungen an claude testen
+        run: python ldn-nq/claude_lab.py "$RUNNER_TEMP/history"
