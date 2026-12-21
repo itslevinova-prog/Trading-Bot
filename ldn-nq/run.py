@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 import time
 
+import claude
 import engine
 from engine import CONFIG, START_BALANCE, VARIANTS, history_days, learn, london, session_bounds
 import market
@@ -24,6 +25,7 @@ REPORT_FILE = "REPORT.md"
 POLL = 300          # seconds between passes
 LEAD = 15 * 60      # start working 15 minutes before the London open
 SETTLE = 10 * 60    # freeze a session 10 minutes after its end (delayed data)
+CLAUDE_START = "2026-12-22"  # first forward session of the variant "claude" (H-047)
 KILL_FILE = Path(__file__).resolve().with_name("STOP")
 
 
@@ -35,6 +37,7 @@ def new_state():
         "days": [],
         "closed": [],
         "last_check": None,
+        "claude": claude.new_book(CLAUDE_START),
     }
 
 
@@ -95,6 +98,14 @@ def check(state, now):
     process(state, day, now)
 
 
+def check_claude(state, now):
+    """Replay every US session of the variant "claude" that has ended since the last run."""
+    settled = now - SETTLE
+    data = market.download(now - market.MAX_AGE, settled, now)
+    processed = claude.update(state["claude"], data["nq"], kill=KILL_FILE.exists())
+    logging.info("Variant claude: %s", ", ".join(processed) or "no new complete US session")
+
+
 def load(directory):
     path = directory / STATE_FILE
     if not path.exists():
@@ -102,6 +113,7 @@ def load(directory):
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("version") != 1:
         raise ValueError("Unsupported state version")
+    state.setdefault("claude", claude.new_book(CLAUDE_START))
     return state
 
 
@@ -128,6 +140,10 @@ def done_for_today(state, now):
 
 def run(directory, seconds, do_publish):
     state = load(directory)
+    try:
+        check_claude(state, int(time.time()))
+    except MarketDataError as error:
+        logging.warning("Variant claude: market data unavailable: %s", error)
     deadline = time.monotonic() + seconds
     while time.monotonic() < deadline:
         now = int(time.time())

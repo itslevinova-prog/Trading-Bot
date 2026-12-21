@@ -17,6 +17,7 @@ on:
   schedule:
     - cron: '41 6 * * 1-5'   # 07:41 Swiss time in winter, before 08:00 London in summer and winter
     - cron: '17 9 * * 1-5'   # reserve if the first run did not start
+    - cron: '23 21 * * 1-5'  # after the US close: evaluate the variant claude (H-047)
 
 permissions:
   contents: read

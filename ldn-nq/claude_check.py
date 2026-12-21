@@ -42,6 +42,8 @@ def line(label, result):
 def main():
     sessions = claude.session_days(load_csv(sys.argv[1])["nq"])
     print(f"{len(sessions)} vollstaendige US-Sessions {sessions[0][0]} bis {sessions[-1][0]}")
+    first, last = sessions[0][2], sessions[-1][2]
+    print(f"Zum Vergleich, Nasdaq 100 halten: {last[-1][4] / first[0][1] - 1:+.1%}")
     print(line("Alles, mit Not-Stop (live)", play(sessions)))
     print(line("Alles, ohne Not-Stop", play(sessions, safety_stop=False)))
     print(line("Auswahl 2021-2023", play(sessions, last="2024")))

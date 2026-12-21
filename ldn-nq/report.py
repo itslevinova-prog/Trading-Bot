@@ -31,6 +31,26 @@ def pct(value):
     return f"{value:+.2%}".replace(".", ",")
 
 
+CLAUDE_EXIT = {
+    "momentum_weg": "Kurs zurück in der normalen Schwankung oder hinter dem VWAP",
+    "stop": "Not-Stop erreicht",
+    "session_end": "US-Börsenschluss",
+}
+
+
+def claude_section(book):
+    lines = ["", "## Variante claude (US-Session, H-047)", "",
+             "Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute "
+             f"nachgespielt. Ausgewertete Sessions: {book['sessions']}, letzte: {book['last_day'] or 'noch keine'}.", ""]
+    for trade in reversed(book["closed"][-10:]):
+        lines += [
+            f"### {trade['day']} · claude · {SIDE_NAME[trade['side']]} · {money(trade['pnl'])} ({trade['r']:+.2f} R)", "",
+            f"- **Einstieg:** {when(trade['entry_ts'])}, {trade['qty']} MNQ zu {trade['entry']:.2f}",
+            f"- **Warum:** {trade['reason']}",
+            f"- **Ausstieg:** {when(trade['exit_ts'])} zu {trade['exit']:.2f} – {CLAUDE_EXIT[trade['exit_reason']]}", ""]
+    return lines
+
+
 def render(state):
     lines = [
         "# London-Session NQ (H-044)",
@@ -52,6 +72,13 @@ def render(state):
         balance = state["balances"][name]
         lines.append(f"| {name} | {VARIANT_TEXT[name]} | {money(balance)} | {pct(balance / START_BALANCE - 1)} | "
                      f"{len(trades)} | {count['target']} | {count['breakeven']} | {count['stop']} |")
+    book = state.get("claude")
+    if book:
+        trades = book["closed"]
+        lines.append(f"| **claude** (seit {book['since']}) | US-Momentum, eigener Einstieg (H-047) | {money(book['balance'])} | "
+                     f"{pct(book['balance'] / START_BALANCE - 1)} | {len(trades)} | – | – | "
+                     f"{sum(t['exit_reason'] == 'stop' for t in trades)} |")
+        lines += claude_section(book)
     today = state.get("today")
     lines += ["", f"## Heutige Session ({today['day'] if today else '–'})", ""]
     if not today or not today.get("result"):
