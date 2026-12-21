@@ -57,6 +57,7 @@ def load(directory):
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("version") != 1:
         raise ValueError("Unsupported state version")
+    engine.add_missing_accounts(state, int(time.time()))
     return state
 
 
