@@ -67,9 +67,9 @@ def download(start, end, now):
 
 
 def download_hourly():
-    """Hourly NQ bars of the last ~6 months (Yahoo keeps two years), for the 50-session trend."""
+    """Hourly NQ bars of the last two years (all that Yahoo keeps), for the 50- and 200-session trends."""
     try:
-        data = yf.download(SYMBOLS["nq"], interval="60m", period="6mo", group_by="ticker", auto_adjust=False,
+        data = yf.download(SYMBOLS["nq"], interval="60m", period="729d", group_by="ticker", auto_adjust=False,
                            prepost=True, progress=False, threads=False)
     except Exception as error:  # yfinance raises many different exception types
         raise MarketDataError(str(error)) from error

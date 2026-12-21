@@ -34,11 +34,13 @@ def pct(value):
 CLAUDE_TEXT = {
     "claude": "US-Momentum, eigener Einstieg (H-047)",
     "claude-trend": "wie claude, aber nur in Richtung des 50-Tage-Trends",
+    "claude-nacht": "wie claude, zusätzlich über Nacht Long, solange NQ über dem 200-Tage-Schnitt schliesst",
 }
 CLAUDE_EXIT = {
     "momentum_weg": "Kurs zurück in der normalen Schwankung oder hinter dem VWAP",
     "stop": "Not-Stop erreicht",
     "session_end": "US-Börsenschluss",
+    "night_end": "Nacht-Position zur US-Eröffnung geschlossen",
 }
 
 

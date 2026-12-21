@@ -11,7 +11,7 @@ checked on 2024-2026 (see README.md).
 """
 
 import math
-from datetime import time as dtime
+from datetime import time as dtime, timedelta
 
 import engine
 from engine import CONFIG, NEW_YORK, START_BALANCE
@@ -23,7 +23,9 @@ LAST_ENTRY = 360         # no new position after 15:30 New York time
 MAX_ONE_CONTRACT = 0.03  # a single contract may risk at most 3 % of the account
 STOP_SHARE = 0.5         # safety stop at half the average daily move (claude_lab.py, 21.12.2026)
 TREND_DAYS = 50          # "claude-trend" trades only in the direction of this average
-VARIANTS = {"claude": {"trend": False}, "claude-trend": {"trend": True}}
+NIGHT_TREND_DAYS = 200   # "claude-nacht" also holds NQ overnight while it is above this average
+MAX_NIGHT_GAP = 5 * 86_400
+VARIANTS = {"claude": {}, "claude-trend": {"trend": True}, "claude-nacht": {"night": True}}
 MIN_COVERAGE = 0.95      # half days and data gaps are skipped
 POINT, FEE = CFG["point_value"], CFG["commission_per_side"]
 SLIP = CFG["slippage_ticks"] * CFG["tick"]
@@ -47,7 +49,7 @@ def session_days(bars):
 def profile(start, bars):
     """What later sessions need to know about this one."""
     opening = bars[0][1]
-    return {"close": bars[-1][4], "move": abs(bars[-1][4] - opening),
+    return {"close": bars[-1][4], "end": bars[-1][0] + 60, "move": abs(bars[-1][4] - opening),
             "by_minute": {(bar[0] - start) // 60: abs(bar[4] / opening - 1) for bar in bars
                           if (bar[0] - start) // 60 % STEP == STEP - 1}}
 
@@ -60,9 +62,9 @@ def contracts(equity, unit):
     return min(CFG["max_contracts"], max(1, math.floor(equity * CFG["risk_per_trade"] / per_contract)))
 
 
-def trend_side(closes):
-    """Allowed direction from earlier session closes: last close against their 50-session average."""
-    recent = closes[-TREND_DAYS:]
+def trend_side(closes, days=TREND_DAYS):
+    """Direction from earlier session closes: last close against the average of the last `days` sessions."""
+    recent = closes[-days:]
     return "long" if recent[-1] > sum(recent) / len(recent) else "short"
 
 
@@ -126,6 +128,35 @@ def trade_session(start, bars, history, equity, safety_stop=True, only=None):
     return trades
 
 
+def is_roll(day):
+    """Tuesday before to Tuesday after the quarterly futures expiry (third Friday): the free continuous
+    contract jumps when it switches to the next one, which would look like an overnight profit."""
+    if day.month not in (3, 6, 9, 12):
+        return False
+    first = day.replace(day=1)
+    expiry = first + timedelta(days=(4 - first.weekday()) % 7 + 14)
+    return -3 <= (day - expiry).days <= 4
+
+
+def night_trade(day, start, opening, history, equity, closes):
+    """Long from the previous session close to today's open, only above the 200-session average."""
+    if len(history) < LOOKBACK or start - history[-1]["end"] > MAX_NIGHT_GAP or is_roll(day):
+        return None
+    if trend_side(closes, NIGHT_TREND_DAYS) != "long":
+        return None
+    unit = sum(item["move"] for item in history[-LOOKBACK:]) / LOOKBACK
+    qty = contracts(equity, unit)
+    if qty < 1 or unit <= 0:
+        return None
+    entry, exit_ = history[-1]["close"] + SLIP, opening - SLIP
+    pnl = ((exit_ - entry) * POINT - 2 * FEE) * qty
+    average = sum(closes[-NIGHT_TREND_DAYS:]) / NIGHT_TREND_DAYS
+    return {"side": "long", "qty": qty, "entry": entry, "entry_ts": history[-1]["end"], "stop": None, "risk_points": unit,
+            "exit": exit_, "exit_ts": start, "exit_reason": "night_end", "pnl": pnl, "r": pnl / ((unit * POINT + 2 * FEE) * qty),
+            "reason": f"Nacht-Position: NQ schloss bei {closes[-1]:.2f} und damit über dem 200-Tage-Durchschnitt "
+                      f"({average:.2f}). Der Nasdaq steigt in solchen Phasen im Schnitt über Nacht. Kein Stop möglich."}
+
+
 def reason_text(side, ts, price, border, usual, vwap, distance, only):
     direction, word = ("über", "steigt") if side == "long" else ("unter", "fällt")
     trend = " Passt zum 50-Tage-Trend." if only else ""
@@ -138,17 +169,23 @@ def new_book(since):
     return {"balance": START_BALANCE, "since": str(since), "last_day": None, "sessions": 0, "closed": []}
 
 
-def update(book, bars, kill=False, closes=None):
+def update(book, bars, kill=False, closes=None, night=False):
     """Process every complete session after the last processed one, in order. Returns processed days.
 
     With `closes` (session date -> close) only trades with the 50-session trend are allowed;
-    a session stays pending as long as fewer than 50 earlier closes are known."""
+    a session stays pending as long as fewer than 50 earlier closes are known. With `night` the
+    closes (at least 200) decide about the overnight position instead; day trades are unrestricted."""
+    needed = NIGHT_TREND_DAYS if night else TREND_DAYS
     history, processed = [], []
     for day, start, session in session_days(bars):
         if str(day) >= book["since"] and (book["last_day"] is None or str(day) > book["last_day"]):
             earlier = [closes[key] for key in sorted(closes) if key < str(day)] if closes is not None else None
-            if len(history) >= LOOKBACK and (earlier is None or len(earlier) >= TREND_DAYS):
-                only = trend_side(earlier) if earlier else None
+            if len(history) >= LOOKBACK and (earlier is None or len(earlier) >= needed):
+                only = trend_side(earlier) if earlier and not night else None
+                held = night_trade(day, start, session[0][1], history, book["balance"], earlier) if night and not kill else None
+                if held:
+                    book["balance"] += held["pnl"]
+                    book["closed"].append(held | {"day": str(day)})
                 made = [] if kill else trade_session(start, session, history, book["balance"], only=only)
                 for trade in made:
                     book["balance"] += trade["pnl"]
