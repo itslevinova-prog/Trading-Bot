@@ -1,0 +1,101 @@
+from datetime import date, timedelta
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import claude  # noqa: E402
+import engine  # noqa: E402
+
+
+def session(day, path):
+    """390 one-minute bars; path(minute) is the close, each bar opens at the previous close."""
+    start, _ = engine.session_bounds(day, claude.CFG)
+    bars, last = [], path(0)
+    for m in range(390):
+        close = path(m)
+        bars.append((start + m * 60, last, max(last, close) + 0.25, min(last, close) - 0.25, close, 100.0))
+        last = close
+    return bars
+
+
+def calm(sign):
+    return lambda m: 20_000 + sign * 100 * m / 389
+
+
+def weekdays(count, first=date(2026, 11, 30)):
+    found, day = [], first
+    while len(found) < count:
+        if day.weekday() < 5:
+            found.append(day)
+        day += timedelta(days=1)
+    return found
+
+
+class ClaudeTest(unittest.TestCase):
+    def setUp(self):
+        self.days = weekdays(15)
+        self.past = [bar for i, day in enumerate(self.days[:14]) for bar in session(day, calm(1 if i % 2 else -1))]
+
+    def play(self, path, **options):
+        book = claude.new_book(self.days[14])
+        claude.update(book, self.past + session(self.days[14], path), **options)
+        return book
+
+    def test_strong_trend_is_followed_until_the_close(self):
+        book = self.play(lambda m: 20_000 + m)
+        self.assertEqual(len(book["closed"]), 1)
+        trade = book["closed"][0]
+        self.assertEqual((trade["side"], trade["exit_reason"]), ("long", "session_end"))
+        start = engine.session_bounds(self.days[14], claude.CFG)[0]
+        self.assertGreaterEqual(trade["entry_ts"], start + 30 * 60)     # never before the first half hour is complete
+        self.assertEqual((trade["entry_ts"] - start) % 1800, 0)
+        self.assertEqual(trade["qty"], 1)                                # 100 points = 201.5 USD risk, 1 % = 250 USD
+        self.assertAlmostEqual(trade["pnl"], (trade["exit"] - trade["entry"]) * 2 - 1.5)
+        self.assertAlmostEqual(book["balance"], 25_000 + trade["pnl"])
+
+    def test_normal_day_has_no_trade_and_is_processed_once(self):
+        book = self.play(lambda m: 20_000 + 20 * m / 389)
+        self.assertEqual((book["closed"], book["sessions"]), ([], 1))
+        bars = self.past + session(self.days[14], lambda m: 20_000 + 20 * m / 389)
+        self.assertEqual(claude.update(book, bars), [])
+
+    def test_safety_stop_limits_the_loss(self):
+        trade = self.play(lambda m: 20_000 - m if m < 35 else 20_000 - 35 + 10 * (m - 35))["closed"][0]
+        self.assertEqual((trade["side"], trade["exit_reason"]), ("short", "stop"))
+        self.assertAlmostEqual(trade["r"], -1, delta=0.15)
+
+    def test_future_bars_do_not_change_the_entry(self):
+        up = self.play(lambda m: 20_000 + m)["closed"][0]
+        turn = self.play(lambda m: 20_000 + m if m < 200 else 20_400 - m)["closed"][0]
+        self.assertEqual((up["entry"], up["entry_ts"]), (turn["entry"], turn["entry_ts"]))
+
+    def test_kill_switch_short_history_and_large_risk_mean_no_trade(self):
+        self.assertEqual(self.play(lambda m: 20_000 + m, kill=True)["closed"], [])
+        self.assertEqual(claude.trade_session(0, session(self.days[14], calm(1)), [], 25_000), [])
+        self.assertEqual(claude.contracts(25_000, 400), 0)               # 801.50 USD > 3 % of 25'000 USD
+        self.assertEqual(claude.contracts(25_000, 300), 1)
+
+    def test_half_day_is_skipped(self):
+        half = session(self.days[14], lambda m: 20_000 + m)[:210]
+        self.assertEqual(claude.update(claude.new_book(self.days[14]), self.past + half), [])
+
+    def test_old_state_gets_the_book_and_report_shows_it(self):
+        import json
+        import tempfile
+        import run
+        state = run.new_state()
+        del state["claude"]
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / run.STATE_FILE).write_text(json.dumps(state))
+            loaded = run.load(Path(folder))
+        self.assertEqual(loaded["claude"]["balance"], 25_000)
+        loaded["claude"] = self.play(lambda m: 20_000 + m)
+        text = run.render(loaded)
+        self.assertIn("**claude**", text)
+        self.assertIn("US-Börsenschluss", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

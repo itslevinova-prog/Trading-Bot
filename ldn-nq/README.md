@@ -26,7 +26,28 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 | `3wochen` | Di–Fr der letzten 3 Wochen (grössere Stichprobe) |
 | `ohne-filter` | jedes Setup wird gehandelt (zeigt, ob der Musterfilter etwas bringt) |
 
+## Variante `claude` (H-047)
+
+Auf Wunsch des Repo-Besitzers: eigene Variante, die profitabel sein soll. Die Varianten des Traders bleiben unverändert.
+
+**Warum ein anderer Einstieg:** `lab.py` hat auf 6 Jahren Dukascopy-Daten 180 Kombinationen des Trader-Einstiegs geprüft (Ziel 1–3 R oder Sessionende, Break-Even keiner/50 %/80 %, mit/ohne SMT, mit/gegen Trend, London/US). Keine hatte in der Auswahlphase 2021–2023 einen belastbaren Vorteil (höchster t-Wert 0,6). Der Einstieg selbst bringt keinen Vorteil, das Management kann ihn nicht retten.
+
+**Regeln** (Idee: Zarattini, Aziz, Barbon, «Beat the Market», SFI Research Paper 24-97; hier auf NQ, nicht SPY):
+
+1. US-Session 09:30–16:00 Uhr New York (15:30–22:00 Uhr Schweizer Zeit), nur jede halbe Stunde eine Entscheidung.
+2. Normale Schwankung = durchschnittliche Bewegung seit Eröffnung bis zu dieser Uhrzeit über die letzten 14 Sessions, gerechnet ab Eröffnung bzw. Vortagesschluss.
+3. Kurs darüber: Long. Kurs darunter: Short. Dazwischen: nichts. Letzter Einstieg 15:30 Uhr New York.
+4. Ausstieg, wenn der Kurs zur halben Stunde wieder in der normalen Schwankung oder hinter dem VWAP liegt, spätestens zum Börsenschluss.
+5. Not-Stop (eigene Ergänzung): eine durchschnittliche Tagesbewegung vom Einstieg entfernt.
+6. Grösse: 1 % Risiko bis zum Not-Stop, mindestens 1 MNQ, solange dieser höchstens 3 % des Kontos riskiert. Kosten wie oben.
+
+**Nachrechnung** (`claude_check.py`, derselbe Code wie live, 25’000 USD, 04.01.2021–18.12.2026): 1448 Trades, 42 % im Plus, +90,7 %, Profit-Faktor 1,24, Max-Drawdown 15,5 %. Jahre: 2021 +7,5 %, 2022 +19,2 %, 2023 +16,0 %, 2024 +12,5 %, 2025 +7,9 %, 2026 +21,2 %. Auswahl 2021–2023 Profit-Faktor 1,33; Prüfung 2024–2026 Profit-Faktor 1,22. Mit 3 Ticks Slippage +79 %, mit 6 Ticks +58 %.
+
+**Grenzen:** aus 209 Kandidaten ausgewählt; die Studie benutzt teils denselben Zeitraum; Index- statt Futures-Daten; 1 MNQ riskiert beim aktuellen Kursniveau meist mehr als 1 % des Kontos; Futures-Kontraktwechsel (4× pro Jahr) können die Grenze an diesem Tag verschieben. Kein Gewinnversprechen, es zählt der Vorwärtstest ab 22.12.2026.
+
 ## Betrieb
+
+- Variante `claude`: zusätzlicher Lauf nach US-Börsenschluss; verpasste Sessions werden beim nächsten Lauf nachgeholt.
 
 - Workflow `.github/workflows/ldn-nq.yml`: Start an Werktagen kurz vor der London-Session, danach **alle 5 Minuten** ein Durchgang. Jeder Durchgang lädt die abgeschlossenen 1-Minuten-Kerzen und spielt die Session Minute für Minute in zeitlicher Reihenfolge nach, als wäre der Bot live dabei. Yahoo liefert Futures-Kurse teils einige Minuten verzögert; die Einstiegspreise bleiben trotzdem die der jeweiligen Kerze.
 - 10 Minuten nach Sessionende wird der Tag eingefroren. Zustand und Bericht `REPORT.md` liegen im Branch `ldn-nq-state`.
