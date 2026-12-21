@@ -2,18 +2,18 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 15:40 (Schweizer Zeit).
+Letzter Check: 21.12.2026 15:42 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,78%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,75%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
 | vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’680.16 USD | -3,20% | 54 | 41% | 5 |
 | normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’362.70 USD | -6,37% | 52 | 40% | 4 |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’867.67 USD | -1,32% | 2 | 0% | 4 |
-| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’913.62 USD | -0,86% | 1 | 0% | 2 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’867.20 USD | -1,33% | 3 | 0% | 3 |
+| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’913.15 USD | -0,87% | 2 | 0% | 1 |
 
 ### Stillgelegt (keine neuen Trades)
 
@@ -54,10 +54,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 339.96 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 31.86 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 79.39 |
-| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 210.28 |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 340.67 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 31.75 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 79.59 |
+| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 210.15 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -158,14 +158,19 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| NKE | Long (Kauf) | 4 | 31.82 | 31.71 | 31.86 |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 141.75 |
-| C | Short (Wette auf fallend) | 1 | 110.52 | 110.80 | 110.24 |
-| ORCL | Short (Wette auf fallend) | 153 | 121.74 | 122.38 | 121.72 |
+| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 141.28 |
+| C | Short (Wette auf fallend) | 1 | 110.52 | 110.80 | 110.16 |
+| ORCL | Short (Wette auf fallend) | 153 | 121.74 | 122.38 | 121.11 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### NKE · Long (Kauf) · -0.47 USD
+
+- **Einstieg:** 21.12.2026 15:36, 4 Stück zu 31.82 USD
+- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 2.7× so hoch wie normal; erste Kerze gestiegen (+0.97%). Kauf über dem Hoch der ersten 5 Minuten (31.81 USD), Einstieg 31.82 USD, Stop 31.71 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 21.12.2026 15:42 zu 31.70 USD – Stop erreicht
 
 ### UNP · Short (Wette auf fallend) · -45.95 USD
 
