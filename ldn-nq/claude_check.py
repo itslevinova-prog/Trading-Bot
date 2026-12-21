@@ -12,16 +12,19 @@ from backtest import load_csv
 from engine import START_BALANCE
 
 
-def play(sessions, first="0000", last="9999", **options):
-    history, equity, trades, peak, drawdown = [], START_BALANCE, [], START_BALANCE, 0.0
+def play(sessions, first="0000", last="9999", trend=False, closes=None, **options):
+    known, history, equity, trades, peak, drawdown = [], [], START_BALANCE, [], START_BALANCE, 0.0
     for day, start, bars in sessions:
-        if first <= str(day) < last:
-            for trade in claude.trade_session(start, bars, history, equity, **options):
+        earlier = known if closes is None else [closes[key] for key in sorted(closes) if key < str(day)]
+        if first <= str(day) < last and (not trend or len(earlier) >= claude.TREND_DAYS):
+            only = claude.trend_side(earlier) if trend else None
+            for trade in claude.trade_session(start, bars, history, equity, only=only, **options):
                 equity += trade["pnl"]
                 peak = max(peak, equity)
                 drawdown = max(drawdown, 1 - equity / peak)
                 trades.append(trade | {"day": str(day)})
         history.append(claude.profile(start, bars))
+        known.append(bars[-1][4])
     return trades, equity, drawdown
 
 
@@ -61,6 +64,17 @@ def main():
     for t in recent[0]:
         print("LM", t["day"], t["side"], t["qty"], round(t["entry"], 2), round(t["exit"], 2), t["exit_reason"], round(t["pnl"], 2))
     print("LM Sessions", [str(d) for d, _, _ in sessions if str(d) >= "2026-11-19"])
+    claude.STOP_SHARE = 1.0
+    print(line("ALT claude (ganzer Not-Stop)", play(sessions)))
+    claude.STOP_SHARE = 0.5
+    for label, trend in (("NEU claude", False), ("NEU claude-trend", True)):
+        print(line(label, play(sessions, trend=trend)))
+        for part, a, z in (("21-23", "0", "2024"), ("24-26", "2024", "9"), ("letzter Monat", "2026-11-19", "9"),
+                           *((str(y), str(y), str(y + 1)) for y in range(2021, 2027))):
+            print(line(f"  {label[4:]} {part}", play(sessions, first=a, last=z, trend=trend)))
+        claude.SLIP *= 3
+        print(line(f"  {label[4:]} 3 Ticks Slippage", play(sessions, trend=trend)))
+        claude.SLIP /= 3
     normal = claude.SLIP
     for factor in (3, 6):
         claude.SLIP = normal * factor
@@ -77,6 +91,10 @@ def main():
         print(f"Yahoo: {len(recent)} Sessions {recent[0][0]} bis {recent[-1][0]}")
         result = play(recent)
         print(line("Yahoo-Futures", result))
+        closes = claude.session_closes(market.download_hourly())
+        print(f"Yahoo-Stunden: {len(closes)} Schlusskurse, letzter {max(closes)} {closes[max(closes)]:.2f}, "
+              f"1-Minuten-Schluss {recent[-1][2][-1][4]:.2f}, Trend {claude.trend_side([closes[k] for k in sorted(closes)])}")
+        print(line("Yahoo-Futures claude-trend", play(recent, trend=True, closes=closes)))
         for t in result[0]:
             print(t["day"], t["side"], t["qty"], round(t["entry"], 2), round(t["exit"], 2), t["exit_reason"], round(t["pnl"], 2))
 

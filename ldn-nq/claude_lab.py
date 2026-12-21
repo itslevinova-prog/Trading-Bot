@@ -202,6 +202,7 @@ def main():
         return score([t for t in trades if t["day"] < SPLIT], dev), score([t for t in trades if t["day"] >= SPLIT], test), trades
 
     base_dev, base_test, trades = both({})
+    claude.STOP_SHARE = 1.0  # the lab starts from the first version of the variant
     live = sum(len(claude.trade_session(s, b, h, 1e6)) for _, s, b, h, *_ in prepared)
     print(f"Kontrolle: Labor {len(trades)} Trades, Live-Code {live} Trades")
     print("== Woher kommen Gewinn und Verlust")
