@@ -2,17 +2,17 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 15:53 (Schweizer Zeit).
+Letzter Check: 21.12.2026 15:57 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,80%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,63%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
 | vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’680.16 USD | -3,20% | 54 | 41% | 5 |
 | normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’362.70 USD | -6,37% | 52 | 40% | 4 |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’765.00 USD | -2,35% | 5 | 0% | 1 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’765.00 USD | -2,35% | 5 | 0% | 2 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’913.15 USD | -0,87% | 2 | 0% | 1 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -33,7 +33,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 2 | NVDA | 2.2× | -0,51% | Short (Wette auf fallend) | 143.50 | 145.93 | eingestiegen |
 | 3 | GOOG | 2.1× | +0,57% | Long (Kauf) | 292.66 | 289.40 | wartet |
 | 4 | AAPL | 2.0× | +1,27% | Long (Kauf) | 340.52 | 336.11 | eingestiegen |
-| 5 | QCOM | 1.7× | -0,90% | Short (Wette auf fallend) | 164.24 | 166.66 | wartet |
+| 5 | QCOM | 1.7× | -0,90% | Short (Wette auf fallend) | 164.24 | 166.66 | eingestiegen |
 | 6 | GOOGL | 1.7× | +0,52% | Long (Kauf) | 296.69 | 293.80 | wartet |
 | 7 | AVGO | 1.6× | +1,37% | Long (Kauf) | 403.00 | 393.27 | wartet |
 | 8 | WMT | 1.6× | -0,70% | Short (Wette auf fallend) | 120.64 | 121.80 | eingestiegen |
@@ -54,10 +54,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 339.94 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 31.77 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 79.29 |
-| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 208.49 |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 339.95 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 31.70 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 78.98 |
+| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 207.51 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -158,7 +158,8 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 141.40 |
+| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 140.87 |
+| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 163.92 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
