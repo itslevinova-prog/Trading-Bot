@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 21:19 (Schweizer Zeit).
+Letzter Check: 21.12.2026 21:25 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -54,10 +54,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 341.53 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.38 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 78.79 |
-| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 282.30 |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 341.39 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.41 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 78.84 |
+| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 282.22 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -158,8 +158,8 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 141.02 |
-| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 163.71 |
+| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 141.29 |
+| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 163.76 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
