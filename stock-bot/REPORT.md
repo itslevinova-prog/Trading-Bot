@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 20:28 (Schweizer Zeit).
+Letzter Check: 21.12.2026 20:32 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,77%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,76%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,7 +43,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 12 | NFLX | 1.5× | -0,30% | Short (Wette auf fallend) | 61.28 | 61.97 | wartet |
 | 13 | GM | 1.4× | +0,49% | Long (Kauf) | 87.78 | 86.38 | eingestiegen |
 | 14 | MSFT | 1.3× | +0,03% | Long (Kauf) | 464.66 | 460.00 | eingestiegen |
-| 15 | META | 1.3× | -0,01% | Short (Wette auf fallend) | 722.67 | 733.57 | wartet |
+| 15 | META | 1.3× | -0,01% | Short (Wette auf fallend) | 722.67 | 733.57 | eingestiegen |
 | 16 | MCD | 1.1× | +0,34% | Long (Kauf) | 282.50 | 280.56 | eingestiegen |
 | 17 | NOW | 1.1× | -1,64% | Short (Wette auf fallend) | 79.90 | 81.72 | eingestiegen |
 | 18 | UNP | 1.1× | -0,88% | Short (Wette auf fallend) | 280.05 | 282.90 | eingestiegen |
@@ -54,10 +54,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 340.97 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.33 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 78.97 |
-| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 281.79 |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 340.89 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.36 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 78.90 |
+| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 281.69 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -158,8 +158,8 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 140.90 |
-| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 164.15 |
+| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 140.73 |
+| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 164.27 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
