@@ -54,6 +54,13 @@ def main():
     for side in ("long", "short"):
         chosen = [t for t in play(sessions)[0] if t["side"] == side]
         print(f"{side}: {len(chosen)} Trades, {sum(t['pnl'] for t in chosen):+.0f} USD, R {sum(t['r'] for t in chosen) / len(chosen):+.3f}")
+    for month in ("2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"):
+        print(line(month, play(sessions, first=month, last=month + "-99")))
+    recent = play(sessions, first="2026-11-19")
+    print(line("Letzter Monat ab 19.11.2026", recent))
+    for t in recent[0]:
+        print("LM", t["day"], t["side"], t["qty"], round(t["entry"], 2), round(t["exit"], 2), t["exit_reason"], round(t["pnl"], 2))
+    print("LM Sessions", [str(d) for d, _, _ in sessions if str(d) >= "2026-11-19"])
     normal = claude.SLIP
     for factor in (3, 6):
         claude.SLIP = normal * factor
