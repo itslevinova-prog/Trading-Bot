@@ -1,0 +1,989 @@
+{
+ "version": 1,
+ "balances": {
+  "vorwoche": 25000.0,
+  "3wochen": 25000.0,
+  "ohne-filter": 24904.425000000025
+ },
+ "today": {
+  "day": "2026-12-21",
+  "final": true,
+  "stats": {
+   "vorwoche": {
+    "long|BOS nach 0-2 Kerzen|Anlauf <3": {
+     "n": 2,
+     "target": 1,
+     "breakeven": 1,
+     "stop": 0,
+     "session_end": 0,
+     "examples": [
+      {
+       "day": "2026-12-15",
+       "bos": "11:54",
+       "exit": "target"
+      },
+      {
+       "day": "2026-12-16",
+       "bos": "09:01",
+       "exit": "breakeven"
+      }
+     ],
+     "tp_rate": 0.5,
+     "eligible": false
+    },
+    "long|BOS nach 3-5 Kerzen|Anlauf <3": {
+     "n": 1,
+     "target": 0,
+     "breakeven": 0,
+     "stop": 0,
+     "session_end": 1,
+     "examples": [
+      {
+       "day": "2026-12-17",
+       "bos": "12:49",
+       "exit": "session_end"
+      }
+     ],
+     "tp_rate": 0.0,
+     "eligible": false
+    }
+   },
+   "3wochen": {
+    "short|BOS nach 3-5 Kerzen|Anlauf 3+": {
+     "n": 2,
+     "target": 0,
+     "breakeven": 1,
+     "stop": 1,
+     "session_end": 0,
+     "examples": [
+      {
+       "day": "2026-12-01",
+       "bos": "12:49",
+       "exit": "breakeven"
+      },
+      {
+       "day": "2026-12-10",
+       "bos": "11:12",
+       "exit": "stop"
+      }
+     ],
+     "tp_rate": 0.0,
+     "eligible": false
+    },
+    "short|BOS nach 3-5 Kerzen|Anlauf <3": {
+     "n": 1,
+     "target": 0,
+     "breakeven": 1,
+     "stop": 0,
+     "session_end": 0,
+     "examples": [
+      {
+       "day": "2026-12-04",
+       "bos": "11:38",
+       "exit": "breakeven"
+      }
+     ],
+     "tp_rate": 0.0,
+     "eligible": false
+    },
+    "long|BOS nach 0-2 Kerzen|Anlauf <3": {
+     "n": 2,
+     "target": 1,
+     "breakeven": 1,
+     "stop": 0,
+     "session_end": 0,
+     "examples": [
+      {
+       "day": "2026-12-15",
+       "bos": "11:54",
+       "exit": "target"
+      },
+      {
+       "day": "2026-12-16",
+       "bos": "09:01",
+       "exit": "breakeven"
+      }
+     ],
+     "tp_rate": 0.5,
+     "eligible": false
+    },
+    "long|BOS nach 3-5 Kerzen|Anlauf <3": {
+     "n": 1,
+     "target": 0,
+     "breakeven": 0,
+     "stop": 0,
+     "session_end": 1,
+     "examples": [
+      {
+       "day": "2026-12-17",
+       "bos": "12:49",
+       "exit": "session_end"
+      }
+     ],
+     "tp_rate": 0.0,
+     "eligible": false
+    }
+   },
+   "ohne-filter": {
+    "long|BOS nach 0-2 Kerzen|Anlauf <3": {
+     "n": 2,
+     "target": 1,
+     "breakeven": 1,
+     "stop": 0,
+     "session_end": 0,
+     "examples": [
+      {
+       "day": "2026-12-15",
+       "bos": "11:54",
+       "exit": "target"
+      },
+      {
+       "day": "2026-12-16",
+       "bos": "09:01",
+       "exit": "breakeven"
+      }
+     ],
+     "tp_rate": 0.5,
+     "eligible": false
+    },
+    "long|BOS nach 3-5 Kerzen|Anlauf <3": {
+     "n": 1,
+     "target": 0,
+     "breakeven": 0,
+     "stop": 0,
+     "session_end": 1,
+     "examples": [
+      {
+       "day": "2026-12-17",
+       "bos": "12:49",
+       "exit": "session_end"
+      }
+     ],
+     "tp_rate": 0.0,
+     "eligible": false
+    }
+   }
+  },
+  "history_days": [
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18"
+  ],
+  "result": {
+   "day": "2026-12-21",
+   "events": 1,
+   "notes": [
+    {
+     "ts": 1797840240,
+     "text": "Sweep von Hoch 28320.00 (08:15): Extrem 28326.25 (6.25 Punkte dahinter), zurück innerhalb um 09:04. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup."
+    },
+    {
+     "ts": 1797841320,
+     "text": "Sweep von Tief 28271.00 (08:43): Extrem 28270.25 (0.75 Punkte dahinter), zurück innerhalb um 09:22. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup."
+    },
+    {
+     "ts": 1797841380,
+     "text": "Sweep von Tief 28273.50 (09:19): Extrem 28270.00 (3.50 Punkte dahinter), zurück innerhalb um 09:23. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup."
+    },
+    {
+     "ts": 1797842700,
+     "text": "Sweep von Hoch 28301.25 (09:41): Extrem 28302.50 (1.25 Punkte dahinter), zurück innerhalb um 09:45. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28290.50."
+    },
+    {
+     "ts": 1797844860,
+     "text": "Sweep von Hoch 28308.25 (10:14): Extrem 28310.25 (2.00 Punkte dahinter), zurück innerhalb um 10:21. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28280.25."
+    },
+    {
+     "ts": 1797845460,
+     "text": "Setup verworfen: Kurs ging über das Sweep-Extrem 28310.25 hinaus."
+    },
+    {
+     "ts": 1797845520,
+     "text": "Sweep von Hoch 28310.25 (10:21): Extrem 28312.00 (1.75 Punkte dahinter), zurück innerhalb um 10:32. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28288.50."
+    },
+    {
+     "ts": 1797845640,
+     "text": "Setup verworfen: Kurs ging über das Sweep-Extrem 28312.00 hinaus."
+    },
+    {
+     "ts": 1797845940,
+     "text": "Ausbruch statt Sweep: Hoch 28326.25 (09:04) – 2 Schlusskurse dahinter."
+    },
+    {
+     "ts": 1797845940,
+     "text": "Ausbruch statt Sweep: Hoch 28320.25 (10:34) – 2 Schlusskurse dahinter."
+    },
+    {
+     "ts": 1797847560,
+     "text": "Sweep von Tief 28297.50 (11:02): Extrem 28296.75 (0.75 Punkte dahinter), zurück innerhalb um 11:06. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup."
+    },
+    {
+     "ts": 1797851580,
+     "text": "Sweep von Tief 28260.75 (09:27): Extrem 28257.25 (3.50 Punkte dahinter), zurück innerhalb um 12:13. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28293.00."
+    },
+    {
+     "ts": 1797852480,
+     "text": "Setup verfallen: kein BOS innerhalb von 15 Kerzen nach dem Sweep."
+    },
+    {
+     "ts": 1797853920,
+     "text": "Sweep von Hoch 28304.00 (12:45): Extrem 28312.50 (8.50 Punkte dahinter), zurück innerhalb um 12:52. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup."
+    },
+    {
+     "ts": 1797854280,
+     "text": "Sweep von Hoch 28313.00 (12:54): Extrem 28314.00 (1.00 Punkte dahinter), zurück innerhalb um 12:58. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup."
+    }
+   ],
+   "variants": {
+    "vorwoche": {
+     "trades": [],
+     "decisions": [
+      {
+       "ts": 1797843120,
+       "side": "short",
+       "pattern": "short|BOS nach 6+ Kerzen|Anlauf <3",
+       "taken": false,
+       "reason": "Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)"
+      }
+     ]
+    },
+    "3wochen": {
+     "trades": [],
+     "decisions": [
+      {
+       "ts": 1797843120,
+       "side": "short",
+       "pattern": "short|BOS nach 6+ Kerzen|Anlauf <3",
+       "taken": false,
+       "reason": "Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)"
+      }
+     ]
+    },
+    "ohne-filter": {
+     "trades": [
+      {
+       "entry": 28286.5,
+       "stop_initial": 28303.0,
+       "target": 28270.0,
+       "risk_points": 16.5,
+       "be_trigger": 28278.25,
+       "be_stop": 28285.675,
+       "be_active": true,
+       "be_ts": 1797843180,
+       "status": "geschlossen",
+       "exit": 28285.925,
+       "exit_ts": 1797843480,
+       "exit_reason": "breakeven",
+       "mark": 28283.25,
+       "side": "short",
+       "qty": 7,
+       "entry_ts": 1797843120,
+       "pattern": "short|BOS nach 6+ Kerzen|Anlauf <3",
+       "pnl": -2.4499999999898137,
+       "r": -0.009836641489507664,
+       "level": 28301.25,
+       "extreme": 28302.5,
+       "penetration": 1.25,
+       "structure": 28290.5,
+       "k": 6,
+       "run": 1,
+       "sample": 0,
+       "tp_rate": null,
+       "reason": "Liquidity Sweep am wichtigen Hoch bei 28301.25 (09:41), Extrem 28302.50, Kurs um 09:45 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 09:51: Schlusskurs 28288.00 unter dem letzten Swing 28290.50, 6 Kerzen nach dem Sweep. Muster «short|BOS nach 6+ Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 28286.50, Stop 28303.00 (hinter dem Sweep), Ziel 28270.00 (1:1), Break-Even ab 28278.25 → Stop auf 28285.67."
+      }
+     ],
+     "decisions": [
+      {
+       "ts": 1797843120,
+       "side": "short",
+       "pattern": "short|BOS nach 6+ Kerzen|Anlauf <3",
+       "taken": true,
+       "reason": "Trade eröffnet"
+      }
+     ]
+    }
+   },
+   "checked": 1797855000
+  }
+ },
+ "days": [
+  {
+   "day": "2026-11-23",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-24",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": 4.875
+    }
+   }
+  },
+  {
+   "day": "2026-11-25",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": -152.5
+    }
+   }
+  },
+  {
+   "day": "2026-11-26",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-27",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-30",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-01",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": -20.0
+    }
+   }
+  },
+  {
+   "day": "2026-12-02",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-03",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-04",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": 5.350000000005821
+    }
+   }
+  },
+  {
+   "day": "2026-12-07",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-08",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-10",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": -185.0
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-14",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-15",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": 230.0
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": 3.150000000008731
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": 21.0
+    }
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "events": 0,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 0,
+     "pnl": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-21",
+   "events": 1,
+   "variants": {
+    "vorwoche": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "3wochen": {
+     "trades": 0,
+     "pnl": 0
+    },
+    "ohne-filter": {
+     "trades": 1,
+     "pnl": -2.4499999999898137
+    }
+   }
+  }
+ ],
+ "closed": [
+  {
+   "entry": 26584.0,
+   "stop_initial": 26515.25,
+   "target": 26652.75,
+   "risk_points": 68.75,
+   "be_trigger": 26618.375,
+   "be_stop": 26587.4375,
+   "be_active": true,
+   "be_ts": 1795513380,
+   "status": "geschlossen",
+   "exit": 26587.1875,
+   "exit_ts": 1795513560,
+   "exit_reason": "breakeven",
+   "mark": 26583.75,
+   "side": "long",
+   "qty": 1,
+   "entry_ts": 1795511640,
+   "pattern": "long|BOS nach 0-2 Kerzen|Anlauf <3",
+   "pnl": 4.875,
+   "r": 0.0195,
+   "level": 26520.0,
+   "extreme": 26515.75,
+   "penetration": 4.25,
+   "structure": 26582.75,
+   "k": 1,
+   "run": 2,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Tief bei 26520.00 (10:08), Extrem 26515.75, Kurs um 10:12 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 10:13: Schlusskurs 26584.00 über dem letzten Swing 26582.75, 1 Kerzen nach dem Sweep. Muster «long|BOS nach 0-2 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 26584.00, Stop 26515.25 (hinter dem Sweep), Ziel 26652.75 (1:1), Break-Even ab 26618.38 → Stop auf 26587.44.",
+   "variant": "ohne-filter",
+   "day": "2026-11-24"
+  },
+  {
+   "entry": 25648.25,
+   "stop_initial": 25573.0,
+   "target": 25723.5,
+   "risk_points": 75.25,
+   "be_trigger": 25685.875,
+   "be_stop": 25652.0125,
+   "be_active": false,
+   "be_ts": null,
+   "status": "geschlossen",
+   "exit": 25572.75,
+   "exit_ts": 1795605960,
+   "exit_reason": "stop",
+   "mark": 25586.0,
+   "side": "long",
+   "qty": 1,
+   "entry_ts": 1795603140,
+   "pattern": "long|BOS nach 6+ Kerzen|Anlauf <3",
+   "pnl": -152.5,
+   "r": -0.6098810731907278,
+   "level": 25580.0,
+   "extreme": 25573.5,
+   "penetration": 6.5,
+   "structure": 25640.0,
+   "k": 9,
+   "run": 2,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Tief bei 25580.00 (10:49), Extrem 25573.50, Kurs um 11:29 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 11:38: Schlusskurs 25645.25 über dem letzten Swing 25640.00, 9 Kerzen nach dem Sweep. Muster «long|BOS nach 6+ Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 25648.25, Stop 25573.00 (hinter dem Sweep), Ziel 25723.50 (1:1), Break-Even ab 25685.88 → Stop auf 25652.01.",
+   "variant": "ohne-filter",
+   "day": "2026-11-25"
+  },
+  {
+   "entry": 27396.25,
+   "stop_initial": 27422.25,
+   "target": 27370.25,
+   "risk_points": 26.0,
+   "be_trigger": 27383.25,
+   "be_stop": 27394.95,
+   "be_active": true,
+   "be_ts": 1796125860,
+   "status": "geschlossen",
+   "exit": 27398.0,
+   "exit_ts": 1796125920,
+   "exit_reason": "breakeven",
+   "mark": 27387.0,
+   "side": "short",
+   "qty": 4,
+   "entry_ts": 1796125800,
+   "pattern": "short|BOS nach 3-5 Kerzen|Anlauf 3+",
+   "pnl": -20.0,
+   "r": -0.0804752060919731,
+   "level": 27416.0,
+   "extreme": 27421.75,
+   "penetration": 5.75,
+   "structure": 27396.5,
+   "k": 3,
+   "run": 3,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Hoch bei 27416.00 (12:41), Extrem 27421.75, Kurs um 12:46 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 12:49: Schlusskurs 27396.00 unter dem letzten Swing 27396.50, 3 Kerzen nach dem Sweep. Muster «short|BOS nach 3-5 Kerzen|Anlauf 3+»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 27396.25, Stop 27422.25 (hinter dem Sweep), Ziel 27370.25 (1:1), Break-Even ab 27383.25 → Stop auf 27394.95.",
+   "variant": "ohne-filter",
+   "day": "2026-12-01"
+  },
+  {
+   "entry": 27133.75,
+   "stop_initial": 27180.5,
+   "target": 27087.0,
+   "risk_points": 46.75,
+   "be_trigger": 27110.375,
+   "be_stop": 27131.4125,
+   "be_active": true,
+   "be_ts": 1796381700,
+   "status": "geschlossen",
+   "exit": 27131.6625,
+   "exit_ts": 1796381820,
+   "exit_reason": "breakeven",
+   "mark": 27124.0,
+   "side": "short",
+   "qty": 2,
+   "entry_ts": 1796380740,
+   "pattern": "short|BOS nach 3-5 Kerzen|Anlauf <3",
+   "pnl": 5.350000000005821,
+   "r": 0.02154445557465132,
+   "level": 27179.25,
+   "extreme": 27180.0,
+   "penetration": 0.75,
+   "structure": 27138.5,
+   "k": 5,
+   "run": 2,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Hoch bei 27179.25 (11:30), Extrem 27180.00, Kurs um 11:33 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 11:38: Schlusskurs 27137.25 unter dem letzten Swing 27138.50, 5 Kerzen nach dem Sweep. Muster «short|BOS nach 3-5 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 27133.75, Stop 27180.50 (hinter dem Sweep), Ziel 27087.00 (1:1), Break-Even ab 27110.38 → Stop auf 27131.41.",
+   "variant": "ohne-filter",
+   "day": "2026-12-04"
+  },
+  {
+   "entry": 26572.25,
+   "stop_initial": 26617.5,
+   "target": 26527.0,
+   "risk_points": 45.25,
+   "be_trigger": 26549.625,
+   "be_stop": 26569.9875,
+   "be_active": false,
+   "be_ts": null,
+   "status": "geschlossen",
+   "exit": 26617.75,
+   "exit_ts": 1796898300,
+   "exit_reason": "stop",
+   "mark": 26618.5,
+   "side": "short",
+   "qty": 2,
+   "entry_ts": 1796897580,
+   "pattern": "short|BOS nach 3-5 Kerzen|Anlauf 3+",
+   "pnl": -185.0,
+   "r": -0.7448347221816811,
+   "level": 26613.75,
+   "extreme": 26617.0,
+   "penetration": 3.25,
+   "structure": 26578.75,
+   "k": 3,
+   "run": 3,
+   "sample": 1,
+   "tp_rate": 0.0,
+   "reason": "Liquidity Sweep am wichtigen Hoch bei 26613.75 (10:01), Extrem 26617.00, Kurs um 11:09 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 11:12: Schlusskurs 26574.25 unter dem letzten Swing 26578.75, 3 Kerzen nach dem Sweep. Muster «short|BOS nach 3-5 Kerzen|Anlauf 3+»: in den Vergleichs-Sessions 1× aufgetreten, Ziel 1:1 in 0% erreicht. Einstieg sofort in der nächsten Kerze zu 26572.25, Stop 26617.50 (hinter dem Sweep), Ziel 26527.00 (1:1), Break-Even ab 26549.62 → Stop auf 26569.99.",
+   "variant": "ohne-filter",
+   "day": "2026-12-10"
+  },
+  {
+   "entry": 26369.75,
+   "stop_initial": 26340.25,
+   "target": 26399.25,
+   "risk_points": 29.5,
+   "be_trigger": 26384.5,
+   "be_stop": 26371.225,
+   "be_active": true,
+   "be_ts": 1797332280,
+   "status": "geschlossen",
+   "exit": 26399.25,
+   "exit_ts": 1797332460,
+   "exit_reason": "target",
+   "mark": 26394.75,
+   "side": "long",
+   "qty": 4,
+   "entry_ts": 1797332100,
+   "pattern": "long|BOS nach 0-2 Kerzen|Anlauf <3",
+   "pnl": 230.0,
+   "r": 0.9329597438011414,
+   "level": 26342.75,
+   "extreme": 26340.75,
+   "penetration": 2.0,
+   "structure": 26365.0,
+   "k": 2,
+   "run": 2,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Tief bei 26342.75 (11:45), Extrem 26340.75, Kurs um 11:52 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 11:54: Schlusskurs 26369.50 über dem letzten Swing 26365.00, 2 Kerzen nach dem Sweep. Muster «long|BOS nach 0-2 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 26369.75, Stop 26340.25 (hinter dem Sweep), Ziel 26399.25 (1:1), Break-Even ab 26384.50 → Stop auf 26371.22.",
+   "variant": "ohne-filter",
+   "day": "2026-12-15"
+  },
+  {
+   "entry": 26261.5,
+   "stop_initial": 26231.0,
+   "target": 26292.0,
+   "risk_points": 30.5,
+   "be_trigger": 26276.75,
+   "be_stop": 26263.025,
+   "be_active": true,
+   "be_ts": 1797408420,
+   "status": "geschlossen",
+   "exit": 26262.775,
+   "exit_ts": 1797409260,
+   "exit_reason": "breakeven",
+   "mark": 26269.75,
+   "side": "long",
+   "qty": 3,
+   "entry_ts": 1797408120,
+   "pattern": "long|BOS nach 0-2 Kerzen|Anlauf <3",
+   "pnl": 3.150000000008731,
+   "r": 0.012659385175895044,
+   "level": 26235.25,
+   "extreme": 26231.5,
+   "penetration": 3.75,
+   "structure": 26254.75,
+   "k": 0,
+   "run": 2,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Tief bei 26235.25 (08:03), Extrem 26231.50, Kurs um 09:01 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 09:01: Schlusskurs 26260.75 über dem letzten Swing 26254.75, 0 Kerzen nach dem Sweep. Muster «long|BOS nach 0-2 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 26261.50, Stop 26231.00 (hinter dem Sweep), Ziel 26292.00 (1:1), Break-Even ab 26276.75 → Stop auf 26263.03.",
+   "variant": "ohne-filter",
+   "day": "2026-12-16"
+  },
+  {
+   "entry": 27023.75,
+   "stop_initial": 26963.0,
+   "target": 27084.5,
+   "risk_points": 60.75,
+   "be_trigger": 27054.125,
+   "be_stop": 27026.7875,
+   "be_active": false,
+   "be_ts": null,
+   "status": "geschlossen",
+   "exit": 27029.75,
+   "exit_ts": 1797508800,
+   "exit_reason": "session_end",
+   "mark": 27030.0,
+   "side": "long",
+   "qty": 2,
+   "entry_ts": 1797508200,
+   "pattern": "long|BOS nach 3-5 Kerzen|Anlauf <3",
+   "pnl": 21.0,
+   "r": 0.08438521852255541,
+   "level": 26965.5,
+   "extreme": 26963.5,
+   "penetration": 2.0,
+   "structure": 27004.25,
+   "k": 5,
+   "run": 1,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Tief bei 26965.50 (12:41), Extrem 26963.50, Kurs um 12:44 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 12:49: Schlusskurs 27021.75 über dem letzten Swing 27004.25, 5 Kerzen nach dem Sweep. Muster «long|BOS nach 3-5 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 27023.75, Stop 26963.00 (hinter dem Sweep), Ziel 27084.50 (1:1), Break-Even ab 27054.12 → Stop auf 27026.79.",
+   "variant": "ohne-filter",
+   "day": "2026-12-17"
+  },
+  {
+   "entry": 28286.5,
+   "stop_initial": 28303.0,
+   "target": 28270.0,
+   "risk_points": 16.5,
+   "be_trigger": 28278.25,
+   "be_stop": 28285.675,
+   "be_active": true,
+   "be_ts": 1797843180,
+   "status": "geschlossen",
+   "exit": 28285.925,
+   "exit_ts": 1797843480,
+   "exit_reason": "breakeven",
+   "mark": 28283.25,
+   "side": "short",
+   "qty": 7,
+   "entry_ts": 1797843120,
+   "pattern": "short|BOS nach 6+ Kerzen|Anlauf <3",
+   "pnl": -2.4499999999898137,
+   "r": -0.009836641489507664,
+   "level": 28301.25,
+   "extreme": 28302.5,
+   "penetration": 1.25,
+   "structure": 28290.5,
+   "k": 6,
+   "run": 1,
+   "sample": 0,
+   "tp_rate": null,
+   "reason": "Liquidity Sweep am wichtigen Hoch bei 28301.25 (09:41), Extrem 28302.50, Kurs um 09:45 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 09:51: Schlusskurs 28288.00 unter dem letzten Swing 28290.50, 6 Kerzen nach dem Sweep. Muster «short|BOS nach 6+ Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 28286.50, Stop 28303.00 (hinter dem Sweep), Ziel 28270.00 (1:1), Break-Even ab 28278.25 → Stop auf 28285.67.",
+   "variant": "ohne-filter",
+   "day": "2026-12-21"
+  }
+ ],
+ "last_check": null
+}
