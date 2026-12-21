@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-21 03:13 UTC · Turnier seit 2026-12-02 (18.3 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-21 05:56 UTC · Turnier seit 2026-12-02 (18.4 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -26,26 +26,26 @@ Stand: 2026-12-21 03:13 UTC · Turnier seit 2026-12-02 (18.3 Tage) · Start je B
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,980.99 | -0.19 % | 0 | 1 | – | – | 0.00 % | 3.44 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,965.88 | -0.34 % | 0 | 1 | – | – | 0.00 % | 6.88 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,936.76 | -0.63 % | 0 | 1 | – | – | 0.00 % | 13.75 | 👻 Backtest: rejected |
+| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,949.32 | -0.51 % | 0 | 1 | – | – | 0.00 % | 3.44 | 👻 Backtest: rejected |
+| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,902.43 | -0.98 % | 0 | 1 | – | – | 0.00 % | 6.88 | 👻 Backtest: rejected |
+| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,809.80 | -1.90 % | 0 | 1 | – | – | 0.00 % | 13.75 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -23.52 % (≙ 7,648.31 USDT)
+- BTC kaufen und halten seit Turnierstart: -23.51 % (≙ 7,648.87 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 97.6 % seit Start · 98.7 % in den letzten 24 h
-- H_033: 96.2 % seit Start · 98.8 % in den letzten 24 h
-- H_035: 96.1 % seit Start · 98.7 % in den letzten 24 h
-- H_036: 96.1 % seit Start · 98.7 % in den letzten 24 h
-- H_037: 96.2 % seit Start · 98.7 % in den letzten 24 h
-- H_040: 99.2 % seit Start · 98.7 % in den letzten 24 h
-- H_041: 97.5 % seit Start · 98.7 % in den letzten 24 h
+- H_032: 96.9 % seit Start · 87.5 % in den letzten 24 h
+- H_033: 95.5 % seit Start · 87.6 % in den letzten 24 h
+- H_035: 95.4 % seit Start · 87.5 % in den letzten 24 h
+- H_036: 95.4 % seit Start · 87.5 % in den letzten 24 h
+- H_037: 95.5 % seit Start · 87.5 % in den letzten 24 h
+- H_040: 98.4 % seit Start · 87.5 % in den letzten 24 h
+- H_041: 96.8 % seit Start · 87.5 % in den letzten 24 h
 
 ## Pausiert
 
@@ -84,7 +84,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319262 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32648 (-0.72 %)
+**Status:** noch offen, aktuell 0.3204 (-2.57 %)
 
 #### H_036-aggressiv · Trade 1: INIT/USDT · Kauf 2026-12-21 03:05 UTC zu 0.32909
 
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319495 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32648 (-0.79 %)
+**Status:** noch offen, aktuell 0.3204 (-2.64 %)
 
 #### H_036-normal · Trade 1: INIT/USDT · Kauf 2026-12-21 03:05 UTC zu 0.32947
 
@@ -134,5 +134,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319864 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32648 (-0.91 %)
+**Status:** noch offen, aktuell 0.3204 (-2.75 %)
 
