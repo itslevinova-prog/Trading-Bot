@@ -1,0 +1,41 @@
+name: ldn-nq-lab
+
+# Research run for the "claude" variant of H-044, on request only. Free data, no keys, paper only.
+on:
+  push:
+    branches: ['ldn-nq/claude-lab']
+    paths: ['ldn-nq/lab.py', '.github/workflows/ldn-nq-lab.yml']
+
+permissions:
+  contents: read
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/history
+          key: ldn-nq-dukascopy-fullday-2021-01-01-2026-12-19-v1
+      - name: Dukascopy-Daten laden (gratis, ohne Key)
+        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dk" && cd "$RUNNER_TEMP/dk"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund dukascopy-node@1.52.0
+          NODE_PATH="$RUNNER_TEMP/dk/node_modules" node "$GITHUB_WORKSPACE/ldn-nq/fetch_history.cjs" 2021-01-01 2026-12-19 "$RUNNER_TEMP/history" 05:50 21:10
+      - name: Kandidaten rechnen
+        run: python ldn-nq/lab.py "$RUNNER_TEMP/history"
