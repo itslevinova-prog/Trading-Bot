@@ -5,7 +5,9 @@ Pure, JSON-serialisable paper logic without network access. Bars are tuples
 Barbon & Aziz (2023), "A Profitable Day Trading Strategy for the U.S. Equity
 Market": pick the stocks with the highest relative volume in the first five
 minutes, trade only in the direction of the first candle, enter on a break of
-the opening range, stop at the other side, always flat at the close.
+the opening range, always flat at the close. The original profiles stop at the
+other side of the opening range; the "atr" profiles use the paper's stop of
+10 % of the 14-day ATR from the entry.
 """
 
 from datetime import datetime, time as dtime
@@ -29,8 +31,23 @@ MIN_HISTORY = 10
 SLIPPAGE = 0.0002               # 0.02 % per fill; US brokers charge no commission
 MAX_BACKFILL = 15 * 60          # after a restart, replay at most 15 minutes of bars
 START_BALANCE = 10_000.0
-# risk per trade (share of the account), max. exposure (x account)
-PROFILES = {"vorsichtig": (0.005, 1.0), "normal": (0.01, 2.0), "aggressiv": (0.02, 4.0)}
+ATR_STOP = 0.10                 # paper rule: stop 10 % of the 14-day ATR away from the entry
+# risk per trade (share of the account), max. exposure (x account), stop rule, min. relative volume
+PROFILES = {
+    "vorsichtig": {"risk": 0.005, "exposure": 1.0, "stop": "range", "min_rvol": MIN_RVOL},
+    "normal": {"risk": 0.01, "exposure": 2.0, "stop": "range", "min_rvol": MIN_RVOL},
+    "aggressiv": {"risk": 0.02, "exposure": 4.0, "stop": "range", "min_rvol": MIN_RVOL},
+    # Added 21.12.2026: stop as in the paper (10 % ATR from the entry) and 4x
+    # leverage as in the paper; "atr-fokus" additionally needs at least twice the
+    # normal opening volume, because the universe has only ~100 large caps.
+    "atr": {"risk": 0.01, "exposure": 4.0, "stop": "atr", "min_rvol": MIN_RVOL},
+    "atr-fokus": {"risk": 0.01, "exposure": 4.0, "stop": "atr", "min_rvol": 2.0},
+}
+# Retired accounts keep their history but open no new trades.
+RETIRED = {
+    "aggressiv": "Seit 21.12.2026 stillgelegt: gleiche Trades wie normal, nur mit doppeltem Risiko; "
+                 "verdoppelte bis dahin nur den Verlust.",
+}
 
 
 def et(ts):
@@ -51,9 +68,19 @@ def new_state():
         "last_check": None,
         "marks": {},
         "benchmark": None,
-        "accounts": {name: {"balance": START_BALANCE, "open": {}} for name in PROFILES},
+        "accounts": {name: new_account() for name in PROFILES},
         "closed": [],
     }
+
+
+def new_account(since=None):
+    return {"balance": START_BALANCE, "open": {}, "since": since}
+
+
+def add_missing_accounts(state, now):
+    """Accounts added after the start begin with the start balance at `now`."""
+    for name in PROFILES:
+        state["accounts"].setdefault(name, new_account(now))
 
 
 def atr_and_volume(daily, day):
@@ -116,32 +143,47 @@ def set_plan(state, plan):
     state["plan"], state["plan_done"] = plan, True
 
 
-def entry_reason(plan, fill):
+def stop_price(profile, plan, fill):
+    if profile["stop"] == "atr":
+        distance = ATR_STOP * plan["atr"]
+        return fill - distance if plan["side"] == "long" else fill + distance
+    return plan["stop"]
+
+
+def entry_reason(plan, fill, stop, rule):
     direction = "gestiegen" if plan["side"] == "long" else "gefallen"
     action = "Kauf über dem Hoch" if plan["side"] == "long" else "Short unter dem Tief"
+    stop_text = ("10 % der Tagesschwankung (ATR) vom Einstieg" if rule == "atr"
+                 else "andere Seite der ersten 5 Minuten")
     return (
         f"Aktie im Fokus (Rang {plan['rank']}/{TOP_N}): Volumen der ersten 5 Minuten "
         f"{plan['rvol']:.1f}× so hoch wie normal; erste Kerze {direction} ({plan['first_move']:+.2%}). "
         f"{action} der ersten 5 Minuten ({plan['trigger']:.2f} USD), Einstieg {fill:.2f} USD, "
-        f"Stop {plan['stop']:.2f} USD (andere Seite der ersten 5 Minuten)."
+        f"Stop {stop:.2f} USD ({stop_text})."
     )
 
 
 def open_trade(state, name, plan, fill, ts):
-    risk_share, exposure = PROFILES[name]
+    if name in RETIRED or name not in PROFILES:
+        return
+    profile = PROFILES[name]
+    if plan["rvol"] < profile["min_rvol"]:
+        return
     account = state["accounts"][name]
     equity = account["balance"]
-    distance = fill - plan["stop"] if plan["side"] == "long" else plan["stop"] - fill
+    stop = stop_price(profile, plan, fill)
+    distance = fill - stop if plan["side"] == "long" else stop - fill
     if distance <= 0:
         return
     used = sum(trade["qty"] * trade["entry"] for trade in account["open"].values())
-    qty = min(math.floor(equity * risk_share / distance), math.floor((equity * exposure - used) / fill))
+    qty = min(math.floor(equity * profile["risk"] / distance),
+              math.floor((equity * profile["exposure"] - used) / fill))
     if qty < 1:
         return
     account["open"][plan["ticker"]] = {
         "account": name, "ticker": plan["ticker"], "side": plan["side"], "qty": qty,
-        "entry": fill, "entry_time": ts, "stop": plan["stop"], "risk": qty * distance,
-        "reason": entry_reason(plan, fill),
+        "entry": fill, "entry_time": ts, "stop": stop, "risk": qty * distance,
+        "reason": entry_reason(plan, fill, stop, profile["stop"]),
     }
 
 

@@ -101,9 +101,51 @@ class StepTests(unittest.TestCase):
         bars5m = {"TIGHT": history((100, 100.1, 100.0, 100.05, 400_000))}
         set_plan(self.state, select(DAY, bars5m, {"TIGHT": daily()}))
         self.run_minutes({"TIGHT": [minute(9, 40, 100.05, 100.2, 100.05, 100.15)]}, until=(9, 42))
-        for name, (_, exposure) in engine.PROFILES.items():
+        for name, profile in engine.PROFILES.items():
+            if name in engine.RETIRED:
+                continue
             trade = self.state["accounts"][name]["open"]["TIGHT"]
-            self.assertEqual(trade["qty"], int(10_000 * exposure / trade["entry"]))
+            self.assertEqual(trade["qty"], int(10_000 * profile["exposure"] / trade["entry"]))
+
+    def test_atr_profiles_stop_at_ten_percent_atr_from_entry(self):
+        # daily() has a true range of 2.0 USD -> ATR 2.0, stop 0.20 USD from the fill.
+        bars = {"UP": [minute(9, 40, 101.9, 102.5, 101.95, 102.4)]}
+        self.run_minutes(bars, until=(9, 42))
+        fill = 102 * (1 + engine.SLIPPAGE)
+        atr = self.state["accounts"]["atr"]["open"]["UP"]
+        self.assertAlmostEqual(atr["stop"], fill - 0.2)
+        self.assertEqual(atr["qty"], min(int(10_000 * 0.01 / 0.2 + 1e-9), int(40_000 / fill)))
+        self.assertIn("ATR", atr["reason"])
+        self.assertEqual(self.state["accounts"]["normal"]["open"]["UP"]["stop"], 99.5)
+        self.assertIn("UP", self.state["accounts"]["atr-fokus"]["open"])  # rvol 4.0 >= 2
+
+    def test_atr_stop_is_hit_close_to_the_entry(self):
+        bars = {"DOWN": [minute(9, 45, 97.2, 97.3, 96.5, 96.8), minute(9, 46, 96.8, 97.3, 96.7, 97.2)]}
+        self.run_minutes(bars, until=(9, 48))
+        trade = next(t for t in self.state["closed"] if t["account"] == "atr")
+        self.assertEqual(trade["exit_reason"], "stop")
+        self.assertAlmostEqual(trade["stop"], 97 * (1 - engine.SLIPPAGE) + 0.2)
+        self.assertIn("DOWN", self.state["accounts"]["normal"]["open"])  # wider stop still open
+
+    def test_fokus_profile_skips_low_relative_volume_and_retired_profile_does_not_trade(self):
+        bars5m = {"MILD": history((100, 102, 99.5, 101.5, 150_000))}  # rvol 1.5
+        set_plan(self.state, select(DAY, bars5m, {"MILD": daily()}))
+        self.run_minutes({"MILD": [minute(9, 40, 101.9, 102.5, 101.95, 102.4)]}, until=(9, 42))
+        accounts = self.state["accounts"]
+        self.assertIn("MILD", accounts["atr"]["open"])
+        self.assertNotIn("MILD", accounts["atr-fokus"]["open"])
+        self.assertNotIn("MILD", accounts["aggressiv"]["open"])
+        self.assertIn("MILD", accounts["normal"]["open"])
+
+    def test_new_profiles_are_added_to_an_old_state(self):
+        state = new_state()
+        for name in ("atr", "atr-fokus"):
+            del state["accounts"][name]
+        state["accounts"]["normal"]["balance"] = 9_000.0
+        engine.add_missing_accounts(state, 1_800_000_000)
+        self.assertEqual(state["accounts"]["atr"], {"balance": 10_000.0, "open": {}, "since": 1_800_000_000})
+        self.assertEqual(state["accounts"]["normal"]["balance"], 9_000.0)
+        self.assertIn("seit", render(state))
 
     def test_short_breakdown_and_stop(self):
         bars = {"DOWN": [minute(9, 45, 97.2, 97.3, 96.5, 96.8), minute(10, 15, 99, 101, 98.8, 100.9)]}
@@ -139,7 +181,8 @@ class StepTests(unittest.TestCase):
         self.run_minutes(bars, until=(9, 45))
         roll_day(self.state, DAY + timedelta(days=3))
         self.assertEqual(self.state["plan"], {})
-        self.assertEqual({t["exit_reason"] for t in self.state["closed"]}, {"close"})
+        # The tight ATR stop (0.20 USD) is already hit inside the 9:40 candle.
+        self.assertEqual({t["exit_reason"] for t in self.state["closed"] if t["account"] == "normal"}, {"close"})
         self.assertIn("Aktien im Fokus", render(self.state))
 
 
