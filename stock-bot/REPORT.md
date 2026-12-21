@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 15:37 (Schweizer Zeit).
+Letzter Check: 21.12.2026 15:38 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -12,7 +12,7 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,98%.
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
 | vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’680.16 USD | -3,20% | 54 | 41% | 5 |
 | normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’362.70 USD | -6,37% | 52 | 40% | 4 |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’913.62 USD | -0,86% | 1 | 0% | 3 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’867.67 USD | -1,32% | 2 | 0% | 3 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’913.62 USD | -0,86% | 1 | 0% | 2 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -38,7 +38,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 7 | AVGO | 1.6× | +1,37% | Long (Kauf) | 403.00 | 393.27 | wartet |
 | 8 | WMT | 1.6× | -0,70% | Short (Wette auf fallend) | 120.64 | 121.80 | eingestiegen |
 | 9 | T | 1.6× | +0,38% | Long (Kauf) | 23.73 | 23.59 | wartet |
-| 10 | C | 1.5× | -0,35% | Short (Wette auf fallend) | 110.54 | 111.00 | wartet |
+| 10 | C | 1.5× | -0,35% | Short (Wette auf fallend) | 110.54 | 111.00 | eingestiegen |
 | 11 | PLTR | 1.5× | +1,00% | Long (Kauf) | 208.59 | 205.55 | eingestiegen |
 | 12 | NFLX | 1.5× | -0,30% | Short (Wette auf fallend) | 61.28 | 61.97 | wartet |
 | 13 | GM | 1.4× | +0,49% | Long (Kauf) | 87.78 | 86.38 | wartet |
@@ -54,10 +54,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 339.75 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.03 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 80.09 |
-| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 209.37 |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 340.23 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 31.98 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 80.06 |
+| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 209.81 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -158,13 +158,19 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| NKE | Long (Kauf) | 4 | 31.82 | 31.71 | 32.03 |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 143.48 |
-| UNP | Short (Wette auf fallend) | 74 | 279.99 | 280.56 | 279.93 |
+| NKE | Long (Kauf) | 4 | 31.82 | 31.71 | 31.98 |
+| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 142.90 |
+| C | Short (Wette auf fallend) | 1 | 110.52 | 110.80 | 110.50 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### UNP · Short (Wette auf fallend) · -45.95 USD
+
+- **Einstieg:** 21.12.2026 15:37, 74 Stück zu 279.99 USD
+- **Warum:** Aktie im Fokus (Rang 18/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-0.88%). Short unter dem Tief der ersten 5 Minuten (280.05 USD), Einstieg 279.99 USD, Stop 280.56 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 21.12.2026 15:38 zu 280.61 USD – Stop erreicht
 
 ### AAPL · Long (Kauf) · -86.38 USD
 
