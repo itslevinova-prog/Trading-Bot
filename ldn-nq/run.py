@@ -25,7 +25,7 @@ REPORT_FILE = "REPORT.md"
 POLL = 300          # seconds between passes
 LEAD = 15 * 60      # start working 15 minutes before the London open
 SETTLE = 10 * 60    # freeze a session 10 minutes after its end (delayed data)
-CLAUDE_START = "2026-12-22"  # first forward session of the variant "claude" (H-047)
+CLAUDE_START = {"claude": "2026-12-22", "claude-trend": "2026-12-22", "claude-nacht": "2026-12-23"}  # first forward sessions (H-047)
 KILL_FILE = Path(__file__).resolve().with_name("STOP")
 
 
@@ -37,7 +37,7 @@ def new_state():
         "days": [],
         "closed": [],
         "last_check": None,
-        **{name: claude.new_book(CLAUDE_START) for name in claude.VARIANTS},
+        **{name: claude.new_book(CLAUDE_START[name]) for name in claude.VARIANTS},
     }
 
 
@@ -102,9 +102,12 @@ def check_claude(state, now):
     """Replay every US session of the "claude" variants that has ended since the last run."""
     settled = now - SETTLE
     data = market.download(now - market.MAX_AGE, settled, now)
+    closes = None
     for name, variant in claude.VARIANTS.items():
-        closes = claude.session_closes(market.download_hourly()) if variant["trend"] else None
-        processed = claude.update(state[name], data["nq"], kill=KILL_FILE.exists(), closes=closes)
+        if variant and closes is None:
+            closes = claude.session_closes(market.download_hourly())
+        processed = claude.update(state[name], data["nq"], kill=KILL_FILE.exists(), closes=closes if variant else None,
+                                  night=variant.get("night", False))
         logging.info("Variant %s: %s", name, ", ".join(processed) or "no new complete US session")
 
 
@@ -116,7 +119,7 @@ def load(directory):
     if state.get("version") != 1:
         raise ValueError("Unsupported state version")
     for name in claude.VARIANTS:
-        state.setdefault(name, claude.new_book(CLAUDE_START))
+        state.setdefault(name, claude.new_book(CLAUDE_START[name]))
     return state
 
 

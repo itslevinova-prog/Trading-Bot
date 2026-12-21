@@ -94,6 +94,32 @@ class ClaudeTest(unittest.TestCase):
         hourly = [(end - 3600, 1, 1, 1, 123.0, 0), (end - 7200, 1, 1, 1, 5.0, 0), (end, 1, 1, 1, 9.0, 0)]
         self.assertEqual(claude.session_closes(hourly), {str(self.days[0]): 123.0})
 
+    def test_night_position_above_the_long_average(self):
+        self.days = weekdays(15, date(2026, 10, 5))  # no futures roll in this window
+        self.past = [bar for i, day in enumerate(self.days[:14]) for bar in session(day, calm(1 if i % 2 else -1))]
+        calm_day = lambda m: 20_300 + 20 * m / 389  # noqa: E731
+        days = [str(self.days[13] - timedelta(days=k)) for k in range(0, 205)]
+        rising = {day: 20_000 - k for k, day in enumerate(days)}
+        falling = {day: 20_000 + k for k, day in enumerate(days)}
+        book = self.play(calm_day, closes=rising, night=True)
+        trade = book["closed"][0]
+        self.assertEqual((trade["side"], trade["exit_reason"]), ("long", "night_end"))
+        self.assertAlmostEqual(trade["entry"], self.past[-1][4] + claude.SLIP)
+        self.assertAlmostEqual(trade["exit"], 20_300 - claude.SLIP)
+        self.assertLess(trade["entry_ts"], trade["exit_ts"])
+        self.assertAlmostEqual(book["balance"], 25_000 + sum(t["pnl"] for t in book["closed"]))
+        self.assertFalse([t for t in self.play(calm_day, closes=falling, night=True)["closed"] if t["exit_reason"] == "night_end"])
+        self.assertEqual(self.play(calm_day, closes=rising, night=True, kill=True)["closed"], [])
+        few = dict(list(rising.items())[:199])
+        self.assertIsNone(self.play(calm_day, closes=few, night=True)["last_day"])  # stays pending
+
+    def test_no_night_position_around_the_futures_roll(self):
+        self.assertTrue(claude.is_roll(date(2026, 12, 18)))   # third Friday
+        self.assertTrue(claude.is_roll(date(2026, 12, 14)))   # the free data switched on this Monday
+        self.assertTrue(claude.is_roll(date(2026, 12, 22)))
+        self.assertFalse(claude.is_roll(date(2026, 12, 23)))
+        self.assertFalse(claude.is_roll(date(2026, 11, 20)))
+
     def test_half_day_is_skipped(self):
         half = session(self.days[14], lambda m: 20_000 + m)[:210]
         self.assertEqual(claude.update(claude.new_book(self.days[14]), self.past + half), [])
