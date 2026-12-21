@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 19:07 (Schweizer Zeit).
+Letzter Check: 21.12.2026 19:13 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,78%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,80%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -54,10 +54,10 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 340.71 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.23 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 79.23 |
-| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 281.08 |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 341.11 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.18 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 79.19 |
+| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 280.75 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -158,8 +158,8 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 142.07 |
-| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 163.70 |
+| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 142.01 |
+| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 163.79 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
