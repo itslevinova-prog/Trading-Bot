@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-21 12:01 UTC · Turnier seit 2026-12-02 (18.7 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-21 13:01 UTC · Turnier seit 2026-12-02 (18.7 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -23,25 +23,25 @@ Stand: 2026-12-21 12:01 UTC · Turnier seit 2026-12-02 (18.7 Tage) · Start je B
 | 13 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 14 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 15 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,983.58 | -0.16 % | 0 | 2 | – | – | 0.00 % | 3.71 | 👻 Backtest: open |
-| 17 | H_041 KI-Bot (v1, fixed) | normal | 9,971.20 | -0.29 % | 0 | 1 | – | – | 0.00 % | 3.37 | 👻 Backtest: open |
-| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,942.40 | -0.58 % | 0 | 1 | – | – | 0.00 % | 6.74 | 👻 Backtest: open |
+| 16 | H_041 KI-Bot (v1, fixed) | normal | 9,972.71 | -0.27 % | 0 | 2 | – | – | 0.00 % | 7.20 | 👻 Backtest: open |
+| 17 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,971.94 | -0.28 % | 0 | 2 | – | – | 0.00 % | 3.71 | 👻 Backtest: open |
+| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,945.43 | -0.55 % | 0 | 2 | – | – | 0.00 % | 14.38 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -24.52 % (≙ 7,547.72 USDT)
+- BTC kaufen und halten seit Turnierstart: -24.57 % (≙ 7,543.21 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 96.9 % seit Start · 85.8 % in den letzten 24 h
-- H_033: 95.4 % seit Start · 85.8 % in den letzten 24 h
-- H_036: 95.4 % seit Start · 85.8 % in den letzten 24 h
-- H_037: 95.5 % seit Start · 85.8 % in den letzten 24 h
-- H_040: 98.3 % seit Start · 85.8 % in den letzten 24 h
-- H_041: 96.7 % seit Start · 85.8 % in den letzten 24 h
+- H_032: 96.6 % seit Start · 81.6 % in den letzten 24 h
+- H_033: 95.2 % seit Start · 81.6 % in den letzten 24 h
+- H_036: 95.1 % seit Start · 81.6 % in den letzten 24 h
+- H_037: 95.2 % seit Start · 81.6 % in den letzten 24 h
+- H_040: 98.0 % seit Start · 81.6 % in den letzten 24 h
+- H_041: 96.4 % seit Start · 81.6 % in den letzten 24 h
 
 ## Abgeschaltet
 
@@ -53,6 +53,52 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 ## Letzte Trades mit Begründung
 
 Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
+
+#### H_041-normal · Trade 2: BCH/USDT · Kauf 2026-12-21 13:00 UTC zu 173.7
+
+**Einsatz:** 1915.56 USDT, Risiko bis Stop 49.87 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-21 12:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.93 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.54** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-2.60 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: -5.13 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 4.1× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-2.60 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 169.177 (-2.60 %)
+
+**Status:** noch offen, aktuell 173.8 (+0.06 %)
+
+#### H_041-aggressiv · Trade 2: BCH/USDT · Kauf 2026-12-21 13:00 UTC zu 173.7
+
+**Einsatz:** 3821.75 USDT, Risiko bis Stop 99.50 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-21 12:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.93 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.54** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-2.60 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: -5.13 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 4.1× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-2.60 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 169.177 (-2.60 %)
+
+**Status:** noch offen, aktuell 173.8 (+0.06 %)
 
 #### H_041-vorsichtig · Trade 2: BCH/USDT · Kauf 2026-12-21 12:00 UTC zu 176.2
 
@@ -75,7 +121,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 171.848 (-2.47 %)
 
-**Status:** noch offen, aktuell 176.2 (+0.00 %)
+**Status:** noch offen, aktuell 173.8 (-1.36 %)
 
 #### H_041-normal · Trade 1: PEPE/USDT · Kauf 2026-12-21 11:00 UTC zu 3.97e-06
 
@@ -98,7 +144,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.85215e-06 (-2.97 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (-1.51 %)
+**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
 
 #### H_041-aggressiv · Trade 1: PEPE/USDT · Kauf 2026-12-21 11:00 UTC zu 3.97e-06
 
@@ -121,7 +167,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.85215e-06 (-2.97 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (-1.51 %)
+**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
 
 #### H_041-vorsichtig · Trade 1: PEPE/USDT · Kauf 2026-12-21 11:00 UTC zu 3.97e-06
 
@@ -144,5 +190,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.85215e-06 (-2.97 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (-1.51 %)
+**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
 
