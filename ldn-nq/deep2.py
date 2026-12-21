@@ -71,7 +71,7 @@ def candidates(m):
             yield "Rueckkehr Band", f"Tage{look} x{mult} alle{step} Stop{stop}", (decide, -want, p > v, p < v), dict(stop=stop)
     for at, hold, th, ref, way in itertools.product((30, 60, 120, 180, 240, 300, 330, 360), (0, 30, 60, 120), (0, 0.25, 0.5),
                                                     ("open", "prev"), (1, -1)):
-        if hold and at + hold >= 390:
+        if at >= m.M - 5 or (hold and at + hold >= min(m.M, 390)):
             continue
         decide = np.array([at - 1] + ([at + hold - 1] if hold else []))
         move = np.nan_to_num((m.C[:, at - 1] - (m.open if ref == "open" else m.prev)) / m.unit)

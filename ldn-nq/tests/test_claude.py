@@ -95,6 +95,8 @@ class ClaudeTest(unittest.TestCase):
         self.assertEqual(claude.session_closes(hourly), {str(self.days[0]): 123.0})
 
     def test_night_position_above_the_long_average(self):
+        self.days = weekdays(15, date(2026, 10, 5))  # no futures roll in this window
+        self.past = [bar for i, day in enumerate(self.days[:14]) for bar in session(day, calm(1 if i % 2 else -1))]
         calm_day = lambda m: 20_300 + 20 * m / 389  # noqa: E731
         days = [str(self.days[13] - timedelta(days=k)) for k in range(0, 205)]
         rising = {day: 20_000 - k for k, day in enumerate(days)}
@@ -113,6 +115,7 @@ class ClaudeTest(unittest.TestCase):
 
     def test_no_night_position_around_the_futures_roll(self):
         self.assertTrue(claude.is_roll(date(2026, 12, 18)))   # third Friday
+        self.assertTrue(claude.is_roll(date(2026, 12, 14)))   # the free data switched on this Monday
         self.assertTrue(claude.is_roll(date(2026, 12, 22)))
         self.assertFalse(claude.is_roll(date(2026, 12, 23)))
         self.assertFalse(claude.is_roll(date(2026, 11, 20)))

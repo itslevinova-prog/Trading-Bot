@@ -129,13 +129,13 @@ def trade_session(start, bars, history, equity, safety_stop=True, only=None):
 
 
 def is_roll(day):
-    """Tuesday before to Tuesday after the quarterly futures expiry (third Friday): the free continuous
+    """Monday before to Tuesday after the quarterly futures expiry (third Friday): the free continuous
     contract jumps when it switches to the next one, which would look like an overnight profit."""
     if day.month not in (3, 6, 9, 12):
         return False
     first = day.replace(day=1)
     expiry = first + timedelta(days=(4 - first.weekday()) % 7 + 14)
-    return -3 <= (day - expiry).days <= 4
+    return -4 <= (day - expiry).days <= 4
 
 
 def night_trade(day, start, opening, history, equity, closes):
