@@ -12,13 +12,13 @@ import report  # noqa: E402
 
 def test_all_hypotheses_run_in_all_profiles():
     entries = tournament_bots.bots()
-    assert len(entries) == 21
-    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_035", "H_036", "H_037", "H_040", "H_041"}
+    assert len(entries) == 18
+    assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_036", "H_037", "H_040", "H_041"}
     assert {b["profile"] for b in entries if b["strategy"] == "H_036"} == {"normal", "aggressiv", "fix2"}
     for b in entries:
         assert "api_server" not in b["overlay"]  # base config has no API server
         assert b["shadow"] == (b["status"] != "passed")
-    assert all(b["paused_reason"] for b in entries if b["strategy"] == "H_035")
+    assert "H_035" in tournament_bots.DISABLED  # no free live funding source
 
 
 def test_h040_uses_three_score_profiles_and_the_spot_blacklist():
@@ -99,3 +99,56 @@ def test_coverage_counts_from_each_bots_first_run(tmp_path):
     # Last 24 h window: 06.12. 06:00 to 07.12. 06:00 → 6 h + 12 h ran.
     assert abs(report.coverage(tmp_path, "h099", now - timedelta(hours=24), now) - 18 / 24) < 1e-9
     assert report.coverage(tmp_path, "h100", since, now) is None
+
+
+def _wal_db_with_uncheckpointed_trade(path):
+    """Open a WAL database like Freqtrade does and leave a trade only in the -wal file."""
+    writer = sqlite3.connect(path)
+    writer.execute("PRAGMA journal_mode=WAL")
+    writer.execute("PRAGMA wal_autocheckpoint=0")
+    writer.execute("create table trades(id, is_open, close_date, close_profit_abs)")
+    writer.execute("insert into trades values(1, 1, null, null)")
+    writer.commit()
+    return writer  # still open: the trade has not reached the main file yet
+
+
+def test_consolidate_keeps_trades_that_only_live_in_the_wal(tmp_path):
+    from snapshot import consolidate
+
+    db = tmp_path / "H_041-normal.sqlite"
+    writer = _wal_db_with_uncheckpointed_trade(db)
+    assert (tmp_path / "H_041-normal.sqlite-wal").stat().st_size > 0
+    # Copy only the main file, as the old upload did: the trade is missing.
+    lost = tmp_path / "lost.sqlite"
+    lost.write_bytes(db.read_bytes())
+    check = sqlite3.connect(lost)
+    assert check.execute("select count(*) from sqlite_master where name='trades'").fetchone()[0] == 0
+    check.close()
+    writer.close()
+    # A fresh database with the trade only in the WAL, consolidated.
+    db2 = tmp_path / "H_041-aggressiv.sqlite"
+    writer2 = _wal_db_with_uncheckpointed_trade(db2)
+    assert consolidate(db2) == 1
+    writer2.close()
+    assert not (tmp_path / "H_041-aggressiv.sqlite-wal").exists()
+    saved = tmp_path / "saved.sqlite"
+    saved.write_bytes(db2.read_bytes())
+    check = sqlite3.connect(saved)
+    assert check.execute("select count(*) from trades").fetchone()[0] == 1
+    check.close()
+
+
+def test_snapshot_copy_contains_trades_from_the_wal(tmp_path):
+    from snapshot import _copy_db, _trades_digest
+
+    db = tmp_path / "H_040-normal.sqlite"
+    writer = _wal_db_with_uncheckpointed_trade(db)
+    copy = tmp_path / "copy.sqlite"
+    _copy_db(db, copy)
+    writer.close()
+    detached = tmp_path / "detached.sqlite"
+    detached.write_bytes(copy.read_bytes())  # what gets committed to the branch
+    check = sqlite3.connect(detached)
+    assert check.execute("select count(*) from trades").fetchone()[0] == 1
+    check.close()
+    assert _trades_digest(copy) == _trades_digest(detached)

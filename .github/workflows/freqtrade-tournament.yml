@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [h032, h033, h035, h036, h037, h040, h041]
+        group: [h032, h033, h036, h037, h040, h041]
     defaults:
       run:
         working-directory: freqtrade
