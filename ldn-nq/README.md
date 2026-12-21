@@ -38,12 +38,22 @@ Auf Wunsch des Repo-Besitzers: eigene Variante, die profitabel sein soll. Die Va
 2. Normale Schwankung = durchschnittliche Bewegung seit Eröffnung bis zu dieser Uhrzeit über die letzten 14 Sessions, gerechnet ab Eröffnung bzw. Vortagesschluss.
 3. Kurs darüber: Long. Kurs darunter: Short. Dazwischen: nichts. Letzter Einstieg 15:30 Uhr New York.
 4. Ausstieg, wenn der Kurs zur halben Stunde wieder in der normalen Schwankung oder hinter dem VWAP liegt, spätestens zum Börsenschluss.
-5. Not-Stop (eigene Ergänzung): eine durchschnittliche Tagesbewegung vom Einstieg entfernt.
-6. Grösse: 1 % Risiko bis zum Not-Stop, mindestens 1 MNQ, solange dieser höchstens 3 % des Kontos riskiert. Kosten wie oben.
+5. Not-Stop (eigene Ergänzung): eine halbe durchschnittliche Tagesbewegung vom Einstieg entfernt (bis 21.12.2026 eine ganze).
+6. Grösse: eine ganze durchschnittliche Tagesbewegung entspricht 1 % des Kontos, der Not-Stop also etwa 0,5 %; mindestens 1 MNQ, solange dieser höchstens 3 % des Kontos riskiert. Kosten wie oben.
 
-**Nachrechnung** (`claude_check.py`, derselbe Code wie live, 25’000 USD, 04.01.2021–18.12.2026): 1448 Trades, 42 % im Plus, +90,7 %, Profit-Faktor 1,24, Max-Drawdown 15,5 %. Jahre: 2021 +7,5 %, 2022 +19,2 %, 2023 +16,0 %, 2024 +12,5 %, 2025 +7,9 %, 2026 +21,2 %. Auswahl 2021–2023 Profit-Faktor 1,33; Prüfung 2024–2026 Profit-Faktor 1,22. Mit 3 Ticks Slippage +79 %, mit 6 Ticks +58 %.
+**Nachrechnung** (`claude_check.py`, derselbe Code wie live, 25’000 USD, 04.01.2021–18.12.2026, nach Kosten):
 
-**Grenzen:** aus 209 Kandidaten ausgewählt; die Studie benutzt teils denselben Zeitraum; Index- statt Futures-Daten; 1 MNQ riskiert beim aktuellen Kursniveau meist mehr als 1 % des Kontos; Futures-Kontraktwechsel (4× pro Jahr) können die Grenze an diesem Tag verschieben. Kein Gewinnversprechen, es zählt der Vorwärtstest ab 22.12.2026.
+| Version | Trades | Rendite | Profit-Faktor | Max-Drawdown | 2021–2023 | 2024–2026 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| erste Fassung (ganzer Not-Stop) | 1448 | +90,7 % | 1,24 | 15,5 % | +46,4 % | +44,0 % |
+| `claude` (halber Not-Stop) | 1505 | +98,4 % | 1,27 | 12,6 % | +52,0 % | +48,0 % |
+| `claude-trend` | 720 | +63,8 % | 1,42 | 6,4 % | +23,9 % | +36,1 % |
+
+**Auswertung der Verlusttrades** (`claude_lab.py`): Trades, die nach höchstens 30 Minuten enden, kosten in beiden Zeiträumen am meisten; die Gewinne stammen aus Trades bis Börsenschluss. 23 vorher festgelegte Änderungen wurden geprüft, die Auswahl erfolgte automatisch nur mit 2021–2023. Übernommen: halber Not-Stop. Sein Zusatznutzen 2024–2026 ist klein (+0,5 R, statistisch nicht gesichert), der Rückgang wird aber kleiner. Verworfen u. a.: weniger Trades pro Tag, kein Trade nach Verlust, späterer Einstieg, Break-Even, S&P-500-Bestätigung.
+
+**`claude-trend`** handelt nur in Richtung des 50-Tage-Durchschnitts. Der Filter fiel bei der automatischen Auswahl durch (weniger Gesamtgewinn 2021–2023) und wurde erst nach Blick auf 2024–2026 dazugenommen. Er läuft deshalb nur als Vergleich, seine Rückblick-Zahlen sind geschönt.
+
+**Grenzen:** aus 209 Kandidaten ausgewählt, danach 23 Änderungen geprüft; die Studie benutzt teils denselben Zeitraum; Index- statt Futures-Daten; 1 MNQ riskiert beim aktuellen Kursniveau meist mehr als 1 % des Kontos; Futures-Kontraktwechsel (4× pro Jahr) können die Grenze an diesem Tag verschieben. Kein Gewinnversprechen, es zählt der Vorwärtstest ab 22.12.2026.
 
 ## Betrieb
 

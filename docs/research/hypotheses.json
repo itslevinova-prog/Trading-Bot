@@ -1430,23 +1430,29 @@
     "successThreshold": "Nach mindestens 50 Paper-Trades: Profit-Faktor >= 1,2 nach Kosten und Brutto-Vorteil je Trade >= 2× Roundtrip-Kosten.",
     "killCriterion": "Profit-Faktor < 1,0 nach 100 Paper-Trades oder Drawdown > 20 %: rejected.",
     "status": "open",
-    "variantsTested": 209,
+    "variantsTested": 232,
     "plannedVariants": [
       {
         "id": "claude",
         "lookback": 14,
         "stepMinutes": 30,
-        "safetyStop": "1 durchschnittliche Tagesbewegung"
+        "safetyStop": "0,5 durchschnittliche Tagesbewegung"
+      },
+      {
+        "id": "claude-trend",
+        "trendSessions": 50,
+        "safetyStop": "0,5 durchschnittliche Tagesbewegung"
       }
     ],
     "researchAssumptions": [
       "Gebühren und Slippage wie H-044",
       "Not-Stop und Mindestgrösse 1 MNQ (max. 3 % Risiko) sind eigene Ergänzungen"
     ],
-    "result": "Labor mit 209 Kandidaten: 180 Varianten des H-044-Einstiegs ohne belastbaren Vorteil. claude, 2021-01-04 bis 2026-12-18: 1448 Trades, +90,7 %, Profit-Faktor 1,24, Max-Drawdown 15,5 %, alle Jahre positiv; Prüfung 2024-2026 Profit-Faktor 1,22. Vorwärtstest ab 2026-12-22.",
+    "result": "Labor mit 209 Kandidaten: 180 Varianten des H-044-Einstiegs ohne belastbaren Vorteil. claude, 2021-01-04 bis 2026-12-18: 1448 Trades, +90,7 %, Profit-Faktor 1,24, Max-Drawdown 15,5 %, alle Jahre positiv; Prüfung 2024-2026 Profit-Faktor 1,22. Danach 23 Änderungen geprüft: Not-Stop auf eine halbe Tagesbewegung verkleinert (+98,4 %, Profit-Faktor 1,27, Max-Drawdown 12,6 %). Zweite Variante claude-trend (nur mit 50-Tage-Trend; +63,8 %, Profit-Faktor 1,42, Max-Drawdown 6,4 %) nach Blick auf 2024-2026 gewählt, daher nur Vergleich. Vorwärtstest ab 2026-12-22.",
     "evidence": [
       "ldn-nq/claude.py",
       "ldn-nq/lab.py",
+      "ldn-nq/claude_lab.py",
       "ldn-nq/claude_check.py",
       "ldn-nq/README.md"
     ]

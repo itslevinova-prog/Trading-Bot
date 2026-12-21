@@ -64,3 +64,17 @@ def download(start, end, now):
     if not result["es"]:
         logging.warning("No ES one-minute data: SMT cannot be checked")
     return {key: [bars[ts] for ts in sorted(bars)] for key, bars in result.items()}
+
+
+def download_hourly():
+    """Hourly NQ bars of the last ~6 months (Yahoo keeps two years), for the 50-session trend."""
+    try:
+        data = yf.download(SYMBOLS["nq"], interval="60m", period="6mo", group_by="ticker", auto_adjust=False,
+                           prepost=True, progress=False, threads=False)
+    except Exception as error:  # yfinance raises many different exception types
+        raise MarketDataError(str(error)) from error
+    if data is None or data.empty:
+        raise MarketDataError("no hourly data")
+    if isinstance(data.columns, pd.MultiIndex):
+        data = data[SYMBOLS["nq"]]
+    return _bars(data)

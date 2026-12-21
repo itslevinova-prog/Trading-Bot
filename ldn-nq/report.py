@@ -31,6 +31,10 @@ def pct(value):
     return f"{value:+.2%}".replace(".", ",")
 
 
+CLAUDE_TEXT = {
+    "claude": "US-Momentum, eigener Einstieg (H-047)",
+    "claude-trend": "wie claude, aber nur in Richtung des 50-Tage-Trends",
+}
 CLAUDE_EXIT = {
     "momentum_weg": "Kurs zurück in der normalen Schwankung oder hinter dem VWAP",
     "stop": "Not-Stop erreicht",
@@ -38,13 +42,13 @@ CLAUDE_EXIT = {
 }
 
 
-def claude_section(book):
-    lines = ["", "## Variante claude (US-Session, H-047)", "",
+def claude_section(name, book):
+    lines = ["", f"## Variante {name} (US-Session, H-047)", "",
              "Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute "
              f"nachgespielt. Ausgewertete Sessions: {book['sessions']}, letzte: {book['last_day'] or 'noch keine'}.", ""]
     for trade in reversed(book["closed"][-10:]):
         lines += [
-            f"### {trade['day']} · claude · {SIDE_NAME[trade['side']]} · {money(trade['pnl'])} ({trade['r']:+.2f} R)", "",
+            f"### {trade['day']} · {name} · {SIDE_NAME[trade['side']]} · {money(trade['pnl'])} ({trade['r']:+.2f} R)", "",
             f"- **Einstieg:** {when(trade['entry_ts'])}, {trade['qty']} MNQ zu {trade['entry']:.2f}",
             f"- **Warum:** {trade['reason']}",
             f"- **Ausstieg:** {when(trade['exit_ts'])} zu {trade['exit']:.2f} – {CLAUDE_EXIT[trade['exit_reason']]}", ""]
@@ -72,13 +76,14 @@ def render(state):
         balance = state["balances"][name]
         lines.append(f"| {name} | {VARIANT_TEXT[name]} | {money(balance)} | {pct(balance / START_BALANCE - 1)} | "
                      f"{len(trades)} | {count['target']} | {count['breakeven']} | {count['stop']} |")
-    book = state.get("claude")
-    if book:
+    books = {name: state[name] for name in CLAUDE_TEXT if name in state}
+    for name, book in books.items():
         trades = book["closed"]
-        lines.append(f"| **claude** (seit {book['since']}) | US-Momentum, eigener Einstieg (H-047) | {money(book['balance'])} | "
+        lines.append(f"| **{name}** (seit {book['since']}) | {CLAUDE_TEXT[name]} | {money(book['balance'])} | "
                      f"{pct(book['balance'] / START_BALANCE - 1)} | {len(trades)} | – | – | "
                      f"{sum(t['exit_reason'] == 'stop' for t in trades)} |")
-        lines += claude_section(book)
+    for name, book in books.items():
+        lines += claude_section(name, book)
     today = state.get("today")
     lines += ["", f"## Heutige Session ({today['day'] if today else '–'})", ""]
     if not today or not today.get("result"):

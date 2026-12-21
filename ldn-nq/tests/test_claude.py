@@ -64,7 +64,7 @@ class ClaudeTest(unittest.TestCase):
     def test_safety_stop_limits_the_loss(self):
         trade = self.play(lambda m: 20_000 - m if m < 35 else 20_000 - 35 + 10 * (m - 35))["closed"][0]
         self.assertEqual((trade["side"], trade["exit_reason"]), ("short", "stop"))
-        self.assertAlmostEqual(trade["r"], -1, delta=0.15)
+        self.assertAlmostEqual(trade["r"], -claude.STOP_SHARE, delta=0.15)
 
     def test_future_bars_do_not_change_the_entry(self):
         up = self.play(lambda m: 20_000 + m)["closed"][0]
@@ -76,6 +76,23 @@ class ClaudeTest(unittest.TestCase):
         self.assertEqual(claude.trade_session(0, session(self.days[14], calm(1)), [], 25_000), [])
         self.assertEqual(claude.contracts(25_000, 400), 0)               # 801.50 USD > 3 % of 25'000 USD
         self.assertEqual(claude.contracts(25_000, 300), 1)
+
+    def test_trend_variant_trades_only_with_the_trend_and_waits_for_enough_closes(self):
+        up = lambda m: 20_000 + m  # noqa: E731
+        days = [str(self.days[0] - timedelta(days=k)) for k in range(1, 51)]
+        rising = {day: 20_000 - k for k, day in enumerate(days)}
+        falling = {day: 20_000 + k for k, day in enumerate(days)}
+        self.assertEqual(self.play(up, closes=rising)["closed"][0]["side"], "long")
+        self.assertEqual(self.play(up, closes=falling)["closed"], [])
+        few = self.play(up, closes=dict(list(rising.items())[:49]))
+        self.assertEqual((few["closed"], few["last_day"]), ([], None))   # stays pending
+        future = rising | {str(self.days[14]): 1.0}                       # today's close must not be used
+        self.assertEqual(len(self.play(up, closes=future)["closed"]), 1)
+
+    def test_hourly_closes_use_the_last_hour_of_full_sessions(self):
+        start, end = engine.session_bounds(self.days[0], claude.CFG)
+        hourly = [(end - 3600, 1, 1, 1, 123.0, 0), (end - 7200, 1, 1, 1, 5.0, 0), (end, 1, 1, 1, 9.0, 0)]
+        self.assertEqual(claude.session_closes(hourly), {str(self.days[0]): 123.0})
 
     def test_half_day_is_skipped(self):
         half = session(self.days[14], lambda m: 20_000 + m)[:210]
