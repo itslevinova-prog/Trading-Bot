@@ -25,7 +25,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 449.797 (-0.64 %)
 
-**Status:** noch offen, aktuell 450.5 (-0.49 %)
+**Status:** noch offen, aktuell 450.7 (-0.44 %)
 
 #### H_036-normal · Trade 1: ENA/USDT · Kauf 2026-12-20 21:30 UTC zu 0.1272
 
@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.12617 (-0.81 %)
 
-**Status:** noch offen, aktuell 0.1255 (-1.34 %)
+**Status:** noch offen, aktuell 0.1244 (-2.20 %)
 
 #### H_036-aggressiv · Trade 1: ENA/USDT · Kauf 2026-12-20 21:30 UTC zu 0.1272
 
@@ -75,7 +75,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.12617 (-0.81 %)
 
-**Status:** noch offen, aktuell 0.1255 (-1.34 %)
+**Status:** noch offen, aktuell 0.1244 (-2.20 %)
 
 #### H_036-fix2 · Trade 1: ENA/USDT · Kauf 2026-12-20 21:30 UTC zu 0.1272
 
@@ -100,5 +100,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.12617 (-0.81 %)
 
-**Status:** noch offen, aktuell 0.1255 (-1.34 %)
+**Status:** noch offen, aktuell 0.1244 (-2.20 %)
 

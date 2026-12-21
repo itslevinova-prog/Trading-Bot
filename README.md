@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-20 21:39 UTC · Turnier seit 2026-12-02 (18.1 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-21 00:22 UTC · Turnier seit 2026-12-02 (18.2 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -26,26 +26,26 @@ Stand: 2026-12-20 21:39 UTC · Turnier seit 2026-12-02 (18.1 Tage) · Start je B
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,892.79 | -1.07 % | 0 | 2 | – | – | 0.00 % | 15.98 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,848.02 | -1.52 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,848.02 | -1.52 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,840.27 | -1.60 % | 0 | 2 | – | – | 0.00 % | 15.98 | 👻 Backtest: rejected |
+| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,762.49 | -2.38 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
+| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,762.49 | -2.38 % | 0 | 1 | – | – | 0.00 % | 19.80 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -22.54 % (≙ 7,745.94 USDT)
+- BTC kaufen und halten seit Turnierstart: -22.66 % (≙ 7,734.08 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 97.6 % seit Start · 98.4 % in den letzten 24 h
-- H_033: 96.1 % seit Start · 98.4 % in den letzten 24 h
-- H_035: 96.0 % seit Start · 98.3 % in den letzten 24 h
-- H_036: 96.0 % seit Start · 98.3 % in den letzten 24 h
-- H_037: 96.2 % seit Start · 98.3 % in den letzten 24 h
-- H_040: 99.1 % seit Start · 98.3 % in den letzten 24 h
-- H_041: 97.5 % seit Start · 98.3 % in den letzten 24 h
+- H_032: 96.9 % seit Start · 87.2 % in den letzten 24 h
+- H_033: 95.4 % seit Start · 87.2 % in den letzten 24 h
+- H_035: 95.3 % seit Start · 87.2 % in den letzten 24 h
+- H_036: 95.3 % seit Start · 87.2 % in den letzten 24 h
+- H_037: 95.4 % seit Start · 87.2 % in den letzten 24 h
+- H_040: 98.3 % seit Start · 87.2 % in den letzten 24 h
+- H_041: 96.7 % seit Start · 87.2 % in den letzten 24 h
 
 ## Pausiert
 
@@ -84,7 +84,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 449.797 (-0.64 %)
 
-**Status:** noch offen, aktuell 450.5 (-0.49 %)
+**Status:** noch offen, aktuell 450.7 (-0.44 %)
 
 #### H_036-normal · Trade 1: ENA/USDT · Kauf 2026-12-20 21:30 UTC zu 0.1272
 
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.12617 (-0.81 %)
 
-**Status:** noch offen, aktuell 0.1255 (-1.34 %)
+**Status:** noch offen, aktuell 0.1244 (-2.20 %)
 
 #### H_036-aggressiv · Trade 1: ENA/USDT · Kauf 2026-12-20 21:30 UTC zu 0.1272
 
@@ -134,7 +134,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.12617 (-0.81 %)
 
-**Status:** noch offen, aktuell 0.1255 (-1.34 %)
+**Status:** noch offen, aktuell 0.1244 (-2.20 %)
 
 #### H_036-fix2 · Trade 1: ENA/USDT · Kauf 2026-12-20 21:30 UTC zu 0.1272
 
@@ -159,5 +159,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.12617 (-0.81 %)
 
-**Status:** noch offen, aktuell 0.1255 (-1.34 %)
+**Status:** noch offen, aktuell 0.1244 (-2.20 %)
 
