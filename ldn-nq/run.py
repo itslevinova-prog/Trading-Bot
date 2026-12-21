@@ -37,7 +37,7 @@ def new_state():
         "days": [],
         "closed": [],
         "last_check": None,
-        "claude": claude.new_book(CLAUDE_START),
+        **{name: claude.new_book(CLAUDE_START) for name in claude.VARIANTS},
     }
 
 
@@ -99,11 +99,13 @@ def check(state, now):
 
 
 def check_claude(state, now):
-    """Replay every US session of the variant "claude" that has ended since the last run."""
+    """Replay every US session of the "claude" variants that has ended since the last run."""
     settled = now - SETTLE
     data = market.download(now - market.MAX_AGE, settled, now)
-    processed = claude.update(state["claude"], data["nq"], kill=KILL_FILE.exists())
-    logging.info("Variant claude: %s", ", ".join(processed) or "no new complete US session")
+    for name, variant in claude.VARIANTS.items():
+        closes = claude.session_closes(market.download_hourly()) if variant["trend"] else None
+        processed = claude.update(state[name], data["nq"], kill=KILL_FILE.exists(), closes=closes)
+        logging.info("Variant %s: %s", name, ", ".join(processed) or "no new complete US session")
 
 
 def load(directory):
@@ -113,7 +115,8 @@ def load(directory):
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("version") != 1:
         raise ValueError("Unsupported state version")
-    state.setdefault("claude", claude.new_book(CLAUDE_START))
+    for name in claude.VARIANTS:
+        state.setdefault(name, claude.new_book(CLAUDE_START))
     return state
 
 

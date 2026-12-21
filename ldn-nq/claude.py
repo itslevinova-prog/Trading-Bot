@@ -21,6 +21,9 @@ LOOKBACK = 14            # sessions used for the usual move
 STEP = 30                # decide every 30 minutes
 LAST_ENTRY = 360         # no new position after 15:30 New York time
 MAX_ONE_CONTRACT = 0.03  # a single contract may risk at most 3 % of the account
+STOP_SHARE = 0.5         # safety stop at half the average daily move (claude_lab.py, 21.12.2026)
+TREND_DAYS = 50          # "claude-trend" trades only in the direction of this average
+VARIANTS = {"claude": {"trend": False}, "claude-trend": {"trend": True}}
 MIN_COVERAGE = 0.95      # half days and data gaps are skipped
 POINT, FEE = CFG["point_value"], CFG["commission_per_side"]
 SLIP = CFG["slippage_ticks"] * CFG["tick"]
@@ -57,8 +60,15 @@ def contracts(equity, unit):
     return min(CFG["max_contracts"], max(1, math.floor(equity * CFG["risk_per_trade"] / per_contract)))
 
 
-def trade_session(start, bars, history, equity, safety_stop=True):
-    """All trades of one complete session. `history` holds the profiles of earlier sessions."""
+def trend_side(closes):
+    """Allowed direction from earlier session closes: last close against their 50-session average."""
+    recent = closes[-TREND_DAYS:]
+    return "long" if recent[-1] > sum(recent) / len(recent) else "short"
+
+
+def trade_session(start, bars, history, equity, safety_stop=True, only=None):
+    """All trades of one complete session. `history` holds the profiles of earlier sessions,
+    `only` restricts entries to one direction."""
     if len(history) < LOOKBACK:
         return []
     recent = history[-LOOKBACK:]
@@ -107,33 +117,39 @@ def trade_session(start, bars, history, equity, safety_stop=True):
             if back or (want and want != position["side"]):
                 close(following[1], following[0], "momentum_weg")
                 position = None
-        if not position and want:
+        if not position and want and only in (None, want):
             sign = 1 if want == "long" else -1
             entry = following[1] + sign * SLIP
-            position = {"variant": "claude", "side": want, "qty": qty, "entry": entry, "entry_ts": following[0],
-                        "stop": entry - sign * unit, "risk_points": unit,
-                        "reason": reason_text(want, ts + 60, price, upper if sign > 0 else lower, usual, vwap, unit)}
+            position = {"side": want, "qty": qty, "entry": entry, "entry_ts": following[0],
+                        "stop": entry - sign * unit * STOP_SHARE, "risk_points": unit * STOP_SHARE,
+                        "reason": reason_text(want, ts + 60, price, upper if sign > 0 else lower, usual, vwap, unit * STOP_SHARE, only)}
     return trades
 
 
-def reason_text(side, ts, price, border, usual, vwap, unit):
+def reason_text(side, ts, price, border, usual, vwap, distance, only):
     direction, word = ("über", "steigt") if side == "long" else ("unter", "fällt")
+    trend = " Passt zum 50-Tage-Trend." if only else ""
     return (f"Um {engine.hm(ts)} steht NQ bei {price:.2f} und damit {direction} der normalen Schwankung "
             f"({border:.2f}; üblich sind bis zu dieser Uhrzeit {usual:.2%}). Der Kurs {word} stärker als normal, der Bot "
-            f"geht mit. VWAP {vwap:.2f}, Not-Stop {unit:.0f} Punkte entfernt.").replace("%", " %")
+            f"geht mit. VWAP {vwap:.2f}, Not-Stop {distance:.0f} Punkte entfernt.{trend}").replace("%", " %")
 
 
 def new_book(since):
     return {"balance": START_BALANCE, "since": str(since), "last_day": None, "sessions": 0, "closed": []}
 
 
-def update(book, bars, kill=False):
-    """Process every complete session after the last processed one, in order. Returns processed days."""
+def update(book, bars, kill=False, closes=None):
+    """Process every complete session after the last processed one, in order. Returns processed days.
+
+    With `closes` (session date -> close) only trades with the 50-session trend are allowed;
+    a session stays pending as long as fewer than 50 earlier closes are known."""
     history, processed = [], []
     for day, start, session in session_days(bars):
         if str(day) >= book["since"] and (book["last_day"] is None or str(day) > book["last_day"]):
-            if len(history) >= LOOKBACK:
-                made = [] if kill else trade_session(start, session, history, book["balance"])
+            earlier = [closes[key] for key in sorted(closes) if key < str(day)] if closes is not None else None
+            if len(history) >= LOOKBACK and (earlier is None or len(earlier) >= TREND_DAYS):
+                only = trend_side(earlier) if earlier else None
+                made = [] if kill else trade_session(start, session, history, book["balance"], only=only)
                 for trade in made:
                     book["balance"] += trade["pnl"]
                     book["closed"].append(trade | {"day": str(day)})
@@ -142,3 +158,13 @@ def update(book, bars, kill=False):
                 processed.append(str(day))
         history.append(profile(start, session))
     return processed
+
+
+def session_closes(hourly):
+    """Close at 16:00 New York time per weekday from hourly bars; half days have no 15:00 bar."""
+    found = {}
+    for bar in hourly:
+        moment = engine.local(bar[0], CFG)
+        if moment.weekday() < 5 and moment.hour == 15 and moment.minute == 0:
+            found[str(moment.date())] = bar[4]
+    return found
