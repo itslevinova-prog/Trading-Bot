@@ -23,7 +23,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 169.177 (-2.60 %)
 
-**Status:** noch offen, aktuell 173.8 (+0.06 %)
+**Status:** noch offen, aktuell 173.7 (+0.00 %)
 
 #### H_041-aggressiv · Trade 2: BCH/USDT · Kauf 2026-12-21 13:00 UTC zu 173.7
 
@@ -46,7 +46,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 169.177 (-2.60 %)
 
-**Status:** noch offen, aktuell 173.8 (+0.06 %)
+**Status:** noch offen, aktuell 173.7 (+0.00 %)
 
 #### H_041-vorsichtig · Trade 2: BCH/USDT · Kauf 2026-12-21 12:00 UTC zu 176.2
 
@@ -69,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 171.848 (-2.47 %)
 
-**Status:** noch offen, aktuell 173.8 (-1.36 %)
+**Status:** noch offen, aktuell 173.7 (-1.42 %)
 
 #### H_041-normal · Trade 1: PEPE/USDT · Kauf 2026-12-21 11:00 UTC zu 3.97e-06
 
@@ -92,7 +92,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.85215e-06 (-2.97 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
+**Status:** noch offen, aktuell 3.89e-06 (-2.02 %)
 
 #### H_041-aggressiv · Trade 1: PEPE/USDT · Kauf 2026-12-21 11:00 UTC zu 3.97e-06
 
@@ -115,7 +115,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.85215e-06 (-2.97 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
+**Status:** noch offen, aktuell 3.89e-06 (-2.02 %)
 
 #### H_041-vorsichtig · Trade 1: PEPE/USDT · Kauf 2026-12-21 11:00 UTC zu 3.97e-06
 
@@ -138,5 +138,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.85215e-06 (-2.97 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
+**Status:** noch offen, aktuell 3.89e-06 (-2.02 %)
 
