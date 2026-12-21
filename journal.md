@@ -25,7 +25,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319262 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32697 (-0.57 %)
+**Status:** noch offen, aktuell 0.32669 (-0.66 %)
 
 #### H_036-aggressiv · Trade 1: INIT/USDT · Kauf 2026-12-21 03:05 UTC zu 0.32909
 
@@ -50,7 +50,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319495 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32697 (-0.64 %)
+**Status:** noch offen, aktuell 0.32669 (-0.73 %)
 
 #### H_036-normal · Trade 1: INIT/USDT · Kauf 2026-12-21 03:05 UTC zu 0.32947
 
@@ -75,5 +75,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319864 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32697 (-0.76 %)
+**Status:** noch offen, aktuell 0.32669 (-0.84 %)
 
