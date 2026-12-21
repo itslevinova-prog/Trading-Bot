@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 21:49 (Schweizer Zeit).
+Letzter Check: 21.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,10 +10,10 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,89%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’666.46 USD | -3,34% | 56 | 39% | 4 |
-| normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’337.72 USD | -6,62% | 53 | 40% | 4 |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’765.00 USD | -2,35% | 5 | 0% | 2 |
-| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’913.15 USD | -0,87% | 2 | 0% | 1 |
+| vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’782.62 USD | -2,17% | 60 | 42% | 0 |
+| normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’563.47 USD | -4,37% | 57 | 42% | 0 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’290.26 USD | +2,90% | 7 | 29% | 0 |
+| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
 
@@ -31,16 +31,16 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | NKE | 2.7× | +0,97% | Long (Kauf) | 31.81 | 31.34 | eingestiegen |
 | 2 | NVDA | 2.2× | -0,51% | Short (Wette auf fallend) | 143.50 | 145.93 | eingestiegen |
-| 3 | GOOG | 2.1× | +0,57% | Long (Kauf) | 292.66 | 289.40 | wartet |
+| 3 | GOOG | 2.1× | +0,57% | Long (Kauf) | 292.66 | 289.40 | kein Ausbruch |
 | 4 | AAPL | 2.0× | +1,27% | Long (Kauf) | 340.52 | 336.11 | eingestiegen |
 | 5 | QCOM | 1.7× | -0,90% | Short (Wette auf fallend) | 164.24 | 166.66 | eingestiegen |
-| 6 | GOOGL | 1.7× | +0,52% | Long (Kauf) | 296.69 | 293.80 | wartet |
-| 7 | AVGO | 1.6× | +1,37% | Long (Kauf) | 403.00 | 393.27 | wartet |
+| 6 | GOOGL | 1.7× | +0,52% | Long (Kauf) | 296.69 | 293.80 | kein Ausbruch |
+| 7 | AVGO | 1.6× | +1,37% | Long (Kauf) | 403.00 | 393.27 | kein Ausbruch |
 | 8 | WMT | 1.6× | -0,70% | Short (Wette auf fallend) | 120.64 | 121.80 | eingestiegen |
-| 9 | T | 1.6× | +0,38% | Long (Kauf) | 23.73 | 23.59 | wartet |
+| 9 | T | 1.6× | +0,38% | Long (Kauf) | 23.73 | 23.59 | kein Ausbruch |
 | 10 | C | 1.5× | -0,35% | Short (Wette auf fallend) | 110.54 | 111.00 | eingestiegen |
 | 11 | PLTR | 1.5× | +1,00% | Long (Kauf) | 208.59 | 205.55 | eingestiegen |
-| 12 | NFLX | 1.5× | -0,30% | Short (Wette auf fallend) | 61.28 | 61.97 | wartet |
+| 12 | NFLX | 1.5× | -0,30% | Short (Wette auf fallend) | 61.28 | 61.97 | kein Ausbruch |
 | 13 | GM | 1.4× | +0,49% | Long (Kauf) | 87.78 | 86.38 | eingestiegen |
 | 14 | MSFT | 1.3× | +0,03% | Long (Kauf) | 464.66 | 460.00 | eingestiegen |
 | 15 | META | 1.3× | -0,01% | Short (Wette auf fallend) | 722.67 | 733.57 | eingestiegen |
@@ -52,16 +52,35 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil normal)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 342.16 |
-| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.49 |
-| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 78.64 |
-| MCD | Long (Kauf) | 5 | 282.56 | 280.56 | 282.26 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
 Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
+
+### MCD · Long (Kauf) · -0.02 USD
+
+- **Einstieg:** 21.12.2026 16:55, 5 Stück zu 282.56 USD
+- **Warum:** Aktie im Fokus (Rang 16/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.34%). Kauf über dem Hoch der ersten 5 Minuten (282.50 USD), Einstieg 282.56 USD, Stop 280.56 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 21.12.2026 21:55 zu 282.55 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### NOW · Short (Wette auf fallend) · 62.67 USD
+
+- **Einstieg:** 21.12.2026 15:36, 50 Stück zu 79.88 USD
+- **Warum:** Aktie im Fokus (Rang 17/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-1.64%). Short unter dem Tief der ersten 5 Minuten (79.90 USD), Einstieg 79.88 USD, Stop 81.72 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 21.12.2026 21:55 zu 78.63 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### NKE · Long (Kauf) · 132.72 USD
+
+- **Einstieg:** 21.12.2026 15:36, 196 Stück zu 31.82 USD
+- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 2.7× so hoch wie normal; erste Kerze gestiegen (+0.97%). Kauf über dem Hoch der ersten 5 Minuten (31.81 USD), Einstieg 31.82 USD, Stop 31.34 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 21.12.2026 21:55 zu 32.49 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### AAPL · Long (Kauf) · 30.39 USD
+
+- **Einstieg:** 21.12.2026 15:36, 20 Stück zu 340.59 USD
+- **Warum:** Aktie im Fokus (Rang 4/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gestiegen (+1.27%). Kauf über dem Hoch der ersten 5 Minuten (340.52 USD), Einstieg 340.59 USD, Stop 336.11 USD (andere Seite der ersten 5 Minuten).
+- **Ausstieg:** 21.12.2026 21:55 zu 342.11 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### PLTR · Long (Kauf) · -24.98 USD
 
@@ -129,41 +148,26 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 - **Warum:** Aktie im Fokus (Rang 14/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gestiegen (+0.41%). Kauf über dem Hoch der ersten 5 Minuten (103.80 USD), Einstieg 103.85 USD, Stop 102.59 USD (andere Seite der ersten 5 Minuten).
 - **Ausstieg:** 17.12.2026 21:55 zu 103.64 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
-### NKE · Short (Wette auf fallend) · -0.39 USD
-
-- **Einstieg:** 17.12.2026 15:36, 1 Stück zu 33.72 USD
-- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gefallen (-0.06%). Short unter dem Tief der ersten 5 Minuten (33.73 USD), Einstieg 33.72 USD, Stop 34.10 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 17.12.2026 19:29 zu 34.11 USD – Stop erreicht
-
-### AXP · Short (Wette auf fallend) · -53.91 USD
-
-- **Einstieg:** 17.12.2026 15:36, 24 Stück zu 290.16 USD
-- **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.5× so hoch wie normal; erste Kerze gefallen (-0.16%). Short unter dem Tief der ersten 5 Minuten (290.22 USD), Einstieg 290.16 USD, Stop 292.35 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 17.12.2026 15:51 zu 292.41 USD – Stop erreicht
-
-### MS · Long (Kauf) · 49.62 USD
-
-- **Einstieg:** 16.12.2026 19:49, 57 Stück zu 160.60 USD
-- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 2.6× so hoch wie normal; erste Kerze gestiegen (+0.34%). Kauf über dem Hoch der ersten 5 Minuten (160.56 USD), Einstieg 160.60 USD, Stop 159.00 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 16.12.2026 21:55 zu 161.47 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### PFE · Short (Wette auf fallend) · 0.51 USD
-
-- **Einstieg:** 16.12.2026 15:36, 2 Stück zu 25.79 USD
-- **Warum:** Aktie im Fokus (Rang 11/20): Volumen der ersten 5 Minuten 2.1× so hoch wie normal; erste Kerze gefallen (-0.73%). Short unter dem Tief der ersten 5 Minuten (25.80 USD), Einstieg 25.79 USD, Stop 26.20 USD (andere Seite der ersten 5 Minuten).
-- **Ausstieg:** 16.12.2026 21:55 zu 25.54 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
 
 ## Offene Positionen (Profil atr)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| NVDA | Short (Wette auf fallend) | 130 | 143.47 | 144.23 | 141.14 |
-| QCOM | Short (Wette auf fallend) | 124 | 164.21 | 164.92 | 163.28 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### QCOM · Short (Wette auf fallend) · 127.04 USD
+
+- **Einstieg:** 21.12.2026 15:57, 124 Stück zu 164.21 USD
+- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gefallen (-0.90%). Short unter dem Tief der ersten 5 Minuten (164.24 USD), Einstieg 164.21 USD, Stop 164.92 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 21.12.2026 21:55 zu 163.18 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### NVDA · Short (Wette auf fallend) · 398.22 USD
+
+- **Einstieg:** 21.12.2026 15:37, 130 Stück zu 143.47 USD
+- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 2.2× so hoch wie normal; erste Kerze gefallen (-0.51%). Short unter dem Tief der ersten 5 Minuten (143.50 USD), Einstieg 143.47 USD, Stop 144.23 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 21.12.2026 21:55 zu 140.41 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### C · Short (Wette auf fallend) · -0.30 USD
 
