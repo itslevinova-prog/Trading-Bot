@@ -161,7 +161,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 169.177 (-2.60 %)
 
-**Status:** noch offen, aktuell 173.3 (-0.23 %)
+**Status:** noch offen, aktuell 173 (-0.40 %)
 
 #### H_041-aggressiv · Trade 2: BCH/USDT · Kauf 2026-12-21 13:00 UTC zu 173.7
 
@@ -184,7 +184,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 169.177 (-2.60 %)
 
-**Status:** noch offen, aktuell 173.3 (-0.23 %)
+**Status:** noch offen, aktuell 173 (-0.40 %)
 
 #### H_041-vorsichtig · Trade 2: BCH/USDT · Kauf 2026-12-21 12:00 UTC zu 176.2
 
@@ -207,5 +207,5 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 171.848 (-2.47 %)
 
-**Status:** noch offen, aktuell 173.3 (-1.65 %)
+**Status:** noch offen, aktuell 173 (-1.82 %)
 
