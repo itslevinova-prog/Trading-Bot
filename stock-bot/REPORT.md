@@ -2,18 +2,18 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 21.12.2026 15:32 (Schweizer Zeit).
+Letzter Check: 21.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,34%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,02%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’680.16 USD | -3,20% | 54 | 41% | 0 |
-| normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’362.70 USD | -6,37% | 52 | 40% | 0 |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’000.00 USD | +0,00% | 0 | – | 0 |
-| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’000.00 USD | +0,00% | 0 | – | 0 |
+| vorsichtig | 0,5% (max. 1× Kapital) | andere Seite der ersten 5 Min. | 9’680.16 USD | -3,20% | 54 | 41% | 5 |
+| normal | 1,0% (max. 2× Kapital) | andere Seite der ersten 5 Min. | 9’362.70 USD | -6,37% | 52 | 40% | 4 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’000.00 USD | +0,00% | 0 | – | 2 |
+| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’000.00 USD | +0,00% | 0 | – | 2 |
 
 ### Stillgelegt (keine neuen Trades)
 
@@ -25,11 +25,39 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,34%.
 
 ## Heutige Auswahl (2026-12-21, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | NKE | 2.7× | +0,97% | Long (Kauf) | 31.81 | 31.34 | eingestiegen |
+| 2 | NVDA | 2.2× | -0,51% | Short (Wette auf fallend) | 143.50 | 145.93 | wartet |
+| 3 | GOOG | 2.1× | +0,57% | Long (Kauf) | 292.66 | 289.40 | wartet |
+| 4 | AAPL | 2.0× | +1,27% | Long (Kauf) | 340.52 | 336.11 | eingestiegen |
+| 5 | QCOM | 1.7× | -0,90% | Short (Wette auf fallend) | 164.24 | 166.66 | wartet |
+| 6 | GOOGL | 1.7× | +0,52% | Long (Kauf) | 296.69 | 293.80 | wartet |
+| 7 | AVGO | 1.6× | +1,37% | Long (Kauf) | 403.00 | 393.27 | wartet |
+| 8 | WMT | 1.6× | -0,70% | Short (Wette auf fallend) | 120.64 | 121.80 | eingestiegen |
+| 9 | T | 1.6× | +0,38% | Long (Kauf) | 23.73 | 23.59 | wartet |
+| 10 | C | 1.5× | -0,35% | Short (Wette auf fallend) | 110.54 | 111.00 | wartet |
+| 11 | PLTR | 1.5× | +1,00% | Long (Kauf) | 208.59 | 205.55 | eingestiegen |
+| 12 | NFLX | 1.5× | -0,30% | Short (Wette auf fallend) | 61.28 | 61.97 | wartet |
+| 13 | GM | 1.4× | +0,49% | Long (Kauf) | 87.78 | 86.38 | wartet |
+| 14 | MSFT | 1.3× | +0,03% | Long (Kauf) | 464.66 | 460.00 | wartet |
+| 15 | META | 1.3× | -0,01% | Short (Wette auf fallend) | 722.67 | 733.57 | wartet |
+| 16 | MCD | 1.1× | +0,34% | Long (Kauf) | 282.50 | 280.56 | wartet |
+| 17 | NOW | 1.1× | -1,64% | Short (Wette auf fallend) | 79.90 | 81.72 | eingestiegen |
+| 18 | UNP | 1.1× | -0,88% | Short (Wette auf fallend) | 280.05 | 282.90 | wartet |
+| 19 | ORCL | 1.1× | -1,19% | Short (Wette auf fallend) | 121.76 | 126.00 | wartet |
+| 20 | DE | 1.1× | +0,39% | Long (Kauf) | 627.47 | 621.11 | wartet |
 
 ## Offene Positionen (Profil normal)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| AAPL | Long (Kauf) | 20 | 340.59 | 336.11 | 340.49 |
+| NKE | Long (Kauf) | 196 | 31.82 | 31.34 | 32.01 |
+| NOW | Short (Wette auf fallend) | 50 | 79.88 | 81.72 | 79.98 |
+| PLTR | Long (Kauf) | 8 | 208.63 | 205.55 | 208.95 |
 
 ## Letzte 15 Trades mit Begründung (Profil normal)
 
@@ -128,7 +156,10 @@ Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl.
 
 ## Offene Positionen (Profil atr)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| AAPL | Long (Kauf) | 117 | 340.59 | 339.92 | 340.49 |
+| NKE | Long (Kauf) | 4 | 31.82 | 31.71 | 32.01 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
