@@ -32,17 +32,35 @@ def freqtrade(service, *args, capture=False):
     return subprocess.run(cmd, cwd=ROOT, check=True, text=True, capture_output=capture)
 
 
-def configs(bot, pairs=None):
-    overlay = dict(bot["overlay"])
-    path = CONFIGS / f"{bot['name']}.json"
-    path.write_text(json.dumps(overlay, indent=1))
+def unlock():
+    # The container user may own files in the shared volume; on GitHub runners
+    # sudo is passwordless, locally this silently does nothing.
+    subprocess.run(["sudo", "-n", "chmod", "-R", "a+rwX", str(ROOT / "user_data")], capture_output=True)
+
+
+def write(path, data):
+    unlock()
+    path.unlink(missing_ok=True)
+    path.write_text(json.dumps(data, indent=1))
+    path.chmod(0o666)
+
+
+def write_configs(bot, pairs=None):
+    """Write overlay files on the host, each name only once: files the container
+    has touched may belong to the container user afterwards (as in run_group.py)."""
+    if pairs is None:
+        write(CONFIGS / f"{bot['name']}.json", bot["overlay"])
+        return
+    for suffix, whitelist in (("backtest", pairs), ("download", sorted(set(pairs) | set(ALWAYS)))):
+        write(CONFIGS / f"{bot['name']}-{suffix}.json",
+              {"pairlists": [{"method": "StaticPairList"}], "exchange": {"pair_whitelist": whitelist}})
+
+
+def configs(bot, suffix=None):
     args = ["--userdir", USER, "--config", f"{USER}/config.base.json",
-            "--config", f"{USER}/tournament/configs/{path.name}"]
-    if pairs is not None:
-        frozen = CONFIGS / f"{bot['name']}-backtest.json"
-        frozen.write_text(json.dumps({"pairlists": [{"method": "StaticPairList"}],
-                                      "exchange": {"pair_whitelist": pairs}}, indent=1))
-        args += ["--config", f"{USER}/tournament/configs/{frozen.name}"]
+            "--config", f"{USER}/tournament/configs/{bot['name']}.json"]
+    if suffix:
+        args += ["--config", f"{USER}/tournament/configs/{bot['name']}-{suffix}.json"]
     return args
 
 
@@ -77,19 +95,27 @@ def run(group, start, end, outdir):
     if not members:
         raise SystemExit(f"Unknown or disabled group: {group}")
     CONFIGS.mkdir(parents=True, exist_ok=True)
-    pairs = live_pairs(members[0])
+    for bot in members:
+        write_configs(bot)
+    first = members[0]
+    pairs = live_pairs(first)
     print(f"{group}: {len(pairs)} Paare (Stand heute): {pairs}", flush=True)
-    freqtrade(members[0]["service"], "download-data", *configs(members[0], sorted(set(pairs) | set(ALWAYS))),
+    for bot in members:
+        write_configs(bot, pairs)
+    freqtrade(first["service"], "download-data", *configs(first, "download"),
               "--timerange", f"{start_minus(start, DOWNLOAD_DAYS_BEFORE)}-{end}",
               "--timeframes", *TIMEFRAMES)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     for bot in members:
+        unlock()
         target = RESULTS / bot["name"]
         target.mkdir(parents=True, exist_ok=True)
-        freqtrade(bot["service"], "backtesting", *configs(bot, pairs), "--strategy", bot["strategy"],
+        target.chmod(0o777)
+        freqtrade(bot["service"], "backtesting", *configs(bot, "backtest"), "--strategy", bot["strategy"],
                   "--timerange", f"{start}-{end}", "--export", "trades", "--cache", "none",
                   "--backtest-directory", f"{USER}/backtest_results/{bot['name']}")
+        unlock()
         result = load_result(target, bot["strategy"])
         trades = [{key: trade.get(key) for key in ("pair", "open_date", "close_date", "open_rate", "close_rate",
                                                    "profit_abs", "profit_ratio", "exit_reason", "enter_tag")}
