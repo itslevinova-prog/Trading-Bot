@@ -8,11 +8,13 @@ that asks how good the best of all strategies would look by pure luck.
 import itertools
 import sys
 import time
+import warnings
 
 import numpy as np
 
 from deep_core import BOTH, INDICES, NQ, Market, noise, run, show, stats
 
+warnings.filterwarnings("ignore")
 PERIODS = {"Suche 12-18": (2012, 2018), "Valid. 19-22": (2019, 2022), "Schluss 23-26": (2023, 2026)}
 
 
@@ -40,7 +42,7 @@ def candidates(m):
             none = np.zeros(want.shape, bool)
             a, b = (none, none) if exit_ == "none" else flags(p, (hi + lo) / 2 if exit_ == "mid" else m.vwap[:, decide])
             for stop, target, tr in itertools.product((0.25, 0.5, 1, 9), (0, 1, 2), (1, 3)):
-                yield "Range-Ausbruch", f"{mins}Min raus={exit_} bis{last} Stop{stop} Ziel{target} max{tr}", (decide, want, a, b), \
+                yield "Range-Ausbruch", f"{mins}Min raus={exit_} bis{"120" if last == 120 else "spaet"} Stop{stop} Ziel{target} max{tr}", (decide, want, a, b), \
                     dict(stop=stop, target=target, max_trades=tr)
     gap = (op - prev) / usual_unit
     for th, way, entry, until in itertools.product((0.25, 0.5, 1), (1, -1), (0, 5, 30), (0, 60, 150)):
@@ -61,7 +63,7 @@ def candidates(m):
         want = np.where(dist > k, -1, np.where(dist < -k, 1, 0)).astype(np.int8)
         want[:, decide + 1 > last] = 0
         for stop, tr in itertools.product((0.25, 0.5, 1), (1, 99)):
-            yield "Rueckkehr VWAP", f"Abstand{k} alle{step} bis{last} Stop{stop} max{tr}", (decide, want, p > v, p < v), dict(stop=stop, max_trades=tr)
+            yield "Rueckkehr VWAP", f"Abstand{k} alle{step} bis{"240" if last == 240 else "spaet"} Stop{stop} max{tr}", (decide, want, p > v, p < v), dict(stop=stop, max_trades=tr)
     for look, mult, step in itertools.product((14, 30), (1, 1.5, 2, 2.5), (15, 30)):
         decide, want, _, _ = noise(m, look, mult, step, "none")
         p, v = m.C[:, decide], m.vwap[:, decide]
@@ -69,7 +71,7 @@ def candidates(m):
             yield "Rueckkehr Band", f"Tage{look} x{mult} alle{step} Stop{stop}", (decide, -want, p > v, p < v), dict(stop=stop)
     for at, hold, th, ref, way in itertools.product((30, 60, 120, 180, 240, 300, 330, 360), (0, 30, 60, 120), (0, 0.25, 0.5),
                                                     ("open", "prev"), (1, -1)):
-        if hold and at + hold >= m.M:
+        if hold and at + hold >= 390:
             continue
         decide = np.array([at - 1] + ([at + hold - 1] if hold else []))
         move = np.nan_to_num((m.C[:, at - 1] - (m.open if ref == "open" else m.prev)) / m.unit)
@@ -246,7 +248,8 @@ def main(folder):
     pooled = {k: [S[k]] for k in S}
     for other in INDICES[1:]:
         o = Market(other, folder)
-        _, b, lo_, sh, _ = compute(o, other)
+        other_names, b, lo_, sh, _ = compute(o, other)
+        assert other_names == names
         Q = np.concatenate([overlay(o, k, b, lo_, sh).astype(np.float32) for k in range(len(OVERLAYS))])
         for k, (a, z) in PERIODS.items():
             pooled[k].append(sharpe(Q, (o.years >= a) & (o.years <= z)))

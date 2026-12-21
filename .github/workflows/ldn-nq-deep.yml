@@ -93,4 +93,4 @@ jobs:
           key: deep-gbpusd-2012-01-01-2026-12-19-v1
           fail-on-cache-miss: true
       - name: Labor
-        run: python -u "ldn-nq/$(cat ldn-nq/deep_step.txt)" history
+        run: for step in $(cat ldn-nq/deep_step.txt); do echo "##### $step"; python -u "ldn-nq/$step" history; done
