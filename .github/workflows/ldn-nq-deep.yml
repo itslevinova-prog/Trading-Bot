@@ -1,0 +1,43 @@
+name: ldn-nq-deep
+
+# Deep research run for the "claude" variants (H-047), on request only.
+# Free Dukascopy data, standard runners on a public repo, no keys, paper only.
+on:
+  push:
+    branches: ['ldn-nq/deep-lab']
+    paths: ['ldn-nq/deep*.py', 'ldn-nq/fetch_market.cjs']
+
+permissions:
+  contents: read
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        market: [usatechidxusd, usa500idxusd, usa30idxusd, deuidxeur, xauusd, lightcmdusd, eurusd, gbpusd]
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: history/${{ matrix.market }}.csv.gz
+          key: deep-${{ matrix.market }}-2012-01-01-2026-12-19-v1
+      - uses: actions/setup-node@v4
+        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        with:
+          node-version: '22'
+      - name: Kursdaten laden (gratis, ohne Key)
+        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dk" && cd "$RUNNER_TEMP/dk"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund dukascopy-node@1.52.0
+          NODE_PATH="$RUNNER_TEMP/dk/node_modules" node "$GITHUB_WORKSPACE/ldn-nq/fetch_market.cjs" ${{ matrix.market }} 2012-01-01 2026-12-19 "$GITHUB_WORKSPACE/history/${{ matrix.market }}.csv.gz"
