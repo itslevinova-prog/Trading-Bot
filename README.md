@@ -26,13 +26,13 @@ Stand: 2026-12-21 03:13 UTC · Turnier seit 2026-12-02 (18.3 Tage) · Start je B
 | 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 17 | H_041 KI-Bot (v1, fixed) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,982.08 | -0.18 % | 0 | 1 | – | – | 0.00 % | 3.44 | 👻 Backtest: rejected |
-| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,968.08 | -0.32 % | 0 | 1 | – | – | 0.00 % | 6.88 | 👻 Backtest: rejected |
-| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,941.15 | -0.59 % | 0 | 1 | – | – | 0.00 % | 13.75 | 👻 Backtest: rejected |
+| 19 | H_036 Trend-Rücksetzer (v1, fixed) | normal | 9,980.99 | -0.19 % | 0 | 1 | – | – | 0.00 % | 3.44 | 👻 Backtest: rejected |
+| 20 | H_036 Trend-Rücksetzer (v1, fixed) | aggressiv | 9,965.88 | -0.34 % | 0 | 1 | – | – | 0.00 % | 6.88 | 👻 Backtest: rejected |
+| 21 | H_036 Trend-Rücksetzer (v1, fixed) | fix2 | 9,936.76 | -0.63 % | 0 | 1 | – | – | 0.00 % | 13.75 | 👻 Backtest: rejected |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -23.56 % (≙ 7,643.64 USDT)
+- BTC kaufen und halten seit Turnierstart: -23.52 % (≙ 7,648.31 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
@@ -84,7 +84,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319262 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32669 (-0.66 %)
+**Status:** noch offen, aktuell 0.32648 (-0.72 %)
 
 #### H_036-aggressiv · Trade 1: INIT/USDT · Kauf 2026-12-21 03:05 UTC zu 0.32909
 
@@ -109,7 +109,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319495 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32669 (-0.73 %)
+**Status:** noch offen, aktuell 0.32648 (-0.79 %)
 
 #### H_036-normal · Trade 1: INIT/USDT · Kauf 2026-12-21 03:05 UTC zu 0.32947
 
@@ -134,5 +134,5 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 8 Stunden
 - Stop-Preis beim Einstieg: 0.319864 (-2.92 %)
 
-**Status:** noch offen, aktuell 0.32669 (-0.84 %)
+**Status:** noch offen, aktuell 0.32648 (-0.91 %)
 
