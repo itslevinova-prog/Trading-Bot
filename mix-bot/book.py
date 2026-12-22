@@ -4,7 +4,7 @@ START_BALANCE = 25_000.0
 # Multiples of the account: US dips, US nights, Claude rule (H-047) and the share of capital in the funding harvest.
 ACCOUNTS = {
     "treffer": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.7},
-    "geld": {"dips": 3.0, "night": 2.0, "claude": 2.0, "funding": 0.3},
+    "geld": {"dips": 3.0, "night": 2.0, "claude": 3.0, "funding": 0.2},
 }
 ETF_COST = 0.00015       # per side: spread and slippage
 FINANCING = 0.05         # per year on every US position held over night
@@ -75,6 +75,15 @@ def pay_financing(account, nights):
             fee = p["units"] * p["mark"] * FINANCING * nights / 365
             account["balance"] -= fee
             p["pnl"] -= fee
+
+
+def pay_dividends(account, yields):
+    """Dividends of ETFs that went ex over night (prices are not adjusted for them)."""
+    for block in ("dips", "night"):
+        for symbol, p in account[block].items():
+            gain = p["units"] * p["mark"] * yields.get(symbol, 0.0)
+            account["balance"] += gain
+            p["pnl"] += gain
 
 
 def open_night(account, ts, prices, shares, reasons):

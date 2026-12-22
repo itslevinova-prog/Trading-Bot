@@ -6,7 +6,6 @@ Fills: US closing prices and opens, crypto daily closes. Funding rule: `WINDOW`/
 """
 
 from collections import defaultdict
-import copy
 from pathlib import Path
 import sys
 
@@ -66,7 +65,7 @@ def simulate(name, daily, claude_by_day, crypto, first, last, window=7, enter=.0
         if day in us:
             row = {s: daily[s].loc[day] for s in signals.ETFS if day in daily[s].index}
             book.close_night(account, 0, {s: r.Open for s, r in row.items()})
-            book.add_claude(account, claude_by_day.get(day, []))
+            book.add_claude(account, claude_by_day.get(day, []) if claude_by_day else [])
             prices = {s: r.Close for s, r in row.items()}
             book.trade_dips(account, day, prices, {s: float(dips[s].loc[day]) for s in prices}, note)
             book.open_night(account, day, prices, {s: float(nights[s].loc[day]) for s in prices}, note)
@@ -102,34 +101,73 @@ def text(account, e):
             f"schlechtester Tag {r.min():+.1%} am {r.idxmin().date()}\n   Treffer alle {(t.pnl > 0).mean():.0%} von {len(t)} | {cells}\n   {years}")
 
 
+def shuffled(frame, rng):
+    """The same days in random order: same drift and swings, but no memory from day to day."""
+    order = rng.permutation(len(frame) - 1) + 1
+    base = frame.Close.shift(1)
+    parts = {k: (frame[k] / base).to_numpy()[order] for k in ("Open", "High", "Low", "Close")}
+    close = np.r_[100.0, 100 * np.cumprod(parts["Close"])]
+    out = {k: np.r_[100.0, close[:-1] * v] for k, v in parts.items()}
+    return pd.DataFrame(out, frame.index)
+
+
 def main():
     data = load(sys.argv[1])
-    daily = {s: data[s] for s in signals.ETFS}
-    fast = signals.dip_share(daily["SPY"])
-    print("Letzte Stimmen SPY", fast.tail(5).round(2).to_dict())
-    print("\n== Nur US-Teil der Regeln seit 2001 (ohne Claude-Regel und Funding)")
+    daily = {s: data[s].dropna() for s in signals.ETFS}
+    print("== Nur US-Teil seit 2001 (ohne Claude-Regel und Funding)")
     for name in book.ACCOUNTS:
-        a, e = simulate(name, daily, {}, None, "2001-06-01", "2026-12-18")
-        print(name, text(a, e))
-    trades = claude_trades("2020-05-20")
-    crypto = funding_history()
-    print("\n== Alles, 2020-07-01 bis 2026-11-30")
-    base = copy.deepcopy(book.ACCOUNTS)
-    for window, enter in ((7, .0005), (7, .001), (5, .0005), (5, .001)):
+        print(name, text(*simulate(name, daily, {}, None, "2001-06-01", "2026-12-18")))
+    print("\n== Crash-Probe: US-Teil auf den Indizes selbst 1987-2000")
+    index = dict(zip(signals.ETFS, ("^GSPC", "^NDX", "^DJI", "^RUT")))
+    old = {s: data[i][["Open", "High", "Low", "Close"]].dropna() for s, i in index.items()}
+    common = sorted(set.intersection(*(set(f.index) for f in old.values())))
+    old = {s: f.loc[common] for s, f in old.items()}
+    print("Beginn der Daten", common[0].date())
+    start = max(pd.Timestamp("1987-01-02"), common[260])
+    print("treffer", text(*simulate("treffer", old, {}, None, start, "2000-12-29")))
+    print("\n== Zufallsprobe: Tage gemischt, 60 Durchgaenge, US-Teil 2001-2026")
+    rng, found = np.random.default_rng(5), {n: [] for n in book.ACCOUNTS}
+    length = min(len(f) for f in daily.values())
+    for _ in range(60):
+        order = np.random.default_rng(rng.integers(1 << 30))
+        seed = int(order.integers(1 << 30))
+        fake = {s: shuffled(f.iloc[-length:], np.random.default_rng(seed)) for s, f in daily.items()}
         for name in book.ACCOUNTS:
-            a, e = simulate(name, daily, trades, crypto, "2020-07-01", "2026-11-30", window, enter)
-            print(f"{name} Funding {window}T > {enter:.2%}:", text(a, e))
-    print("\n== Belastung (geld): Kosten verdoppelt")
-    book.ETF_COST, book.FUTURE_FEE, book.FUNDING_COST = book.ETF_COST * 2, .0003, book.FUNDING_COST * 1.6
+            a, e = simulate(name, fake, {}, None, "2001-06-01", "2026-12-18")
+            years = (e.index[-1] - e.index[0]).days / 365.25
+            found[name].append(((e.iloc[-1] / book.START_BALANCE) ** (1 / years) - 1 if e.iloc[-1] > 0 else -1, np.mean([t["pnl"] > 0 for t in a["closed"] if t["block"] == "dips"])))
+    for name, rows in found.items():
+        x = np.array(rows)
+        a, e = simulate(name, daily, {}, None, "2001-06-01", "2026-12-18")
+        real = (e.iloc[-1] / book.START_BALANCE) ** (365.25 / (e.index[-1] - e.index[0]).days) - 1
+        print(f"{name}: echt {real:+.1%}/J; gemischt Median {np.median(x[:, 0]):+.1%}, beste 5 % {np.quantile(x[:, 0], .95):+.1%}, Anteil besser als echt {(x[:, 0] >= real).mean():.0%}; Ruecksetzer-Treffer gemischt {x[:, 1].mean():.0%}")
+    trades, crypto = claude_trades("2020-05-20"), funding_history()
+    print("\n== Alles, 2020-07-01 bis 2026-11-30")
+    for name in book.ACCOUNTS:
+        a, e = simulate(name, daily, trades, crypto, "2020-07-01", "2026-11-30")
+        print(name, text(a, e))
+        r = e.pct_change().fillna(0).to_numpy()
+        gen = np.random.default_rng(1)
+        begin = gen.integers(0, len(r) - 20, (4000, 19))
+        path = np.cumprod(1 + r[(begin[..., None] + np.arange(20)).reshape(4000, -1)[:, :365]], 1)
+        dd = (1 - path / np.maximum.accumulate(np.maximum(path, 1), 1)).max(1)
+        print(f"   Ein Jahr, 4000 gewuerfelte Verlaeufe: Median {np.median(path[:, -1]) - 1:+.0%}, schlechte 5 % {np.quantile(path[:, -1], .05) - 1:+.0%}, im Minus {(path[:, -1] < 1).mean():.0%}, Einbruch > 20 % {(dd > .2).mean():.0%}, > 30 % {(dd > .3).mean():.0%}")
+        t = pd.DataFrame(a["closed"])
+        for since in ("2025-12-01", "2026-10-31"):
+            q = t[pd.to_datetime(t.exit_ts.where(t.block.isin(["dips", "funding"]))).ge(since).fillna(False)]
+            print(f"   seit {since}: Konto {e.iloc[-1] / e[:since].iloc[-1] - 1:+.1%}, fertige Dips/Funding {len(q)}, Treffer {(q.pnl > 0).mean():.0%}")
+    print("\n== Letzter Monat 19.11. bis 18.12.2026 (Funding nur bis 30.11. in den Archiven, darum ohne Funding)")
+    for name in book.ACCOUNTS:
+        a, e = simulate(name, daily, trades, None, "2026-06-01", "2026-12-18")
+        b, f = simulate(name, daily, trades, None, "2026-06-01", "2026-11-18")
+        fresh = a["closed"][len(b["closed"]):]
+        print(name, f"{e.iloc[-1] / f.iloc[-1] - 1:+.2%}", {k: f"{sum(t['pnl'] > 0 for t in fresh if t['block'] == k)}/{sum(t['block'] == k for t in fresh)} im Plus, {sum(t['pnl'] for t in fresh if t['block'] == k):+,.0f} USD" for k in ("dips", "night", "claude")})
+    print("\n== Kosten: ETF doppelt, Nasdaq +2 bp je Trade, Funding x1,6")
+    normal = book.ETF_COST, book.FUTURE_FEE, book.FUNDING_COST
+    book.ETF_COST, book.FUTURE_FEE, book.FUNDING_COST = .0003, .00023, .004
     for name in book.ACCOUNTS:
         print(name, text(*simulate(name, daily, trades, crypto, "2020-07-01", "2026-11-30")))
-    book.ETF_COST, book.FUTURE_FEE, book.FUNDING_COST = .00015, .00003, .0025
-    print("\n== Andere Gewichte (US-Dips, Nacht, Claude, Funding)")
-    for w in ((3, 0, 2, .5), (3, 2, 3, .2), (4, 3, 3, 0), (3, 3, 4, 0), (2, 2, 2, .4), (5, 4, 4, 0)):
-        book.ACCOUNTS["probe"] = dict(zip(("dips", "night", "claude", "funding"), map(float, w)))
-        print(w, text(*simulate("probe", daily, trades, crypto, "2020-07-01", "2026-11-30")))
-    book.ACCOUNTS.clear()
-    book.ACCOUNTS.update(base)
+    book.ETF_COST, book.FUTURE_FEE, book.FUNDING_COST = normal
 
 
 if __name__ == "__main__":
