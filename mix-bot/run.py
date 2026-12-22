@@ -21,6 +21,7 @@ import book  # noqa: E402
 import claude  # noqa: E402
 import feeds  # noqa: E402
 import market  # noqa: E402
+import panic  # noqa: E402
 import report  # noqa: E402
 import signals  # noqa: E402
 
@@ -32,7 +33,7 @@ WINDOW, ENTER = 7, 0.0005   # funding: average of 7 days above 0.05 % per day
 MIN_VOLUME = 1e6
 MIN_PREMIUM = -0.01
 CANDIDATES = 60             # coins whose candles are loaded to find the most traded ones of 30 days
-ADDED = {"nasdaq": "2026-12-22", "krypto": "2026-12-22"}    # accounts that started later than SINCE (H-049)
+ADDED = {"nasdaq": "2026-12-22", "krypto": "2026-12-22", "tag": "2026-12-22"}    # accounts added after SINCE (H-049, H-050)
 KILL_FILE = HERE / "STOP"
 
 
@@ -56,6 +57,7 @@ def price_at(bars, ts, patience=20 * 60):
 def new_state():
     return {"version": 1, "since": SINCE, "last_day": None, "claude": claude.new_book(SINCE), "claude_used": 0, "last_check": None,
             "funding_day": None, "funding_paid_until": None, "coins_day": None, "coins_paid_until": None,
+            "panic_until": None, "panic_legs": {},
             "accounts": {name: book.new_account(name, SINCE) for name in book.ACCOUNTS}, "notes": []}
 
 
@@ -196,6 +198,37 @@ def check_coins(state, now, kill=False):
     logging.info("Crypto dips: %d coins checked, Bitcoin trend up: %s, %d with votes", len(frames), state["coin_market"]["calm"], state["coin_market"]["active"])
 
 
+def check_panic(state, now, kill=False):
+    """Replays the finished five-minute bars since the last run, so the result does not depend on when the bot runs."""
+    since = state["panic_until"]
+    end = now // panic.BAR * panic.BAR - panic.BAR       # start of the last finished bar
+    if since is None:       # first run: only look forward
+        state["panic_until"] = end
+        return
+    if end <= since:
+        return
+    listed, frames = feeds.perps(), {}
+    for coin in panic.COINS:
+        if coin in listed:
+            rows = feeds.five_minutes(coin, since - (panic.NEEDED + 12) * panic.BAR, now)
+            if len(rows) >= panic.USUAL_MIN:
+                frames[coin] = panic.frame(panic.bars_frame(rows))
+    if len(frames) < 25 or max(int(f.index[-1]) for f in frames.values()) < end:
+        raise feeds.FeedError(f"five-minute bars of only {len(frames)} coins are complete")
+    events = panic.all_events(frames, state["panic_legs"], since, end)
+    # a coin that is no longer listed: out at the last known price
+    gone = {key for a in state["accounts"].values() for key in a["panic"] if key.split("|")[0] not in listed}
+    for account in state["accounts"].values():
+        book.trade_panic(account, [e for e in events if not (kill and e[1])])
+        book.trade_panic(account, [(end, False, key, account["panic"][key]["mark"], "Coin nicht mehr handelbar") for key in sorted(gone) if key in account["panic"]])
+        book.mark_panic(account, panic.closes(frames))
+    for key in gone:
+        state["panic_legs"].pop(key, None)
+    state["panic_until"] = end
+    state["panic_market"] = {"coins": len(frames), "worst": sorted((round(float(f.Close.iloc[-1] / f.Close.iloc[-1 - panic.WINDOW] - 1), 4), c) for c, f in frames.items())[:3]}
+    logging.info("Panic buying: %d coins, %d events", len(frames), len(events))
+
+
 def load(directory):
     path = directory / "state.json"
     if not path.exists():
@@ -205,9 +238,12 @@ def load(directory):
         raise ValueError("Unsupported state version")
     state.setdefault("coins_day", None)
     state.setdefault("coins_paid_until", None)
+    state.setdefault("panic_until", None)
+    state.setdefault("panic_legs", {})
     for name in book.ACCOUNTS:
         account = state["accounts"].setdefault(name, book.new_account(name, ADDED.get(name, state["since"])))
         account.setdefault("coins", {})
+        account.setdefault("panic", {})
         account.setdefault("since", state["since"])
     return state
 
@@ -222,7 +258,7 @@ def save(directory, state):
 
 def run(directory, now=None):
     state, now, problems = load(directory), now or int(time.time()), []
-    for label, part in (("US-Teil", check_us), ("Funding", check_funding), ("Krypto-Rücksetzer", check_coins)):
+    for label, part in (("US-Teil", check_us), ("Funding", check_funding), ("Krypto-Rücksetzer", check_coins), ("Panik-Käufe", check_panic)):
         backup = json.dumps(state)
         try:
             part(state, now, KILL_FILE.exists())
