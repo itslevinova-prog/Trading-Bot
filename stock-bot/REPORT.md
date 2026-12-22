@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 16:55 (Schweizer Zeit).
+Letzter Check: 22.12.2026 16:56 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,37%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,36%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’099.20 USD | +0,99% | 11 | 18% | 3 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’089.65 USD | +0,90% | 12 | 17% | 2 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 1 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -46,13 +46,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.76 |
-| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.46 |
-| COST | Short (Wette auf fallend) | 4 | 1040.09 | 1042.11 | 1041.82 |
+| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.67 |
+| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.32 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### COST · Short (Wette auf fallend) · -9.55 USD
+
+- **Einstieg:** 22.12.2026 16:31, 4 Stück zu 1040.09 USD
+- **Warum:** Aktie im Fokus (Rang 7/20): Volumen der ersten 5 Minuten 1.3× so hoch wie normal; erste Kerze gefallen (-0.26%). Short unter dem Tief der ersten 5 Minuten (1040.30 USD), Einstieg 1040.09 USD, Stop 1042.11 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 22.12.2026 16:56 zu 1042.48 USD – Stop erreicht
 
 ### PLTR · Long (Kauf) · -16.93 USD
 
