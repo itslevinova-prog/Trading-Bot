@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-22 10:04 UTC · Turnier seit 2026-12-02 (19.6 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-22 10:30 UTC · Turnier seit 2026-12-02 (19.6 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -23,25 +23,25 @@ Stand: 2026-12-22 10:04 UTC · Turnier seit 2026-12-02 (19.6 Tage) · Start je B
 | 13 | H_040 US-Session-Momentum (v1, score) | vorsichtig | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 14 | H_040 US-Session-Momentum (v1, score) | normal | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
 | 15 | H_040 US-Session-Momentum (v1, score) | aggressiv | 10,000.00 | +0.00 % | 0 | 0 | – | – | 0.00 % | 0.00 | 👻 Backtest: open |
-| 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,909.06 | -0.91 % | 8 | 2 | 37.50 % | 0.10 | 0.84 % | 16.60 | 👻 Backtest: open |
-| 17 | H_041 KI-Bot (v1, fixed) | normal | 9,855.48 | -1.45 % | 9 | 3 | 44.44 % | 0.20 | 1.55 % | 41.55 | 👻 Backtest: open |
-| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,651.72 | -3.48 % | 11 | 4 | 45.45 % | 0.14 | 3.36 % | 84.12 | 👻 Backtest: open |
+| 16 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,908.06 | -0.92 % | 8 | 2 | 37.50 % | 0.10 | 0.84 % | 16.60 | 👻 Backtest: open |
+| 17 | H_041 KI-Bot (v1, fixed) | normal | 9,861.14 | -1.39 % | 9 | 3 | 44.44 % | 0.20 | 1.55 % | 41.55 | 👻 Backtest: open |
+| 18 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,658.54 | -3.41 % | 11 | 4 | 45.45 % | 0.14 | 3.36 % | 84.12 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -24.07 % (≙ 7,593.20 USDT)
+- BTC kaufen und halten seit Turnierstart: -24.01 % (≙ 7,598.85 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_032: 97.1 % seit Start · 92.9 % in den letzten 24 h
-- H_033: 95.8 % seit Start · 93.0 % in den letzten 24 h
-- H_036: 95.7 % seit Start · 92.9 % in den letzten 24 h
-- H_037: 95.8 % seit Start · 92.9 % in den letzten 24 h
-- H_040: 98.5 % seit Start · 92.9 % in den letzten 24 h
-- H_041: 97.0 % seit Start · 92.9 % in den letzten 24 h
+- H_032: 97.0 % seit Start · 91.1 % in den letzten 24 h
+- H_033: 95.7 % seit Start · 91.2 % in den letzten 24 h
+- H_036: 95.6 % seit Start · 91.1 % in den letzten 24 h
+- H_037: 95.7 % seit Start · 91.1 % in den letzten 24 h
+- H_040: 98.4 % seit Start · 91.1 % in den letzten 24 h
+- H_041: 96.9 % seit Start · 91.1 % in den letzten 24 h
 
 ## Abgeschaltet
 
@@ -75,7 +75,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.542823 (-2.51 %)
 
-**Status:** noch offen, aktuell 0.5569 (+0.02 %)
+**Status:** noch offen, aktuell 0.5573 (+0.09 %)
 
 #### H_041-vorsichtig · Trade 9: LTC/USDT · Kauf 2026-12-22 07:00 UTC zu 41.38
 
@@ -121,7 +121,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.542823 (-2.51 %)
 
-**Status:** noch offen, aktuell 0.5569 (+0.02 %)
+**Status:** noch offen, aktuell 0.5573 (+0.09 %)
 
 #### H_041-aggressiv · Trade 13: LTC/USDT · Kauf 2026-12-22 07:00 UTC zu 41.4
 
@@ -167,7 +167,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 2.02261 (-3.36 %)
 
-**Status:** noch offen, aktuell 2.13 (+1.77 %)
+**Status:** noch offen, aktuell 2.137 (+2.10 %)
 
 #### H_041-normal · Trade 12: NEAR/USDT · Kauf 2026-12-22 07:00 UTC zu 2.094
 
@@ -190,7 +190,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 2.02357 (-3.36 %)
 
-**Status:** noch offen, aktuell 2.13 (+1.72 %)
+**Status:** noch offen, aktuell 2.137 (+2.05 %)
 
 #### H_041-aggressiv · Trade 7: SUI/USDT · Kauf 2026-12-22 00:00 UTC zu 0.56
 
@@ -282,7 +282,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.76202e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (+0.77 %)
+**Status:** noch offen, aktuell 3.92e-06 (+1.03 %)
 
 #### H_041-normal · Trade 8: NEAR/USDT · Kauf 2026-12-22 04:00 UTC zu 2.154
 
@@ -328,7 +328,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.525514 (-2.68 %)
 
-**Status:** noch offen, aktuell 0.536 (-0.74 %)
+**Status:** noch offen, aktuell 0.535 (-0.93 %)
 
 #### H_041-vorsichtig · Trade 5: NEAR/USDT · Kauf 2026-12-22 04:00 UTC zu 2.155
 
@@ -374,7 +374,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.77172e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (+0.51 %)
+**Status:** noch offen, aktuell 3.92e-06 (+0.77 %)
 
 #### H_041-aggressiv · Trade 9: NEAR/USDT · Kauf 2026-12-22 04:00 UTC zu 2.155
 
