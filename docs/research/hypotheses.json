@@ -1464,5 +1464,51 @@
       "ldn-nq/claude_check.py",
       "ldn-nq/README.md"
     ]
+  },
+  {
+    "id": "H-048",
+    "title": "Mix-Bot: Claude Treffer Bot und Claude Geld Bot (Wunsch Repo-Besitzer, 22.12.2026)",
+    "idea": "Vier wenig zusammenhängende Bausteine in einem Konto: Rücksetzer in SPY, QQQ, DIA und IWM in bis zu vier Stufen kaufen, nach schwachem Schluss im Aufwärtstrend über Nacht halten, Claude Regel (H-047), Funding-Ernte (Binance Spot Long, Hyperliquid Perpetual Short). Ziel Treffer Bot: über 70 % Gewinn-Trades. Ziel Geld Bot: höchster Gewinn.",
+    "economicRationale": "Kurzfristige Verkaufswellen in Aktienindizes werden oft übertrieben, wer Liquidität gibt, wird bezahlt. Gehebelte Krypto-Käufer zahlen den Short-Seiten eine laufende Gebühr. Unabhängige Quellen senken die Schwankung.",
+    "data": "Yahoo Finance Tagesdaten ab 1986, Dukascopy Nasdaq-Minuten 2012-2026, Binance-Archiv (935 Perpetuals inkl. gelöschter, Spot), Hyperliquid ab 2023; live Yahoo, Hyperliquid und Binance-Spot-API.",
+    "metric": "Vorwärts-Paper-Ergebnis nach Gebühren, Slippage, Finanzierung und Funding; Trefferquote je fertigem Trade.",
+    "successThreshold": "Treffer Bot: nach mindestens 50 fertigen Trades Trefferquote >= 70 % und Gewinn nach Kosten. Geld Bot: nach mindestens 200 Trades Profit-Faktor >= 1,15. Brutto-Vorteil je Trade >= 2× Roundtrip-Kosten.",
+    "killCriterion": "Treffer Bot: Trefferquote < 65 % oder Verlust nach 100 Trades. Geld Bot: Profit-Faktor < 1,0 nach 300 Trades. Beide: Drawdown > 35 %: rejected.",
+    "status": "open",
+    "variantsTested": 51000,
+    "plannedVariants": [
+      {
+        "id": "treffer",
+        "dips": 3,
+        "night": 0,
+        "claude": 0,
+        "fundingCapital": 0.7
+      },
+      {
+        "id": "geld",
+        "dips": 3,
+        "night": 2,
+        "claude": 3,
+        "fundingCapital": 0.2
+      }
+    ],
+    "researchAssumptions": [
+      "ETF 0,015 % Kosten je Seite, Finanzierung 5 % pro Jahr auf US-Positionen, Funding-Paar 0,25 % je Seite",
+      "US-Positionen mit 10 % Marge, Funding-Short mit einem Drittel Marge, Kapital zusammen höchstens 100 %",
+      "Gewichte mit Blick auf den Zeitraum 2020-2026 gewählt, daher zählt nur der Vorwärtstest"
+    ],
+    "result": "Backtest mit Live-Code 2020-07-01 bis 2026-11-30: Treffer Bot +28,4 % pro Jahr, 88 % Treffer von 624, Max-Drawdown 11,0 %; Geld Bot +66,6 % pro Jahr, 55 % Treffer von 4061, Max-Drawdown 20,7 %, mit höheren Kosten +38,7 %. US-Teil allein seit 2001 nur +5,5 % bzw. +8,4 % pro Jahr mit rund 30 % Drawdown. Zufallsprobe mit gemischten Tagen: 0 von 60 besser, Trefferquote dort trotzdem 82 %, sie allein ist kein Beleg. Verworfen: hoher Hebel, Krypto-Rücksetzer, Shorts auf neue Coins, Funding-Differenz zwischen Börsen, Volatilitätsverkauf, Krypto-Momentum. Vorwärtstest ab 2026-12-22.",
+    "evidence": [
+      "mix-bot/README.md",
+      "mix-bot/signals.py",
+      "mix-bot/book.py",
+      "mix-bot/check.py",
+      "swing-bot/lab1.py",
+      "swing-bot/lab7.py",
+      "swing-bot/lab9.py",
+      "swing-bot/lab10.py",
+      "swing-bot/lab11.py",
+      "swing-bot/lab12.py"
+    ]
   }
 ]

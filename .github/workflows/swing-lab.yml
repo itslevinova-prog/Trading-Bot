@@ -1,0 +1,81 @@
+name: swing-lab
+
+# Research runs for the swing strategies (H-048), on request only.
+# Free data, standard runners on a public repo, no keys, paper only.
+on:
+  push:
+    branches: ['swing/lab']
+    paths: ['swing-bot/**', 'mix-bot/check.py', '.github/workflows/swing-lab.yml']
+
+permissions:
+  contents: read
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numba scikit-learn -r ldn-nq/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: daily
+          key: swing-daily-2026-12-22-v1
+      - uses: actions/cache@v4
+        with:
+          path: crypto
+          key: swing-crypto-2026-12-22-v2
+          restore-keys: swing-crypto-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl0.pkl
+          key: swing-hl-0-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl1.pkl
+          key: swing-hl-1-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl2.pkl
+          key: swing-hl-2-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl3.pkl
+          key: swing-hl-3-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl4.pkl
+          key: swing-hl-4-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl5.pkl
+          key: swing-hl-5-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl6.pkl
+          key: swing-hl-6-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl7.pkl
+          key: swing-hl-7-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl8.pkl
+          key: swing-hl-8-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl9.pkl
+          key: swing-hl-9-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/usatechidxusd.csv.gz
+          key: swing-usatechidxusd-2012-01-01-2026-12-19-v1
+      - name: Labor
+        run: for step in $(cat swing-bot/step.txt); do echo "##### $step"; python -u "swing-bot/$step" daily; done
