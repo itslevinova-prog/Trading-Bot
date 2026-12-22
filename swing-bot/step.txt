@@ -1,1 +1,1 @@
-../mix-bot/check_day.py
+recent.py
