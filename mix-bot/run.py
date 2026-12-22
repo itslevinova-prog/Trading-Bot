@@ -1,7 +1,7 @@
-"""Run the mix bot (H-048) once in paper mode: US part after the close, funding part once per UTC day.
+"""Run the mix bot (H-048) once in paper mode: US part after the close, crypto parts once per UTC day.
 
 All decisions follow fixed rules on finished bars. The US part is replayed session by session, so a late or missed
-run changes nothing as long as Yahoo still has the minutes (28 days). The funding part uses the prices of the run.
+run changes nothing as long as Yahoo still has the minutes (28 days). The crypto parts use the prices of the run.
 """
 
 import argparse
@@ -31,6 +31,8 @@ FILL_DELAY = 5 * 60         # decisions use the official close, fills happen fiv
 WINDOW, ENTER = 7, 0.0005   # funding: average of 7 days above 0.05 % per day
 MIN_VOLUME = 1e6
 MIN_PREMIUM = -0.01
+CANDIDATES = 60             # coins whose candles are loaded to find the most traded ones of 30 days
+ADDED = {"nasdaq": "2026-12-22", "krypto": "2026-12-22"}    # accounts that started later than SINCE (H-049)
 KILL_FILE = HERE / "STOP"
 
 
@@ -53,12 +55,17 @@ def price_at(bars, ts, patience=20 * 60):
 
 def new_state():
     return {"version": 1, "since": SINCE, "last_day": None, "claude": claude.new_book(SINCE), "claude_used": 0, "last_check": None,
-            "funding_day": None, "funding_paid_until": None, "accounts": {name: book.new_account(name) for name in book.ACCOUNTS}, "notes": []}
+            "funding_day": None, "funding_paid_until": None, "coins_day": None, "coins_paid_until": None,
+            "accounts": {name: book.new_account(name, SINCE) for name in book.ACCOUNTS}, "notes": []}
 
 
 def dip_reason(share, before, f):
     return (f"{round(share * 100)} % der Kauf-Stufen aktiv (vorher {round(before * 100)} %): {f['down']} Minustage in Folge, RSI(2) bei {f['rsi2']:.0f}, "
             f"Schluss bei {f['place']:.0%} der Tagesspanne, {'über' if f['trend'] else 'unter'} dem 200-Tage-Schnitt. Regel: Schwäche kaufen, in die Erholung verkaufen.")
+
+
+def coin_reason(share, before, f):
+    return dip_reason(share, before, f) + " Coin und Bitcoin sind im Aufwärtstrend." * (share > before)
 
 
 def night_reason(share, f):
@@ -148,6 +155,47 @@ def check_funding(state, now, kill=False):
     logging.info("Funding: %d coins checked, %d above the threshold", len(means), len(order))
 
 
+def check_coins(state, now, kill=False):
+    """Crypto dips on Hyperliquid perpetuals: decision on the finished UTC day, fills at the price of this run."""
+    today = str(datetime.fromtimestamp(now, timezone.utc).date())
+    if state["coins_day"] == today or today < state["since"]:
+        return
+    import pandas as pd
+    listed = feeds.perps()
+    held = sorted({coin for account in state["accounts"].values() for coin in account["coins"]})
+    busiest = sorted(listed, key=lambda c: -listed[c]["volume"])[:CANDIDATES]
+    frames = {c: feeds.candles(c, now) for c in sorted(set(busiest) | {"BTC"} | (set(held) & set(listed)))}
+    last = pd.Timestamp(today) - pd.Timedelta(days=1)
+    frames = {c: f for c, f in frames.items() if len(f) and f.index[-1] == last}
+    if "BTC" not in frames or len(frames) < CANDIDATES * 0.8:
+        raise feeds.FeedError(f"candles of only {len(frames)} coins are complete")
+    volume = pd.DataFrame({c: f.Volume for c, f in frames.items()})
+    shares = {c: float(v.iloc[-1]) for c, v in signals.coin_shares(frames, volume, frames["BTC"].Close).items()}
+    since = state["coins_paid_until"] or now
+    rates = {c: feeds.funding(c, since, now)[0] for c in held if c in listed}
+    for account in state["accounts"].values():
+        book.pay_coin_funding(account, rates)
+        wanted, prices, reasons = {}, {}, {}
+        for coin in sorted(set(shares) | set(account["coins"])):
+            p = account["coins"].get(coin)
+            before = p["share"] if p else 0.0
+            if coin not in listed:          # delisted: out at the last known price
+                share = 0.0
+            elif coin not in frames:        # no complete candle today: keep the position
+                share = before
+            else:
+                share = shares.get(coin, 0.0)
+            wanted[coin] = min(share, before) if kill else share
+            prices[coin] = listed[coin]["perp"] if coin in listed else p["mark"] if p else 0.0
+            reasons[coin] = coin_reason(share, before, signals.facts(frames[coin])) if coin in frames else ""
+        wanted = {c: v for c, v in wanted.items() if prices[c] > 0}
+        book.trade_coins(account, now, prices, wanted, reasons)
+    btc = frames["BTC"].Close
+    state["coin_market"] = {"checked": len(frames), "calm": bool(btc.iloc[-1] > btc.rolling(200, min_periods=100).mean().iloc[-1]), "active": sum(v > 0 for v in shares.values())}
+    state["coins_day"], state["coins_paid_until"] = today, now
+    logging.info("Crypto dips: %d coins checked, Bitcoin trend up: %s, %d with votes", len(frames), state["coin_market"]["calm"], state["coin_market"]["active"])
+
+
 def load(directory):
     path = directory / "state.json"
     if not path.exists():
@@ -155,6 +203,12 @@ def load(directory):
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("version") != 1:
         raise ValueError("Unsupported state version")
+    state.setdefault("coins_day", None)
+    state.setdefault("coins_paid_until", None)
+    for name in book.ACCOUNTS:
+        account = state["accounts"].setdefault(name, book.new_account(name, ADDED.get(name, state["since"])))
+        account.setdefault("coins", {})
+        account.setdefault("since", state["since"])
     return state
 
 
@@ -168,7 +222,7 @@ def save(directory, state):
 
 def run(directory, now=None):
     state, now, problems = load(directory), now or int(time.time()), []
-    for label, part in (("US-Teil", check_us), ("Funding", check_funding)):
+    for label, part in (("US-Teil", check_us), ("Funding", check_funding), ("Krypto-Rücksetzer", check_coins)):
         backup = json.dumps(state)
         try:
             part(state, now, KILL_FILE.exists())

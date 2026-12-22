@@ -65,13 +65,14 @@ class SignalTest(unittest.TestCase):
 class BookTest(unittest.TestCase):
     def balanced(self, account):
         """Every dollar of the balance belongs to a closed trade or an open position."""
-        booked = sum(t["pnl"] for t in account["closed"]) + sum(p["pnl"] for b in ("dips", "night") for p in account[b].values())
+        booked = sum(t["pnl"] for t in account["closed"]) + sum(p["pnl"] for b in ("dips", "night", "coins") for p in account[b].values())
         booked += sum(p["received"] - p["fee"] for p in account["funding"].values())
         self.assertAlmostEqual(account["balance"], book.START_BALANCE + booked, 6)
 
     def test_capital_is_never_used_twice(self):
         for w in book.ACCOUNTS.values():
-            self.assertLessEqual((w["dips"] + w["night"] + w["claude"]) / 10 + w["funding"], 1 + 1e-9)
+            self.assertLessEqual((w["dips"] + w["night"] + w["claude"]) / 10 + w.get("coins", 0) / 3 + w["funding"], 1 + 1e-9)
+        self.assertEqual(book.COIN_PLACES, signals.COINS)
 
     def test_dip_in_steps(self):
         a, why = book.new_account("treffer"), {"SPY": "x"}
@@ -184,10 +185,10 @@ class RunTest(unittest.TestCase):
         self.assertEqual((a["funding"], len(a["closed"])), ({}, 1))
 
     def test_failed_download_changes_nothing(self):
-        with mock.patch.object(run, "save"), mock.patch.object(feeds, "daily", side_effect=feeds.FeedError("x")), mock.patch.object(feeds, "crypto", side_effect=feeds.FeedError("x")):
+        with mock.patch.object(run, "save"), mock.patch.object(feeds, "daily", side_effect=feeds.FeedError("x")), mock.patch.object(feeds, "crypto", side_effect=feeds.FeedError("x")), mock.patch.object(feeds, "perps", side_effect=feeds.FeedError("x")):
             state = run.run(Path("unused"), self.now)
-        self.assertEqual(state["notes"], ["US-Teil", "Funding"])
-        self.assertEqual([book.equity(a) for a in state["accounts"].values()], [book.START_BALANCE] * 2)
+        self.assertEqual(state["notes"], ["US-Teil", "Funding", "Krypto-Rücksetzer"])
+        self.assertEqual([book.equity(a) for a in state["accounts"].values()], [book.START_BALANCE] * 4)
         self.assertIn("fehlten Kursdaten", report.render(state))
 
     def test_report_explains_positions_and_trades(self):
@@ -199,6 +200,75 @@ class RunTest(unittest.TestCase):
         for a in state["accounts"].values():
             book.close_night(a, self.now, {s: 200.0 for s in signals.ETFS})
         self.assertIn("US-Nacht · **SPY** Long", report.render(state))
+
+    def test_nasdaq_account_only_holds_qqq(self):
+        state = run.new_state()
+        self.us(state)
+        a = state["accounts"]["nasdaq"]
+        self.assertEqual((set(a["dips"]), a["night"], a["funding"]), ({"QQQ"}, {}, {}))
+        self.assertAlmostEqual(a["dips"]["QQQ"]["cost"], 25_000 * 3 * a["dips"]["QQQ"]["share"], 6)
+        self.assertEqual(state["accounts"]["krypto"]["dips"], {})
+
+    def coins(self, state, now, drops, listed=None, **options):
+        end = pd.Timestamp(datetime.fromtimestamp(now, run.timezone.utc).date()) - pd.Timedelta(days=1)
+        def candles(coin, _):
+            f = frame(uptrend(drops if coin == "C1" else 0))
+            f.index = pd.date_range(end=end, periods=len(f))
+            return f.assign(Volume=1e6)
+        listed = listed or {c: {"perp": 100.0, "volume": 1e7} for c in ["BTC", "PAXG"] + [f"C{i}" for i in range(60)]}
+        with mock.patch.object(feeds, "perps", return_value=listed), mock.patch.object(feeds, "candles", side_effect=candles), mock.patch.object(feeds, "funding", return_value=(.001, 24)):
+            run.check_coins(state, now, **options)
+        return listed
+
+    def test_coin_dip_is_bought_held_and_sold(self):
+        with mock.patch.object(signals, "COINS", 100):
+            state = run.new_state()
+            listed = self.coins(state, self.now, 6)
+            a = state["accounts"]["krypto"]
+            self.assertEqual(list(a["coins"]), ["C1"])
+            self.assertIn("Bitcoin", a["coins"]["C1"]["reason"])
+            self.assertTrue(all(not state["accounts"][k]["coins"] for k in ("treffer", "geld", "nasdaq")))
+            paid, size = a["balance"], a["coins"]["C1"]["cost"]
+            self.coins(state, self.now + 60, 0)                       # same day: nothing happens
+            self.assertEqual(a["balance"], paid)
+            listed["C1"]["perp"] = 110.0
+            self.coins(state, self.now + feeds.DAY, 0, listed)
+        self.assertEqual((a["coins"], len(a["closed"])), ({}, 1))
+        self.assertAlmostEqual(a["closed"][0]["pnl"], size * (.1 - .001 - book.COIN_COST * 2.1), 6)
+        self.assertIn("Krypto-Rücksetzer · **C1** Long", report.render(state))
+
+    def test_coin_that_disappears_is_closed_at_the_last_price(self):
+        with mock.patch.object(signals, "COINS", 100):
+            state = run.new_state()
+            listed = self.coins(state, self.now, 6)
+            del listed["C1"]
+            self.coins(state, self.now + feeds.DAY, 6, listed)
+        a = state["accounts"]["krypto"]
+        self.assertEqual((a["coins"], a["closed"][0]["exit"]), ({}, 100.0))
+
+    def test_no_coin_entries_while_bitcoin_falls(self):
+        f = {c: frame(uptrend(6)) for c in ("AAA", "BBB")}
+        volume = pd.DataFrame({c: 1e6 for c in f}, f["AAA"].index)
+        up, down = frame(uptrend()).Close, frame(100 * .999 ** np.arange(300)).Close
+        self.assertGreater(signals.coin_shares(f, volume, up)["AAA"].iloc[-1], 0)
+        self.assertEqual(signals.coin_shares(f, volume, down), {})
+        self.assertNotIn("PAXG", signals.coin_shares({"PAXG": f["AAA"]}, volume.rename(columns={"AAA": "PAXG"}), up))
+
+    def test_older_state_gets_the_new_accounts(self):
+        import tempfile
+        state = run.new_state()
+        for name in run.ADDED:
+            del state["accounts"][name]
+        for a in state["accounts"].values():
+            del a["coins"], a["since"]
+        del state["coins_day"], state["coins_paid_until"]
+        state["accounts"]["geld"]["balance"] = 26_000.0
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "state.json").write_text(json.dumps(state), encoding="utf-8")
+            loaded = run.load(Path(folder))
+        self.assertEqual(list(loaded["accounts"]), list(book.ACCOUNTS))
+        self.assertEqual((loaded["accounts"]["geld"]["balance"], loaded["accounts"]["nasdaq"]["balance"]), (26_000.0, book.START_BALANCE))
+        report.render(loaded | {"last_check": self.now})
 
     def test_spot_symbol(self):
         self.assertEqual(feeds.spot_symbol("kPEPE"), ("PEPEUSDT", 1000.0))

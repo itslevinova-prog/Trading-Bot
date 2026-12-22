@@ -1510,5 +1510,42 @@
       "swing-bot/lab11.py",
       "swing-bot/lab12.py"
     ]
+  },
+  {
+    "id": "H-049",
+    "title": "Mix-Bot: Claude Nasdaq Bot und Claude Krypto Bot (Wunsch Repo-Besitzer, 22.12.2026)",
+    "idea": "Zwei Konten mit je nur einem Markt und hoher Trefferquote. Nasdaq: Rücksetzer in QQQ in bis zu vier Stufen kaufen. Krypto: Rücksetzer in den 30 meistgehandelten Hyperliquid-Perpetuals, nur wenn Coin und Bitcoin über dem 200-Tage-Schnitt stehen, plus Funding-Ernte aus H-048.",
+    "economicRationale": "Wie H-048: Kurze Verkaufswellen im Aufwärtstrend werden übertrieben. Die Bitcoin-Bedingung vermeidet Käufe in fallenden Gesamtmärkten.",
+    "data": "Yahoo Finance QQQ ab 1999, Dukascopy Nasdaq-Minuten 2012-2026, Binance-Archiv Perpetual und Spot ab 2020 inkl. gelöschter Coins, Hyperliquid ab 2023; live Yahoo, Hyperliquid und Binance-Spot-API.",
+    "metric": "Vorwärts-Paper-Ergebnis nach Gebühren, Slippage, Finanzierung und Funding; Trefferquote je fertigem Trade.",
+    "successThreshold": "Trefferquote >= 70 % und Gewinn nach Kosten nach mindestens 20 (Nasdaq) bzw. 100 (Krypto) fertigen Trades. Brutto-Vorteil je Trade >= 2× Roundtrip-Kosten.",
+    "killCriterion": "Trefferquote < 65 % oder Verlust nach 40 (Nasdaq) bzw. 200 (Krypto) Trades, oder Drawdown > 35 % (Nasdaq) bzw. > 20 % (Krypto): rejected.",
+    "status": "open",
+    "variantsTested": 190,
+    "plannedVariants": [
+      {
+        "id": "nasdaq",
+        "market": "QQQ",
+        "dips": 3
+      },
+      {
+        "id": "krypto",
+        "coins": 30,
+        "coinDips": 1,
+        "fundingCapital": 0.6
+      }
+    ],
+    "researchAssumptions": [
+      "Kosten wie H-048, Krypto-Rücksetzer 0,08 % je Seite",
+      "Krypto-Version nach 2020-2024 gewählt, aber nach Blick auf das schwache Jahr 2026"
+    ],
+    "result": "Backtest mit Live-Code: Nasdaq Bot 2001-06 bis 2026-12 +9,6 % pro Jahr, 92 % Treffer von 459, Max-Drawdown 24,1 %, 0 von 60 Zufallsreihen besser. Krypto Bot 2020-07 bis 2026-11 +20,7 % pro Jahr, 83 % Treffer von 1759, Max-Drawdown 7,4 %; davon stammt der grössere Teil aus dem Funding, Rücksetzer allein +5,5 % pro Jahr und 2026 -1 %. Verworfen: Nasdaq-Rücksetzer innerhalb des Tages (Verlust), Krypto-Shorts, Krypto mit 5-20 Coins. Vorwärtstest ab 2026-12-22.",
+    "evidence": [
+      "mix-bot/README.md",
+      "mix-bot/check_single.py",
+      "mix-bot/signals.py",
+      "swing-bot/lab13.py",
+      "swing-bot/lab14.py"
+    ]
   }
 ]

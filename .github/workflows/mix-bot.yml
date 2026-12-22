@@ -1,6 +1,6 @@
 name: mix-bot
 
-# H-048 "Claude Treffer Bot" and "Claude Geld Bot" (paper only): US dips, US nights, Claude rule, funding harvest.
+# H-048 and H-049 (paper only): Claude Treffer, Geld, Nasdaq and Krypto Bot - US dips, US nights, Claude rule, crypto dips, funding harvest.
 # Free: standard GitHub runners (public repo), Yahoo, Hyperliquid and Binance market data without key.
 on:
   pull_request:
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '37 21 * * 1-5'  # after the US close in winter and summer
-    - cron: '19 0 * * *'     # funding harvest, once per UTC day; also catches up a missed US run
+    - cron: '19 0 * * *'     # crypto parts, once per UTC day; also catches up a missed US run
 
 permissions:
   contents: read

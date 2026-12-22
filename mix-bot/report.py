@@ -6,9 +6,9 @@ from zoneinfo import ZoneInfo
 import book
 
 CH = ZoneInfo("Europe/Zurich")
-NAME = {"treffer": "Claude Treffer Bot", "geld": "Claude Geld Bot"}
-BLOCK = {"dips": "US-Rücksetzer", "night": "US-Nacht", "claude": "Claude Regel (Nasdaq)", "funding": "Funding-Ernte (Krypto)"}
-GOAL = {"treffer": "möglichst viele Gewinn-Trades", "geld": "möglichst viel Gewinn"}
+NAME = {"treffer": "Claude Treffer Bot", "geld": "Claude Geld Bot", "nasdaq": "Claude Nasdaq Bot", "krypto": "Claude Krypto Bot"}
+BLOCK = {"dips": "US-Rücksetzer", "night": "US-Nacht", "claude": "Claude Regel (Nasdaq)", "coins": "Krypto-Rücksetzer", "funding": "Funding-Ernte (Krypto)"}
+GOAL = {"treffer": "möglichst viele Gewinn-Trades", "geld": "möglichst viel Gewinn", "nasdaq": "nur Nasdaq 100, standhaft", "krypto": "nur Krypto, standhaft"}
 
 
 def when(ts):
@@ -29,7 +29,7 @@ def hits(trades):
 
 def open_lines(account):
     lines = []
-    for symbol, p in account["dips"].items():
+    for symbol, p in (account["dips"] | account["coins"]).items():
         lines.append(f"- **{symbol}** Long (Rücksetzer) seit {when(p['ts'])}: {money(p['cost'])}, offen {money(p['units'] * p['mark'] - p['cost'] + p['pnl'])}. {p['reason']}")
     for symbol, p in account["night"].items():
         lines.append(f"- **{symbol}** Long über Nacht seit {when(p['ts'])}: {money(p['size'])}. {p['reason']}")
@@ -46,7 +46,7 @@ def trade_line(t):
 
 
 def render(state):
-    lines = ["# Claude Treffer Bot und Claude Geld Bot (H-048)", "",
+    lines = ["# Claude-Bots: Treffer, Geld, Nasdaq und Krypto (H-048, H-049)", "",
              f"Nur Paper-Trading mit gratis Kursen, {money(book.START_BALANCE)} Startkapital je Konto, Start {state['since']}. "
              f"Letzter Check: {when(state['last_check'])} (Schweizer Zeit), letzte US-Session: {state['last_day'] or 'noch keine'}.", ""]
     if state["notes"]:
@@ -55,11 +55,11 @@ def render(state):
     for key, a in state["accounts"].items():
         value = book.equity(a)
         lines.append(f"| **{NAME[key]}** | {GOAL[key]} | {money(value)} | {pct(value / book.START_BALANCE - 1)} | {len(a['closed'])} | {hits(a['closed'])} | "
-                     f"{len(a['dips']) + len(a['night']) + len(a['funding'])} |")
+                     f"{sum(len(a[b]) for b in ('dips', 'night', 'coins', 'funding'))} |")
     for key, a in state["accounts"].items():
-        lines += ["", f"## {NAME[key]}", "", "| Baustein | Einsatz | Trades | Treffer | Gewinn |", "| --- | --- | ---: | ---: | ---: |"]
+        lines += ["", f"## {NAME[key]}", "", f"Start: {a['since']}", "", "| Baustein | Einsatz | Trades | Treffer | Gewinn |", "| --- | --- | ---: | ---: | ---: |"]
         for block, label in BLOCK.items():
-            weight = a["weights"][block]
+            weight = a["weights"].get(block, 0)
             if weight:
                 trades = [t for t in a["closed"] if t["block"] == block]
                 size = f"{weight:.0%} des Kapitals" if block == "funding" else f"bis {weight:g}× Konto"
@@ -70,8 +70,12 @@ def render(state):
         m = state["market"]
         best = ", ".join(f"{coin} {rate:.3%}" for coin, rate in m["best"])
         lines += ["", f"Funding-Markt heute: {m['coins']} Coins geprüft, {m['above']} über der Kaufschwelle. Höchste Sätze pro Tag: {best}."]
+    if state.get("coin_market"):
+        m = state["coin_market"]
+        trend = "über dem 200-Tage-Schnitt, neue Käufe erlaubt" if m["calm"] else "unter dem 200-Tage-Schnitt, darum keine neuen Käufe"
+        lines += ["", f"Krypto-Rücksetzer heute: {m['checked']} Coins geprüft, {m['active']} mit aktiven Kauf-Stufen. Bitcoin ist {trend}."]
     lines += ["", "## Gut zu wissen", "",
               "- Die Trefferquote der Rücksetzer ist hoch, weil nachgekauft und in die Erholung verkauft wird. Das erreicht auch ein Zufallsmarkt; entscheidend ist der Gewinn.",
-              "- Beide Konten nutzen Hebel. Ein Crash an einem Tag (1987: −20 %) könnte beim Treffer Bot über die Hälfte und beim Geld Bot das ganze Konto kosten.",
+              "- Alle Konten nutzen Hebel. Ein Crash an einem Tag (1987: −20 %) könnte beim Treffer Bot und beim Nasdaq Bot über die Hälfte und beim Geld Bot das ganze Konto kosten.",
               "- Regeln, Backtest und verworfene Ideen: `mix-bot/README.md`.", ""]
     return "\n".join(lines)

@@ -48,7 +48,7 @@ def funding_history():
     return {"old": (S, C[names], F[names], V), "new": (hS, hP, hF, hV)}
 
 
-def simulate(name, daily, claude_by_day, crypto, first, last, window=7, enter=.0005):
+def simulate(name, daily, claude_by_day, crypto, first, last, window=7, enter=.0005, coins=None):
     account = book.new_account(name)
     index = [d for d in daily["SPY"].index if pd.Timestamp(first) <= d <= pd.Timestamp(last)]
     dips = {s: signals.dip_share(daily[s]) for s in signals.ETFS}
@@ -59,7 +59,7 @@ def simulate(name, daily, claude_by_day, crypto, first, last, window=7, enter=.0
         for key, (S, P, F, V) in crypto.items():
             pack[key] = (S, P, F.fillna(0), F.rolling(window, min_periods=window).mean(), V.rolling(14, min_periods=5).mean())
     curve, us = {}, set(index)
-    days = pd.date_range(first, last) if crypto else index
+    days = pd.date_range(first, last) if crypto or coins else index
     sessions = daily["SPY"].index
     for day in days:
         if day in us:
@@ -71,6 +71,25 @@ def simulate(name, daily, claude_by_day, crypto, first, last, window=7, enter=.0
             book.open_night(account, day, prices, {s: float(nights[s].loc[day]) for s in prices}, note)
             k = sessions.get_loc(day)
             book.pay_financing(account, (sessions[k + 1] - day).days if k + 1 < len(sessions) else 1)
+        for part, (start, end, shares, close, rates) in enumerate(coins or ()):
+            if day not in close.index:
+                continue
+            live = start <= day <= end
+            now, fee = close.loc[day], rates.loc[day]
+            held = {c for c in account["coins"] if c.endswith(f"|{part}")}
+            book.pay_coin_funding(account, {c: fee[c.split("|")[0]] for c in held})
+            wanted, prices = {}, {}
+            for c, v in shares.items():
+                tag = f"{c}|{part}"
+                share = float(v.get(day, 0.0)) if live else 0.0
+                if not share and tag not in held:
+                    continue
+                price = now[c]
+                if not np.isfinite(price):      # no longer listed: out at the last known price
+                    share, price = 0.0, account["coins"][tag]["mark"] if tag in held else np.nan
+                if np.isfinite(price):
+                    wanted[tag], prices[tag] = share, price
+            book.trade_coins(account, day, prices, wanted, dict.fromkeys(wanted, ""))
         if crypto and account["weights"]["funding"]:
             for key in ("old", "new"):
                 use = key == ("old" if day < pd.Timestamp("2023-06-01") else "new")

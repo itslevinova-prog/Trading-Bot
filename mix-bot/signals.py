@@ -17,6 +17,8 @@ EXITS = ("ueber Vortageshoch", "ueber SMA5", "RSI2>70")
 STEPS, GAP, MAX_DAYS = 4, 0.01, 10
 NIGHT_LIMITS, NIGHT_TRENDS = (0.2, 0.3, 0.4), (100, 200)
 MIN_BARS = 260
+COINS, COIN_GAP, COIN_TREND = 30, 0.03, (">SMA200",)   # crypto dips: most traded coins, coin and Bitcoin in an uptrend
+NOT_CRYPTO = ("PAXG", "XAUT", "USDC", "FDUSD", "TUSD", "BUSD", "USDP", "USDE", "USD1", "EUR")
 
 
 def rsi(close, n):
@@ -40,14 +42,14 @@ def conditions(frame):
     return entry, regime, exits
 
 
-def ladder(close, entry, exit_):
+def ladder(close, entry, exit_, gap=GAP):
     """Steps held after every close (0..STEPS) of one rule."""
     held, last, start, out = 0, 0.0, 0, []
     for t, price in enumerate(close):
         if held:
             if exit_[t] or t - start >= MAX_DAYS:
                 held = 0
-            elif held < STEPS and price < last * (1 - GAP):
+            elif held < STEPS and price < last * (1 - gap):
                 held, last = held + 1, price
         elif t and entry[t]:
             held, last, start = 1, price, t
@@ -55,14 +57,24 @@ def ladder(close, entry, exit_):
     return out
 
 
-def dip_share(frame):
-    """Position after every close as a share of the full size of this ETF (0..1)."""
+def dip_share(frame, gap=GAP, regimes=REGIMES, allowed=None):
+    """Position after every close as a share of the full size of this market (0..1).
+    `allowed`: days on which a new position may start (open ones are finished by their own rules)."""
     entry, regime, exits = conditions(frame)
     close = frame.Close.tolist()
-    total = np.zeros(len(close))
-    for e, g, x in itertools.product(ENTRIES, REGIMES, EXITS):
-        total += ladder(close, (entry[e] & regime[g]).tolist(), exits[x].tolist())
-    return pd.Series(total / (STEPS * len(ENTRIES) * len(REGIMES) * len(EXITS)), frame.index)
+    total, fine = np.zeros(len(close)), True if allowed is None else allowed
+    for e, g, x in itertools.product(ENTRIES, regimes, EXITS):
+        total += ladder(close, (entry[e] & regime[g] & fine).tolist(), exits[x].tolist(), gap)
+    return pd.Series(total / (STEPS * len(ENTRIES) * len(regimes) * len(EXITS)), frame.index)
+
+
+def coin_shares(frames, volume, bitcoin):
+    """coin -> dip share per day. `volume`: daily dollar volume, one column per coin; `bitcoin`: its daily closes."""
+    rank = volume.rolling(30, min_periods=20).mean().rank(axis=1, ascending=False)
+    calm = bitcoin > bitcoin.rolling(200, min_periods=100).mean()
+    top = (rank <= COINS).mul(calm.reindex(rank.index).fillna(False), axis=0).astype(bool)
+    return {c: dip_share(f, COIN_GAP, COIN_TREND, top[c].reindex(f.index).fillna(False)) for c, f in frames.items()
+            if len(f) >= 200 and top[c].any() and not c.startswith(NOT_CRYPTO)}
 
 
 def night_share(frame):

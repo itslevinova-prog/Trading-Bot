@@ -1,9 +1,11 @@
-# Claude Treffer Bot und Claude Geld Bot (H-048)
+# Claude-Bots: Treffer, Geld, Nasdaq und Krypto (H-048, H-049)
 
-Zwei Paper-Konten mit je 25’000 USD. Kein echtes Geld, keine Keys, nur gratis Kursdaten (Yahoo Finance, Hyperliquid, öffentliche Binance-Spot-API).
+Vier Paper-Konten mit je 25’000 USD. Kein echtes Geld, keine Keys, nur gratis Kursdaten (Yahoo Finance, Hyperliquid, öffentliche Binance-Spot-API).
 
 - **Claude Treffer Bot:** nur Bausteine mit hoher Trefferquote.
 - **Claude Geld Bot:** alles auf Gewinn, dafür mehr Trades im Minus.
+- **Claude Nasdaq Bot:** nur Nasdaq 100 (QQQ), standhaft (H-049, siehe unten).
+- **Claude Krypto Bot:** nur Krypto, standhaft (H-049, siehe unten).
 
 Stand und Trades mit Begründung: Branch `mix-bot-state`, Datei `mix-bot/REPORT.md`.
 
@@ -56,9 +58,31 @@ Treffer je Baustein: Rücksetzer 92 %, Funding 78 %, Nacht 56 %, Claude Regel 40
 | Krypto-Momentum (`lab4`, `lab9`) | auf Binance gut, auf Hyperliquid 2026 −2 % |
 | Volatilität verkaufen, Monatswechsel (`lab3`, `lab11`) | seit 2018 kaum Vorteil bzw. zu schwach |
 
+## Nur Nasdaq und nur Krypto (H-049)
+
+**Claude Nasdaq Bot:** die US-Rücksetzer von oben, aber nur QQQ, bis 3× Konto.
+**Claude Krypto Bot:** Rücksetzer in den 30 meistgehandelten Hyperliquid-Perpetuals (bis 1× Konto, je Coin höchstens 1/30) plus Funding-Ernte (60 % Kapital). Neue Rücksetzer-Käufe nur, wenn Coin **und** Bitcoin über ihrem 200-Tage-Schnitt stehen; Nachkauf ab −3 %, Verkauf in die Erholung, spätestens nach 10 Tagen.
+
+| Backtest mit dem Live-Code (`check_single.py`) | Nasdaq Bot | Krypto Bot |
+| --- | ---: | ---: |
+| Zeitraum | 6/2001–12/2026 | 7/2020–11/2026 |
+| Rendite pro Jahr | +9,6 % (ab 7/2020: +13,4 %) | +20,7 % |
+| Trefferquote | **92 %** von 459 | **83 %** von 1759 |
+| Monate im Plus | 82 % | 77 % |
+| Grösster Rückgang | 24,1 % (ab 7/2020: 16,7 %) | 7,4 % |
+| 2021 / 22 / 23 / 24 / 25 / 26 | +22 / +6 / +6 / +19 / +13 / +23 % | +70 / 0 / +15 / +31 / +11 / +3 % |
+
+Was dagegen spricht:
+
+- **Nasdaq:** nur rund 18 Trades pro Jahr. Schlechtester Tag −11,9 % (8.8.2011); ein Tag wie 1987 würde bei voller Position rund 60 % kosten. Mit gemischten Tagen bleiben 83 % Treffer, aber kein Gewinn; 0 von 60 Zufallsreihen waren besser als die echte.
+- **Krypto:** Der Gewinn von 2021 kam grösstenteils vom Funding. 2026 brachten die Rücksetzer −1 %, 2022 gab es fast keine Trades. In schwachen Zeiten steht der Bot still.
+- Die erste Krypto-Version (10 Coins, ohne Bitcoin-Bedingung) verlor auf Hyperliquid 2026 rund 5 % und wurde ersetzt. Die neue Version wurde nach 2020–2024 gewählt und auf drei Quellen geprüft (Binance Perpetual, Binance Spot, Hyperliquid), aber nach Blick auf das schlechte Jahr 2026.
+
+Verworfen (rund 190 weitere Varianten, `swing-bot/lab13.py`, `lab14.py`): Nasdaq-Rücksetzer innerhalb des Tages (60–65 % Treffer, aber Verlust), Krypto-Shorts in fallenden Märkten (in 2020/21 deutliche Verluste), Krypto mit 5–20 Coins, Stop-Loss auf Rücksetzer (weniger Gewinn, kaum weniger Risiko).
+
 ## Betrieb
 
-- Workflow `mix-bot.yml`: nach US-Börsenschluss (21:37 UTC) und einmal pro Tag für das Funding (00:19 UTC).
+- Workflow `mix-bot.yml`: nach US-Börsenschluss (21:37 UTC) und einmal pro Tag für Krypto (00:19 UTC).
 - Entscheid mit dem offiziellen Schlusskurs, Ausführung mit der ersten Minute fünf Minuten danach.
 - Not-Aus für neue Einstiege: Datei `mix-bot/STOP` anlegen.
 - Tests: `cd mix-bot && python -m unittest discover -s tests`.
