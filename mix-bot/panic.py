@@ -5,6 +5,8 @@ positions are liquidated. The bot buys five minutes after the signal bar in two 
 the other when 50 % of the fall is recovered, at the latest after twelve hours. Five-minute bars, no stop.
 """
 
+from collections import Counter
+
 import numpy as np
 import pandas as pd
 
@@ -15,6 +17,7 @@ WINDOW, SIGMAS, FALL = 48, 4.0, 0.10
 USUAL, USUAL_MIN = 2016, 1000   # one week of bars for the usual movement
 HOLD = 144                  # bars
 GOALS = (0.25, 0.5)
+NORMAL_FALL, MAX_WEIGHT, LONELY = 0.12, 2.5, 0.5
 NEEDED = USUAL + WINDOW + 2
 
 
@@ -70,19 +73,28 @@ def advance(f, falls, leg, start, end):
         events.append(("in", ts, price, leg["open"]["goal"], fall))
 
 
+def weight(fall, many):
+    """Position size relative to a normal one: larger after deeper falls, half if only one or two coins fall."""
+    return min(MAX_WEIGHT, fall / NORMAL_FALL) * (LONELY if many <= 2 else 1.0)
+
+
 def new_legs(coins):
     return {f"{coin}|{back}": {"open": None, "after": None, "back": back} for coin in coins for back in GOALS}
 
 
 def all_events(frames, legs, start, end):
-    """Events of all coins in time order, exits before entries of the same bar."""
-    out = []
+    """Events of all coins in time order, exits before entries of the same bar. Entries also tell how many coins
+    were in a panic at the same signal bar."""
+    out, falling = [], {coin: signal(f) for coin, f in frames.items()}
+    many = Counter()
+    for coin, f in frames.items():
+        many.update(f.index[np.flatnonzero(falling[coin])].tolist())
     for coin in sorted(frames):
-        falls = signal(frames[coin])
+        falls = falling[coin]
         for back in GOALS:
             key = f"{coin}|{back}"
             leg = legs.setdefault(key, {"open": None, "after": None, "back": back})
-            out += [(e[1], e[0] == "in", key, *e[2:]) for e in advance(frames[coin], falls, leg, start, end)]
+            out += [(e[1], e[0] == "in", key, *e[2:], *([many[e[1] - 2 * BAR]] if e[0] == "in" else [])) for e in advance(frames[coin], falls, leg, start, end)]
     return sorted(out, key=lambda e: e[:3])
 
 

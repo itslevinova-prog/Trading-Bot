@@ -327,11 +327,11 @@ class PanicTest(unittest.TestCase):
 
     def test_account_is_never_overfilled(self):
         a = book.new_account("tag")
-        book.trade_panic(a, [(1, True, f"C{i}|0.25", 10.0, 11.0, .12) for i in range(100)])
+        book.trade_panic(a, [(1, True, f"C{i}|0.25", 10.0, 11.0, .12, 30) for i in range(100)])
         self.assertLessEqual(sum(p["size"] for p in a["panic"].values()), 1.5 * book.equity(a) * 1.001)
         self.assertGreater(len(a["panic"]), 55)
         b = book.new_account("krypto")
-        book.trade_panic(b, [(1, True, "C|0.25", 10.0, 11.0, .12)])
+        book.trade_panic(b, [(1, True, "C|0.25", 10.0, 11.0, .12, 30)])
         self.assertEqual(b["panic"], {})
 
     def test_live_run_replays_and_reports(self):
