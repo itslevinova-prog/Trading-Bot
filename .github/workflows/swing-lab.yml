@@ -31,6 +31,47 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: crypto
-          key: swing-crypto-2026-12-22-v1
+          key: swing-crypto-2026-12-22-v2
+          restore-keys: swing-crypto-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl0.pkl
+          key: swing-hl-0-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl1.pkl
+          key: swing-hl-1-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl2.pkl
+          key: swing-hl-2-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl3.pkl
+          key: swing-hl-3-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl4.pkl
+          key: swing-hl-4-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl5.pkl
+          key: swing-hl-5-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl6.pkl
+          key: swing-hl-6-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl7.pkl
+          key: swing-hl-7-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl8.pkl
+          key: swing-hl-8-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: hl/hl9.pkl
+          key: swing-hl-9-2026-12-22-v1
       - name: Labor
         run: for step in $(cat swing-bot/step.txt); do echo "##### $step"; python -u "swing-bot/$step" daily; done

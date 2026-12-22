@@ -100,7 +100,7 @@ def main():
     rows = []
     for window, enter, leave, places, floor, cost in itertools.product((3, 7, 14), (.0003, .0006, .001, .002), (0.0, .0001, .0003), (5, 10, 20), (1e6, 5e6, 2e7), (.002, .0035)):
         signal = F.rolling(window, min_periods=window).mean()
-        eq, pnl, when, days, coin = harvest(arr(S), arr(P), arr(F), arr(signal), (liquid > floor).to_numpy(), enter, leave, places, .75 / places, cost, .02)
+        eq, pnl, when, days, coin = harvest(arr(S), arr(P), arr(F.fillna(0)), arr(signal), (liquid > floor).to_numpy(), enter, leave, places, .75 / places, cost, .02)
         e = pd.Series(eq, index=idx)
         if len(pnl) < 30:
             continue
