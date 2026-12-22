@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [h032, h033, h036, h037, h040, h041]
+        group: [h041]   # the other strategies are switched off, see DISABLED in tournament/bots.py
     defaults:
       run:
         working-directory: freqtrade

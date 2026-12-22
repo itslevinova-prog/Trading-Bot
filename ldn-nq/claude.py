@@ -26,6 +26,11 @@ TREND_DAYS = 50          # "claude-trend" trades only in the direction of this a
 NIGHT_TREND_DAYS = 200   # "claude-nacht" also holds NQ overnight while it is above this average
 MAX_NIGHT_GAP = 5 * 86_400
 VARIANTS = {"claude": {}, "claude-trend": {"trend": True}, "claude-nacht": {"night": True}}
+# Kept with their history, but without new trades since 22.12.2026.
+RETIRED = {
+    "claude-trend": "kein klarer Vorteil gegenüber dem Claude Regel Bot",
+    "claude-nacht": "Nacht-Positionen laufen im Claude Geld Bot",
+}
 MIN_COVERAGE = 0.95      # half days and data gaps are skipped
 POINT, FEE = CFG["point_value"], CFG["commission_per_side"]
 SLIP = CFG["slippage_ticks"] * CFG["tick"]

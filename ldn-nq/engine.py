@@ -72,6 +72,11 @@ VARIANTS = {
     "3wochen": {"weeks": 3, "filter": True},
     "ohne-filter": {"weeks": 1, "filter": False},
 }
+# Kept with their history, but without new trades since 22.12.2026.
+RETIRED = {
+    "vorwoche": "fand nie genug Muster, darum kein einziger Trade",
+    "3wochen": "fand nie genug Muster, darum kein einziger Trade",
+}
 SIDE_NAME = {"long": "Long (Kauf)", "short": "Short (Wette auf fallend)"}
 
 
@@ -464,6 +469,8 @@ def evaluate_day(nq, es, day, history, now, balances, cfg=CONFIG, kill=False, fi
     events, notes = find_setups(nq, es, day, cfg, upto=now)
     result = {"day": str(day), "events": len(events), "notes": notes, "variants": {}}
     for name, variant in VARIANTS.items():
+        if name in RETIRED:
+            continue
         trades, decisions = run_session(events, history.get(name, {}), variant["filter"], balances[name], cfg, end, kill, final)
         result["variants"][name] = {"trades": trades, "decisions": decisions}
     return result

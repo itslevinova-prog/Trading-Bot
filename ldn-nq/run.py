@@ -15,7 +15,7 @@ import time
 
 import claude
 import engine
-from engine import CONFIG, START_BALANCE, VARIANTS, history_days, learn, london, session_bounds
+from engine import CONFIG, RETIRED, START_BALANCE, VARIANTS, history_days, learn, london, session_bounds
 import market
 from market import MarketDataError
 from report import render
@@ -43,13 +43,14 @@ def new_state():
 
 def build_history(day, now):
     """Pattern statistics per variant from the Tuesday–Friday sessions of the weeks before `day`."""
-    weeks = max(variant["weeks"] for variant in VARIANTS.values())
+    active = {name: variant for name, variant in VARIANTS.items() if name not in RETIRED}
+    weeks = max(variant["weeks"] for variant in active.values())
     days = history_days(day, weeks)
     first, _ = session_bounds(days[0])
     _, last = session_bounds(days[-1])
     data = market.download(first - CONFIG["preload_minutes"] * 60 - 600, last + 60, now)
     stats = {}
-    for name, variant in VARIANTS.items():
+    for name, variant in active.items():
         chosen = history_days(day, variant["weeks"])
         stats[name] = learn(data["nq"], data["es"], chosen)
     return stats, [str(d) for d in days]
@@ -104,6 +105,8 @@ def check_claude(state, now):
     data = market.download(now - market.MAX_AGE, settled, now)
     closes = None
     for name, variant in claude.VARIANTS.items():
+        if name in claude.RETIRED:
+            continue
         if variant and closes is None:
             closes = claude.session_closes(market.download_hourly())
         processed = claude.update(state[name], data["nq"], kill=KILL_FILE.exists(), closes=closes if variant else None,

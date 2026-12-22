@@ -91,6 +91,8 @@ def render(state):
         lines.append("Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).")
     for name, note in (("normal", "Das Profil vorsichtig macht dieselben Trades mit halber Stückzahl."),
                        ("atr", "Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.")):
+        if name in RETIRED and not state["accounts"][name]["open"]:
+            continue
         lines += ["", f"## Offene Positionen (Profil {name})", ""]
         open_trades = state["accounts"][name]["open"]
         if open_trades:

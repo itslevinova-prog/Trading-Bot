@@ -164,6 +164,12 @@ class TrailAndTarget(Base):
 
 
 class VariantD2(Base):
+    def test_d2_is_retired_and_opens_nothing(self):
+        self.tick(WALLETS[:3])
+        self.assertIsNone(self.trade("d2/normal"))
+        self.assertIsNotNone(self.trade("d/normal"))
+
+    @mock.patch("engine.RETIRED", {"a", "b", "c"})
     def test_d2_leaves_when_half_of_the_traders_are_out(self):
         self.tick(WALLETS[:3])
         trade = self.trade("d2/normal")
@@ -192,7 +198,8 @@ class Report(Base):
         self.assertIn("Einsatz 3,00 % des Kontos", text)
         active = text.split("### Aktive Varianten")[1].split("### Stillgelegt")[0]
         self.assertIn("| e ", active)
-        self.assertIn("| d2 ", active)
+        self.assertIn("| d ", active)
+        self.assertNotIn("| d2 ", active)
         self.assertNotIn("| a ", active)
 
 

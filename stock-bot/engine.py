@@ -47,6 +47,10 @@ PROFILES = {
 RETIRED = {
     "aggressiv": "Seit 21.12.2026 stillgelegt: gleiche Trades wie normal, nur mit doppeltem Risiko; "
                  "verdoppelte bis dahin nur den Verlust.",
+    "vorsichtig": "Seit 22.12.2026 stillgelegt: rund −2 % nach 60 Trades, ersetzt durch atr und atr-fokus "
+                  "mit dem Stop aus dem Paper.",
+    "normal": "Seit 22.12.2026 stillgelegt: rund −4 % nach 57 Trades, ersetzt durch atr und atr-fokus "
+              "mit dem Stop aus dem Paper.",
 }
 
 
