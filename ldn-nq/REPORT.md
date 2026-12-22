@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 22.12.2026 13:00 (Schweizer Zeit).
+Letzter Check: 22.12.2026 13:05 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -32,7 +32,7 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 
 ## Heutige Session (2026-12-22)
 
-Status: läuft, Stand 13:00. Vollständige Setups (Sweep + SMT + BOS): 2.
+Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 2.
 
 - 09:53 · vorwoche · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: 2×, Ziel in 50%; nötig ≥ 5× und ≥ 55%)
 - 10:34 · vorwoche · Short (Wette auf fallend) · short|BOS nach 6+ Kerzen|Anlauf 3+ · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
@@ -56,6 +56,7 @@ Status: läuft, Stand 13:00. Vollständige Setups (Sweep + SMT + BOS): 2.
 - 11:19: Sweep von Tief 27841.75 (11:11): Extrem 27829.00 (12.75 Punkte dahinter), zurück innerhalb um 11:19. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
 - 12:38: Ausbruch statt Sweep: Tief 27838.50 (12:26) – 2 Schlusskurse dahinter.
 - 12:38: Sweep von Tief 27829.00 (11:19): Extrem 27822.00 (7.00 Punkte dahinter), zurück innerhalb um 12:38. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 27851.00.
+- 12:53: Setup verfallen: kein BOS innerhalb von 15 Kerzen nach dem Sweep.
 
 </details>
 
