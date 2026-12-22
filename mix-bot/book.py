@@ -1,5 +1,7 @@
 """Paper accounts of the mix bot (H-048): positions, costs and profit. Pure logic, no network access."""
 
+from panic import weight
+
 START_BALANCE = 25_000.0
 # Multiples of the account: US dips (all four ETFs unless `etfs` is given), US nights, Claude rule (H-047),
 # crypto dips (`coins`), panic buying of coins (`panic`, all positions together) and the share of capital in the funding harvest.
@@ -8,11 +10,11 @@ ACCOUNTS = {
     "geld": {"dips": 3.0, "night": 2.0, "claude": 3.0, "funding": 0.2},
     "nasdaq": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.0, "etfs": ["QQQ"]},
     "krypto": {"dips": 0.0, "night": 0.0, "claude": 0.0, "funding": 0.6, "coins": 1.0},
-    "tag": {"dips": 0.0, "night": 0.0, "claude": 3.0, "funding": 0.0, "panic": 1.5},
+    "tag": {"dips": 0.0, "night": 0.0, "claude": 3.0, "funding": 0.0, "panic": 2.0},
 }
 COIN_COST = 0.0008       # per side: taker fee and slippage of the most traded perpetuals
 COIN_PLACES = 30
-PANIC_HALF = 0.025       # of the account per half position, 5 % per coin
+PANIC_HALF = 0.025       # of the account per half position of normal size (panic.weight)
 PANIC_COST = 0.00125     # per side: taker fee and the wide spread during a crash
 ETF_COST = 0.00015       # per side: spread and slippage
 FINANCING = 0.05         # per year on every US position held over night
@@ -98,13 +100,13 @@ def trade_panic(account, events):
     for ts, entry, key, price, *more in events:
         if entry:
             base = equity(account)
-            size = base * PANIC_HALF
+            goal, fall, many = more
+            size = base * PANIC_HALF * weight(fall, many)
             if sum(p["size"] for p in account["panic"].values()) + size > base * limit * (1 + 1e-9):
                 continue
-            goal, fall = more
             account["balance"] -= size * PANIC_COST
             account["panic"][key] = {"ts": ts, "entry": price, "mark": price, "goal": goal, "size": size,
-                                     "reason": f"Panik-Verkauf: {fall:.1%} Absturz in 4 Stunden, über viermal so viel wie üblich. Ziel {goal:.6g}, spätestens nach 12 Stunden raus."}
+                                     "reason": f"Panik-Verkauf: {fall:.1%} Absturz in 4 Stunden, über viermal so viel wie üblich, {many} Coins gleichzeitig. Ziel {goal:.6g}, spätestens nach 12 Stunden raus."}
         elif key in account["panic"]:
             p = account["panic"].pop(key)
             gain = p["size"] * (price / p["entry"] - 1) - p["size"] * PANIC_COST

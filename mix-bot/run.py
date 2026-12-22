@@ -242,6 +242,7 @@ def load(directory):
     state.setdefault("panic_legs", {})
     for name in book.ACCOUNTS:
         account = state["accounts"].setdefault(name, book.new_account(name, ADDED.get(name, state["since"])))
+        account["weights"] = book.ACCOUNTS[name]     # sizes always come from the code
         account.setdefault("coins", {})
         account.setdefault("panic", {})
         account.setdefault("since", state["since"])
