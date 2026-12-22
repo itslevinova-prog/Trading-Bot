@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 22.12.2026 13:05 (Schweizer Zeit).
+Letzter Check: 22.12.2026 13:10 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -10,7 +10,7 @@ Letzter Check: 22.12.2026 13:05 (Schweizer Zeit).
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | vorwoche | Muster aus Di–Fr der Vorwoche (wie in der Vorlage) | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
 | 3wochen | Muster aus Di–Fr der letzten 3 Wochen | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
-| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’264.75 USD | +1,06% | 4 | 1 | 2 | 0 |
+| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’432.70 USD | +1,73% | 6 | 2 | 3 | 0 |
 | **Claude Regel Bot** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
 | **Claude Regel Bot Trend** (seit 2026-12-22) | wie Claude Regel Bot, aber nur in Richtung des 50-Tage-Trends | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
 | **Claude Regel Bot Nacht** (seit 2026-12-23) | wie Claude Regel Bot, zusätzlich über Nacht Long, solange NQ über dem 200-Tage-Schnitt schliesst | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
@@ -32,7 +32,7 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 
 ## Heutige Session (2026-12-22)
 
-Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 2.
+Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 2.
 
 - 09:53 · vorwoche · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: 2×, Ziel in 50%; nötig ≥ 5× und ≥ 55%)
 - 10:34 · vorwoche · Short (Wette auf fallend) · short|BOS nach 6+ Kerzen|Anlauf 3+ · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
@@ -57,6 +57,7 @@ Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 2.
 - 12:38: Ausbruch statt Sweep: Tief 27838.50 (12:26) – 2 Schlusskurse dahinter.
 - 12:38: Sweep von Tief 27829.00 (11:19): Extrem 27822.00 (7.00 Punkte dahinter), zurück innerhalb um 12:38. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 27851.00.
 - 12:53: Setup verfallen: kein BOS innerhalb von 15 Kerzen nach dem Sweep.
+- 12:59: Sweep von Tief 27822.00 (12:38): Extrem 27820.50 (1.50 Punkte dahinter), zurück innerhalb um 12:59. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 27841.50.
 
 </details>
 
@@ -82,6 +83,20 @@ Vergleichs-Sessions: 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-08,
 
 
 ## Letzte 15 Trades mit Begründung
+
+### 2026-12-22 · ohne-filter · Short (Wette auf fallend) · 169.00 USD (+0.67 R)
+
+- **Einstieg:** 22.12.2026 10:34, 2 MNQ zu 27907.25
+- **Warum:** Liquidity Sweep am wichtigen Hoch bei 27948.25 (09:17), Extrem 27949.75, Kurs um 10:25 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 10:33: Schlusskurs 27906.75 unter dem letzten Swing 27907.00, 8 Kerzen nach dem Sweep. Muster «short|BOS nach 6+ Kerzen|Anlauf 3+»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 27907.25, Stop 27950.25 (hinter dem Sweep), Ziel 27864.25 (1:1), Break-Even ab 27885.75 → Stop auf 27905.10.
+- **Break-Even:** aktiviert 10:40, Stop auf 27905.10
+- **Ausstieg:** 22.12.2026 10:49 zu 27864.25 – Ziel 1:1 erreicht
+
+### 2026-12-22 · ohne-filter · Long (Kauf) · -1.05 USD (-0.00 R)
+
+- **Einstieg:** 22.12.2026 09:53, 6 MNQ zu 27895.25
+- **Warum:** Liquidity Sweep am wichtigen Tief bei 27877.75 (09:46), Extrem 27877.50, Kurs um 09:51 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 09:52: Schlusskurs 27896.50 über dem letzten Swing 27896.00, 1 Kerzen nach dem Sweep. Muster «long|BOS nach 0-2 Kerzen|Anlauf <3»: in den Vergleichs-Sessions 2× aufgetreten, Ziel 1:1 in 50% erreicht. Einstieg sofort in der nächsten Kerze zu 27895.25, Stop 27877.00 (hinter dem Sweep), Ziel 27913.50 (1:1), Break-Even ab 27904.38 → Stop auf 27896.16.
+- **Break-Even:** aktiviert 09:57, Stop auf 27896.16
+- **Ausstieg:** 22.12.2026 10:00 zu 27895.91 – Break-Even-Stop im Plus erreicht (+5 % des Risikos)
 
 ### 2026-12-21 · ohne-filter · Short (Wette auf fallend) · -2.45 USD (-0.01 R)
 
