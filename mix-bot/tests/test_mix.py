@@ -328,11 +328,24 @@ class PanicTest(unittest.TestCase):
     def test_account_is_never_overfilled(self):
         a = book.new_account("tag")
         book.trade_panic(a, [(1, True, f"C{i}|0.25", 10.0, 11.0, .12, 30) for i in range(100)])
-        self.assertLessEqual(sum(p["size"] for p in a["panic"].values()), 1.5 * book.equity(a) * 1.001)
-        self.assertGreater(len(a["panic"]), 55)
+        self.assertLessEqual(sum(p["size"] for p in a["panic"].values()), 2 * book.equity(a) * 1.001)
+        self.assertGreater(len(a["panic"]), 75)
         b = book.new_account("krypto")
         book.trade_panic(b, [(1, True, "C|0.25", 10.0, 11.0, .12, 30)])
         self.assertEqual(b["panic"], {})
+
+    def test_deeper_and_broader_falls_get_more_money(self):
+        self.assertAlmostEqual(panic.weight(.12, 10), 1.0)
+        self.assertAlmostEqual(panic.weight(.18, 10), 1.5)
+        self.assertAlmostEqual(panic.weight(.60, 10), 2.5)
+        self.assertAlmostEqual(panic.weight(.12, 2), 0.5)
+        a, f = book.new_account("tag"), self.bars()
+        both = panic.all_events({c: f for c in ("AAA", "BBB", "CCC")}, {}, self.START, int(f.index[-1]))
+        self.assertEqual({e[6] for e in both if e[1]}, {3})
+        self.assertEqual({e[6] for e in self.events(f) if e[1]}, {1})
+        book.trade_panic(a, [e for e in both if e[1]][:1])
+        size, fall = next(iter(a["panic"].values()))["size"], both[0][5]
+        self.assertAlmostEqual(size, book.START_BALANCE * book.PANIC_HALF * fall / .12)
 
     def test_live_run_replays_and_reports(self):
         f = self.bars()

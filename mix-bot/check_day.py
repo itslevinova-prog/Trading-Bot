@@ -20,7 +20,7 @@ def coins():
     return out, set(old), set(new)
 
 
-def simulate(events, trades, weights=(3., 1.5), first="2020-02-01", last="2026-12-18"):
+def simulate(events, trades, weights=(3., 2.), first="2020-02-01", last="2026-12-18"):
     book.ACCOUNTS["probe"] = {"dips": 0., "night": 0., "claude": weights[0], "funding": 0., "panic": weights[1]}
     account, curve, by_day = book.new_account("probe"), {}, defaultdict(list)
     for e in events:
@@ -47,28 +47,30 @@ def main():
     trades = claude_trades("2020-01-05")
     span = lambda fs: panic.all_events(fs, {}, min(int(f.index[0]) for f in fs.values()), max(int(f.index[-1]) for f in fs.values()))  # noqa: E731
     events = span(frames)
-    print(len(events), "Ereignisse")
-    print("NUR KRYPTO", text(*simulate(events, {}, (0., 1.5))))
-    print("  nur die 16 Coins der Suche", text(*simulate([e for e in events if e[2].split("|")[0] in seen], {}, (0., 1.5))))
-    print("  nur die 20 Holdout-Coins  ", text(*simulate([e for e in events if e[2].split("|")[0] in unseen], {}, (0., 1.5))))
     crash = pd.Timestamp("2025-10-10").timestamp()
-    print("  ohne 10./11.10.2025       ", text(*simulate([e for e in events if not crash <= e[0] < crash + 2 * 86400], {}, (0., 1.5))))
-    print("NUR NASDAQ 3x", text(*simulate([], trades, (3., 0.))))
-    for w in ((3., 1.5), (2., 1.5), (4., 1.5), (3., 3.)):
-        book.PANIC_HALF = .025 * w[1] / 1.5
-        a, e = simulate(events, trades, w)
-        print(f"ZUSAMMEN Nasdaq {w[0]:g}x, Krypto {w[1]:g}x", text(a, e))
+    calm = [e for e in events if not crash <= e[0] < crash + 2 * 86400]
+    new = book.weight
+    for label, rule, limit in (("ALT  (immer 5 %, max 1,5x)", lambda fall, many: 1., 1.5), ("NEU  (nach Tiefe und Breite, max 2x)", new, 2.)):
+        book.weight = rule
+        print(f"\n{label}")
+        print("  nur Krypto                 ", text(*simulate(events, {}, (0., limit))))
+        print("  nur Krypto ohne 10.10.2025 ", text(*simulate(calm, {}, (0., limit))))
+        a, e = simulate(events, trades, (3., limit))
+        print("  mit Nasdaq 3x              ", text(a, e))
         print(dice(e))
-    book.PANIC_HALF = .025
-    a, e = simulate(events, trades)
-    t = pd.DataFrame(a["closed"])
-    t["day"] = pd.to_datetime(t.exit_ts, unit="s")
-    for start in ("2025-12-19", "2026-11-19"):
-        q = t[t.day >= start]
-        print(f"seit {start}: Konto {e.iloc[-1] / e[:start].iloc[-2] - 1:+.1%}", {b: f"{(g.pnl > 0).sum()}/{len(g)} im Plus, {g.pnl.sum() / q.pnl.sum():.0%} des Gewinns" for b, g in q.groupby("block")})
-    print("Monate 2026", {str(k.date())[:7]: f"{v:+.1%}" for k, v in (e.resample("ME").last().pct_change()["2026"]).items()})
-    book.PANIC_COST, book.FUTURE_FEE = .0025, .0002
-    print("KOSTEN DOPPELT", text(*simulate(events, trades)))
+        a2, e2 = simulate(calm, trades, (3., limit))
+        print("  mit Nasdaq, ohne 10.10.2025", text(a2, e2))
+        t = pd.DataFrame(a["closed"])
+        t["day"] = pd.to_datetime(t.exit_ts, unit="s")
+        for start in ("2025-12-19", "2026-11-19"):
+            q = t[t.day >= start]
+            print(f"  seit {start}: Konto {e.iloc[-1] / e[:start].iloc[-2] - 1:+.1%}", {b: f"{(g.pnl > 0).sum()}/{len(g)} im Plus, {g.pnl.sum() / q.pnl.sum():.0%} des Gewinns" for b, g in q.groupby("block")})
+        q = t[t.block == "panic"]
+        print("  Krypto-Einsatz je Haelfte im Schnitt", f"{(q['size'] / 25000).median():.3f}", "schlechtester Einzeltrade", f"{q.pct.min():+.1%}")
+        costs = book.PANIC_COST, book.FUTURE_FEE
+        book.PANIC_COST, book.FUTURE_FEE = .0025, .0002
+        print("  Kosten hoeher              ", text(*simulate(events, trades, (3., limit))))
+        book.PANIC_COST, book.FUTURE_FEE = costs
 
 
 if __name__ == "__main__":
