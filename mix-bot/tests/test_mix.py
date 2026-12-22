@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import book  # noqa: E402
 import feeds  # noqa: E402
+import panic  # noqa: E402
 import report  # noqa: E402
 import run  # noqa: E402
 import signals  # noqa: E402
@@ -71,7 +72,7 @@ class BookTest(unittest.TestCase):
 
     def test_capital_is_never_used_twice(self):
         for w in book.ACCOUNTS.values():
-            self.assertLessEqual((w["dips"] + w["night"] + w["claude"]) / 10 + w.get("coins", 0) / 3 + w["funding"], 1 + 1e-9)
+            self.assertLessEqual((w["dips"] + w["night"] + w["claude"]) / 10 + (w.get("coins", 0) + w.get("panic", 0)) / 3 + w["funding"], 1 + 1e-9)
         self.assertEqual(book.COIN_PLACES, signals.COINS)
 
     def test_dip_in_steps(self):
@@ -186,9 +187,11 @@ class RunTest(unittest.TestCase):
 
     def test_failed_download_changes_nothing(self):
         with mock.patch.object(run, "save"), mock.patch.object(feeds, "daily", side_effect=feeds.FeedError("x")), mock.patch.object(feeds, "crypto", side_effect=feeds.FeedError("x")), mock.patch.object(feeds, "perps", side_effect=feeds.FeedError("x")):
-            state = run.run(Path("unused"), self.now)
-        self.assertEqual(state["notes"], ["US-Teil", "Funding", "Krypto-Rücksetzer"])
-        self.assertEqual([book.equity(a) for a in state["accounts"].values()], [book.START_BALANCE] * 4)
+            state = run.new_state() | {"panic_until": self.now - 86_400}
+            with mock.patch.object(run, "load", return_value=state):
+                state = run.run(Path("unused"), self.now)
+        self.assertEqual(state["notes"], ["US-Teil", "Funding", "Krypto-Rücksetzer", "Panik-Käufe"])
+        self.assertEqual([book.equity(a) for a in state["accounts"].values()], [book.START_BALANCE] * 5)
         self.assertIn("fehlten Kursdaten", report.render(state))
 
     def test_report_explains_positions_and_trades(self):
@@ -260,8 +263,8 @@ class RunTest(unittest.TestCase):
         for name in run.ADDED:
             del state["accounts"][name]
         for a in state["accounts"].values():
-            del a["coins"], a["since"]
-        del state["coins_day"], state["coins_paid_until"]
+            del a["coins"], a["since"], a["panic"]
+        del state["coins_day"], state["coins_paid_until"], state["panic_until"], state["panic_legs"]
         state["accounts"]["geld"]["balance"] = 26_000.0
         with tempfile.TemporaryDirectory() as folder:
             Path(folder, "state.json").write_text(json.dumps(state), encoding="utf-8")
@@ -273,6 +276,83 @@ class RunTest(unittest.TestCase):
     def test_spot_symbol(self):
         self.assertEqual(feeds.spot_symbol("kPEPE"), ("PEPEUSDT", 1000.0))
         self.assertEqual(feeds.spot_symbol("BTC"), ("BTCUSDT", 1.0))
+
+
+class PanicTest(unittest.TestCase):
+    START = 1_800_000_000
+
+    def bars(self, crash_at=2_200, fall=.15, back=.1, n=2_600):
+        """Quiet market, a crash within one hour, then a slow recovery."""
+        rng = np.random.default_rng(1)
+        steps = rng.normal(0, .0005, n)
+        steps[crash_at:crash_at + 12] = np.log(1 - fall) / 12
+        steps[crash_at + 12:crash_at + 72] = np.log(1 + back) / 60
+        close = 100 * np.exp(np.cumsum(steps))
+        start = np.r_[100, close[:-1]]
+        return panic.frame(pd.DataFrame({"Open": start, "High": np.maximum(start, close), "Low": np.minimum(start, close), "Close": close},
+                                        range(self.START, self.START + n * 300, 300)))
+
+    def events(self, f, legs=None, start=None, end=None):
+        return panic.all_events({"AAA": f}, {} if legs is None else legs, start or self.START, end or int(f.index[-1]))
+
+    def test_buys_after_the_fall_and_sells_both_halves_at_their_goal(self):
+        f = self.bars()
+        events = self.events(f)
+        self.assertEqual([e[1] for e in events], [True, True, False, False])
+        signal = int(np.flatnonzero(panic.signal(f))[0])
+        self.assertEqual(events[0][0], int(f.index[signal + 2]))                 # five minutes after the signal bar has closed
+        self.assertGreaterEqual(events[0][5], .10)
+        self.assertEqual([e[4] for e in events[2:]], ["25% des Absturzes aufgeholt", "50% des Absturzes aufgeholt"])
+        a = book.new_account("tag")
+        book.trade_panic(a, events)
+        self.assertEqual((a["panic"], len(a["closed"])), ({}, 2))
+        self.assertAlmostEqual(a["balance"], book.START_BALANCE + sum(t["pnl"] for t in a["closed"]), 6)
+        self.assertGreater(a["balance"], book.START_BALANCE)
+
+    def test_no_recovery_is_closed_after_twelve_hours(self):
+        events = self.events(self.bars(back=0.0))
+        self.assertEqual({e[4] for e in events if not e[1]}, {"nach 12 Stunden geschlossen"})
+        self.assertEqual({e[0] for e in events if not e[1]}.pop() - events[0][0], 12 * 3600)
+
+    def test_small_falls_are_ignored(self):
+        self.assertEqual(self.events(self.bars(fall=.08)), [])
+
+    def test_result_does_not_depend_on_the_run_times(self):
+        f, legs, got, t = self.bars(), {}, [], self.START
+        while t < f.index[-1]:
+            end = min(int(f.index[-1]), t + 7 * 300)
+            got += self.events(f.loc[:end], legs, t, end)
+            t = end
+        self.assertEqual(got, self.events(f))
+
+    def test_account_is_never_overfilled(self):
+        a = book.new_account("tag")
+        book.trade_panic(a, [(1, True, f"C{i}|0.25", 10.0, 11.0, .12) for i in range(100)])
+        self.assertLessEqual(sum(p["size"] for p in a["panic"].values()), 1.5 * book.equity(a) * 1.001)
+        self.assertGreater(len(a["panic"]), 55)
+        b = book.new_account("krypto")
+        book.trade_panic(b, [(1, True, "C|0.25", 10.0, 11.0, .12)])
+        self.assertEqual(b["panic"], {})
+
+    def test_live_run_replays_and_reports(self):
+        f = self.bars()
+        rows = [(int(t), *r) for t, r in zip(f.index, f.to_numpy())]
+        now = int(f.index[2_230]) + 300
+        state = run.new_state()
+        with mock.patch.object(feeds, "perps", return_value=dict.fromkeys(panic.COINS)), \
+                mock.patch.object(feeds, "five_minutes", side_effect=lambda c, start, now: [r for r in rows if start <= r[0] <= now - 300]):
+            run.check_panic(state, now - 100 * 300)
+            self.assertEqual(state["accounts"]["tag"]["panic"], {})               # the first run never looks back
+            run.check_panic(state, now)
+            held = state["accounts"]["tag"]["panic"]
+            self.assertGreater(len(held), 25)
+            state = json.loads(json.dumps(state))
+            self.assertIn("Panik-Kauf", report.render(state | {"last_check": now}))
+            run.check_panic(state, int(f.index[-1]) + 300)
+        a = state["accounts"]["tag"]
+        self.assertEqual(a["panic"], {})
+        self.assertTrue(all(t["pnl"] > 0 for t in a["closed"]))
+        self.assertIn("Panik-Käufe (Krypto)", report.render(state | {"last_check": now}))
 
 
 if __name__ == "__main__":
