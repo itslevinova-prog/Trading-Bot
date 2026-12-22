@@ -80,6 +80,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: crypto5m
-          key: swing-crypto5m-2026-12-21-v1
+          key: swing-crypto5m-2026-12-21-v2
+          restore-keys: swing-crypto5m-2026-12-21-v1
       - name: Labor
         run: for step in $(cat swing-bot/step.txt); do echo "##### $step"; python -u "swing-bot/$step" daily; done
