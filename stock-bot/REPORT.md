@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 16:08 (Schweizer Zeit).
+Letzter Check: 22.12.2026 16:11 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,16%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,20%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’138.13 USD | +1,38% | 9 | 22% | 3 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’116.13 USD | +1,16% | 10 | 20% | 2 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 1 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -46,13 +46,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.65 |
-| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 158.00 |
-| CRM | Short (Wette auf fallend) | 28 | 154.45 | 155.21 | 154.73 |
+| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.72 |
+| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 158.03 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### CRM · Short (Wette auf fallend) · -21.99 USD
+
+- **Einstieg:** 22.12.2026 16:02, 28 Stück zu 154.45 USD
+- **Warum:** Aktie im Fokus (Rang 4/20): Volumen der ersten 5 Minuten 1.6× so hoch wie normal; erste Kerze gefallen (-0.40%). Short unter dem Tief der ersten 5 Minuten (154.48 USD), Einstieg 154.45 USD, Stop 155.21 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 22.12.2026 16:11 zu 155.24 USD – Stop erreicht
 
 ### KO · Short (Wette auf fallend) · -47.42 USD
 
