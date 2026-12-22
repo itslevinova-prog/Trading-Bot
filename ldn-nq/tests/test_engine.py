@@ -2,6 +2,7 @@ import sys
 from datetime import date, datetime, time as dtime, timezone
 from pathlib import Path
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -230,6 +231,22 @@ class StateTest(unittest.TestCase):
         text = render(state)
         self.assertIn("London-Session NQ", text)
         self.assertIn("Ziel 1:1 erreicht", text)
+
+    def test_retired_variants_do_not_trade_but_stay_in_the_report(self):
+        nq, es = scenario()
+        state = run.new_state()
+        result = engine.evaluate_day(nq, es, DAY, {}, session_bounds(DAY)[1], state["balances"], final=True)
+        self.assertEqual(set(result["variants"]), {"ohne-filter"})
+        with mock.patch.object(run.market, "download", return_value={"nq": [], "es": []}), \
+                mock.patch.object(run.market, "download_hourly") as hourly:
+            run.check_claude(state, session_bounds(DAY)[1])
+        hourly.assert_not_called()          # only the retired variants need the long trend
+        text = render(state)
+        active, off = text.split("Stillgelegt seit 22.12.2026")
+        self.assertIn("**Claude Regel Bot**", active)
+        self.assertNotIn("| vorwoche |", active)
+        for name in ("vorwoche", "3wochen", "Claude Regel Bot Trend", "Claude Regel Bot Nacht"):
+            self.assertIn(f"- {name}:", off)
 
 
 if __name__ == "__main__":

@@ -28,6 +28,8 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 
 ## Claude Regel Bot (Variante `claude`, H-047)
 
+**Stillgelegt seit 22.12.2026** (keine neuen Trades, Verlauf bleibt): `vorwoche`, `3wochen`, `claude-trend`, `claude-nacht`. Aktiv sind `ohne-filter` und `claude`.
+
 Im Bericht heissen die Varianten «Claude Regel Bot» (`claude`), «Claude Regel Bot Trend» (`claude-trend`) und «Claude Regel Bot Nacht» (`claude-nacht`).
 
 Auf Wunsch des Repo-Besitzers: eigene Variante, die profitabel sein soll. Die Varianten des Traders bleiben unverändert.

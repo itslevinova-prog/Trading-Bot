@@ -34,6 +34,15 @@ DISABLED = {
              "95 Trades mit −668 USDT über alle Profile (Kauf meist am Top eines Pumps).",
     "H_035": "Am 21.12.2026 abgeschaltet: Keine kostenlose Live-Funding-Quelle, die von "
              "GitHub-Runnern erreichbar ist, deshalb konnte der Bot nie einsteigen.",
+    # Aufgeräumt am 22.12.2026 (Wunsch Repo-Besitzer). Wieder einschalten: Zeile hier
+    # löschen und die Gruppe in freqtrade-tournament.yml eintragen.
+    "H_032": "Am 22.12.2026 abgeschaltet: Backtest nicht bestanden (Stresstest negativ). Die Idee "
+             "„nach Abstürzen kaufen“ läuft besser im Claude Daytrading Bot.",
+    "H_033": "Am 22.12.2026 abgeschaltet: Backtest nicht bestanden (2020–2023 Profit-Faktor 0,80).",
+    "H_036": "Am 22.12.2026 abgeschaltet: Backtest nicht bestanden (2020–2023 in jedem Jahr im Minus).",
+    "H_037": "Am 22.12.2026 abgeschaltet: Backtest nicht bestanden (2023 Profit-Faktor 0,85).",
+    "H_040": "Am 22.12.2026 abgeschaltet: Test 2022 −18,5 %; Momentum am Tag war bei Krypto auch in "
+             "432 Varianten nicht stabil (H-050). Auf dem Nasdaq läuft die Idee im Claude Daytrading Bot.",
 }
 MAX_OPEN = {"vorsichtig": 2, "normal": 3, "aggressiv": 4, "fix2": 3}
 # H-041 KI-Bot: fixed list of 20 liquid coins (FreqAI trains one model per coin).

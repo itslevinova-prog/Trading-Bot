@@ -3,7 +3,8 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from engine import CONFIG, SIDE_NAME, START_BALANCE, VARIANTS
+import claude
+from engine import CONFIG, RETIRED, SIDE_NAME, START_BALANCE, VARIANTS
 
 CH = ZoneInfo("Europe/Zurich")
 EXIT = {
@@ -78,18 +79,25 @@ def render(state):
         "| Variante | Regel | Kontostand | Rendite | Trades | Ziel erreicht | Break-Even | Stop |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for name in VARIANTS:
+    for name in [n for n in VARIANTS if n not in RETIRED]:
         trades = [t for t in state["closed"] if t["variant"] == name]
         count = {reason: sum(t["exit_reason"] == reason for t in trades) for reason in ("target", "breakeven", "stop")}
         balance = state["balances"][name]
         lines.append(f"| {name} | {VARIANT_TEXT[name]} | {money(balance)} | {pct(balance / START_BALANCE - 1)} | "
                      f"{len(trades)} | {count['target']} | {count['breakeven']} | {count['stop']} |")
-    books = {name: state[name] for name in CLAUDE_TEXT if name in state}
+    books = {name: state[name] for name in CLAUDE_TEXT if name in state and name not in claude.RETIRED}
     for name, book in books.items():
         trades = book["closed"]
         lines.append(f"| **{CLAUDE_NAME[name]}** (seit {book['since']}) | {CLAUDE_TEXT[name]} | {money(book['balance'])} | "
                      f"{pct(book['balance'] / START_BALANCE - 1)} | {len(trades)} | – | – | "
                      f"{sum(t['exit_reason'] == 'stop' for t in trades)} |")
+    lines += ["", "Stillgelegt seit 22.12.2026 (keine neuen Trades):", ""]
+    for name, reason in RETIRED.items():
+        count = sum(t["variant"] == name for t in state["closed"])
+        lines.append(f"- {name}: {reason} · {money(state['balances'][name])}, {count} Trades")
+    for name, reason in claude.RETIRED.items():
+        if name in state:
+            lines.append(f"- {CLAUDE_NAME[name]}: {reason} · {money(state[name]['balance'])}, {len(state[name]['closed'])} Trades")
     for name, book in books.items():
         lines += claude_section(name, book)
     today = state.get("today")
@@ -114,11 +122,12 @@ def render(state):
             lines += ["", "<details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>", ""]
             lines += [f"- {when(note['ts'], '%H:%M')}: {note['text']}" for note in result["notes"]]
             lines += ["", "</details>"]
+        learned = [name for name in ("vorwoche", "3wochen") if name not in RETIRED]
         lines += ["", "### Gelernte Muster", "",
                   f"Vergleichs-Sessions: {', '.join(today['history_days'])}. Ein Muster wird nur gehandelt, wenn es "
                   f"mindestens {CONFIG['min_samples']}× vorkam und in mindestens {CONFIG['min_tp_rate']:.0%} der Fälle "
-                  "das Ziel 1:1 erreichte.", ""]
-        for name in ("vorwoche", "3wochen"):
+                  "das Ziel 1:1 erreichte.", ""] if learned else [""]
+        for name in learned:
             stats = today["stats"].get(name, {})
             lines += [f"**{name}:** " + (f"{sum(e['n'] for e in stats.values())} Setups in {len(stats)} Mustern"
                                           if stats else "keine vollständigen Setups gefunden"), ""]

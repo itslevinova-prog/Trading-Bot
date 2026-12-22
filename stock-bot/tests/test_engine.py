@@ -2,6 +2,7 @@ import sys
 from datetime import date, datetime, time as dtime, timedelta
 from pathlib import Path
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -71,6 +72,10 @@ class SelectTests(unittest.TestCase):
 
 class StepTests(unittest.TestCase):
     def setUp(self):
+        # The rules of vorsichtig and normal stay tested although both are retired since 22.12.2026.
+        patch = mock.patch.object(engine, "RETIRED", {"aggressiv": engine.RETIRED["aggressiv"]})
+        patch.start()
+        self.addCleanup(patch.stop)
         self.state = new_state()
         roll_day(self.state, DAY)
         bars5m = {"UP": history((100, 102, 99.5, 101.5, 400_000)), "DOWN": history((100, 100.5, 97, 97.5, 250_000))}
@@ -184,6 +189,21 @@ class StepTests(unittest.TestCase):
         # The tight ATR stop (0.20 USD) is already hit inside the 9:40 candle.
         self.assertEqual({t["exit_reason"] for t in self.state["closed"] if t["account"] == "normal"}, {"close"})
         self.assertIn("Aktien im Fokus", render(self.state))
+
+
+class RetiredTests(unittest.TestCase):
+    def test_only_the_atr_profiles_still_trade(self):
+        state = new_state()
+        roll_day(state, DAY)
+        bars5m = {"UP": history((100, 102, 99.5, 101.5, 400_000))}
+        set_plan(state, select(DAY, bars5m, {"UP": daily()}))
+        for now in range(ts(DAY, 9, 36), ts(DAY, 9, 42) + 1, 60):
+            step(state, now, {"UP": [minute(9, 40, 101.9, 102.5, 101.95, 102.4)]})
+        self.assertEqual({name for name, a in state["accounts"].items() if a["open"]}, {"atr", "atr-fokus"})
+        active, off = render(state).split("### Stillgelegt")
+        self.assertNotIn("| normal |", active)
+        self.assertIn("| normal |", off)
+        self.assertNotIn("(Profil normal)", off)
 
 
 if __name__ == "__main__":

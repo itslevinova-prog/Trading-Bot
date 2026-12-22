@@ -63,8 +63,9 @@ def required_holders(variant, wallets):
 # mostly jumped in and out within the hour, which lost money after fees.
 CRYPTO_ONLY = {"a", "c"}
 # a, b and c lost money (mostly through their own stops): no new trades, open ones run out.
-RETIRED = {"a", "b", "c"}
-RETIRED_SINCE = "16.12.2026"
+# d2 (22.12.2026): same entries as d, but its earlier exit did worse in the exit lab (-1,19 % against -0,68 %).
+RETIRED = {"a", "b", "c", "d2"}
+RETIRED_SINCE = "16.12.2026, d2 seit 22.12.2026"
 COOLDOWN = DAY  # after an exit, majority variants wait a day before re-entering the same position
 BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05

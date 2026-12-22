@@ -10,7 +10,24 @@ import bots as tournament_bots  # noqa: E402
 import report  # noqa: E402
 
 
-def test_all_hypotheses_run_in_all_profiles():
+OFF = ("H_032", "H_033", "H_036", "H_037", "H_040")  # switched off on 22.12.2026
+
+
+def switch_on(monkeypatch, *names):
+    for name in names:
+        monkeypatch.delitem(tournament_bots.DISABLED, name)
+
+
+def test_only_the_ki_bot_is_active():
+    assert {b["strategy"] for b in tournament_bots.bots()} == {"H_041"}
+    assert set(OFF) <= set(tournament_bots.DISABLED)
+    workflow = Path(__file__).resolve().parents[2] / ".github/workflows/freqtrade-tournament.yml"
+    if workflow.exists():
+        assert "group: [h041]" in workflow.read_text()
+
+
+def test_all_hypotheses_run_in_all_profiles(monkeypatch):
+    switch_on(monkeypatch, *OFF)
     entries = tournament_bots.bots()
     assert len(entries) == 18
     assert {b["strategy"] for b in entries} == {"H_032", "H_033", "H_036", "H_037", "H_040", "H_041"}
@@ -21,7 +38,8 @@ def test_all_hypotheses_run_in_all_profiles():
     assert "H_035" in tournament_bots.DISABLED  # no free live funding source
 
 
-def test_h040_uses_three_score_profiles_and_the_spot_blacklist():
+def test_h040_uses_three_score_profiles_and_the_spot_blacklist(monkeypatch):
+    switch_on(monkeypatch, "H_040")
     h040 = [bot for bot in tournament_bots.bots() if bot["strategy"] == "H_040"]
     assert {bot["profile"] for bot in h040} == {"vorsichtig", "normal", "aggressiv"}
     assert "H_039" in tournament_bots.DISABLED
@@ -40,6 +58,7 @@ def test_h040_uses_three_score_profiles_and_the_spot_blacklist():
 
 
 def test_report_marks_shadow_bots_and_eliminates(tmp_path, monkeypatch):
+    switch_on(monkeypatch, "H_033")
     monkeypatch.setattr(report, "price", lambda pair: None)
     db = tmp_path / "H_033-normal.sqlite"
     with sqlite3.connect(db) as conn:
