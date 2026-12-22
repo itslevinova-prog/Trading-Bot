@@ -1,6 +1,6 @@
 # Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 22.12.2026 11:36 (Schweizer Zeit), letzte US-Session: noch keine.
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 22.12.2026 12:38 (Schweizer Zeit), letzte US-Session: noch keine.
 
 | Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ Start: 2026-12-22
 | Baustein | Einsatz | Trades | Treffer | Gewinn |
 | --- | --- | ---: | ---: | ---: |
 | Claude Regel (Nasdaq) | bis 3× Konto | 0 | – | 0.00 USD |
-| Panik-Käufe (Krypto) | bis 1.5× Konto | 0 | – | 0.00 USD |
+| Panik-Käufe (Krypto) | bis 2× Konto | 0 | – | 0.00 USD |
 
 **Offen**
 
@@ -99,6 +99,8 @@ Noch keine fertigen Trades.
 Funding-Markt heute: 39 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätze pro Tag: ZRO 0.035%, SKY 0.030%, PUMP 0.030%, FOGO 0.030%, LINK 0.029%.
 
 Krypto-Rücksetzer heute: 60 Coins geprüft, 0 mit aktiven Kauf-Stufen. Bitcoin ist unter dem 200-Tage-Schnitt, darum keine neuen Käufe.
+
+Panik-Käufe: 33 Coins geprüft bis 22.12.2026 12:35. Grösste Bewegungen der letzten 4 Stunden: DOT -0,60%, POL -0,28%, ARB +0,37%. Gekauft wird erst ab −10 %.
 
 ## Gut zu wissen
 
