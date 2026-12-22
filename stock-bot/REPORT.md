@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 16:23 (Schweizer Zeit).
+Letzter Check: 22.12.2026 16:25 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,53%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,47%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’116.13 USD | +1,16% | 10 | 20% | 3 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’099.20 USD | +0,99% | 11 | 18% | 2 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 1 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -46,13 +46,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 56.11 |
-| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.35 |
-| PLTR | Long (Kauf) | 20 | 206.26 | 205.46 | 206.22 |
+| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 56.01 |
+| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.19 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### PLTR · Long (Kauf) · -16.93 USD
+
+- **Einstieg:** 22.12.2026 16:23, 20 Stück zu 206.26 USD
+- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.5× so hoch wie normal; erste Kerze gestiegen (+0.56%). Kauf über dem Hoch der ersten 5 Minuten (206.22 USD), Einstieg 206.26 USD, Stop 205.46 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 22.12.2026 16:25 zu 205.41 USD – Stop erreicht
 
 ### CRM · Short (Wette auf fallend) · -21.99 USD
 
