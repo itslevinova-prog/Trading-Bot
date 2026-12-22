@@ -17,7 +17,8 @@ EXITS = ("ueber Vortageshoch", "ueber SMA5", "RSI2>70")
 STEPS, GAP, MAX_DAYS = 4, 0.01, 10
 NIGHT_LIMITS, NIGHT_TRENDS = (0.2, 0.3, 0.4), (100, 200)
 MIN_BARS = 260
-COINS, COIN_GAP, COIN_TREND = 10, 0.03, (">SMA200",)   # crypto dips: ten most traded coins, only inside an uptrend
+COINS, COIN_GAP, COIN_TREND = 30, 0.03, (">SMA200",)   # crypto dips: most traded coins, coin and Bitcoin in an uptrend
+NOT_CRYPTO = ("PAXG", "XAUT", "USDC", "FDUSD", "TUSD", "BUSD", "USDP", "USDE", "USD1", "EUR")
 
 
 def rsi(close, n):
@@ -67,11 +68,13 @@ def dip_share(frame, gap=GAP, regimes=REGIMES, allowed=None):
     return pd.Series(total / (STEPS * len(ENTRIES) * len(regimes) * len(EXITS)), frame.index)
 
 
-def coin_shares(frames, volume):
-    """coin -> dip share per day. `volume`: daily dollar volume, one column per coin."""
+def coin_shares(frames, volume, bitcoin):
+    """coin -> dip share per day. `volume`: daily dollar volume, one column per coin; `bitcoin`: its daily closes."""
     rank = volume.rolling(30, min_periods=20).mean().rank(axis=1, ascending=False)
-    top = rank <= COINS
-    return {c: dip_share(f, COIN_GAP, COIN_TREND, top[c].reindex(f.index).fillna(False)) for c, f in frames.items() if top[c].any() and len(f) >= 200}
+    calm = bitcoin > bitcoin.rolling(200, min_periods=100).mean()
+    top = (rank <= COINS).mul(calm.reindex(rank.index).fillna(False), axis=0).astype(bool)
+    return {c: dip_share(f, COIN_GAP, COIN_TREND, top[c].reindex(f.index).fillna(False)) for c, f in frames.items()
+            if len(f) >= 200 and top[c].any() and not c.startswith(NOT_CRYPTO)}
 
 
 def night_share(frame):
