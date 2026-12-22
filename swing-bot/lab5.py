@@ -25,7 +25,10 @@ def harvest(S, P, F, signal, ok, enter, leave, places, share, cost, max_premium)
     T, N = S.shape
     eq = np.ones(T)
     on, size, s0, p0, got, start = np.zeros(N, np.bool_), np.zeros(N), np.zeros(N), np.zeros(N), np.zeros(N), np.zeros(N, np.int64)
-    pnl, when, days, coin = [], [], [], []
+    pnl = [0.0 for _ in range(0)]
+    when = [0 for _ in range(0)]
+    days = [0 for _ in range(0)]
+    coin = [0 for _ in range(0)]
     for t in range(1, T):
         gain = 0.0
         for i in range(N):
@@ -43,7 +46,9 @@ def harvest(S, P, F, signal, ok, enter, leave, places, share, cost, max_premium)
                     c = cost * size[i] * (3.0 if gone else 1.0)
                     eq[t] -= c
                     pnl.append((got[i] - c) / size[i])
-                    when.append(start[i]); days.append(t - start[i]); coin.append(i)
+                    when.append(int(start[i]))
+                    days.append(int(t - start[i]))
+                    coin.append(int(i))
                     on[i] = False
                 else:
                     held += 1
