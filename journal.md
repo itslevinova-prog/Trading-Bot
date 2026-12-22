@@ -158,7 +158,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.54619 (-2.47 %)
 
-**Status:** noch offen, aktuell 0.5613 (+0.23 %)
+**Status:** noch offen, aktuell 0.5614 (+0.25 %)
 
 #### H_041-aggressiv · Trade 7: SUI/USDT · Kauf 2026-12-22 00:00 UTC zu 0.56
 
@@ -181,7 +181,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.54619 (-2.47 %)
 
-**Status:** noch offen, aktuell 0.5613 (+0.23 %)
+**Status:** noch offen, aktuell 0.5614 (+0.25 %)
 
 #### H_041-normal · Trade 6: ARB/USDT · Kauf 2026-12-21 21:00 UTC zu 0.1025
 
