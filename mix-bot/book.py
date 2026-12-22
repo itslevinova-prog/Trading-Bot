@@ -1,11 +1,16 @@
 """Paper accounts of the mix bot (H-048): positions, costs and profit. Pure logic, no network access."""
 
 START_BALANCE = 25_000.0
-# Multiples of the account: US dips, US nights, Claude rule (H-047) and the share of capital in the funding harvest.
+# Multiples of the account: US dips (all four ETFs unless `etfs` is given), US nights, Claude rule (H-047),
+# crypto dips (`coins`) and the share of capital in the funding harvest.
 ACCOUNTS = {
     "treffer": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.7},
     "geld": {"dips": 3.0, "night": 2.0, "claude": 3.0, "funding": 0.2},
+    "nasdaq": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.0, "etfs": ["QQQ"]},
+    "krypto": {"dips": 0.0, "night": 0.0, "claude": 0.0, "funding": 0.5, "coins": 1.5},
 }
+COIN_COST = 0.0008       # per side: taker fee and slippage of the most traded perpetuals
+COIN_PLACES = 10
 ETF_COST = 0.00015       # per side: spread and slippage
 FINANCING = 0.05         # per year on every US position held over night
 FUTURE_FEE = 0.00003     # per round trip on the Claude rule, slippage is already in its prices
@@ -15,15 +20,15 @@ FUNDING_NOTIONAL = 0.75  # 1 USD of capital carries 0.75 USD: spot is paid in fu
 
 
 def new_account(name):
-    return {"weights": ACCOUNTS[name], "balance": START_BALANCE, "dips": {}, "night": {}, "funding": {}, "closed": [], "curve": []}
+    return {"weights": ACCOUNTS[name], "balance": START_BALANCE, "dips": {}, "night": {}, "coins": {}, "funding": {}, "closed": [], "curve": []}
 
 
 def equity(account, prices=None):
     """Balance plus open profit at the last known prices."""
     total = account["balance"]
-    for symbol, p in account["dips"].items():
-        price = (prices or {}).get(symbol, p["mark"])
-        total += p["units"] * price - p["cost"]
+    for block in ("dips", "coins"):
+        for symbol, p in account[block].items():
+            total += p["units"] * (prices or {}).get(symbol, p["mark"]) - p["cost"]
     for p in account["funding"].values():
         total += p["units"] * ((p["spot_mark"] - p["spot"]) - (p["perp_mark"] - p["perp"]))
     return total
@@ -35,21 +40,33 @@ def close_trade(account, block, symbol, position, ts, pnl, size, **more):
 
 
 def trade_dips(account, ts, prices, shares, reasons):
-    """Move every ETF to its share of the full size. Sizes only change when the votes change."""
+    """US dips: only the ETFs of this account."""
+    chosen = account["weights"].get("etfs") or list(shares)
+    shares = {s: v for s, v in shares.items() if s in chosen}
+    if shares:
+        move(account, "dips", account["weights"]["dips"] / len(shares), ETF_COST, ts, prices, shares, reasons)
+
+
+def trade_coins(account, ts, prices, shares, reasons):
+    move(account, "coins", account["weights"].get("coins", 0.0) / COIN_PLACES, COIN_COST, ts, prices, shares, reasons)
+
+
+def move(account, block, weight, cost, ts, prices, shares, reasons):
+    """Move every market to its share of the full size. Sizes only change when the votes change."""
     base = equity(account, prices)
     for symbol, share in shares.items():
-        price, p = prices[symbol], account["dips"].get(symbol)
+        price, p = prices[symbol], account[block].get(symbol)
         before = p["share"] if p else 0.0
         if p:
             p["mark"] = price
-        if abs(share - before) < 1e-9 or not account["weights"]["dips"]:
+        if abs(share - before) < 1e-9 or not weight:
             continue
-        full = base * account["weights"]["dips"] / len(shares)
+        full = base * weight
         if share > before:
             amount = full * (share - before)
-            fee = amount * ETF_COST
+            fee = amount * cost
             if not p:
-                p = account["dips"][symbol] = {"ts": ts, "units": 0.0, "cost": 0.0, "share": 0.0, "mark": price, "pnl": 0.0, "peak": 0.0, "reason": reasons[symbol]}
+                p = account[block][symbol] = {"ts": ts, "units": 0.0, "cost": 0.0, "share": 0.0, "mark": price, "pnl": 0.0, "peak": 0.0, "reason": reasons[symbol]}
             p["units"] += amount / price
             p["cost"] += amount
             p["peak"] = max(p["peak"], p["cost"])
@@ -57,15 +74,15 @@ def trade_dips(account, ts, prices, shares, reasons):
         else:
             part = 1 - share / before
             sold, paid = p["units"] * part, p["cost"] * part
-            gain = sold * price - paid - sold * price * ETF_COST
+            gain = sold * price - paid - sold * price * cost
             p["units"] -= sold
             p["cost"] -= paid
         account["balance"] += gain
         p["pnl"] += gain
         p["share"] = share
         if share < 1e-9:
-            close_trade(account, "dips", symbol, p, ts, p["pnl"], p["peak"], exit=price)
-            del account["dips"][symbol]
+            close_trade(account, block, symbol, p, ts, p["pnl"], p["peak"], exit=price)
+            del account[block][symbol]
 
 
 def pay_financing(account, nights):
@@ -75,6 +92,14 @@ def pay_financing(account, nights):
             fee = p["units"] * p["mark"] * FINANCING * nights / 365
             account["balance"] -= fee
             p["pnl"] -= fee
+
+
+def pay_coin_funding(account, rates):
+    """Longs pay the funding of their perpetuals (or receive it when it is negative)."""
+    for coin, p in account["coins"].items():
+        fee = rates.get(coin, 0.0) * p["units"] * p["mark"]
+        account["balance"] -= fee
+        p["pnl"] -= fee
 
 
 def pay_dividends(account, yields):
