@@ -73,5 +73,9 @@ jobs:
         with:
           path: hl/hl9.pkl
           key: swing-hl-9-2026-12-22-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: history/usatechidxusd.csv.gz
+          key: swing-usatechidxusd-2012-01-01-2026-12-19-v1
       - name: Labor
         run: for step in $(cat swing-bot/step.txt); do echo "##### $step"; python -u "swing-bot/$step" daily; done
