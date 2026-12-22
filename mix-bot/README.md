@@ -84,19 +84,25 @@ Verworfen (rund 190 weitere Varianten, `swing-bot/lab13.py`, `lab14.py`): Nasdaq
 ## Daytrading: Nasdaq und Krypto (H-050)
 
 1. **Nasdaq (3× Konto):** Claude Regel aus `ldn-nq/claude.py`, jeden Abend flach, im Schnitt ein Trade pro Handelstag, Dauer im Median 60 Minuten.
-2. **Panik-Käufe in 34 grossen Coins (`panic.py`):** Fällt ein Coin in 4 Stunden um mindestens 10 % und mehr als viermal so stark wie üblich, kauft der Bot fünf Minuten nach der Signal-Kerze für 5 % des Kontos. Eine Hälfte wird verkauft, wenn 25 % des Absturzes aufgeholt sind, die andere bei 50 %, spätestens nach 12 Stunden. Zusammen höchstens 1,5× Konto. Grund: In solchen Momenten werden gehebelte Positionen zwangsverkauft.
+2. **Panik-Käufe in 34 grossen Coins (`panic.py`):** Fällt ein Coin in 4 Stunden um mindestens 10 % und mehr als viermal so stark wie üblich, kauft der Bot fünf Minuten nach der Signal-Kerze. Normale Grösse 5 % des Kontos bei 12 % Absturz, bei tieferen Abstürzen entsprechend mehr (höchstens 12,5 %), halb so viel, wenn nur 1–2 Coins fallen (H-051). Eine Hälfte wird verkauft, wenn 25 % des Absturzes aufgeholt sind, die andere bei 50 %, spätestens nach 12 Stunden. Zusammen höchstens 2× Konto. Grund: In solchen Momenten werden gehebelte Positionen zwangsverkauft.
 
 Backtest mit dem Live-Code (`check_day.py`), 2/2020 bis 12/2026, nach Kosten:
 
 | | Zusammen | nur Nasdaq 3× | nur Krypto |
 | --- | ---: | ---: | ---: |
-| Rendite pro Jahr | +91,6 % | +39,1 % | +37,9 % |
+| Rendite pro Jahr | +109,7 % | +39,1 % | +50,9 % |
+| ohne den Crash vom 10.10.2025 | +96,6 % | +39,1 % | +41,4 % |
 | Trefferquote | 66 % | 40 % | 79 % |
-| Grösster Rückgang | 18,7 % | 20,5 % | 10,7 % |
-| Schlechtester Monat / Tag | −15,2 % / −10,9 % | −11,4 % / −10,9 % | −10,2 % / −10,6 % |
-| 2021 / 22 / 23 / 24 / 25 / 26 | +231 / +138 / +76 / +79 / +51 / +41 % | +37 / +77 / +51 / +25 / +24 / +32 % | +143 / +34 / +17 / +43 / +21 / +7 % |
+| Grösster Rückgang | 18,7 % | 20,5 % | 10,2 % |
+| Schlechtester Monat / Tag | −15,0 % / −10,9 % | −11,4 % / −10,9 % | −9,9 % / −10,2 % |
+| 2021 / 22 / 23 / 24 / 25 / 26 | +241 / +163 / +81 / +98 / +103 / +40 % | +37 / +77 / +51 / +25 / +24 / +32 % | +149 / +49 / +20 / +59 / +64 / +6 % |
 
-Mit deutlich höheren Kosten: +63,6 % pro Jahr.
+Mit deutlich höheren Kosten: +78,7 % pro Jahr.
+
+### Verbesserung H-051 (22.12.2026, vor dem ersten Trade)
+
+- **Krypto:** Grösse nach Absturztiefe und Zahl der fallenden Coins, Obergrenze 2× statt 1,5×. Vorher +91,6 % pro Jahr bei 18,7 % Rückgang. Tiefere Abstürze brachten in allen drei Zeiträumen mehr je Trade. Ohne den 10.10.2025 bleibt ein Vorsprung von +96,6 % gegen +87,4 %; in den letzten 12 Monaten gibt es keinen (+37,9 % gegen +39,2 %).
+- **Nasdaq unverändert.** 23 Varianten der Positionsgrösse (nach Schwankung, nach Trend) wurden auf 2012–2020 geprüft, keine war dort klar besser. Wichtig: 2012–2020 brachte die Regel mit 3× nur **+16 % pro Jahr bei 27 % Rückgang**, deutlich weniger als ab 2021 (+39 %).
 
 ### Wie die Krypto-Regel geprüft wurde
 
@@ -104,7 +110,7 @@ Suche auf 16 Coins, danach die feste Regel auf 20 vorher nie betrachteten Coins 
 
 ### Was dagegen spricht
 
-- **Der Krypto-Teil wird schwächer:** 2026 nur +7 %; 2025 ohne den Crash vom 10. Oktober +4 % statt +21 %. In diesem Crash fielen Börsen teilweise aus, die Kurse waren kaum handelbar.
+- **Der Krypto-Teil wird schwächer:** 2026 nur +6 %; 2025 ohne den Crash vom 10. Oktober +5 % statt +64 %. In diesem Crash fielen Börsen teilweise aus, die Kurse waren kaum handelbar.
 - Gewinne kommen an rund 30 Tagen pro Jahr gehäuft. Alle Coins fallen gleichzeitig, es gibt keinen Stop.
 - Ein grosser Teil der Rendite stammt aus 2021.
 - Der Backtest nutzt Binance-Kurse, live handelt der Bot mit Hyperliquid-Kursen.

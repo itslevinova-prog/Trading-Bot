@@ -1589,5 +1589,38 @@
       "swing-bot/lab17.py",
       "swing-bot/lab18.py"
     ]
+  },
+  {
+    "id": "H-051",
+    "title": "Claude Daytrading Bot: bessere Positionsgrösse (Wunsch Repo-Besitzer, 22.12.2026)",
+    "idea": "Panik-Käufe nach Tiefe des Absturzes gewichten (Absturz / 12 %, höchstens 2,5-fach), halbe Grösse bei nur ein bis zwei fallenden Coins, Obergrenze 2× statt 1,5× Konto.",
+    "economicRationale": "Tiefere und breitere Abstürze sind eher Zwangsverkäufe; fällt ein einzelner Coin, steckt öfter eine schlechte Nachricht dahinter.",
+    "data": "Wie H-050; Nasdaq-Minuten 2012-2026.",
+    "metric": "Rendite und Rendite je Rückgang gegenüber H-050, getrennt nach Zeitraum und Coin-Gruppe.",
+    "successThreshold": "Wie H-050.",
+    "killCriterion": "Wie H-050; zusätzlich Rückkehr zur festen Grösse, falls grosse Positionen (Gewicht > 1,5) nach 50 Hälften im Minus sind.",
+    "status": "open",
+    "variantsTested": 40,
+    "plannedVariants": [
+      {
+        "id": "tag",
+        "normalFall": 0.12,
+        "maxWeight": 2.5,
+        "lonelyWeight": 0.5,
+        "panicLimit": 2
+      }
+    ],
+    "researchAssumptions": [
+      "Merkmale nach Blick auf alle Jahre gewählt, danach nach fester Regel auf 2020-2022 und 2023-2026 sowie Such- und Holdout-Coins verglichen",
+      "Mit der alten Obergrenze 1,5× wurde das Kriterium für 2020-2022 knapp verfehlt, mit 2× erfüllt"
+    ],
+    "result": "Zusammen +109,7 % statt +91,6 % pro Jahr bei gleichem Max-Drawdown 18,7 %. Ohne den Crash vom 2025-10-10 +96,6 % statt +87,4 %. Letzte 12 Monate ohne Verbesserung (+37,9 % statt +39,2 %). Nasdaq-Baustein: 23 Varianten der Grösse nach Schwankung oder Trend auf 2012-2020 nicht klar besser, daher unverändert; dort nur +16,0 % pro Jahr bei 27 % Drawdown.",
+    "evidence": [
+      "mix-bot/README.md",
+      "mix-bot/panic.py",
+      "mix-bot/check_day.py",
+      "swing-bot/lab19.py",
+      "swing-bot/lab20.py"
+    ]
   }
 ]

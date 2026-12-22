@@ -266,10 +266,12 @@ class RunTest(unittest.TestCase):
             del a["coins"], a["since"], a["panic"]
         del state["coins_day"], state["coins_paid_until"], state["panic_until"], state["panic_legs"]
         state["accounts"]["geld"]["balance"] = 26_000.0
+        state["accounts"]["geld"]["weights"] = {"dips": 1.0}
         with tempfile.TemporaryDirectory() as folder:
             Path(folder, "state.json").write_text(json.dumps(state), encoding="utf-8")
             loaded = run.load(Path(folder))
         self.assertEqual(list(loaded["accounts"]), list(book.ACCOUNTS))
+        self.assertEqual(loaded["accounts"]["geld"]["weights"], book.ACCOUNTS["geld"])
         self.assertEqual((loaded["accounts"]["geld"]["balance"], loaded["accounts"]["nasdaq"]["balance"]), (26_000.0, book.START_BALANCE))
         report.render(loaded | {"last_check": self.now})
 
