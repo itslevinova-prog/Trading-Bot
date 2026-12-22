@@ -91,7 +91,7 @@ def main():
     P = P.where((P / S - 1).abs() < 0.25)
     liquid = np.minimum(Q.rolling(14, min_periods=7).mean(), SQ.rolling(14, min_periods=7).mean())
     arr = lambda x: x.to_numpy(float)  # noqa: E731
-    print("Durchschnitt Funding je Tag (Top 100 nach Umsatz):", " ".join(f"{y}: {F[str(y)].where(liquid.rank(axis=1, ascending=False)[str(y)] <= 100).stack().mean() * 100:.3f}%" for y in YEARS))
+    print("Durchschnitt Funding je Tag (Top 100 nach Umsatz):", " ".join(f"{y}: {np.nanmean(F.loc[str(y)].where(liquid.rank(axis=1, ascending=False).loc[str(y)] <= 100).to_numpy()) * 100:.3f}%" for y in YEARS))
     rows = []
     for window, enter, leave, places, floor, cost in itertools.product((3, 7, 14), (.0003, .0006, .001, .002), (0.0, .0001, .0003), (5, 10, 20), (1e6, 5e6, 2e7), (.002, .0035)):
         signal = F.rolling(window, min_periods=window).mean()
