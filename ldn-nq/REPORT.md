@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 22.12.2026 10:40 (Schweizer Zeit).
+Letzter Check: 22.12.2026 10:45 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -32,11 +32,15 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 
 ## Heutige Session (2026-12-22)
 
-Status: läuft, Stand 10:40. Vollständige Setups (Sweep + SMT + BOS): 1.
+Status: läuft, Stand 10:45. Vollständige Setups (Sweep + SMT + BOS): 2.
 
 - 09:53 · vorwoche · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: 2×, Ziel in 50%; nötig ≥ 5× und ≥ 55%)
+- 10:34 · vorwoche · Short (Wette auf fallend) · short|BOS nach 6+ Kerzen|Anlauf 3+ · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
 - 09:53 · 3wochen · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: 2×, Ziel in 50%; nötig ≥ 5× und ≥ 55%)
+- 10:34 · 3wochen · Short (Wette auf fallend) · short|BOS nach 6+ Kerzen|Anlauf 3+ · ⏭️ Muster nicht zuverlässig genug (Vergleichs-Sessions: nie; nötig ≥ 5× und ≥ 55%)
 - 09:53 · ohne-filter · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ✅ gehandelt
+- 10:34 · ohne-filter · Short (Wette auf fallend) · short|BOS nach 6+ Kerzen|Anlauf 3+ · ✅ gehandelt
+- Offen (ohne-filter): Short (Wette auf fallend) 2 MNQ zu 27907.25, Kurs 27903.50, Stop 27950.25, Ziel 27864.25
 
 <details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
 
