@@ -1,5 +1,7 @@
 """Paper accounts of the mix bot (H-048): positions, costs and profit. Pure logic, no network access."""
 
+from panic import weight
+
 START_BALANCE = 25_000.0
 # Multiples of the account: US dips (all four ETFs unless `etfs` is given), US nights, Claude rule (H-047),
 # crypto dips (`coins`), panic buying of coins (`panic`, all positions together) and the share of capital in the funding harvest.
@@ -98,13 +100,13 @@ def trade_panic(account, events):
     for ts, entry, key, price, *more in events:
         if entry:
             base = equity(account)
-            size = base * PANIC_HALF
+            goal, fall, many = more
+            size = base * PANIC_HALF * weight(fall, many)
             if sum(p["size"] for p in account["panic"].values()) + size > base * limit * (1 + 1e-9):
                 continue
-            goal, fall = more
             account["balance"] -= size * PANIC_COST
             account["panic"][key] = {"ts": ts, "entry": price, "mark": price, "goal": goal, "size": size,
-                                     "reason": f"Panik-Verkauf: {fall:.1%} Absturz in 4 Stunden, über viermal so viel wie üblich. Ziel {goal:.6g}, spätestens nach 12 Stunden raus."}
+                                     "reason": f"Panik-Verkauf: {fall:.1%} Absturz in 4 Stunden, über viermal so viel wie üblich, {many} Coins gleichzeitig. Ziel {goal:.6g}, spätestens nach 12 Stunden raus."}
         elif key in account["panic"]:
             p = account["panic"].pop(key)
             gain = p["size"] * (price / p["entry"] - 1) - p["size"] * PANIC_COST
