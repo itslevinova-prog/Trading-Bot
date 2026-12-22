@@ -2,6 +2,52 @@
 
 Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalkerze, jeder Verkauf den Grund.
 
+#### H_041-aggressiv · Trade 14: NEAR/USDT · Kauf 2026-12-22 07:00 UTC zu 2.093
+
+**Einsatz:** 148.81 USDT, Risiko bis Stop 5.00 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 3 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-22 06:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+2.56 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.60** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.36 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: -8.96 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 1.6× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.36 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 2.02261 (-3.36 %)
+
+**Verkauf:** 2026-12-22 19:00 UTC zu 2.061 (-1.53 %) → **-2.57 USDT** · Grund: Zeit-Stop – maximale Haltedauer erreicht
+
+#### H_041-normal · Trade 12: NEAR/USDT · Kauf 2026-12-22 07:00 UTC zu 2.094
+
+**Einsatz:** 1461.40 USDT, Risiko bis Stop 49.15 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 3 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-22 06:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+2.56 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.60** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.36 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: -8.96 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 1.6× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.36 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 2.02357 (-3.36 %)
+
+**Verkauf:** 2026-12-22 19:00 UTC zu 2.061 (-1.58 %) → **-25.93 USDT** · Grund: Zeit-Stop – maximale Haltedauer erreicht
+
 #### H_041-normal · Trade 11: PEPE/USDT · Kauf 2026-12-22 06:08 UTC zu 3.88e-06
 
 **Einsatz:** 1618.30 USDT, Risiko bis Stop 49.21 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 3 → Faktor ×1.0
@@ -92,7 +138,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.510684 (-2.91 %)
 
-**Status:** noch offen, aktuell 0.522 (-0.76 %)
+**Status:** noch offen, aktuell 0.534 (+1.52 %)
 
 #### H_041-normal · Trade 14: SUI/USDT · Kauf 2026-12-22 16:00 UTC zu 0.5547
 
@@ -115,7 +161,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.540774 (-2.51 %)
 
-**Status:** noch offen, aktuell 0.5457 (-1.62 %)
+**Status:** noch offen, aktuell 0.5499 (-0.87 %)
 
 #### H_041-aggressiv · Trade 16: ADA/USDT · Kauf 2026-12-22 13:00 UTC zu 0.124
 
@@ -253,7 +299,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.7989e-06 (-3.09 %)
 
-**Status:** noch offen, aktuell 3.86e-06 (-1.53 %)
+**Status:** noch offen, aktuell 3.9e-06 (-0.51 %)
 
 #### H_041-vorsichtig · Trade 10: SUI/USDT · Kauf 2026-12-22 10:00 UTC zu 0.5568
 
@@ -322,7 +368,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.542823 (-2.51 %)
 
-**Status:** noch offen, aktuell 0.5457 (-1.99 %)
+**Status:** noch offen, aktuell 0.5499 (-1.24 %)
 
 #### H_041-aggressiv · Trade 13: LTC/USDT · Kauf 2026-12-22 07:00 UTC zu 41.4
 
@@ -346,52 +392,6 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Stop-Preis beim Einstieg: 40.3486 (-2.54 %)
 
 **Verkauf:** 2026-12-22 10:00 UTC zu 41.59 (+0.46 %) → **+9.81 USDT** · Grund: KI sagt fallende Kurse für die nächsten 6 Stunden voraus
-
-#### H_041-aggressiv · Trade 14: NEAR/USDT · Kauf 2026-12-22 07:00 UTC zu 2.093
-
-**Einsatz:** 148.81 USDT, Risiko bis Stop 5.00 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 3 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-22 06:00 UTC · Strategie H-041 KI-Bot
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+2.56 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
-- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.60** (Regel: do_predict = 1)
-- ✅ Stop sinnvoll: **-3.36 %** (Regel: zwischen −1,5 % und −12 %)
-
-**Bonuspunkte:**
-- ✅ 24h-Rendite des Coins: -8.96 % (für Bonus: nur Info)
-- ✅ Volumen relativ zum 24h-Schnitt: 1.6× (für Bonus: nur Info)
-
-**Plan zum Ausstieg:**
-- Start-Stop: 2,5 × ATR(1h) (-3.36 %)
-- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
-- Zeit-Stop nach 12 Stunden
-- Stop-Preis beim Einstieg: 2.02261 (-3.36 %)
-
-**Status:** noch offen, aktuell 2.038 (-2.63 %)
-
-#### H_041-normal · Trade 12: NEAR/USDT · Kauf 2026-12-22 07:00 UTC zu 2.094
-
-**Einsatz:** 1461.40 USDT, Risiko bis Stop 49.15 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 3 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-22 06:00 UTC · Strategie H-041 KI-Bot
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+2.56 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
-- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.60** (Regel: do_predict = 1)
-- ✅ Stop sinnvoll: **-3.36 %** (Regel: zwischen −1,5 % und −12 %)
-
-**Bonuspunkte:**
-- ✅ 24h-Rendite des Coins: -8.96 % (für Bonus: nur Info)
-- ✅ Volumen relativ zum 24h-Schnitt: 1.6× (für Bonus: nur Info)
-
-**Plan zum Ausstieg:**
-- Start-Stop: 2,5 × ATR(1h) (-3.36 %)
-- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
-- Zeit-Stop nach 12 Stunden
-- Stop-Preis beim Einstieg: 2.02357 (-3.36 %)
-
-**Status:** noch offen, aktuell 2.038 (-2.67 %)
 
 #### H_041-aggressiv · Trade 7: SUI/USDT · Kauf 2026-12-22 00:00 UTC zu 0.56
 
