@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -18,7 +19,7 @@ FILE = "https://data.binance.vision/"
 def get(url):
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(urllib.parse.quote(url, safe=":/?=&%"), timeout=60) as r:
                 return r.read()
         except Exception as error:  # noqa: BLE001
             if "404" in str(error):
