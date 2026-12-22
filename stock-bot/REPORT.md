@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 22.12.2026 15:37 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,42%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,45%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’290.26 USD | +2,90% | 7 | 29% | 2 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’185.54 USD | +1,86% | 8 | 25% | 1 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -38,7 +38,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 5 | PLTR | 1.5× | +0,56% | Long (Kauf) | 206.22 | 202.00 | wartet |
 | 6 | INTC | 1.4× | -1,41% | Short (Wette auf fallend) | 55.99 | 57.31 | wartet |
 | 7 | COST | 1.3× | -0,26% | Short (Wette auf fallend) | 1040.30 | 1049.51 | wartet |
-| 8 | AAPL | 1.3× | -0,36% | Short (Wette auf fallend) | 343.50 | 345.60 | wartet |
+| 8 | AAPL | 1.3× | -0,36% | Short (Wette auf fallend) | 343.50 | 345.60 | eingestiegen |
 | 9 | AMD | 1.2× | -2,41% | Short (Wette auf fallend) | 467.33 | 479.75 | eingestiegen |
 | 10 | KO | 1.1× | -0,57% | Short (Wette auf fallend) | 93.51 | 94.09 | eingestiegen |
 
@@ -46,12 +46,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| AMD | Short (Wette auf fallend) | 31 | 467.23 | 470.52 | 468.62 |
-| KO | Short (Wette auf fallend) | 285 | 93.49 | 93.64 | 93.47 |
+| KO | Short (Wette auf fallend) | 285 | 93.49 | 93.64 | 93.29 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### AMD · Short (Wette auf fallend) · -104.71 USD
+
+- **Einstieg:** 22.12.2026 15:36, 31 Stück zu 467.23 USD
+- **Warum:** Aktie im Fokus (Rang 9/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gefallen (-2.41%). Short unter dem Tief der ersten 5 Minuten (467.33 USD), Einstieg 467.23 USD, Stop 470.52 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 22.12.2026 15:37 zu 470.61 USD – Stop erreicht
 
 ### QCOM · Short (Wette auf fallend) · 127.04 USD
 
