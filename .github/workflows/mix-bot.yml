@@ -1,0 +1,77 @@
+name: mix-bot
+
+# H-048 "Claude Treffer Bot" and "Claude Geld Bot" (paper only): US dips, US nights, Claude rule, funding harvest.
+# Free: standard GitHub runners (public repo), Yahoo, Hyperliquid and Binance market data without key.
+on:
+  pull_request:
+    paths:
+      - 'mix-bot/**'
+      - 'ldn-nq/claude.py'
+      - '.github/workflows/mix-bot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'mix-bot/**'
+      - '.github/workflows/mix-bot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '37 21 * * 1-5'  # after the US close in winter and summer
+    - cron: '19 0 * * *'     # funding harvest, once per UTC day; also catches up a missed US run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mix-bot-${{ github.event_name == 'pull_request' && github.ref || 'paper' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r mix-bot/requirements.txt
+      - name: Python-Tests ausführen
+        working-directory: mix-bot
+        run: python -m unittest discover -s tests -v
+      - name: Shell-Syntax prüfen
+        run: bash -n mix-bot/state-branch.sh
+      - name: Nachspielen der letzten Tage mit echten Kursen (Plausibilität)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          python mix-bot/run.py --since "$(date -u -d '18 days ago' +%F)" --state-dir "$RUNNER_TEMP/replay"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/replay/REPORT.md"
+
+  paper:
+    name: Paper-Handel
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r mix-bot/requirements.txt
+      - name: Paper-Zustand wiederherstellen
+        run: bash mix-bot/state-branch.sh prepare "$RUNNER_TEMP/mix-bot-state"
+      - name: Paper-Handel und Bericht
+        run: python mix-bot/run.py --state-dir "$RUNNER_TEMP/mix-bot-state/mix-bot"
+      - name: Stand sichern
+        run: bash mix-bot/state-branch.sh publish "$RUNNER_TEMP/mix-bot-state"
