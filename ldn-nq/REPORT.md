@@ -2,30 +2,23 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 22.12.2026 13:10 (Schweizer Zeit).
+Letzter Check: 22.12.2026 13:39 (Schweizer Zeit).
 
 ## Kontostand
 
 | Variante | Regel | Kontostand | Rendite | Trades | Ziel erreicht | Break-Even | Stop |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| vorwoche | Muster aus Di–Fr der Vorwoche (wie in der Vorlage) | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
-| 3wochen | Muster aus Di–Fr der letzten 3 Wochen | 25’000.00 USD | +0,00% | 0 | 0 | 0 | 0 |
 | ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’432.70 USD | +1,73% | 6 | 2 | 3 | 0 |
 | **Claude Regel Bot** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
-| **Claude Regel Bot Trend** (seit 2026-12-22) | wie Claude Regel Bot, aber nur in Richtung des 50-Tage-Trends | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
-| **Claude Regel Bot Nacht** (seit 2026-12-23) | wie Claude Regel Bot, zusätzlich über Nacht Long, solange NQ über dem 200-Tage-Schnitt schliesst | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
+
+Stillgelegt seit 22.12.2026 (keine neuen Trades):
+
+- vorwoche: fand nie genug Muster, darum kein einziger Trade · 25’000.00 USD, 0 Trades
+- 3wochen: fand nie genug Muster, darum kein einziger Trade · 25’000.00 USD, 0 Trades
+- Claude Regel Bot Trend: kein klarer Vorteil gegenüber dem Claude Regel Bot · 25’000.00 USD, 0 Trades
+- Claude Regel Bot Nacht: Nacht-Positionen laufen im Claude Geld Bot · 25’000.00 USD, 0 Trades
 
 ## Claude Regel Bot (US-Session, H-047)
-
-Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 0, letzte: noch keine.
-
-
-## Claude Regel Bot Trend (US-Session, H-047)
-
-Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 0, letzte: noch keine.
-
-
-## Claude Regel Bot Nacht (US-Session, H-047)
 
 Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 0, letzte: noch keine.
 
@@ -60,26 +53,6 @@ Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 2.
 - 12:59: Sweep von Tief 27822.00 (12:38): Extrem 27820.50 (1.50 Punkte dahinter), zurück innerhalb um 12:59. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 27841.50.
 
 </details>
-
-### Gelernte Muster
-
-Vergleichs-Sessions: 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18. Ein Muster wird nur gehandelt, wenn es mindestens 5× vorkam und in mindestens 55% der Fälle das Ziel 1:1 erreichte.
-
-**vorwoche:** 3 Setups in 2 Mustern
-
-| Muster | Anzahl | Ziel | Break-Even | Stop | Trefferquote | Handelbar |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| long|BOS nach 0-2 Kerzen|Anlauf <3 | 2 | 1 | 1 | 0 | 50% | nein |
-| long|BOS nach 3-5 Kerzen|Anlauf <3 | 1 | 0 | 0 | 0 | 0% | nein |
-
-**3wochen:** 6 Setups in 4 Mustern
-
-| Muster | Anzahl | Ziel | Break-Even | Stop | Trefferquote | Handelbar |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| short|BOS nach 3-5 Kerzen|Anlauf 3+ | 2 | 0 | 1 | 1 | 0% | nein |
-| long|BOS nach 0-2 Kerzen|Anlauf <3 | 2 | 1 | 1 | 0 | 50% | nein |
-| short|BOS nach 3-5 Kerzen|Anlauf <3 | 1 | 0 | 1 | 0 | 0% | nein |
-| long|BOS nach 3-5 Kerzen|Anlauf <3 | 1 | 0 | 0 | 0 | 0% | nein |
 
 
 ## Letzte 15 Trades mit Begründung
