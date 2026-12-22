@@ -1,0 +1,48 @@
+# Claude Treffer Bot und Claude Geld Bot (H-048)
+
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 22.12.2026 09:58 (Schweizer Zeit), letzte US-Session: noch keine.
+
+| Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Claude Treffer Bot** | möglichst viele Gewinn-Trades | 25’000.00 USD | +0,00% | 0 | – | 0 |
+| **Claude Geld Bot** | möglichst viel Gewinn | 25’000.00 USD | +0,00% | 0 | – | 0 |
+
+## Claude Treffer Bot
+
+| Baustein | Einsatz | Trades | Treffer | Gewinn |
+| --- | --- | ---: | ---: | ---: |
+| US-Rücksetzer | bis 3× Konto | 0 | – | 0.00 USD |
+| Funding-Ernte (Krypto) | 70% des Kapitals | 0 | – | 0.00 USD |
+
+**Offen**
+
+Keine offenen Positionen.
+
+**Letzte 12 fertige Trades mit Begründung**
+
+Noch keine fertigen Trades.
+
+## Claude Geld Bot
+
+| Baustein | Einsatz | Trades | Treffer | Gewinn |
+| --- | --- | ---: | ---: | ---: |
+| US-Rücksetzer | bis 3× Konto | 0 | – | 0.00 USD |
+| US-Nacht | bis 2× Konto | 0 | – | 0.00 USD |
+| Claude Regel (Nasdaq) | bis 3× Konto | 0 | – | 0.00 USD |
+| Funding-Ernte (Krypto) | 20% des Kapitals | 0 | – | 0.00 USD |
+
+**Offen**
+
+Keine offenen Positionen.
+
+**Letzte 12 fertige Trades mit Begründung**
+
+Noch keine fertigen Trades.
+
+Funding-Markt heute: 39 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätze pro Tag: ZRO 0.035%, SKY 0.030%, PUMP 0.030%, FOGO 0.030%, LINK 0.029%.
+
+## Gut zu wissen
+
+- Die Trefferquote der Rücksetzer ist hoch, weil nachgekauft und in die Erholung verkauft wird. Das erreicht auch ein Zufallsmarkt; entscheidend ist der Gewinn.
+- Beide Konten nutzen Hebel. Ein Crash an einem Tag (1987: −20 %) könnte beim Treffer Bot über die Hälfte und beim Geld Bot das ganze Konto kosten.
+- Regeln, Backtest und verworfene Ideen: `mix-bot/README.md`.
