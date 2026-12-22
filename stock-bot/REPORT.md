@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 19:14 (Schweizer Zeit).
+Letzter Check: 22.12.2026 19:20 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -46,8 +46,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.71 |
-| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.54 |
+| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.78 |
+| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.65 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
