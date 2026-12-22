@@ -2,6 +2,29 @@
 
 Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalkerze, jeder Verkauf den Grund.
 
+#### H_041-vorsichtig · Trade 11: PEPE/USDT · Kauf 2026-12-22 11:00 UTC zu 3.92e-06
+
+**Einsatz:** 803.01 USDT, Risiko bis Stop 24.81 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 2 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-22 10:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+1.18 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.50** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.09 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: -1.26 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 0.9× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.09 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 3.7989e-06 (-3.09 %)
+
+**Status:** noch offen, aktuell 3.91e-06 (-0.26 %)
+
 #### H_041-vorsichtig · Trade 10: SUI/USDT · Kauf 2026-12-22 10:00 UTC zu 0.5568
 
 **Einsatz:** 986.98 USDT, Risiko bis Stop 24.78 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
@@ -23,7 +46,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.542823 (-2.51 %)
 
-**Status:** noch offen, aktuell 0.5573 (+0.09 %)
+**Verkauf:** 2026-12-22 11:00 UTC zu 0.562 (+0.93 %) → **+7.23 USDT** · Grund: KI sagt fallende Kurse für die nächsten 6 Stunden voraus
 
 #### H_041-vorsichtig · Trade 9: LTC/USDT · Kauf 2026-12-22 07:00 UTC zu 41.38
 
@@ -69,7 +92,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.542823 (-2.51 %)
 
-**Status:** noch offen, aktuell 0.5573 (+0.09 %)
+**Status:** noch offen, aktuell 0.5625 (+1.02 %)
 
 #### H_041-aggressiv · Trade 13: LTC/USDT · Kauf 2026-12-22 07:00 UTC zu 41.4
 
@@ -115,7 +138,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 2.02261 (-3.36 %)
 
-**Status:** noch offen, aktuell 2.137 (+2.10 %)
+**Status:** noch offen, aktuell 2.156 (+3.01 %)
 
 #### H_041-normal · Trade 12: NEAR/USDT · Kauf 2026-12-22 07:00 UTC zu 2.094
 
@@ -138,7 +161,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 2.02357 (-3.36 %)
 
-**Status:** noch offen, aktuell 2.137 (+2.05 %)
+**Status:** noch offen, aktuell 2.156 (+2.96 %)
 
 #### H_041-aggressiv · Trade 7: SUI/USDT · Kauf 2026-12-22 00:00 UTC zu 0.56
 
@@ -230,7 +253,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.76202e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (+1.03 %)
+**Status:** noch offen, aktuell 3.91e-06 (+0.77 %)
 
 #### H_041-normal · Trade 8: NEAR/USDT · Kauf 2026-12-22 04:00 UTC zu 2.154
 
@@ -276,7 +299,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.525514 (-2.68 %)
 
-**Status:** noch offen, aktuell 0.535 (-0.93 %)
+**Status:** noch offen, aktuell 0.539 (-0.19 %)
 
 #### H_041-vorsichtig · Trade 5: NEAR/USDT · Kauf 2026-12-22 04:00 UTC zu 2.155
 
@@ -322,7 +345,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.77172e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (+0.77 %)
+**Status:** noch offen, aktuell 3.91e-06 (+0.51 %)
 
 #### H_041-aggressiv · Trade 9: NEAR/USDT · Kauf 2026-12-22 04:00 UTC zu 2.155
 
@@ -368,7 +391,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.526487 (-2.68 %)
 
-**Status:** noch offen, aktuell 0.535 (-1.11 %)
+**Status:** noch offen, aktuell 0.539 (-0.37 %)
 
 #### H_041-aggressiv · Trade 11: DOT/USDT · Kauf 2026-12-22 06:00 UTC zu 0.541
 
@@ -391,7 +414,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.526487 (-2.68 %)
 
-**Status:** noch offen, aktuell 0.535 (-1.11 %)
+**Status:** noch offen, aktuell 0.539 (-0.37 %)
 
 #### H_041-normal · Trade 9: PEPE/USDT · Kauf 2026-12-22 04:00 UTC zu 3.95e-06
 
