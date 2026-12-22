@@ -7,7 +7,7 @@ ACCOUNTS = {
     "treffer": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.7},
     "geld": {"dips": 3.0, "night": 2.0, "claude": 3.0, "funding": 0.2},
     "nasdaq": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.0, "etfs": ["QQQ"]},
-    "krypto": {"dips": 0.0, "night": 0.0, "claude": 0.0, "funding": 0.5, "coins": 1.5},
+    "krypto": {"dips": 0.0, "night": 0.0, "claude": 0.0, "funding": 0.6, "coins": 1.0},
 }
 COIN_COST = 0.0008       # per side: taker fee and slippage of the most traded perpetuals
 COIN_PLACES = 30
