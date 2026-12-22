@@ -2,16 +2,16 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 15:42 (Schweizer Zeit).
+Letzter Check: 22.12.2026 15:43 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,36%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,35%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’185.54 USD | +1,86% | 8 | 25% | 2 |
-| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 0 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’138.13 USD | +1,38% | 9 | 22% | 2 |
+| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 1 |
 
 ### Stillgelegt (keine neuen Trades)
 
@@ -32,7 +32,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | GILD | 3.0× | +1,16% | Long (Kauf) | 162.96 | 160.00 | wartet |
-| 2 | QCOM | 2.2× | -0,71% | Short (Wette auf fallend) | 159.50 | 161.22 | wartet |
+| 2 | QCOM | 2.2× | -0,71% | Short (Wette auf fallend) | 159.50 | 161.22 | eingestiegen |
 | 3 | NFLX | 1.9× | +1,03% | Long (Kauf) | 64.24 | 63.28 | wartet |
 | 4 | CRM | 1.6× | -0,40% | Short (Wette auf fallend) | 154.48 | 155.77 | wartet |
 | 5 | PLTR | 1.5× | +0,56% | Long (Kauf) | 206.22 | 202.00 | wartet |
@@ -46,12 +46,18 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| KO | Short (Wette auf fallend) | 285 | 93.49 | 93.64 | 93.55 |
-| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.99 |
+| INTC | Short (Wette auf fallend) | 251 | 55.98 | 56.32 | 55.86 |
+| QCOM | Short (Wette auf fallend) | 139 | 159.47 | 160.20 | 159.54 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### KO · Short (Wette auf fallend) · -47.42 USD
+
+- **Einstieg:** 22.12.2026 15:36, 285 Stück zu 93.49 USD
+- **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-0.57%). Short unter dem Tief der ersten 5 Minuten (93.51 USD), Einstieg 93.49 USD, Stop 93.64 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 22.12.2026 15:43 zu 93.66 USD – Stop erreicht
 
 ### AMD · Short (Wette auf fallend) · -104.71 USD
 
