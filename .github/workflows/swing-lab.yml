@@ -1,0 +1,32 @@
+name: swing-lab
+
+# Research runs for the swing strategies (H-048), on request only.
+# Free data, standard runners on a public repo, no keys, paper only.
+on:
+  push:
+    branches: ['swing/lab']
+    paths: ['swing-bot/**']
+
+permissions:
+  contents: read
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numba scikit-learn -r ldn-nq/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: daily
+          key: swing-daily-2026-12-22-v1
+      - name: Labor
+        run: for step in $(cat swing-bot/step.txt); do echo "##### $step"; python -u "swing-bot/$step" daily; done
