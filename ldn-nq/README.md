@@ -26,7 +26,9 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 | `3wochen` | Di–Fr der letzten 3 Wochen (grössere Stichprobe) |
 | `ohne-filter` | jedes Setup wird gehandelt (zeigt, ob der Musterfilter etwas bringt) |
 
-## Variante `claude` (H-047)
+## Claude Regel Bot (Variante `claude`, H-047)
+
+Im Bericht heissen die Varianten «Claude Regel Bot» (`claude`), «Claude Regel Bot Trend» (`claude-trend`) und «Claude Regel Bot Nacht» (`claude-nacht`).
 
 Auf Wunsch des Repo-Besitzers: eigene Variante, die profitabel sein soll. Die Varianten des Traders bleiben unverändert.
 
