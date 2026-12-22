@@ -136,7 +136,7 @@ class ClaudeTest(unittest.TestCase):
         self.assertEqual(loaded["claude"]["balance"], 25_000)
         loaded["claude"] = self.play(lambda m: 20_000 + m)
         text = run.render(loaded)
-        self.assertIn("**claude**", text)
+        self.assertIn("**Claude Regel Bot**", text)
         self.assertIn("US-Börsenschluss", text)
 
 
