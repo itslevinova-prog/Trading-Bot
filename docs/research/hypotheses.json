@@ -1547,5 +1547,47 @@
       "swing-bot/lab13.py",
       "swing-bot/lab14.py"
     ]
+  },
+  {
+    "id": "H-050",
+    "title": "Mix-Bot: Claude Daytrading Bot, schnelle Trades in Nasdaq und Krypto (Wunsch Repo-Besitzer, 22.12.2026)",
+    "idea": "Ein Konto mit zwei schnellen Bausteinen: Claude Regel (H-047) mit 3× Konto auf dem Nasdaq und Panik-Käufe in 34 grossen Coins nach mindestens 10 % Absturz in 4 Stunden, Verkauf nach 25 % bzw. 50 % Aufholung oder nach 12 Stunden.",
+    "economicRationale": "Zwangsverkäufe gehebelter Positionen drücken Kurse kurzfristig unter ihren Wert; wer dann kauft, wird für die Liquidität bezahlt. Unabhängig vom Intraday-Momentum des Nasdaq.",
+    "data": "Binance-Archiv Fünf-Minuten-Kerzen 2020-2026 (16 Coins Suche, 20 Coins Holdout), Dukascopy Nasdaq-Minuten; live Hyperliquid 5 Minuten und Yahoo NQ=F.",
+    "metric": "Vorwärts-Paper-Ergebnis nach Gebühren und Slippage, getrennt je Baustein.",
+    "successThreshold": "Nach mindestens 100 Nasdaq-Trades und 100 Krypto-Hälften: beide Bausteine im Plus, Profit-Faktor zusammen >= 1,2, Brutto-Vorteil je Trade >= 2× Roundtrip-Kosten.",
+    "killCriterion": "Profit-Faktor < 1,0 nach 200 Trades oder Drawdown > 35 %; Krypto-Baustein einzeln: Verlust nach 200 Hälften.",
+    "status": "open",
+    "variantsTested": 800,
+    "plannedVariants": [
+      {
+        "id": "tag",
+        "claude": 3,
+        "panicLimit": 1.5,
+        "panicPerCoin": 0.05,
+        "fall": 0.1,
+        "sigmas": 4,
+        "windowHours": 4,
+        "holdHours": 12,
+        "goals": [
+          0.25,
+          0.5
+        ]
+      }
+    ],
+    "researchAssumptions": [
+      "Krypto 0,125 % Kosten je Seite, Einstieg fünf Minuten nach der Signal-Kerze",
+      "Schwelle nach dem Holdout-Test von 8 % auf 10 % angehoben, daher kein unberührter Beleg mehr für 2025-2026"
+    ],
+    "result": "Backtest mit Live-Code 2020-02 bis 2026-12: +91,6 % pro Jahr, 66 % Treffer, Max-Drawdown 18,7 %; mit höheren Kosten +63,6 %. Nur Nasdaq +39,1 %, nur Krypto +37,9 % pro Jahr (79 % Treffer, 2026 nur +7 %). Holdout mit 8 %: 2020-2024 bestätigt (t 10,0 und 6,9), 2025-2026 rund 0. Mit 10 % sind alle Jahre auf Such- und Holdout-Coins positiv, Schwelle aber nachträglich gewählt. Verworfen: Momentum auf Krypto, Shorts nach Sprüngen, Uhrzeit, Bitcoin-Vorlauf, Rangfolgen, Nasdaq-Signal auf Bitcoin. Vorwärtstest ab 2026-12-22.",
+    "evidence": [
+      "mix-bot/README.md",
+      "mix-bot/panic.py",
+      "mix-bot/check_day.py",
+      "swing-bot/lab15.py",
+      "swing-bot/lab16.py",
+      "swing-bot/lab17.py",
+      "swing-bot/lab18.py"
+    ]
   }
 ]

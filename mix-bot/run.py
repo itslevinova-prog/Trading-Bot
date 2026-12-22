@@ -34,6 +34,7 @@ MIN_VOLUME = 1e6
 MIN_PREMIUM = -0.01
 CANDIDATES = 60             # coins whose candles are loaded to find the most traded ones of 30 days
 ADDED = {"nasdaq": "2026-12-22", "krypto": "2026-12-22", "tag": "2026-12-22"}    # accounts added after SINCE (H-049, H-050)
+PANIC_LOOKBACK = 0          # seconds the first run looks back; only used by the replay with --since
 KILL_FILE = HERE / "STOP"
 
 
@@ -203,8 +204,7 @@ def check_panic(state, now, kill=False):
     since = state["panic_until"]
     end = now // panic.BAR * panic.BAR - panic.BAR       # start of the last finished bar
     if since is None:       # first run: only look forward
-        state["panic_until"] = end
-        return
+        since = state["panic_until"] = end - PANIC_LOOKBACK
     if end <= since:
         return
     listed, frames = feeds.perps(), {}
@@ -285,5 +285,5 @@ if __name__ == "__main__":
         parser.error("Live confirmation must be absent")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.since:
-        SINCE = args.since
+        SINCE, PANIC_LOOKBACK = args.since, 8 * 86_400
     run(args.state_dir.resolve())
