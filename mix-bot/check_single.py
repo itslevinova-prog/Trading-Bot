@@ -74,7 +74,7 @@ def main():
             account, e = simulate("krypto", daily, {}, crypto, "2020-07-01", "2026-11-30", coins=source)
             print(f"{dips:g}x + {fund:.0%} {label}:", text(account, e))
             print(dice(e))
-    book.ACCOUNTS["krypto"] |= {"coins": 1.5, "funding": .5}
+    book.ACCOUNTS["krypto"] |= {"coins": 1., "funding": .6}
     account, e = simulate("krypto", daily, {}, crypto, "2020-07-01", "2026-11-30", coins=mixed)
     t = pd.DataFrame(account["closed"])
     for b, q in t.groupby("block"):
