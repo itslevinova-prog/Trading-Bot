@@ -2,15 +2,18 @@
 
 START_BALANCE = 25_000.0
 # Multiples of the account: US dips (all four ETFs unless `etfs` is given), US nights, Claude rule (H-047),
-# crypto dips (`coins`) and the share of capital in the funding harvest.
+# crypto dips (`coins`), panic buying of coins (`panic`, all positions together) and the share of capital in the funding harvest.
 ACCOUNTS = {
     "treffer": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.7},
     "geld": {"dips": 3.0, "night": 2.0, "claude": 3.0, "funding": 0.2},
     "nasdaq": {"dips": 3.0, "night": 0.0, "claude": 0.0, "funding": 0.0, "etfs": ["QQQ"]},
     "krypto": {"dips": 0.0, "night": 0.0, "claude": 0.0, "funding": 0.6, "coins": 1.0},
+    "tag": {"dips": 0.0, "night": 0.0, "claude": 3.0, "funding": 0.0, "panic": 1.5},
 }
 COIN_COST = 0.0008       # per side: taker fee and slippage of the most traded perpetuals
 COIN_PLACES = 30
+PANIC_HALF = 0.025       # of the account per half position, 5 % per coin
+PANIC_COST = 0.00125     # per side: taker fee and the wide spread during a crash
 ETF_COST = 0.00015       # per side: spread and slippage
 FINANCING = 0.05         # per year on every US position held over night
 FUTURE_FEE = 0.00003     # per round trip on the Claude rule, slippage is already in its prices
@@ -20,7 +23,7 @@ FUNDING_NOTIONAL = 0.75  # 1 USD of capital carries 0.75 USD: spot is paid in fu
 
 
 def new_account(name, since=None):
-    return {"weights": ACCOUNTS[name], "since": since, "balance": START_BALANCE, "dips": {}, "night": {}, "coins": {}, "funding": {}, "closed": [], "curve": []}
+    return {"weights": ACCOUNTS[name], "since": since, "balance": START_BALANCE, "dips": {}, "night": {}, "coins": {}, "panic": {}, "funding": {}, "closed": [], "curve": []}
 
 
 def equity(account, prices=None):
@@ -29,6 +32,8 @@ def equity(account, prices=None):
     for block in ("dips", "coins"):
         for symbol, p in account[block].items():
             total += p["units"] * (prices or {}).get(symbol, p["mark"]) - p["cost"]
+    for p in account.get("panic", {}).values():
+        total += p["size"] * (p["mark"] / p["entry"] - 1)
     for p in account["funding"].values():
         total += p["units"] * ((p["spot_mark"] - p["spot"]) - (p["perp_mark"] - p["perp"]))
     return total
@@ -83,6 +88,33 @@ def move(account, block, weight, cost, ts, prices, shares, reasons):
         if share < 1e-9:
             close_trade(account, block, symbol, p, ts, p["pnl"], p["peak"], exit=price)
             del account[block][symbol]
+
+
+def trade_panic(account, events):
+    """Panic buying: `events` from panic.all_events. A full account skips the entry, its exit then finds nothing."""
+    limit = account["weights"].get("panic", 0.0)
+    if not limit:
+        return
+    for ts, entry, key, price, *more in events:
+        if entry:
+            base = equity(account)
+            size = base * PANIC_HALF
+            if sum(p["size"] for p in account["panic"].values()) + size > base * limit * (1 + 1e-9):
+                continue
+            goal, fall = more
+            account["balance"] -= size * PANIC_COST
+            account["panic"][key] = {"ts": ts, "entry": price, "mark": price, "goal": goal, "size": size,
+                                     "reason": f"Panik-Verkauf: {fall:.1%} Absturz in 4 Stunden, über viermal so viel wie üblich. Ziel {goal:.6g}, spätestens nach 12 Stunden raus."}
+        elif key in account["panic"]:
+            p = account["panic"].pop(key)
+            gain = p["size"] * (price / p["entry"] - 1) - p["size"] * PANIC_COST
+            account["balance"] += gain
+            close_trade(account, "panic", key.split("|")[0], p, ts, gain - p["size"] * PANIC_COST, p["size"], entry=p["entry"], exit=price, exit_reason=more[0])
+
+
+def mark_panic(account, prices):
+    for key, p in account["panic"].items():
+        p["mark"] = prices.get(key.split("|")[0], p["mark"])
 
 
 def pay_financing(account, nights):

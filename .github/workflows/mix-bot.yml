@@ -1,6 +1,6 @@
 name: mix-bot
 
-# H-048 and H-049 (paper only): Claude Treffer, Geld, Nasdaq and Krypto Bot - US dips, US nights, Claude rule, crypto dips, funding harvest.
+# H-048 to H-050 (paper only): Claude Treffer, Geld, Nasdaq, Krypto and Daytrading Bot - US dips, US nights, Claude rule, crypto dips, funding harvest.
 # Free: standard GitHub runners (public repo), Yahoo, Hyperliquid and Binance market data without key.
 on:
   pull_request:
@@ -17,6 +17,7 @@ on:
   schedule:
     - cron: '37 21 * * 1-5'  # after the US close in winter and summer
     - cron: '19 0 * * *'     # crypto parts, once per UTC day; also catches up a missed US run
+    - cron: '19 6,12,17 * * *'   # panic buying of coins (H-050), replays all five-minute bars since the last run
 
 permissions:
   contents: read
@@ -33,7 +34,7 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:

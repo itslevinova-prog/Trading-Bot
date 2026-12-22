@@ -1,11 +1,12 @@
-# Claude-Bots: Treffer, Geld, Nasdaq und Krypto (H-048, H-049)
+# Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Vier Paper-Konten mit je 25’000 USD. Kein echtes Geld, keine Keys, nur gratis Kursdaten (Yahoo Finance, Hyperliquid, öffentliche Binance-Spot-API).
+Fünf Paper-Konten mit je 25’000 USD. Kein echtes Geld, keine Keys, nur gratis Kursdaten (Yahoo Finance, Hyperliquid, öffentliche Binance-Spot-API).
 
 - **Claude Treffer Bot:** nur Bausteine mit hoher Trefferquote.
 - **Claude Geld Bot:** alles auf Gewinn, dafür mehr Trades im Minus.
 - **Claude Nasdaq Bot:** nur Nasdaq 100 (QQQ), standhaft (H-049, siehe unten).
 - **Claude Krypto Bot:** nur Krypto, standhaft (H-049, siehe unten).
+- **Claude Daytrading Bot:** schnelle Trades in Nasdaq und Krypto (H-050, siehe unten).
 
 Stand und Trades mit Begründung: Branch `mix-bot-state`, Datei `mix-bot/REPORT.md`.
 
@@ -80,9 +81,42 @@ Was dagegen spricht:
 
 Verworfen (rund 190 weitere Varianten, `swing-bot/lab13.py`, `lab14.py`): Nasdaq-Rücksetzer innerhalb des Tages (60–65 % Treffer, aber Verlust), Krypto-Shorts in fallenden Märkten (in 2020/21 deutliche Verluste), Krypto mit 5–20 Coins, Stop-Loss auf Rücksetzer (weniger Gewinn, kaum weniger Risiko).
 
+## Daytrading: Nasdaq und Krypto (H-050)
+
+1. **Nasdaq (3× Konto):** Claude Regel aus `ldn-nq/claude.py`, jeden Abend flach, im Schnitt ein Trade pro Handelstag, Dauer im Median 60 Minuten.
+2. **Panik-Käufe in 34 grossen Coins (`panic.py`):** Fällt ein Coin in 4 Stunden um mindestens 10 % und mehr als viermal so stark wie üblich, kauft der Bot fünf Minuten nach der Signal-Kerze für 5 % des Kontos. Eine Hälfte wird verkauft, wenn 25 % des Absturzes aufgeholt sind, die andere bei 50 %, spätestens nach 12 Stunden. Zusammen höchstens 1,5× Konto. Grund: In solchen Momenten werden gehebelte Positionen zwangsverkauft.
+
+Backtest mit dem Live-Code (`check_day.py`), 2/2020 bis 12/2026, nach Kosten:
+
+| | Zusammen | nur Nasdaq 3× | nur Krypto |
+| --- | ---: | ---: | ---: |
+| Rendite pro Jahr | +91,6 % | +39,1 % | +37,9 % |
+| Trefferquote | 66 % | 40 % | 79 % |
+| Grösster Rückgang | 18,7 % | 20,5 % | 10,7 % |
+| Schlechtester Monat / Tag | −15,2 % / −10,9 % | −11,4 % / −10,9 % | −10,2 % / −10,6 % |
+| 2021 / 22 / 23 / 24 / 25 / 26 | +231 / +138 / +76 / +79 / +51 / +41 % | +37 / +77 / +51 / +25 / +24 / +32 % | +143 / +34 / +17 / +43 / +21 / +7 % |
+
+Mit deutlich höheren Kosten: +63,6 % pro Jahr.
+
+### Wie die Krypto-Regel geprüft wurde
+
+Suche auf 16 Coins, danach die feste Regel auf 20 vorher nie betrachteten Coins (`lab18.py`). Mit der ursprünglichen Schwelle von 8 % bestätigte sich der Effekt dort für 2020–2024 klar (t 10,0 und 6,9), **2025–2026 aber nicht** (rund 0, das Jahr 2025 mit Verlust). Danach wurde die Schwelle auf 10 % angehoben, weil alle 18 Nachbarvarianten ab 10 % in jedem Jahr positiv waren. Diese Wahl fiel nach Blick auf alle Daten. Mit 10 % sind auch die 20 Coins allein in jedem Jahr positiv.
+
+### Was dagegen spricht
+
+- **Der Krypto-Teil wird schwächer:** 2026 nur +7 %; 2025 ohne den Crash vom 10. Oktober +4 % statt +21 %. In diesem Crash fielen Börsen teilweise aus, die Kurse waren kaum handelbar.
+- Gewinne kommen an rund 30 Tagen pro Jahr gehäuft. Alle Coins fallen gleichzeitig, es gibt keinen Stop.
+- Ein grosser Teil der Rendite stammt aus 2021.
+- Der Backtest nutzt Binance-Kurse, live handelt der Bot mit Hyperliquid-Kursen.
+- Der Bot läuft mehrmals täglich und spielt alle Fünf-Minuten-Kerzen seit dem letzten Lauf nach. Das Ergebnis hängt nicht von der Laufzeit ab, für echtes Geld bräuchte es aber ein dauernd laufendes Programm.
+
+### Verworfen (rund 800 Varianten, `lab15.py` bis `lab17.py`)
+
+Claude Regel auf Krypto (432 Varianten, keine in allen drei Zeiträumen im Plus), Bewegungen folgen, nach Sprüngen shorten (−80 %), Uhrzeit-Muster, Altcoins hinter Bitcoin, Rangfolge der Coins über Stunden, Nasdaq-Signal auf Bitcoin: alles kleiner als die Gebühren oder nicht stabil.
+
 ## Betrieb
 
-- Workflow `mix-bot.yml`: nach US-Börsenschluss (21:37 UTC) und einmal pro Tag für Krypto (00:19 UTC).
+- Workflow `mix-bot.yml`: nach US-Börsenschluss (21:37 UTC) und einmal pro Tag für Krypto (00:19 UTC). Panik-Käufe zusätzlich um 06:19, 12:19 und 17:19 UTC.
 - Entscheid mit dem offiziellen Schlusskurs, Ausführung mit der ersten Minute fünf Minuten danach.
 - Not-Aus für neue Einstiege: Datei `mix-bot/STOP` anlegen.
 - Tests: `cd mix-bot && python -m unittest discover -s tests`.

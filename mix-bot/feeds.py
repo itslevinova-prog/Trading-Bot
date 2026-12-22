@@ -132,6 +132,14 @@ def candles(coin, now, days=330, pause=PAUSE):
     return frame[~frame.index.duplicated()]
 
 
+def five_minutes(coin, start, now, pause=3.0):
+    """Finished five-minute bars as (start, open, high, low, close); Hyperliquid keeps about 17 days."""
+    time.sleep(pause)
+    request = {"coin": coin, "interval": "5m", "startTime": int(start * 1000), "endTime": int(now * 1000)}
+    rows = fetch(HYPERLIQUID, {"type": "candleSnapshot", "req": request})
+    return [(int(r["t"] // 1000), *(float(r[k]) for k in "ohlc")) for r in rows if r["t"] / 1000 + 300 <= now]
+
+
 def funding(coin, start, end, pause=PAUSE):
     """Sum of the hourly funding rates in [start, end) and their number."""
     time.sleep(pause)
