@@ -43,7 +43,9 @@ def main():
                 a, e = simulate(events, {}, (0., limit))
                 t = pd.DataFrame(a["closed"])
                 e = pd.concat([pd.Series({e.index[0] - pd.Timedelta(days=1): book.START_BALANCE}), e])
-                years = " ".join(f"{y % 100}:{(q.iloc[-1] / e[:str(y - 1)].iloc[-1] - 1) * 100:+.0f}" for y, q in e["2020-02-01":].groupby(e["2020-02-01":].index.year))
+                r = e.pct_change().dropna()
+                years = " ".join(f"{y % 100}:{((1 + q).prod() - 1) * 100:+.0f}" for y, q in r.groupby(r.index.year))
+                t = t[t["size"] > 0]
                 print(f"{name:8s} {label:24s} {part(e, '2020', '2022')} || {part(e, '2023', '2026')} || {part(e, '2025', '2026')} | {years} | {(t.pnl > 0).mean():.0%} schlechtester Tag {e.pct_change().min():+.1%}", flush=True)
 
 
