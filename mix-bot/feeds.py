@@ -12,6 +12,7 @@ HYPERLIQUID = "https://api.hyperliquid.xyz/info"
 BINANCE_SPOT = "https://data-api.binance.vision/api/v3/ticker/24hr"
 DAY = 86_400
 MINUTE_HISTORY = 28 * DAY
+PAUSE = 1.4              # seconds between Hyperliquid requests, stays below the free limit
 MAX_GAP = 0.02           # a larger price difference means that both venues list a different coin
 
 
@@ -88,30 +89,52 @@ def spot_symbol(coin):
     return (f"{coin[1:]}USDT", 1000.0) if coin.startswith("k") and coin[1:].isupper() else (f"{coin}USDT", 1.0)
 
 
-def crypto():
-    """coin -> spot, perp, daily volume of the smaller market; only coins that are the same on both venues."""
+def perps():
+    """coin -> middle price and dollar volume of the last 24 hours of every listed Hyperliquid perpetual."""
     meta, contexts = fetch(HYPERLIQUID, {"type": "metaAndAssetCtxs"})
-    spot = {row["symbol"]: row for row in fetch(BINANCE_SPOT)}
     out = {}
     for asset, context in zip(meta["universe"], contexts):
-        symbol, factor = spot_symbol(asset["name"])
+        price = number(context.get("midPx"))
+        if price and not asset.get("isDelisted"):
+            out[asset["name"]] = {"perp": price, "volume": number(context.get("dayNtlVlm")) or 0.0}
+    if len(out) < 80:
+        raise FeedError(f"only {len(out)} perpetuals with prices")
+    return out
+
+
+def crypto(listed=None):
+    """coin -> spot, perp, daily volume of the smaller market; only coins that are the same on both venues."""
+    spot, out = {row["symbol"]: row for row in fetch(BINANCE_SPOT)}, {}
+    for coin, market in (listed or perps()).items():
+        symbol, factor = spot_symbol(coin)
         row = spot.get(symbol)
-        if asset.get("isDelisted") or not row:
+        if not row:
             continue
-        bid, ask, perp = number(row.get("bidPrice")), number(row.get("askPrice")), number(context.get("midPx"))
-        if not bid or not ask or not perp or ask / bid > 1.02:
+        bid, ask = number(row.get("bidPrice")), number(row.get("askPrice"))
+        if not bid or not ask or ask / bid > 1.02:
             continue
         price = (bid + ask) / 2 * factor
-        if abs(perp / price - 1) <= MAX_GAP:
-            out[asset["name"]] = {"spot": price, "perp": perp, "volume": min(number(context.get("dayNtlVlm")) or 0.0, number(row.get("quoteVolume")) or 0.0)}
+        if abs(market["perp"] / price - 1) <= MAX_GAP:
+            out[coin] = {"spot": price, "perp": market["perp"], "volume": min(market["volume"], number(row.get("quoteVolume")) or 0.0)}
     if len(out) < 50:
         raise FeedError(f"only {len(out)} coins with prices")
     return out
 
 
-def funding(coin, start, end, pause=0.6):
+def candles(coin, now, days=330, pause=PAUSE):
+    """Finished daily bars (UTC) of a perpetual with the dollar volume."""
+    time.sleep(pause)
+    request = {"coin": coin, "interval": "1d", "startTime": int((now - days * DAY) * 1000), "endTime": int(now * 1000)}
+    rows = [r for r in fetch(HYPERLIQUID, {"type": "candleSnapshot", "req": request}) if r["t"] / 1000 + DAY <= now]
+    index = pd.to_datetime([r["t"] for r in rows], unit="ms").normalize()
+    frame = pd.DataFrame({name: [float(r[key]) for r in rows] for name, key in (("Open", "o"), ("High", "h"), ("Low", "l"), ("Close", "c"), ("Volume", "v"))}, index)
+    frame["Volume"] *= frame["Close"]
+    return frame[~frame.index.duplicated()]
+
+
+def funding(coin, start, end, pause=PAUSE):
     """Sum of the hourly funding rates in [start, end) and their number."""
-    time.sleep(pause)   # stays far below the free request limit
+    time.sleep(pause)
     rows = fetch(HYPERLIQUID, {"type": "fundingHistory", "coin": coin, "startTime": int(start * 1000), "endTime": int(end * 1000) - 1})
     rates = [float(row["fundingRate"]) for row in rows]
     return sum(rates), len(rates)

@@ -10,7 +10,7 @@ ACCOUNTS = {
     "krypto": {"dips": 0.0, "night": 0.0, "claude": 0.0, "funding": 0.5, "coins": 1.5},
 }
 COIN_COST = 0.0008       # per side: taker fee and slippage of the most traded perpetuals
-COIN_PLACES = 10
+COIN_PLACES = 30
 ETF_COST = 0.00015       # per side: spread and slippage
 FINANCING = 0.05         # per year on every US position held over night
 FUTURE_FEE = 0.00003     # per round trip on the Claude rule, slippage is already in its prices
@@ -19,8 +19,8 @@ FUNDING_PLACES = 10
 FUNDING_NOTIONAL = 0.75  # 1 USD of capital carries 0.75 USD: spot is paid in full, the short needs a third as margin
 
 
-def new_account(name):
-    return {"weights": ACCOUNTS[name], "balance": START_BALANCE, "dips": {}, "night": {}, "coins": {}, "funding": {}, "closed": [], "curve": []}
+def new_account(name, since=None):
+    return {"weights": ACCOUNTS[name], "since": since, "balance": START_BALANCE, "dips": {}, "night": {}, "coins": {}, "funding": {}, "closed": [], "curve": []}
 
 
 def equity(account, prices=None):

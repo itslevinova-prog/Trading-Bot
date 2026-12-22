@@ -17,9 +17,9 @@ def coin_history():
     C, F, Q, H, L = panel(build("crypto"))
     hC, hF, hQ, hH, hL = hl_panel()
     cut = pd.Timestamp("2023-12-01")
-    for close, rate, volume, high, low, a, b in ((C, F, Q, H, L, C.index[0], cut - pd.Timedelta(days=1)), (hC, hF, hQ, hH, hL, cut, hC.index[-1])):
+    for close, rate, volume, high, low, a, b, btc in ((C, F, Q, H, L, C.index[0], cut - pd.Timedelta(days=1), "BTCUSDT"), (hC, hF, hQ, hH, hL, cut, hC.index[-1], "BTC")):
         frames = {c: pd.DataFrame({"Close": close[c], "High": high[c], "Low": low[c], "Open": close[c].shift(1)}).dropna(subset=["Close", "High", "Low"]) for c in close}
-        out.append((a, b, signals.coin_shares(frames, volume), close, rate.fillna(0)))
+        out.append((a, b, signals.coin_shares(frames, volume, close[btc]), close, rate.fillna(0)))
     alone = [(C.index[0], C.index[-1], out[0][2], C, F.fillna(0))]
     return out, alone
 
@@ -68,7 +68,7 @@ def main():
     mixed, alone = coin_history()
     crypto = funding_history()
     print("\n== Krypto-Bot: Gewichte (Dips, Funding-Kapital)")
-    for dips, fund in ((1., 0.), (0., .7), (1., .6), (1.5, .5), (2., .3)):
+    for dips, fund in ((1., 0.), (0., .7), (1., .6), (1.5, .5), (2., .3), (2.5, .15)):
         book.ACCOUNTS["krypto"] |= {"coins": dips, "funding": fund}
         for label, source in (("Hyperliquid ab 12/2023", mixed), ("nur Binance-Kurse", alone)):
             account, e = simulate("krypto", daily, {}, crypto, "2020-07-01", "2026-11-30", coins=source)
