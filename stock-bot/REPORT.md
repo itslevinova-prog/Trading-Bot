@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 15:33 (Schweizer Zeit).
+Letzter Check: 22.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,95%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,42%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’290.26 USD | +2,90% | 7 | 29% | 0 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’290.26 USD | +2,90% | 7 | 29% | 2 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’311.37 USD | +3,11% | 3 | 33% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -27,11 +27,27 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,95%.
 
 ## Heutige Auswahl (2026-12-22, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | GILD | 3.0× | +1,16% | Long (Kauf) | 162.96 | 160.00 | wartet |
+| 2 | QCOM | 2.2× | -0,71% | Short (Wette auf fallend) | 159.50 | 161.22 | wartet |
+| 3 | NFLX | 1.9× | +1,03% | Long (Kauf) | 64.24 | 63.28 | wartet |
+| 4 | CRM | 1.6× | -0,40% | Short (Wette auf fallend) | 154.48 | 155.77 | wartet |
+| 5 | PLTR | 1.5× | +0,56% | Long (Kauf) | 206.22 | 202.00 | wartet |
+| 6 | INTC | 1.4× | -1,41% | Short (Wette auf fallend) | 55.99 | 57.31 | wartet |
+| 7 | COST | 1.3× | -0,26% | Short (Wette auf fallend) | 1040.30 | 1049.51 | wartet |
+| 8 | AAPL | 1.3× | -0,36% | Short (Wette auf fallend) | 343.50 | 345.60 | wartet |
+| 9 | AMD | 1.2× | -2,41% | Short (Wette auf fallend) | 467.33 | 479.75 | eingestiegen |
+| 10 | KO | 1.1× | -0,57% | Short (Wette auf fallend) | 93.51 | 94.09 | eingestiegen |
 
 ## Offene Positionen (Profil atr)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| AMD | Short (Wette auf fallend) | 31 | 467.23 | 470.52 | 468.62 |
+| KO | Short (Wette auf fallend) | 285 | 93.49 | 93.64 | 93.47 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
