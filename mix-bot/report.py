@@ -72,6 +72,6 @@ def render(state):
         lines += ["", f"Funding-Markt heute: {m['coins']} Coins geprüft, {m['above']} über der Kaufschwelle. Höchste Sätze pro Tag: {best}."]
     lines += ["", "## Gut zu wissen", "",
               "- Die Trefferquote der Rücksetzer ist hoch, weil nachgekauft und in die Erholung verkauft wird. Das erreicht auch ein Zufallsmarkt; entscheidend ist der Gewinn.",
-              "- Beide Konten nutzen Hebel. Ein Crash an einem Tag (1987: −20 %) könnte die Hälfte des Kontos oder mehr kosten.",
+              "- Beide Konten nutzen Hebel. Ein Crash an einem Tag (1987: −20 %) könnte beim Treffer Bot über die Hälfte und beim Geld Bot das ganze Konto kosten.",
               "- Regeln, Backtest und verworfene Ideen: `mix-bot/README.md`.", ""]
     return "\n".join(lines)
