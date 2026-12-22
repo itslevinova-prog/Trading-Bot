@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 22.12.2026 21:53 (Schweizer Zeit).
+Letzter Check: 22.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,47%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,45%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -31,9 +31,9 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | GILD | 3.0× | +1,16% | Long (Kauf) | 162.96 | 160.00 | wartet |
+| 1 | GILD | 3.0× | +1,16% | Long (Kauf) | 162.96 | 160.00 | kein Ausbruch |
 | 2 | QCOM | 2.2× | -0,71% | Short (Wette auf fallend) | 159.50 | 161.22 | eingestiegen |
-| 3 | NFLX | 1.9× | +1,03% | Long (Kauf) | 64.24 | 63.28 | wartet |
+| 3 | NFLX | 1.9× | +1,03% | Long (Kauf) | 64.24 | 63.28 | kein Ausbruch |
 | 4 | CRM | 1.6× | -0,40% | Short (Wette auf fallend) | 154.48 | 155.77 | eingestiegen |
 | 5 | PLTR | 1.5× | +0,56% | Long (Kauf) | 206.22 | 202.00 | eingestiegen |
 | 6 | INTC | 1.4× | -1,41% | Short (Wette auf fallend) | 55.99 | 57.31 | eingestiegen |
