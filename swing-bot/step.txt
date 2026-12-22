@@ -1,1 +1,1 @@
-lab20.py
+../mix-bot/check_day.py
