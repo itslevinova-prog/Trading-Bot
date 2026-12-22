@@ -57,7 +57,7 @@ def harvest(S, P, F, signal, ok, enter, leave, places, share, cost, max_premium)
             for i in order:
                 if held >= places or not signal[t, i] > enter:
                     break
-                if on[i] or not ok[t, i] or not np.isfinite(S[t + 1, i]) or not np.isfinite(P[t + 1, i]):
+                if on[i] or not ok[t, i] or not np.isfinite(S[t, i]) or not np.isfinite(P[t, i]) or not np.isfinite(S[t + 1, i]) or not np.isfinite(P[t + 1, i]):
                     continue
                 if P[t, i] / S[t, i] - 1 < -max_premium:
                     continue
