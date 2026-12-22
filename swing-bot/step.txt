@@ -1,1 +1,1 @@
-lab12.py
+../mix-bot/check.py
