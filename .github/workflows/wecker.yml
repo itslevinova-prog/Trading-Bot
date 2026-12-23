@@ -1,0 +1,74 @@
+name: wecker
+
+# Starts the paper bots on time, because GitHub delays or drops scheduled runs by hours.
+# Free: standard GitHub runners (public repo), no keys. See wecker/README.md.
+on:
+  pull_request:
+    paths:
+      - 'wecker/**'
+      - '.github/workflows/wecker.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wecker/**'
+      - '.github/workflows/wecker.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '11 */3 * * *'  # reserve if the chain breaks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wecker-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python-Tests ausführen
+        working-directory: wecker
+        run: python3 -m unittest discover -s tests -v
+
+  wecken:
+    name: Bots pünktlich starten
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Jede Minute prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 wecker/wecker.py --duration 19800
+
+  next-run:
+    name: Anschlusslauf
+    needs: wecken
+    # Chain also after a failed run; only cancelling stops it.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Nächsten Lauf auf main starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run wecker.yml -R "$GITHUB_REPOSITORY" --ref main
