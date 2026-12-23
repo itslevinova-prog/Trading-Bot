@@ -1,6 +1,6 @@
 # Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 23.12.2026 02:42 (Schweizer Zeit), letzte US-Session: noch keine.
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 23.12.2026 07:16 (Schweizer Zeit), letzte US-Session: noch keine.
 
 | Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,7 +8,7 @@ Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Star
 | **Claude Geld Bot** | möglichst viel Gewinn | 25’000.00 USD | +0,00% | 0 | – | 0 |
 | **Claude Nasdaq Bot** | nur Nasdaq 100, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
 | **Claude Krypto Bot** | nur Krypto, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
-| **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 25’000.00 USD | +0,00% | 0 | – | 0 |
+| **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 24’985.24 USD | -0,06% | 0 | – | 2 |
 
 ## Claude Treffer Bot
 
@@ -90,7 +90,8 @@ Start: 2026-12-22
 
 **Offen**
 
-Keine offenen Positionen.
+- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.04 USD zu 730.91, offen -7.00 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus.
+- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.03 USD zu 730.91, offen -7.00 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 772.875, spätestens nach 12 Stunden raus.
 
 **Letzte 12 fertige Trades mit Begründung**
 
@@ -100,7 +101,7 @@ Funding-Markt heute: 44 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätz
 
 Krypto-Rücksetzer heute: 60 Coins geprüft, 0 mit aktiven Kauf-Stufen. Bitcoin ist unter dem 200-Tage-Schnitt, darum keine neuen Käufe.
 
-Panik-Käufe: 33 Coins geprüft bis 23.12.2026 02:40. Grösste Bewegungen der letzten 4 Stunden: LTC -4,52%, NEAR -3,56%, UNI -3,42%. Gekauft wird erst ab −10 %.
+Panik-Käufe: 33 Coins geprüft bis 23.12.2026 07:15. Grösste Bewegungen der letzten 4 Stunden: ZEC -3,89%, OP -1,85%, ALGO -1,63%. Gekauft wird erst ab −10 %.
 
 ## Gut zu wissen
 
