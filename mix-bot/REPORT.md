@@ -1,14 +1,14 @@
 # Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 23.12.2026 07:46 (Schweizer Zeit), letzte US-Session: noch keine.
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 23.12.2026 07:54 (Schweizer Zeit), letzte US-Session: 2026-12-22.
 
 | Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | **Claude Treffer Bot** | möglichst viele Gewinn-Trades | 25’000.00 USD | +0,00% | 0 | – | 0 |
-| **Claude Geld Bot** | möglichst viel Gewinn | 25’000.00 USD | +0,00% | 0 | – | 0 |
+| **Claude Geld Bot** | möglichst viel Gewinn | 24’820.34 USD | -0,72% | 1 | 0% | 0 |
 | **Claude Nasdaq Bot** | nur Nasdaq 100, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
 | **Claude Krypto Bot** | nur Krypto, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
-| **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 24’981.83 USD | -0,07% | 0 | – | 2 |
+| **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 24’806.09 USD | -0,78% | 1 | 0% | 2 |
 
 ## Claude Treffer Bot
 
@@ -35,7 +35,7 @@ Start: 2026-12-22
 | --- | --- | ---: | ---: | ---: |
 | US-Rücksetzer | bis 3× Konto | 0 | – | 0.00 USD |
 | US-Nacht | bis 2× Konto | 0 | – | 0.00 USD |
-| Claude Regel (Nasdaq) | bis 3× Konto | 0 | – | 0.00 USD |
+| Claude Regel (Nasdaq) | bis 3× Konto | 1 | 0% | -179.66 USD |
 | Funding-Ernte (Krypto) | 20% des Kapitals | 0 | – | 0.00 USD |
 
 **Offen**
@@ -44,7 +44,7 @@ Keine offenen Positionen.
 
 **Letzte 12 fertige Trades mit Begründung**
 
-Noch keine fertigen Trades.
+- 22.12.2026 18:30 → 22.12.2026 19:00 · Claude Regel (Nasdaq) · **NQ** Short · **-179.66 USD** (-0,24%). Um 18:30 steht NQ bei 27582.50 und damit unter der normalen Schwankung (27625.00; üblich sind bis zu dieser Uhrzeit 0.84 %). Der Kurs fällt stärker als normal, der Bot geht mit. VWAP 27727.68, Not-Stop 146 Punkte entfernt.
 
 ## Claude Nasdaq Bot
 
@@ -85,23 +85,23 @@ Start: 2026-12-22
 
 | Baustein | Einsatz | Trades | Treffer | Gewinn |
 | --- | --- | ---: | ---: | ---: |
-| Claude Regel (Nasdaq) | bis 3× Konto | 0 | – | 0.00 USD |
+| Claude Regel (Nasdaq) | bis 3× Konto | 1 | 0% | -179.53 USD |
 | Panik-Käufe (Krypto) | bis 2× Konto | 0 | – | 0.00 USD |
 
 **Offen**
 
-- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.04 USD zu 730.91, offen -8.71 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus.
-- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.03 USD zu 730.91, offen -8.71 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 772.875, spätestens nach 12 Stunden raus.
+- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.04 USD zu 730.91, offen -6.82 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus.
+- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.03 USD zu 730.91, offen -6.82 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 772.875, spätestens nach 12 Stunden raus.
 
 **Letzte 12 fertige Trades mit Begründung**
 
-Noch keine fertigen Trades.
+- 22.12.2026 18:30 → 22.12.2026 19:00 · Claude Regel (Nasdaq) · **NQ** Short · **-179.53 USD** (-0,24%). Um 18:30 steht NQ bei 27582.50 und damit unter der normalen Schwankung (27625.00; üblich sind bis zu dieser Uhrzeit 0.84 %). Der Kurs fällt stärker als normal, der Bot geht mit. VWAP 27727.68, Not-Stop 146 Punkte entfernt.
 
 Funding-Markt heute: 44 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätze pro Tag: ZEC 0.035%, ZRO 0.035%, ETHFI 0.030%, PUMP 0.030%, TAO 0.030%.
 
 Krypto-Rücksetzer heute: 60 Coins geprüft, 0 mit aktiven Kauf-Stufen. Bitcoin ist unter dem 200-Tage-Schnitt, darum keine neuen Käufe.
 
-Panik-Käufe: 33 Coins geprüft bis 23.12.2026 07:45. Grösste Bewegungen der letzten 4 Stunden: ALGO -2,13%, ZEC -1,74%, OP -0,47%. Gekauft wird erst ab −10 %.
+Panik-Käufe: 33 Coins geprüft bis 23.12.2026 07:50. Grösste Bewegungen der letzten 4 Stunden: ALGO -1,64%, ZEC -1,49%, SAND -1,03%. Gekauft wird erst ab −10 %.
 
 ## Gut zu wissen
 
