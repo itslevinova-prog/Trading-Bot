@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-23 18:35 UTC · Turnier seit 2026-12-02 (20.9 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-23 21:33 UTC · Turnier seit 2026-12-02 (21.1 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -8,20 +8,20 @@ Stand: 2026-12-23 18:35 UTC · Turnier seit 2026-12-02 (20.9 Tage) · Start je B
 
 | # | Bot | Profil | Stand (USDT) | Rendite | Trades | offen | Trefferquote | Profit-Faktor | Max-DD | Gebühren | Status |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,906.90 | -0.93 % | 14 | 1 | 42.86 % | 0.33 | 1.23 % | 23.48 | 👻 Backtest: open |
-| 2 | H_041 KI-Bot (v1, fixed) | normal | 9,805.91 | -1.94 % | 16 | 1 | 37.50 % | 0.32 | 2.49 % | 56.84 | 👻 Backtest: open |
-| 3 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,704.61 | -2.95 % | 19 | 1 | 42.11 % | 0.37 | 4.20 % | 108.77 | 👻 Backtest: open |
+| 1 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,908.73 | -0.91 % | 14 | 1 | 42.86 % | 0.33 | 1.23 % | 23.48 | 👻 Backtest: open |
+| 2 | H_041 KI-Bot (v1, fixed) | normal | 9,809.54 | -1.90 % | 16 | 1 | 37.50 % | 0.32 | 2.49 % | 56.84 | 👻 Backtest: open |
+| 3 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,711.76 | -2.88 % | 19 | 1 | 42.11 % | 0.37 | 4.20 % | 108.77 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -21.46 % (≙ 7,853.59 USDT)
+- BTC kaufen und halten seit Turnierstart: -21.49 % (≙ 7,850.73 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_041: 97.5 % seit Start · 98.7 % in den letzten 24 h
+- H_041: 96.8 % seit Start · 86.5 % in den letzten 24 h
 
 ## Abgeschaltet
 
@@ -129,7 +129,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.71549e-06 (-3.49 %)
 
-**Status:** noch offen, aktuell 3.9e-06 (+1.30 %)
+**Status:** noch offen, aktuell 3.91e-06 (+1.56 %)
 
 #### H_041-normal · Trade 17: PEPE/USDT · Kauf 2026-12-23 17:00 UTC zu 3.85e-06
 
@@ -152,7 +152,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.71549e-06 (-3.49 %)
 
-**Status:** noch offen, aktuell 3.9e-06 (+1.30 %)
+**Status:** noch offen, aktuell 3.91e-06 (+1.56 %)
 
 #### H_041-vorsichtig · Trade 15: PEPE/USDT · Kauf 2026-12-23 17:00 UTC zu 3.85e-06
 
@@ -175,7 +175,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.71549e-06 (-3.49 %)
 
-**Status:** noch offen, aktuell 3.9e-06 (+1.30 %)
+**Status:** noch offen, aktuell 3.91e-06 (+1.56 %)
 
 #### H_041-normal · Trade 15: PEPE/USDT · Kauf 2026-12-23 03:00 UTC zu 3.92e-06
 
