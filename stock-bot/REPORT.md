@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 23.12.2026 16:26 (Schweizer Zeit).
+Letzter Check: 23.12.2026 16:30 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,57%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,58%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’856.87 USD | -1,43% | 15 | 13% | 1 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’856.87 USD | -1,43% | 15 | 13% | 2 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’204.03 USD | +2,04% | 4 | 25% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -33,14 +33,15 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
 | 1 | PLTR | 1.6× | -0,20% | Short (Wette auf fallend) | 203.33 | 205.70 | wartet |
 | 2 | QCOM | 1.2× | +0,33% | Long (Kauf) | 161.54 | 160.24 | eingestiegen |
-| 3 | DIS | 1.1× | +0,37% | Long (Kauf) | 134.60 | 133.00 | wartet |
+| 3 | DIS | 1.1× | +0,37% | Long (Kauf) | 134.60 | 133.00 | eingestiegen |
 | 4 | MA | 1.0× | +0,06% | Long (Kauf) | 673.17 | 670.69 | eingestiegen |
 
 ## Offene Positionen (Profil atr)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 162.27 |
+| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 162.25 |
+| DIS | Long (Kauf) | 129 | 134.63 | 134.35 | 134.65 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
