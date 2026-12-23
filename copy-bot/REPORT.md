@@ -2,40 +2,40 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 23.12.2026 00:18 UTC.
+Letzter Check: 23.12.2026 00:23 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’240,83 USDT wert (2,41 %, Kursstand 23.12.2026 00:18 UTC).
+10’000 USDT in Bitcoin wären heute 10’212,96 USDT wert (2,13 %, Kursstand 23.12.2026 00:23 UTC).
 
 ### Aktive Varianten
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’998,46 USDT | -0,02 % | 1,48 Pp. | 12 | 24,39 USDT | -0,32× |
-| d (ab 09.12.2026 12:01 UTC) | normal | 10’012,78 USDT | 0,13 % | 1,62 Pp. | 12 | 47,81 USDT | -0,01× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’368,51 USDT | 3,69 % | 5,18 Pp. | 12 | 65,32 USDT | 5,17× |
-| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’018,08 USDT | 0,18 % | -6,52 Pp. | 0 | 1,17 USDT | — |
-| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’030,11 USDT | 0,30 % | -6,40 Pp. | 0 | 1,95 USDT | — |
-| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 9’994,98 USDT | -0,05 % | -6,75 Pp. | 2 | 1,77 USDT | -17,70× |
-| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 9’991,62 USDT | -0,08 % | -6,78 Pp. | 2 | 2,95 USDT | -17,70× |
+| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’997,02 USDT | -0,03 % | 1,73 Pp. | 12 | 24,39 USDT | -0,32× |
+| d (ab 09.12.2026 12:01 UTC) | normal | 10’009,87 USDT | 0,10 % | 1,86 Pp. | 12 | 47,81 USDT | -0,01× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’362,45 USDT | 3,62 % | 5,39 Pp. | 12 | 65,32 USDT | 5,17× |
+| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 10’017,77 USDT | 0,18 % | -6,23 Pp. | 0 | 1,17 USDT | — |
+| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 10’029,60 USDT | 0,30 % | -6,11 Pp. | 0 | 1,95 USDT | — |
+| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 9’994,67 USDT | -0,05 % | -6,46 Pp. | 2 | 1,77 USDT | -17,70× |
+| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 9’991,11 USDT | -0,09 % | -6,50 Pp. | 2 | 2,95 USDT | -17,70× |
 
 ### Stillgelegt (seit 16.12.2026, d2 seit 22.12.2026, keine neuen Trades)
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’842,11 USDT | -1,58 % | -3,99 Pp. | 399 | 400,92 USDT | 0,61× |
-| a | normal | 8’565,41 USDT | -14,35 % | -16,75 Pp. | 313 | 384,00 USDT | -2,74× |
-| a | aggressiv | 8’206,83 USDT | -17,93 % | -20,34 Pp. | 117 | 344,52 USDT | -4,20× |
-| b | vorsichtig | 9’782,09 USDT | -2,18 % | -4,59 Pp. | 14 | 42,56 USDT | -4,12× |
-| b | normal | 9’645,29 USDT | -3,55 % | -5,96 Pp. | 14 | 67,38 USDT | -4,26× |
-| b | aggressiv | 9’294,50 USDT | -7,06 % | -9,46 Pp. | 12 | 111,89 USDT | -5,31× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -4,33 Pp. | 627 | 439,94 USDT | -0,32× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -7,75 Pp. | 338 | 248,54 USDT | -2,72× |
-| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -10,26 Pp. | 148 | 236,47 USDT | -3,97× |
-| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 9’921,19 USDT | -0,79 % | -5,13 Pp. | 2 | 7,03 USDT | -17,70× |
-| d2 (ab 17.12.2026 12:31 UTC) | normal | 9’842,30 USDT | -1,58 % | -5,92 Pp. | 2 | 14,06 USDT | -17,70× |
-| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 9’882,56 USDT | -1,17 % | -5,52 Pp. | 2 | 17,45 USDT | -17,62× |
+| a | vorsichtig | 9’842,11 USDT | -1,58 % | -3,71 Pp. | 399 | 400,92 USDT | 0,61× |
+| a | normal | 8’565,41 USDT | -14,35 % | -16,48 Pp. | 313 | 384,00 USDT | -2,74× |
+| a | aggressiv | 8’206,83 USDT | -17,93 % | -20,06 Pp. | 117 | 344,52 USDT | -4,20× |
+| b | vorsichtig | 9’782,09 USDT | -2,18 % | -4,31 Pp. | 14 | 42,56 USDT | -4,12× |
+| b | normal | 9’645,29 USDT | -3,55 % | -5,68 Pp. | 14 | 67,38 USDT | -4,26× |
+| b | aggressiv | 9’294,50 USDT | -7,06 % | -9,18 Pp. | 12 | 111,89 USDT | -5,31× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -4,06 Pp. | 627 | 439,94 USDT | -0,32× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -7,48 Pp. | 338 | 248,54 USDT | -2,72× |
+| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -9,99 Pp. | 148 | 236,47 USDT | -3,97× |
+| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 9’919,76 USDT | -0,80 % | -4,86 Pp. | 2 | 7,03 USDT | -17,70× |
+| d2 (ab 17.12.2026 12:31 UTC) | normal | 9’839,43 USDT | -1,61 % | -5,67 Pp. | 2 | 14,06 USDT | -17,70× |
+| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 9’876,79 USDT | -1,23 % | -5,29 Pp. | 2 | 17,45 USDT | -17,62× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -54,30 +54,30 @@ b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indize
 
 ## Offene Positionen
 
-- **HYPE (Krypto, Binance-Kurs), steigend · d/vorsichtig**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 13,92209680. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,70283823. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · d/normal**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 28,10369287. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 5,45098355. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · d/aggressiv**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 57,95108149. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/aggressiv**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 10,95460673. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00638997. Letzter Kurs 47’818,40000000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 4,48417040. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · e/3-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00636425. Letzter Kurs 47’818,40000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/3-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 2,04547537. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01064995. Letzter Kurs 47’818,40000000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 7,47346786. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · e/5-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01060765. Letzter Kurs 47’818,40000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/5-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 3,40726237. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · f/3-prozent**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 4,48417040. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/3-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,04587415. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · f/5-prozent**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 7,47346786. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/5-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 3,40837011. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · d2/vorsichtig**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 13,81450546. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d2/vorsichtig**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,68195042. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · d2/normal**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 27,62518487. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d2/normal**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 5,35817229. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · d2/aggressiv**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 55,23506556. Letzter Kurs 67,71000000 USDT (23.12.2026 00:18 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d2/aggressiv**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 10,44119290. Letzter Kurs 139,52500000 USDT (23.12.2026 00:18 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · d/vorsichtig**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 13,92209680. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,70283823. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · d/normal**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 28,10369287. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 5,45098355. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · d/aggressiv**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 57,95108149. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/aggressiv**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 10,95460673. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00638997. Letzter Kurs 47’688,24000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 4,48417040. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · e/3-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00636425. Letzter Kurs 47’688,24000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/3-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 2,04547537. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01064995. Letzter Kurs 47’688,24000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 7,47346786. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · e/5-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01060765. Letzter Kurs 47’688,24000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/5-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 3,40726237. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · f/3-prozent**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 4,48417040. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/3-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,04587415. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · f/5-prozent**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 7,47346786. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/5-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 3,40837011. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · d2/vorsichtig**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 13,81450546. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d2/vorsichtig**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,68195042. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · d2/normal**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 27,62518487. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d2/normal**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 5,35817229. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · d2/aggressiv**. Einstieg 20.12.2026 00:38 UTC, Stop 63,41142857 USDT aus 6 × ATR, Menge 55,23506556. Letzter Kurs 67,58000000 USDT (23.12.2026 00:23 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d2/aggressiv**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 10,44119290. Letzter Kurs 139,39000000 USDT (23.12.2026 00:23 UTC).
 
 ## Letzte 15 Trades
 
@@ -122,17 +122,15 @@ b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indize
 
 ## Aktuell kopierte Konten
 
-Letzte abgeschlossene Auswahl: 2026-12-22 (UTC).
+Letzte abgeschlossene Auswahl: 2026-12-23 (UTC).
 
-Die Auswahl für 2026-12-23 (UTC) läuft. 9 von 10 Konten bereits bestätigt.
-
-- `0xbe993a…d3cf` · Kontowert 219’451,87 USD · Monatsrendite 9,72 % · Schwankung 0,01 % · 1449 Trades in 30 Tagen
-- `0xb58027…7c45` · Kontowert 512’083,12 USD · Monatsrendite 2,41 % · Schwankung 0,01 % · 1770 Trades in 30 Tagen
-- `0x43eadf…3eb4` · Kontowert 645’663,82 USD · Monatsrendite 13,77 % · Schwankung 0,78 % · 31 Trades in 30 Tagen
-- `0x281752…69db` · Kontowert 105’950,40 USD · Monatsrendite 0,76 % · Schwankung 0,07 % · 32 Trades in 30 Tagen
-- `0xc492fd…7a41` · Kontowert 1’328’442,41 USD · Monatsrendite 6,65 % · Schwankung 0,85 % · 1869 Trades in 30 Tagen
-- `0x237bfb…9f4b` · Kontowert 194’758,63 USD · Monatsrendite 10,74 % · Schwankung 1,37 % · 69 Trades in 30 Tagen
-- `0x0b4688…36de` · Kontowert 106’822,36 USD · Monatsrendite 39,87 % · Schwankung 5,27 % · 81 Trades in 30 Tagen
-- `0xba3b5b…0a1e` · Kontowert 543’538,99 USD · Monatsrendite 20,70 % · Schwankung 4,31 % · 31 Trades in 30 Tagen
-- `0xd80c11…c2a8` · Kontowert 229’813,92 USD · Monatsrendite 6,36 % · Schwankung 1,52 % · 52 Trades in 30 Tagen
-- `0x4d41b5…8f4b` · Kontowert 303’773,53 USD · Monatsrendite 65,87 % · Schwankung 16,14 % · 95 Trades in 30 Tagen
+- `0xea8d61…6059` · Kontowert 252’740,84 USD · Monatsrendite 1,09 % · Schwankung 0,00 % · 91 Trades in 30 Tagen
+- `0x1c1473…6cc1` · Kontowert 297’030,16 USD · Monatsrendite 1,07 % · Schwankung 0,00 % · 42 Trades in 30 Tagen
+- `0x175587…7070` · Kontowert 146’870,26 USD · Monatsrendite 57,78 % · Schwankung 0,58 % · 328 Trades in 30 Tagen
+- `0xf58442…6bc8` · Kontowert 116’100,14 USD · Monatsrendite 0,89 % · Schwankung 0,00 % · 801 Trades in 30 Tagen
+- `0xde5b4c…af92` · Kontowert 135’712,24 USD · Monatsrendite 35,70 % · Schwankung 0,49 % · 36 Trades in 30 Tagen
+- `0x53ff36…72e1` · Kontowert 172’610,33 USD · Monatsrendite 0,63 % · Schwankung 0,01 % · 278 Trades in 30 Tagen
+- `0x3662eb…3ea7` · Kontowert 642’773,13 USD · Monatsrendite 26,50 % · Schwankung 0,68 % · 33 Trades in 30 Tagen
+- `0x28c029…2341` · Kontowert 242’723,86 USD · Monatsrendite 7,64 % · Schwankung 0,25 % · 100 Trades in 30 Tagen
+- `0x4971b0…0cd0` · Kontowert 1’803’497,03 USD · Monatsrendite 5,87 % · Schwankung 0,29 % · 524 Trades in 30 Tagen
+- `0xf65926…a9ff` · Kontowert 131’453,65 USD · Monatsrendite 2,16 % · Schwankung 0,15 % · 76 Trades in 30 Tagen
