@@ -2,14 +2,14 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 22.12.2026 17:46 (Schweizer Zeit).
+Letzter Check: 23.12.2026 02:30 (Schweizer Zeit).
 
 ## Kontostand
 
 | Variante | Regel | Kontostand | Rendite | Trades | Ziel erreicht | Break-Even | Stop |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’432.70 USD | +1,73% | 6 | 2 | 3 | 0 |
-| **Claude Regel Bot** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 25’000.00 USD | +0,00% | 0 | – | – | 0 |
+| **Claude Regel Bot** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 24’868.00 USD | -0,53% | 1 | – | – | 0 |
 
 Stillgelegt seit 22.12.2026 (keine neuen Trades):
 
@@ -20,7 +20,13 @@ Stillgelegt seit 22.12.2026 (keine neuen Trades):
 
 ## Claude Regel Bot (US-Session, H-047)
 
-Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 0, letzte: noch keine.
+Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 1, letzte: 2026-12-22.
+
+### 2026-12-22 · Claude Regel Bot · Short (Wette auf fallend) · -132.00 USD (-0.23 R)
+
+- **Einstieg:** 22.12.2026 18:30, 1 MNQ zu 27583.75
+- **Warum:** Um 18:30 steht NQ bei 27582.50 und damit unter der normalen Schwankung (27625.00; üblich sind bis zu dieser Uhrzeit 0.84 %). Der Kurs fällt stärker als normal, der Bot geht mit. VWAP 27727.68, Not-Stop 146 Punkte entfernt.
+- **Ausstieg:** 22.12.2026 19:00 zu 27649.00 – Kurs zurück in der normalen Schwankung oder hinter dem VWAP
 
 
 ## Heutige Session (2026-12-22)
