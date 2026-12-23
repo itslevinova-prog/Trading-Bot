@@ -280,6 +280,35 @@ class RunTest(unittest.TestCase):
         self.assertEqual(feeds.spot_symbol("BTC"), ("BTCUSDT", 1.0))
 
 
+class DailyBarTest(unittest.TestCase):
+    """Yahoo returned the session of 22.12.2026 without a close; the bot then skipped the whole day."""
+
+    def bars(self):
+        index = pd.bdate_range(end="2026-12-22", periods=300)
+        frame = pd.DataFrame({"Open": 100.0, "High": 101.0, "Low": 99.0, "Close": 100.5, "Adj Close": 100.0}, index)
+        frame.loc[index[-1], ["Close", "Adj Close"]] = float("nan")
+        return pd.concat({"SPY": frame}, axis=1)
+
+    def test_missing_last_close_comes_from_the_quote(self):
+        with mock.patch.object(feeds, "yahoo", return_value=self.bars()), mock.patch.object(feeds, "closing_price", return_value=101.5) as quote:
+            days = feeds.daily(["SPY"])["SPY"]
+        self.assertEqual(quote.call_args.args[1], date(2026, 12, 22))
+        last = days["raw"].iloc[-1]
+        self.assertEqual((str(days["raw"].index[-1].date()), last.Close, last.High), ("2026-12-22", 101.5, 101.5))
+        self.assertAlmostEqual(days["adjusted"].iloc[-1].Close, 101.5)
+
+    def test_unknown_close_is_reported_not_skipped(self):
+        with mock.patch.object(feeds, "yahoo", return_value=self.bars()), mock.patch.object(feeds, "closing_price", return_value=None):
+            with self.assertRaises(feeds.FeedError):
+                feeds.daily(["SPY"])
+
+    def test_complete_bars_need_no_quote(self):
+        bars = self.bars().ffill()
+        with mock.patch.object(feeds, "yahoo", return_value=bars), mock.patch.object(feeds, "closing_price") as quote:
+            feeds.daily(["SPY"])
+        quote.assert_not_called()
+
+
 class PanicTest(unittest.TestCase):
     START = 1_800_000_000
 

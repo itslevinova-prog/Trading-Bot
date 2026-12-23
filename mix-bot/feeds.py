@@ -55,11 +55,43 @@ def yahoo(symbols, **options):
     raise FeedError(f"Yahoo: {failure}")
 
 
+def closing_price(symbol, day):
+    """Last regular price of `day` from the quote data; None if Yahoo already shows another day."""
+    import yfinance as yf
+    try:
+        ticker = yf.Ticker(symbol)
+        ticker.history(period="5d")
+        quote = ticker.get_history_metadata()
+        moment = quote["regularMarketTime"]
+        moment = pd.Timestamp(moment, unit="s", tz="UTC") if isinstance(moment, (int, float)) else pd.Timestamp(moment)
+        if moment.tz_convert("America/New_York").date() != day:
+            return None
+        return number(quote["regularMarketPrice"])
+    except Exception:  # yfinance raises many different exception types
+        return None
+
+
+def fill_last_close(symbol, frame):
+    """Yahoo leaves the close of the last session empty for hours after the bell (seen on 22.12.2026)."""
+    known = frame.dropna(subset=["Open", "High", "Low"])
+    if known.empty or not pd.isna(known["Close"].iloc[-1]):
+        return frame
+    last = known.index[-1]
+    price = closing_price(symbol, pd.Timestamp(last).date())
+    if price is None:
+        raise FeedError(f"Yahoo: no close of {pd.Timestamp(last).date()} for {symbol} yet")
+    frame = frame.copy()
+    frame.loc[last, ["Close", "Adj Close"]] = price      # the newest bar is never adjusted
+    frame.loc[last, "High"] = max(frame.loc[last, "High"], price)
+    frame.loc[last, "Low"] = min(frame.loc[last, "Low"], price)
+    return frame
+
+
 def daily(symbols):
     """symbol -> frame with raw prices, prices adjusted for dividends (for the signals) and the dividend yield of the day."""
     data, out = yahoo(symbols, period="3y", interval="1d"), {}
     for symbol in symbols:
-        f = data[symbol].dropna(subset=["Open", "High", "Low", "Close", "Adj Close"])
+        f = fill_last_close(symbol, data[symbol]).dropna(subset=["Open", "High", "Low", "Close", "Adj Close"])
         if len(f) < 260:
             raise FeedError(f"Yahoo: only {len(f)} days for {symbol}")
         f.index = pd.to_datetime(f.index).tz_localize(None).normalize()
