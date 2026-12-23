@@ -1,6 +1,6 @@
 # Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 23.12.2026 13:20 (Schweizer Zeit), letzte US-Session: 2026-12-22.
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 23.12.2026 15:00 (Schweizer Zeit), letzte US-Session: 2026-12-22.
 
 | Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,7 +8,7 @@ Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Star
 | **Claude Geld Bot** | möglichst viel Gewinn | 24’820.34 USD | -0,72% | 1 | 0% | 0 |
 | **Claude Nasdaq Bot** | nur Nasdaq 100, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
 | **Claude Krypto Bot** | nur Krypto, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
-| **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 24’809.17 USD | -0,76% | 1 | 0% | 2 |
+| **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 24’805.24 USD | -0,78% | 1 | 0% | 2 |
 
 ## Claude Treffer Bot
 
@@ -90,8 +90,8 @@ Start: 2026-12-22
 
 **Offen**
 
-- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.04 USD zu 730.91, offen -5.27 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus.
-- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.03 USD zu 730.91, offen -5.27 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 772.875, spätestens nach 12 Stunden raus.
+- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.04 USD zu 730.91, offen -7.24 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus.
+- **ZEC** Long (Panik-Kauf) seit 23.12.2026 03:30: 299.03 USD zu 730.91, offen -7.24 USD. Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 772.875, spätestens nach 12 Stunden raus.
 
 **Letzte 12 fertige Trades mit Begründung**
 
@@ -101,7 +101,7 @@ Funding-Markt heute: 44 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätz
 
 Krypto-Rücksetzer heute: 60 Coins geprüft, 0 mit aktiven Kauf-Stufen. Bitcoin ist unter dem 200-Tage-Schnitt, darum keine neuen Käufe.
 
-Panik-Käufe: 33 Coins geprüft bis 23.12.2026 13:20. Grösste Bewegungen der letzten 4 Stunden: ALGO -1,31%, ICP -0,92%, XRP -0,59%. Gekauft wird erst ab −10 %.
+Panik-Käufe: 33 Coins geprüft bis 23.12.2026 15:00. Grösste Bewegungen der letzten 4 Stunden: FIL -2,34%, ADA -2,10%, AAVE -1,79%. Gekauft wird erst ab −10 %.
 
 ## Gut zu wissen
 
