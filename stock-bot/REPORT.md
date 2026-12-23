@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 23.12.2026 21:22 (Schweizer Zeit).
+Letzter Check: 23.12.2026 21:28 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -40,8 +40,8 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 162.77 |
-| DIS | Long (Kauf) | 129 | 134.63 | 134.35 | 134.75 |
+| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 162.68 |
+| DIS | Long (Kauf) | 129 | 134.63 | 134.35 | 134.72 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
