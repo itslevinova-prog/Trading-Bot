@@ -2,6 +2,8 @@
 
 Fünf Paper-Konten mit je 25’000 USD. Kein echtes Geld, keine Keys, nur gratis Kursdaten (Yahoo Finance, Hyperliquid, öffentliche Binance-Spot-API).
 
+Yahoo liefert den letzten US-Handelstag nach Börsenschluss teils stundenlang ohne Schlusskurs. Dann nimmt der Bot den Schlusskurs aus Yahoos Kursanzeige desselben Tages; fehlt auch der, steht im Bericht, dass der US-Teil warten muss.
+
 - **Claude Treffer Bot:** nur Bausteine mit hoher Trefferquote.
 - **Claude Geld Bot:** alles auf Gewinn, dafür mehr Trades im Minus.
 - **Claude Nasdaq Bot:** nur Nasdaq 100 (QQQ), standhaft (H-049, siehe unten).
