@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 23.12.2026 21:52 (Schweizer Zeit).
+Letzter Check: 23.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,25%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,31%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’856.87 USD | -1,43% | 15 | 13% | 2 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’153.68 USD | +1,54% | 17 | 24% | 0 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’204.03 USD | +2,04% | 4 | 25% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -31,21 +31,30 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | PLTR | 1.6× | -0,20% | Short (Wette auf fallend) | 203.33 | 205.70 | wartet |
+| 1 | PLTR | 1.6× | -0,20% | Short (Wette auf fallend) | 203.33 | 205.70 | kein Ausbruch |
 | 2 | QCOM | 1.2× | +0,33% | Long (Kauf) | 161.54 | 160.24 | eingestiegen |
 | 3 | DIS | 1.1× | +0,37% | Long (Kauf) | 134.60 | 133.00 | eingestiegen |
 | 4 | MA | 1.0× | +0,06% | Long (Kauf) | 673.17 | 670.69 | eingestiegen |
 
 ## Offene Positionen (Profil atr)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 163.38 |
-| DIS | Long (Kauf) | 129 | 134.63 | 134.35 | 134.80 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### DIS · Long (Kauf) · 21.43 USD
+
+- **Einstieg:** 23.12.2026 16:30, 129 Stück zu 134.63 USD
+- **Warum:** Aktie im Fokus (Rang 3/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.37%). Kauf über dem Hoch der ersten 5 Minuten (134.60 USD), Einstieg 134.63 USD, Stop 134.35 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 23.12.2026 21:55 zu 134.79 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
+
+### QCOM · Long (Kauf) · 275.38 USD
+
+- **Einstieg:** 23.12.2026 15:38, 136 Stück zu 161.83 USD
+- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gestiegen (+0.33%). Kauf über dem Hoch der ersten 5 Minuten (161.54 USD), Einstieg 161.83 USD, Stop 161.10 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 23.12.2026 21:55 zu 163.85 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### MA · Long (Kauf) · -37.54 USD
 
@@ -124,18 +133,6 @@ Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen
 - **Einstieg:** 21.12.2026 15:36, 4 Stück zu 31.82 USD
 - **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 2.7× so hoch wie normal; erste Kerze gestiegen (+0.97%). Kauf über dem Hoch der ersten 5 Minuten (31.81 USD), Einstieg 31.82 USD, Stop 31.71 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
 - **Ausstieg:** 21.12.2026 15:42 zu 31.70 USD – Stop erreicht
-
-### UNP · Short (Wette auf fallend) · -45.95 USD
-
-- **Einstieg:** 21.12.2026 15:37, 74 Stück zu 279.99 USD
-- **Warum:** Aktie im Fokus (Rang 18/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-0.88%). Short unter dem Tief der ersten 5 Minuten (280.05 USD), Einstieg 279.99 USD, Stop 280.56 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 21.12.2026 15:38 zu 280.61 USD – Stop erreicht
-
-### AAPL · Long (Kauf) · -86.38 USD
-
-- **Einstieg:** 21.12.2026 15:36, 117 Stück zu 340.59 USD
-- **Warum:** Aktie im Fokus (Rang 4/20): Volumen der ersten 5 Minuten 2.0× so hoch wie normal; erste Kerze gestiegen (+1.27%). Kauf über dem Hoch der ersten 5 Minuten (340.52 USD), Einstieg 340.59 USD, Stop 339.92 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 21.12.2026 15:37 zu 339.85 USD – Stop erreicht
 
 ## Regeln
 
