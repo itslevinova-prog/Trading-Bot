@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 23.12.2026 15:41 (Schweizer Zeit).
+Letzter Check: 23.12.2026 15:44 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,74%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,84%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’894.42 USD | -1,06% | 14 | 14% | 2 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’856.87 USD | -1,43% | 15 | 13% | 1 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’204.03 USD | +2,04% | 4 | 25% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -40,12 +40,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 163.05 |
-| MA | Long (Kauf) | 26 | 673.30 | 672.08 | 673.20 |
+| QCOM | Long (Kauf) | 136 | 161.83 | 161.10 | 163.17 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### MA · Long (Kauf) · -37.54 USD
+
+- **Einstieg:** 23.12.2026 15:41, 26 Stück zu 673.30 USD
+- **Warum:** Aktie im Fokus (Rang 4/20): Volumen der ersten 5 Minuten 1.0× so hoch wie normal; erste Kerze gestiegen (+0.06%). Kauf über dem Hoch der ersten 5 Minuten (673.17 USD), Einstieg 673.30 USD, Stop 672.08 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 23.12.2026 15:44 zu 671.86 USD – Stop erreicht
 
 ### INTC · Short (Wette auf fallend) · -89.42 USD
 
