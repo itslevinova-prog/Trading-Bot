@@ -2,40 +2,40 @@
 
 H-042 · Simulation mit öffentlichen Marktdaten · 10’000 USDT Startguthaben je Konto
 
-Letzter Check: 24.12.2026 08:38 UTC.
+Letzter Check: 24.12.2026 08:43 UTC.
 
 ## Kontostand im Vergleich mit Bitcoin
 
-10’000 USDT in Bitcoin wären heute 10’336,67 USDT wert (3,37 %, Kursstand 24.12.2026 08:38 UTC).
+10’000 USDT in Bitcoin wären heute 10’297,04 USDT wert (2,97 %, Kursstand 24.12.2026 08:43 UTC).
 
 ### Aktive Varianten
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’943,75 USDT | -0,56 % | 0,01 Pp. | 13 | 26,15 USDT | -0,06× |
-| d (ab 09.12.2026 12:01 UTC) | normal | 9’902,47 USDT | -0,98 % | -0,40 Pp. | 13 | 51,33 USDT | 0,23× |
-| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’145,99 USDT | 1,46 % | 2,03 Pp. | 13 | 72,57 USDT | 4,93× |
-| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 9’991,56 USDT | -0,08 % | -7,78 Pp. | 0 | 1,44 USDT | — |
-| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 9’985,96 USDT | -0,14 % | -7,84 Pp. | 0 | 2,40 USDT | — |
-| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 9’957,12 USDT | -0,43 % | -8,13 Pp. | 3 | 2,34 USDT | -10,74× |
-| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 9’928,54 USDT | -0,71 % | -8,41 Pp. | 3 | 3,90 USDT | -10,74× |
+| d (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’943,95 USDT | -0,56 % | 0,39 Pp. | 13 | 26,15 USDT | -0,06× |
+| d (ab 09.12.2026 12:01 UTC) | normal | 9’902,88 USDT | -0,97 % | -0,02 Pp. | 13 | 51,33 USDT | 0,23× |
+| d (ab 09.12.2026 12:01 UTC) | aggressiv | 10’146,79 USDT | 1,47 % | 2,42 Pp. | 13 | 72,57 USDT | 4,93× |
+| e (ab 17.12.2026 01:31 UTC) | 3-prozent | 9’990,99 USDT | -0,09 % | -7,38 Pp. | 0 | 1,44 USDT | — |
+| e (ab 17.12.2026 01:31 UTC) | 5-prozent | 9’985,00 USDT | -0,15 % | -7,44 Pp. | 0 | 2,40 USDT | — |
+| f (ab 17.12.2026 01:31 UTC) | 3-prozent | 9’957,35 USDT | -0,43 % | -7,71 Pp. | 3 | 2,34 USDT | -10,74× |
+| f (ab 17.12.2026 01:31 UTC) | 5-prozent | 9’928,94 USDT | -0,71 % | -8,00 Pp. | 3 | 3,90 USDT | -10,74× |
 
 ### Stillgelegt (seit 16.12.2026, d2 seit 22.12.2026, keine neuen Trades)
 
 | Variante | Profil | Kontostand¹ | Rendite | Abstand zu BTC | Abgeschlossene Trades | Gebühren gesamt | Brutto / Gebühren² |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| a | vorsichtig | 9’842,11 USDT | -1,58 % | -4,95 Pp. | 399 | 400,92 USDT | 0,61× |
-| a | normal | 8’565,41 USDT | -14,35 % | -17,71 Pp. | 313 | 384,00 USDT | -2,74× |
-| a | aggressiv | 8’206,83 USDT | -17,93 % | -21,30 Pp. | 117 | 344,52 USDT | -4,20× |
-| b | vorsichtig | 9’782,09 USDT | -2,18 % | -5,55 Pp. | 14 | 42,56 USDT | -4,12× |
-| b | normal | 9’645,29 USDT | -3,55 % | -6,91 Pp. | 14 | 67,38 USDT | -4,26× |
-| b | aggressiv | 9’294,50 USDT | -7,06 % | -10,42 Pp. | 12 | 111,89 USDT | -5,31× |
-| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -5,25 Pp. | 627 | 439,94 USDT | -0,32× |
-| c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -8,67 Pp. | 338 | 248,54 USDT | -2,72× |
-| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -11,18 Pp. | 148 | 236,47 USDT | -3,97× |
-| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 9’893,39 USDT | -1,07 % | -6,39 Pp. | 4 | 8,31 USDT | -11,82× |
-| d2 (ab 17.12.2026 12:31 UTC) | normal | 9’786,73 USDT | -2,13 % | -7,45 Pp. | 4 | 16,63 USDT | -11,83× |
-| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 9’773,64 USDT | -2,26 % | -7,59 Pp. | 4 | 22,55 USDT | -9,04× |
+| a | vorsichtig | 9’842,11 USDT | -1,58 % | -4,55 Pp. | 399 | 400,92 USDT | 0,61× |
+| a | normal | 8’565,41 USDT | -14,35 % | -17,32 Pp. | 313 | 384,00 USDT | -2,74× |
+| a | aggressiv | 8’206,83 USDT | -17,93 % | -20,90 Pp. | 117 | 344,52 USDT | -4,20× |
+| b | vorsichtig | 9’782,09 USDT | -2,18 % | -5,15 Pp. | 14 | 42,56 USDT | -4,12× |
+| b | normal | 9’645,29 USDT | -3,55 % | -6,52 Pp. | 14 | 67,38 USDT | -4,26× |
+| b | aggressiv | 9’294,50 USDT | -7,06 % | -10,03 Pp. | 12 | 111,89 USDT | -5,31× |
+| c (ab 09.12.2026 12:01 UTC) | vorsichtig | 9’417,66 USDT | -5,82 % | -4,87 Pp. | 627 | 439,94 USDT | -0,32× |
+| c (ab 09.12.2026 12:01 UTC) | normal | 9’075,97 USDT | -9,24 % | -8,29 Pp. | 338 | 248,54 USDT | -2,72× |
+| c (ab 09.12.2026 12:01 UTC) | aggressiv | 8’825,01 USDT | -11,75 % | -10,80 Pp. | 148 | 236,47 USDT | -3,97× |
+| d2 (ab 17.12.2026 12:31 UTC) | vorsichtig | 9’893,39 USDT | -1,07 % | -5,98 Pp. | 4 | 8,31 USDT | -11,82× |
+| d2 (ab 17.12.2026 12:31 UTC) | normal | 9’786,73 USDT | -2,13 % | -7,05 Pp. | 4 | 16,63 USDT | -11,83× |
+| d2 (ab 17.12.2026 12:31 UTC) | aggressiv | 9’773,64 USDT | -2,26 % | -7,18 Pp. | 4 | 22,55 USDT | -9,04× |
 
 ¹ Enthält den Wert offener Positionen zum letzten verfügbaren Kurs und bereits gebuchte Gebühren.
 ² Bruttoergebnis geteilt durch die Gebühren der abgeschlossenen Trades. H-042 verlangt mindestens 2×.
@@ -54,26 +54,26 @@ b, d, e und f kopieren alle Märkte auf Hyperliquid: Krypto sowie Aktien, Indize
 
 ## Offene Positionen
 
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,70283823. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · d/vorsichtig**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 1,02625037. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 5,45098355. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · d/normal**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 2,04618022. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/aggressiv**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 10,95460673. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · d/aggressiv**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 4,20164172. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00638997. Letzter Kurs 48’265,89000000 USDT (24.12.2026 08:38 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 4,48417040. Letzter Kurs 69,78000000 USDT (24.12.2026 08:38 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · e/3-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00636425. Letzter Kurs 48’265,89000000 USDT (24.12.2026 08:38 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/3-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 2,04547537. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · e/3-prozent**. Einstieg 24.12.2026 00:48 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,33837413. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
-- **BTC (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01064995. Letzter Kurs 48’265,89000000 USDT (24.12.2026 08:38 UTC).
-- **HYPE (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 7,47346786. Letzter Kurs 69,78000000 USDT (24.12.2026 08:38 UTC).
-- **BTC (Krypto, Binance-Kurs), fallend · e/5-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01060765. Letzter Kurs 48’265,89000000 USDT (24.12.2026 08:38 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/5-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 3,40726237. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · e/5-prozent**. Einstieg 24.12.2026 00:48 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,56367219. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/3-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,04587415. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · f/3-prozent**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 0,33742122. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/5-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 3,40837011. Letzter Kurs 156,73500000 USDT (24.12.2026 08:38 UTC).
-- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · f/5-prozent**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 0,56102497. Letzter Kurs 884,93500000 USDT (24.12.2026 08:38 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/vorsichtig**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,70283823. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · d/vorsichtig**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 1,02625037. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/normal**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 5,45098355. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · d/normal**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 2,04618022. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · d/aggressiv**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 10,95460673. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · d/aggressiv**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 4,20164172. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00638997. Letzter Kurs 48’080,84000000 USDT (24.12.2026 08:43 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · e/3-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 4,48417040. Letzter Kurs 69,60000000 USDT (24.12.2026 08:43 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · e/3-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,00636425. Letzter Kurs 48’080,84000000 USDT (24.12.2026 08:43 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/3-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 2,04547537. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · e/3-prozent**. Einstieg 24.12.2026 00:48 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,33837413. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
+- **BTC (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01064995. Letzter Kurs 48’080,84000000 USDT (24.12.2026 08:43 UTC).
+- **HYPE (Krypto, Binance-Kurs), steigend · e/5-prozent**. Einstieg 20.12.2026 00:38 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 7,47346786. Letzter Kurs 69,60000000 USDT (24.12.2026 08:43 UTC).
+- **BTC (Krypto, Binance-Kurs), fallend · e/5-prozent**. Einstieg 20.12.2026 13:23 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,01060765. Letzter Kurs 48’080,84000000 USDT (24.12.2026 08:43 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · e/5-prozent**. Einstieg 22.12.2026 00:18 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 3,40726237. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · e/5-prozent**. Einstieg 24.12.2026 00:48 UTC, kein eigener Stop, Ausstieg nur, wenn alle kopierten Konten aussteigen, Menge 0,56367219. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/3-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 2,04587415. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · f/3-prozent**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 0,33742122. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:ANT (Aktie/Sonstiges, Hyperliquid-Markt xyz), fallend · f/5-prozent**. Einstieg 22.12.2026 00:18 UTC, Stop 164,88785714 USDT aus 6 × ATR, Menge 3,40837011. Letzter Kurs 156,58500000 USDT (24.12.2026 08:43 UTC).
+- **xyz:SKHX (Aktie/Sonstiges, Hyperliquid-Markt xyz), steigend · f/5-prozent**. Einstieg 24.12.2026 00:48 UTC, Stop 838,97428571 USDT aus 6 × ATR, Menge 0,56102497. Letzter Kurs 884,73500000 USDT (24.12.2026 08:43 UTC).
 
 ## Letzte 15 Trades
 
