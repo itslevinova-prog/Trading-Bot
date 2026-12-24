@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 24.12.2026 21:52 (Schweizer Zeit).
+Letzter Check: 24.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -31,7 +31,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
 | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | AMZN | 1.1× | +0,02% | Long (Kauf) | 275.58 | 274.45 | wartet |
+| 1 | AMZN | 1.1× | +0,02% | Long (Kauf) | 275.58 | 274.45 | kein Ausbruch |
 
 ## Offene Positionen (Profil atr)
 
