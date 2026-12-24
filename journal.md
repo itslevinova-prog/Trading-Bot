@@ -69,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.79125e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 3.86e-06 (-1.28 %)
+**Status:** noch offen, aktuell 3.87e-06 (-1.02 %)
 
 #### H_041-normal · Trade 18: TRX/USDT · Kauf 2026-12-24 16:00 UTC zu 0.2865
 
