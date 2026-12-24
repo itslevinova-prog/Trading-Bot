@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 24.12.2026 08:40 (Schweizer Zeit).
+Letzter Check: 24.12.2026 08:45 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -29,22 +29,9 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 - **Ausstieg:** 22.12.2026 19:00 zu 27649.00 – Kurs zurück in der normalen Schwankung oder hinter dem VWAP
 
 
-## Heutige Session (2026-12-23)
+## Heutige Session (2026-12-24)
 
-Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 0.
-
-
-<details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
-
-- 09:20: Ausbruch statt Sweep: Tief 27816.50 (09:01) – 2 Schlusskurse dahinter.
-- 10:14: Ausbruch statt Sweep: Hoch 27834.00 (10:01) – 2 Schlusskurse dahinter.
-- 11:52: Sweep von Hoch 27852.50 (11:12): Extrem 27855.00 (2.50 Punkte dahinter), zurück innerhalb um 11:52. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 12:20: Sweep von Tief 27816.75 (12:16): Extrem 27814.25 (2.50 Punkte dahinter), zurück innerhalb um 12:20. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 12:29: Sweep von Tief 27810.50 (12:22): Extrem 27809.50 (1.00 Punkte dahinter), zurück innerhalb um 12:29. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 12:59: Ausbruch statt Sweep: Tief 27804.00 (12:30) – 2 Schlusskurse dahinter.
-
-</details>
-
+Noch keine Daten. Der Bot startet jeden Werktag kurz vor 09:00 Uhr (Schweizer Zeit).
 
 ## Letzte 15 Trades mit Begründung
 
