@@ -23,7 +23,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.84033e-06 (-3.27 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
+**Status:** noch offen, aktuell 3.91e-06 (-1.51 %)
 
 #### H_041-aggressiv · Trade 26: PEPE/USDT · Kauf 2026-12-25 14:00 UTC zu 3.97e-06
 
@@ -46,7 +46,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.84033e-06 (-3.27 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
+**Status:** noch offen, aktuell 3.91e-06 (-1.51 %)
 
 #### H_041-vorsichtig · Trade 21: PEPE/USDT · Kauf 2026-12-25 14:00 UTC zu 3.97e-06
 
@@ -69,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.84033e-06 (-3.27 %)
 
-**Status:** noch offen, aktuell 3.92e-06 (-1.26 %)
+**Status:** noch offen, aktuell 3.91e-06 (-1.51 %)
 
 #### H_041-vorsichtig · Trade 20: TRX/USDT · Kauf 2026-12-25 14:00 UTC zu 0.286
 
@@ -92,7 +92,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.28171 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2862 (+0.07 %)
+**Status:** noch offen, aktuell 0.2859 (-0.03 %)
 
 #### H_041-vorsichtig · Trade 19: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
 
@@ -184,7 +184,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.281907 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2862 (+0.00 %)
+**Status:** noch offen, aktuell 0.2859 (-0.10 %)
 
 #### H_041-normal · Trade 22: TRX/USDT · Kauf 2026-12-25 13:00 UTC zu 0.2862
 
@@ -207,7 +207,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.281907 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2862 (+0.00 %)
+**Status:** noch offen, aktuell 0.2859 (-0.10 %)
 
 #### H_041-aggressiv · Trade 23: PEPE/USDT · Kauf 2026-12-25 08:00 UTC zu 3.95e-06
 
