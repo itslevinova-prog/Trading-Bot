@@ -2,6 +2,75 @@
 
 Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalkerze, jeder Verkauf den Grund.
 
+#### H_041-vorsichtig · Trade 19: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
+
+**Einsatz:** 814.27 USDT, Risiko bis Stop 24.77 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-25 11:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.66 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.68** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.04 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: +2.29 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 1.7× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.04 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 3.89772e-06 (-3.04 %)
+
+**Status:** noch offen, aktuell 4.02e-06 (+0.00 %)
+
+#### H_041-aggressiv · Trade 24: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
+
+**Einsatz:** 3213.45 USDT, Risiko bis Stop 97.75 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-25 11:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.56 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.68** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.04 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: +2.29 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 1.7× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.04 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 3.89772e-06 (-3.04 %)
+
+**Status:** noch offen, aktuell 4.02e-06 (+0.00 %)
+
+#### H_041-normal · Trade 21: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
+
+**Einsatz:** 1612.73 USDT, Risiko bis Stop 49.06 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-25 11:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.56 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.68** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.04 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: +2.29 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 1.7× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.04 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 3.89772e-06 (-3.04 %)
+
+**Status:** noch offen, aktuell 4.02e-06 (+0.00 %)
+
 #### H_041-aggressiv · Trade 23: PEPE/USDT · Kauf 2026-12-25 08:00 UTC zu 3.95e-06
 
 **Einsatz:** 3624.83 USDT, Risiko bis Stop 96.81 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 2 → Faktor ×1.0
