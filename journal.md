@@ -2,6 +2,52 @@
 
 Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalkerze, jeder Verkauf den Grund.
 
+#### H_041-aggressiv · Trade 25: TRX/USDT · Kauf 2026-12-25 13:00 UTC zu 0.2862
+
+**Einsatz:** 6463.63 USDT, Risiko bis Stop 96.95 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-25 12:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.58 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.66** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-1.50 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: +0.00 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 0.8× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-1.50 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 0.281907 (-1.50 %)
+
+**Status:** noch offen, aktuell 0.2862 (+0.00 %)
+
+#### H_041-normal · Trade 22: TRX/USDT · Kauf 2026-12-25 13:00 UTC zu 0.2862
+
+**Einsatz:** 3265.34 USDT, Risiko bis Stop 48.98 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-25 12:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.58 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.66** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-1.50 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: +0.00 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 0.8× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-1.50 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 0.281907 (-1.50 %)
+
+**Status:** noch offen, aktuell 0.2862 (+0.00 %)
+
 #### H_041-vorsichtig · Trade 19: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
 
 **Einsatz:** 814.27 USDT, Risiko bis Stop 24.77 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
@@ -23,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.89772e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 4.02e-06 (+0.00 %)
+**Status:** noch offen, aktuell 3.98e-06 (-1.00 %)
 
 #### H_041-aggressiv · Trade 24: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
 
@@ -46,7 +92,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.89772e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 4.02e-06 (+0.00 %)
+**Status:** noch offen, aktuell 3.98e-06 (-1.00 %)
 
 #### H_041-normal · Trade 21: PEPE/USDT · Kauf 2026-12-25 12:00 UTC zu 4.02e-06
 
@@ -69,7 +115,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.89772e-06 (-3.04 %)
 
-**Status:** noch offen, aktuell 4.02e-06 (+0.00 %)
+**Status:** noch offen, aktuell 3.98e-06 (-1.00 %)
 
 #### H_041-aggressiv · Trade 23: PEPE/USDT · Kauf 2026-12-25 08:00 UTC zu 3.95e-06
 
