@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 25.12.2026 16:27 (Schweizer Zeit).
+Letzter Check: 25.12.2026 16:33 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -27,7 +27,7 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,99%.
 
 ## Heutige Auswahl (2026-12-25, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Heute keine Auswahl (Feiertag, keine Daten oder keine Aktie erfüllt die Regeln).
 
 ## Offene Positionen (Profil atr)
 
