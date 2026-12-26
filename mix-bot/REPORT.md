@@ -1,6 +1,6 @@
 # Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 25.12.2026 22:59 (Schweizer Zeit), letzte US-Session: 2026-12-24.
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 26.12.2026 01:20 (Schweizer Zeit), letzte US-Session: 2026-12-24.
 
 | Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -98,11 +98,11 @@ Keine offenen Positionen.
 - 23.12.2026 03:30 → 23.12.2026 15:30 · Panik-Käufe (Krypto) · **ZEC** Long · **-7.53 USD** (-2,52%). Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus. Ausstieg: nach 12 Stunden geschlossen.
 - 22.12.2026 18:30 → 22.12.2026 19:00 · Claude Regel (Nasdaq) · **NQ** Short · **-179.53 USD** (-0,24%). Um 18:30 steht NQ bei 27582.50 und damit unter der normalen Schwankung (27625.00; üblich sind bis zu dieser Uhrzeit 0.84 %). Der Kurs fällt stärker als normal, der Bot geht mit. VWAP 27727.68, Not-Stop 146 Punkte entfernt.
 
-Funding-Markt heute: 43 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätze pro Tag: ZEC 0.037%, ZRO 0.035%, PUMP 0.031%, ENA 0.030%, LINK 0.029%.
+Funding-Markt heute: 35 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätze pro Tag: ZEC 0.040%, ZRO 0.035%, PUMP 0.031%, ENA 0.030%, LINK 0.029%.
 
 Krypto-Rücksetzer heute: 60 Coins geprüft, 0 mit aktiven Kauf-Stufen. Bitcoin ist unter dem 200-Tage-Schnitt, darum keine neuen Käufe.
 
-Panik-Käufe: 33 Coins geprüft bis 25.12.2026 22:55. Grösste Bewegungen der letzten 4 Stunden: FIL -0,94%, LTC -0,67%, ETC -0,08%. Gekauft wird erst ab −10 %.
+Panik-Käufe: 33 Coins geprüft bis 26.12.2026 01:20. Grösste Bewegungen der letzten 4 Stunden: S -0,27%, TRX -0,12%, FIL +0,34%. Gekauft wird erst ab −10 %.
 
 ## Gut zu wissen
 
