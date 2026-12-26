@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-26 02:59 UTC · Turnier seit 2026-12-02 (23.3 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-26 03:00 UTC · Turnier seit 2026-12-02 (23.3 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -14,7 +14,7 @@ Stand: 2026-12-26 02:59 UTC · Turnier seit 2026-12-02 (23.3 Tage) · Start je B
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -17.20 % (≙ 8,280.38 USDT)
+- BTC kaufen und halten seit Turnierstart: -17.18 % (≙ 8,281.83 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
