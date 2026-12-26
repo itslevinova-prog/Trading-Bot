@@ -2,14 +2,14 @@
 
 Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalkerze, jeder Verkauf den Grund.
 
-#### H_041-vorsichtig · Trade 23: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
+#### H_041-aggressiv · Trade 27: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
 
-**Einsatz:** 919.13 USDT, Risiko bis Stop 24.68 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+**Einsatz:** 3585.19 USDT, Risiko bis Stop 96.27 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
 
 **Signalkerze:** 2026-12-26 11:00 UTC · Strategie H-041 KI-Bot
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.65 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.79 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
 - ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.54** (Regel: do_predict = 1)
 - ✅ Stop sinnvoll: **-2.69 %** (Regel: zwischen −1,5 % und −12 %)
 
@@ -23,7 +23,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.78555e-06 (-2.69 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (+0.51 %)
+**Verkauf:** 2026-12-26 15:00 UTC zu 3.89e-06 (+0.00 %) → **-7.17 USDT** · Grund: KI sagt fallende Kurse für die nächsten 6 Stunden voraus
 
 #### H_041-normal · Trade 24: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
 
@@ -46,16 +46,16 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.78555e-06 (-2.69 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (+0.51 %)
+**Verkauf:** 2026-12-26 15:00 UTC zu 3.89e-06 (+0.00 %) → **-3.63 USDT** · Grund: KI sagt fallende Kurse für die nächsten 6 Stunden voraus
 
-#### H_041-aggressiv · Trade 27: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
+#### H_041-vorsichtig · Trade 23: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
 
-**Einsatz:** 3585.19 USDT, Risiko bis Stop 96.27 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
+**Einsatz:** 919.13 USDT, Risiko bis Stop 24.68 USDT · Profil vorsichtig · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
 
 **Signalkerze:** 2026-12-26 11:00 UTC · Strategie H-041 KI-Bot
 
 **Warum gekauft (Pflichtregeln):**
-- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.79 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.65 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
 - ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.54** (Regel: do_predict = 1)
 - ✅ Stop sinnvoll: **-2.69 %** (Regel: zwischen −1,5 % und −12 %)
 
@@ -69,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 3.78555e-06 (-2.69 %)
 
-**Status:** noch offen, aktuell 3.91e-06 (+0.51 %)
+**Verkauf:** 2026-12-26 15:00 UTC zu 3.89e-06 (+0.00 %) → **-1.84 USDT** · Grund: KI sagt fallende Kurse für die nächsten 6 Stunden voraus
 
 #### H_041-vorsichtig · Trade 20: TRX/USDT · Kauf 2026-12-25 14:00 UTC zu 0.286
 
