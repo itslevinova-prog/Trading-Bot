@@ -23,7 +23,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.28299 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2866 (-0.24 %)
+**Status:** noch offen, aktuell 0.2867 (-0.21 %)
 
 #### H_041-vorsichtig · Trade 24: TRX/USDT · Kauf 2026-12-27 14:00 UTC zu 0.2873
 
@@ -46,7 +46,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.28299 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2866 (-0.24 %)
+**Status:** noch offen, aktuell 0.2867 (-0.21 %)
 
 #### H_041-normal · Trade 25: TRX/USDT · Kauf 2026-12-27 14:00 UTC zu 0.2874
 
@@ -69,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.283089 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2866 (-0.28 %)
+**Status:** noch offen, aktuell 0.2867 (-0.24 %)
 
 #### H_041-aggressiv · Trade 27: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
 
