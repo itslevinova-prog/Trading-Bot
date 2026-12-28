@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 28.12.2026 16:12 (Schweizer Zeit).
+Letzter Check: 28.12.2026 16:18 (Schweizer Zeit).
 
 ## Kontostand
 
