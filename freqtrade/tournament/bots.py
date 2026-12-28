@@ -35,7 +35,10 @@ DISABLED = {
     "H_035": "Am 21.12.2026 abgeschaltet: Keine kostenlose Live-Funding-Quelle, die von "
              "GitHub-Runnern erreichbar ist, deshalb konnte der Bot nie einsteigen.",
     # Aufgeräumt am 22.12.2026 (Wunsch Repo-Besitzer). Wieder einschalten: Zeile hier
-    # löschen und die Gruppe in freqtrade-tournament.yml eintragen.
+    # löschen, die Gruppe in freqtrade-tournament.yml eintragen, dort Zeitplan und Anschlusslauf
+    # wieder einbauen und den Workflow in wecker.py bei CHAINS ergänzen.
+    "H_041": "Am 28.12.2026 abgeschaltet (Wunsch Repo-Besitzer): seit 21.12. im Minus, vorsichtig −2,0 % "
+             "(27 Trades), normal −4,5 % (31), aggressiv −6,2 % (33), rund ein Drittel Treffer.",
     "H_032": "Am 22.12.2026 abgeschaltet: Backtest nicht bestanden (Stresstest negativ). Die Idee "
              "„nach Abstürzen kaufen“ läuft besser im Claude Daytrading Bot.",
     "H_033": "Am 22.12.2026 abgeschaltet: Backtest nicht bestanden (2020–2023 Profit-Faktor 0,80).",

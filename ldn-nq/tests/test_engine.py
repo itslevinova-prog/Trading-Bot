@@ -232,6 +232,26 @@ class StateTest(unittest.TestCase):
         self.assertIn("London-Session NQ", text)
         self.assertIn("Ziel 1:1 erreicht", text)
 
+    def test_day_without_market_data_does_not_block_the_next_session(self):
+        state = run.new_state()
+        missing, following = date(2026, 12, 24), date(2026, 12, 28)
+        state["today"] = {"day": str(missing), "final": False, "stats": {}, "history_days": [], "result": None}
+        gap = session_bounds(missing)
+        nq, es = scenario(following)
+
+        def download(start, end, now):
+            if gap[0] <= end <= gap[1]:
+                raise run.MarketDataError("no NQ one-minute data")
+            return {"nq": nq, "es": es}
+
+        with mock.patch.object(run.market, "download", side_effect=download):
+            run.check(state, session_bounds(date(2026, 12, 27))[1])   # Sunday: keep the day for another try
+            self.assertEqual(state["today"]["day"], str(missing))
+            run.check(state, session_bounds(following)[1] + run.SETTLE)
+        self.assertEqual(state["today"]["day"], str(following))
+        self.assertTrue(state["today"]["final"])
+        self.assertEqual([day["day"] for day in state["days"]], [str(following)])
+
     def test_retired_variants_do_not_trade_but_stay_in_the_report(self):
         nq, es = scenario()
         state = run.new_state()

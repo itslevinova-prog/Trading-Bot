@@ -92,7 +92,12 @@ def check(state, now):
     today = state["today"]
     if today and not today["final"] and today["day"] != str(day):
         previous = engine.date.fromisoformat(today["day"])
-        process(state, previous, session_bounds(previous)[1] + SETTLE)
+        try:
+            process(state, previous, session_bounds(previous)[1] + SETTLE)
+        except MarketDataError as error:
+            # Holidays or gaps at Yahoo must not block the following sessions. The day stays
+            # in the state for another try until the next session replaces it.
+            logging.warning("Session %s skipped, no market data: %s", previous, error)
     state["last_check"] = now
     if day.weekday() >= 5 or now < session_bounds(day)[0] - LEAD:
         return

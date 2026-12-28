@@ -2,11 +2,9 @@ name: freqtrade-report
 
 # Live-Bericht für das Bot-Turnier: liest die Live-Stände, die die laufenden Bots
 # alle 5 Minuten (nur bei neuen Trades) auf daytrading-forward pushen, und
-# schreibt README.md, journal.md und days/ neu. GitHub startet geplante Läufe
-# frühestens alle 5 Minuten, oft mit Verzögerung.
+# schreibt README.md, journal.md und days/ neu. Seit 28.12.2026 ohne Zeitplan,
+# weil kein Bot mehr läuft; nur noch Start von Hand.
 on:
-  schedule:
-    - cron: '3-59/10 * * * *'
   workflow_dispatch:
 
 permissions:
