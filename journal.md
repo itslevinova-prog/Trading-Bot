@@ -23,7 +23,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 2.08656 (-3.62 %)
 
-**Status:** noch offen, aktuell 2.14 (-1.15 %)
+**Status:** noch offen, aktuell 2.139 (-1.20 %)
 
 #### H_041-aggressiv · Trade 31: NEAR/USDT · Kauf 2026-12-28 04:00 UTC zu 2.187
 
@@ -46,7 +46,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 2.11019 (-3.51 %)
 
-**Status:** noch offen, aktuell 2.14 (-2.15 %)
+**Status:** noch offen, aktuell 2.139 (-2.19 %)
 
 #### H_041-vorsichtig · Trade 26: ARB/USDT · Kauf 2026-12-28 03:00 UTC zu 0.0994
 
@@ -69,7 +69,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.0962034 (-3.22 %)
 
-**Status:** noch offen, aktuell 0.0987 (-0.70 %)
+**Status:** noch offen, aktuell 0.0985 (-0.91 %)
 
 #### H_041-vorsichtig · Trade 25: TRX/USDT · Kauf 2026-12-28 03:00 UTC zu 0.2858
 
@@ -138,7 +138,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.0962034 (-3.22 %)
 
-**Status:** noch offen, aktuell 0.0987 (-0.70 %)
+**Status:** noch offen, aktuell 0.0985 (-0.91 %)
 
 #### H_041-aggressiv · Trade 29: TRX/USDT · Kauf 2026-12-28 03:00 UTC zu 0.2858
 
@@ -253,7 +253,7 @@ Jeder Kauf zeigt die Regeln der Strategie mit den gemessenen Werten der Signalke
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.0969113 (-3.19 %)
 
-**Status:** noch offen, aktuell 0.0987 (-1.40 %)
+**Status:** noch offen, aktuell 0.0985 (-1.60 %)
 
 #### H_041-aggressiv · Trade 27: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
 
