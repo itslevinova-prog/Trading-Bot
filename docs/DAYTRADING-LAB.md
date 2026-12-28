@@ -89,7 +89,9 @@ Issue #86. Ein lokales Machine-Learning-Modell (LightGBM über FreqAI, in Freqtr
 
 ## Bot-Turnier (Issue #60)
 
-**Seit 22.12.2026 läuft nur noch der KI-Bot (H-041).** H-032, H-033, H-036, H-037 und H-040 sind abgeschaltet, weil ihre Backtests durchfielen; Gründe und Wiedereinschalten: `DISABLED` in `tournament/bots.py`. Ihre Ergebnisse bleiben gespeichert. Früherer Stand: H-032, H-033, H-035 und H-040 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
+**Seit 28.12.2026 läuft kein Bot mehr.** Der KI-Bot (H-041) wurde nach 27 bis 33 Trades bei −2,0 % (vorsichtig), −4,5 % (normal) und −6,2 % (aggressiv) abgeschaltet, dazu Zeitplan und Anschlusslauf von `freqtrade-tournament` und `freqtrade-report`. Die Angaben zum Betrieb unten gelten nur nach dem Wiedereinschalten.
+
+**Vom 22. bis 28.12.2026 lief nur der KI-Bot (H-041).** H-032, H-033, H-036, H-037 und H-040 sind abgeschaltet, weil ihre Backtests durchfielen; Gründe und Wiedereinschalten: `DISABLED` in `tournament/bots.py`. Ihre Ergebnisse bleiben gespeichert. Früherer Stand: H-032, H-033, H-035 und H-040 laufen in drei Profilen, H-036 und H-037 in den Profilen normal, aggressiv und fix2. H-034 ist seit dem 05.12.2026 abgeschaltet. Alle laufen im Freqtrade-Dry-Run, auch nicht bestandene als markierte **Schattenbots**. Variante und Einsatzmodus kommen aus `results/<H-ID>/test.json`.
 
 - **GitHub Actions:** Workflow `freqtrade-tournament` startet alle 6 Stunden (und manuell über «Run workflow»), je ein Job pro Strategie auf `ubuntu-latest` (gratis in öffentlichen Repos, keine Larger Runner). Jeder Job läuft rund 5 h 35 min, danach schreibt ein Bericht-Job `README.md` und `days/JJJJ-MM-TT.md` auf den Branch `daytrading-forward`.
 - **Lokal:** `make tournament` (Laufzeit mit `SECONDS_RUN=...`), danach `make report`.

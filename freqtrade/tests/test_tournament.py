@@ -10,7 +10,7 @@ import bots as tournament_bots  # noqa: E402
 import report  # noqa: E402
 
 
-OFF = ("H_032", "H_033", "H_036", "H_037", "H_040")  # switched off on 22.12.2026
+OFF = ("H_032", "H_033", "H_036", "H_037", "H_040", "H_041")  # switched off on 22. and 28.12.2026
 
 
 def switch_on(monkeypatch, *names):
@@ -18,12 +18,21 @@ def switch_on(monkeypatch, *names):
         monkeypatch.delitem(tournament_bots.DISABLED, name)
 
 
-def test_only_the_ki_bot_is_active():
-    assert {b["strategy"] for b in tournament_bots.bots()} == {"H_041"}
+def test_no_bot_is_active():
+    assert tournament_bots.bots() == []
     assert set(OFF) <= set(tournament_bots.DISABLED)
     workflow = Path(__file__).resolve().parents[2] / ".github/workflows/freqtrade-tournament.yml"
     if workflow.exists():
-        assert "group: [h041]" in workflow.read_text()
+        text = workflow.read_text()
+        assert "schedule:" not in text and "gh workflow run" not in text  # nothing restarts it
+
+
+def test_report_works_without_active_bots(tmp_path, monkeypatch):
+    monkeypatch.setattr(report, "price", lambda pair: None)
+    monkeypatch.setattr(sys, "argv", ["report.py", str(tmp_path), str(tmp_path / "out")])
+    report.main()
+    text = (tmp_path / "out" / "README.md").read_text()
+    assert "H_041: Am 28.12.2026 abgeschaltet" in text
 
 
 def test_all_hypotheses_run_in_all_profiles(monkeypatch):
@@ -92,7 +101,8 @@ def test_snapshot_is_noop_outside_github(tmp_path, monkeypatch):
     assert snap.digests == {}
 
 
-def test_ki_bot_runs_freqai_in_own_image():
+def test_ki_bot_runs_freqai_in_own_image(monkeypatch):
+    switch_on(monkeypatch, "H_041")
     entries = [b for b in tournament_bots.bots() if b["strategy"] == "H_041"]
     assert {b["profile"] for b in entries} == {"vorsichtig", "normal", "aggressiv"}
     for b in entries:

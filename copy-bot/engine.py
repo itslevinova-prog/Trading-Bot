@@ -64,11 +64,17 @@ def required_holders(variant, wallets):
 CRYPTO_ONLY = {"a", "c"}
 # a, b and c lost money (mostly through their own stops): no new trades, open ones run out.
 # d2 (22.12.2026): same entries as d, but its earlier exit did worse in the exit lab (-1,19 % against -0,68 %).
-RETIRED = {"a", "b", "c", "d2"}
-RETIRED_SINCE = "16.12.2026, d2 seit 22.12.2026"
+# f, d/vorsichtig and d/normal (28.12.2026, owner's wish): negative after 7 and 17 trades.
+# Entries are whole variants or single accounts.
+RETIRED = {"a", "b", "c", "d2", "f", "d/vorsichtig", "d/normal"}
+RETIRED_SINCE = "16.12.2026, d2 seit 22.12.2026, f sowie d vorsichtig und normal seit 28.12.2026"
 COOLDOWN = DAY  # after an exit, majority variants wait a day before re-entering the same position
 BTC = "BTCUSDT"
 MAX_PRICE_DIFFERENCE = 0.05
+
+
+def is_retired(account_id):
+    return account_id in RETIRED or account_id.split("/")[0] in RETIRED
 
 
 def fee_rate(symbol):
@@ -291,7 +297,7 @@ def check(state, now, positions, prices, pairs, mids, atrs):
         key = f"{signal['coin']}:{signal['side']}"
         for account_id, account in state["accounts"].items():
             variant = account_id.split("/")[0]
-            if variant not in CONSENSUS_VARIANTS or variant in RETIRED:
+            if variant not in CONSENSUS_VARIANTS or is_retired(account_id):
                 continue
             cooldown = account.setdefault("cooldown", {})
             if cooldown.get(key, 0) > now:
@@ -310,7 +316,7 @@ def check(state, now, positions, prices, pairs, mids, atrs):
         ]
         for account_id, account in state["accounts"].items():
             variant, _ = account_id.split("/")
-            if variant in RETIRED or (variant in CRYPTO_ONLY and ":" in coin):
+            if is_retired(account_id) or (variant in CRYPTO_ONLY and ":" in coin):
                 continue
             if variant not in CONSENSUS_VARIANTS and len(still_open) >= VARIANTS[variant]:
                 open_trade(account, account_id, {**signal, "wallets": still_open}, now, prices, atr, mid)

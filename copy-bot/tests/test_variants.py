@@ -1,4 +1,4 @@
-"""Variants e and f (stake sizing, exits via the copied traders) and the retirement of a, b and c."""
+"""Variants e and f (stake sizing, exits via the copied traders) and the retired accounts."""
 
 import unittest
 from unittest import mock
@@ -91,7 +91,14 @@ class Retired(Base):
             for account_id, account in self.state["accounts"].items():
                 if account_id.startswith(variant + "/"):
                     self.assertFalse(account["open"], account_id)
-        self.assertIsNotNone(self.trade("d/normal"))
+        self.assertIsNotNone(self.trade("d/aggressiv"))
+
+    def test_f_and_the_smaller_d_profiles_open_nothing_new(self):
+        self.tick(WALLETS[:3])
+        for account_id in ("f/3-prozent", "f/5-prozent", "d/vorsichtig", "d/normal"):
+            self.assertFalse(self.state["accounts"][account_id]["open"], account_id)
+        self.assertIsNotNone(self.trade("d/aggressiv"))
+        self.assertIsNotNone(self.trade("e/3-prozent"))
 
     def test_open_trade_of_retired_variant_still_exits(self):
         with mock.patch("engine.RETIRED", set()):
@@ -117,6 +124,7 @@ class OldState(Base):
         self.assertEqual(state["accounts"]["d/normal"]["balance"], 12_345)
 
 
+@mock.patch("engine.RETIRED", {"a", "b", "c", "d2"})  # f is retired, its rules stay tested
 class VariantF(Base):
     def test_f_follows_its_exit_rule(self):
         self.tick(WALLETS[:3])
@@ -133,6 +141,7 @@ class VariantF(Base):
             self.assertEqual(trade["required"], 1)
 
 
+@mock.patch("engine.RETIRED", {"a", "b", "c", "d2"})  # f is retired, its rules stay tested
 class TrailAndTarget(Base):
     def test_trailing_stop_and_target(self):
         with mock.patch.dict("engine.TRAIL_ATR", {"f": 2}), mock.patch.dict("engine.STOP_ATR", {"f": None}), \
@@ -167,7 +176,7 @@ class VariantD2(Base):
     def test_d2_is_retired_and_opens_nothing(self):
         self.tick(WALLETS[:3])
         self.assertIsNone(self.trade("d2/normal"))
-        self.assertIsNotNone(self.trade("d/normal"))
+        self.assertIsNotNone(self.trade("d/aggressiv"))
 
     @mock.patch("engine.RETIRED", {"a", "b", "c"})
     def test_d2_leaves_when_half_of_the_traders_are_out(self):
@@ -200,6 +209,10 @@ class Report(Base):
         self.assertIn("| e ", active)
         self.assertIn("| d ", active)
         self.assertNotIn("| d2 ", active)
+        self.assertNotIn("| f ", active)
+        self.assertIn("| aggressiv |", active)
+        self.assertNotIn("| normal |", active)
+        self.assertNotIn("| vorsichtig |", active)
         self.assertNotIn("| a ", active)
 
 

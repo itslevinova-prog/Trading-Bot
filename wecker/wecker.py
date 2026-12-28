@@ -18,7 +18,7 @@ PLAN = {
     "ldn-nq.yml": [(6, 41, WEEKDAYS), (21, 23, WEEKDAYS)],
 }
 # These start their own next run; only a broken chain needs help.
-CHAINS = ("stock-bot.yml", "copy-bot.yml", "freqtrade-tournament.yml")
+CHAINS = ("stock-bot.yml", "copy-bot.yml")
 LOOKBACK = timedelta(hours=12)
 COOLDOWN = timedelta(minutes=10)
 CHAIN_GAP = timedelta(minutes=10)

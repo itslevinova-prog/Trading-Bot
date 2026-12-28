@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from engine import BTC, D2_RULE, F_RULE, RETIRED, RETIRED_SINCE, START_BALANCE, STOP_ATR, equity, fee_rate
+from engine import BTC, D2_RULE, F_RULE, RETIRED_SINCE, START_BALANCE, STOP_ATR, equity, fee_rate, is_retired
 from market import HL_PREFIX, TRADER_COUNT
 
 EXIT_REASONS = {
@@ -167,7 +167,7 @@ def render(state):
         cost_multiple = f"{amount(gross / closed_fees)}×" if closed_fees else "—"
         balance_text = f"{amount(balance)} USDT" if balance is not None else "Kurs fehlt"
         change_text = percent(change) if change is not None else "—"
-        (retired if account_id.split("/")[0] in RETIRED else active).append(
+        (retired if is_retired(account_id) else active).append(
             f"| {variant} | {profile} | {balance_text} | {change_text} | {difference} | "
             f"{len(closed)} | {amount(fees)} USDT | {cost_multiple} |"
         )
@@ -184,7 +184,7 @@ def render(state):
         "**e**: kauft wie d (mindestens drei der ausgewählten Konten halten gerade dieselbe Position). Kein eigener Stop, kein Zeitlimit: "
         "e verkauft erst, wenn alle kopierten Konten ausgestiegen sind. Einsatz 3 % bzw. 5 % des Kontos pro Position.",
         "",
-        f"**f**: kauft wie d und e, Einsatz 3 % bzw. 5 %. Ausstieg nach der Regel aus dem [Ausstiegs-Labor]({LAB}): {F_RULE}.",
+        f"**f** (stillgelegt seit 28.12.2026): kauft wie d und e, Einsatz 3 % bzw. 5 %. Ausstieg nach der Regel aus dem [Ausstiegs-Labor]({LAB}): {F_RULE}.",
         "",
         f"**d2** (stillgelegt seit 22.12.2026): wie d (gleicher Einstieg, gleiche Grösse), aber anderer Ausstieg aus dem [Ausstiegs-Labor]({LAB}): {D2_RULE}.",
         "",
@@ -192,7 +192,7 @@ def render(state):
         "verkauft spätestens, wenn keines seiner kopierten Konten die Position mehr hält. Grösse über das Risiko bis zum Stop.",
         "",
         f"**Stillgelegt seit {RETIRED_SINCE}**: a (jede neue Position eines Kontos, Stop 3× ATR), b (Mehrheit, Stop 3× ATR) und "
-        "c (wie a, Stop 6× ATR) machten Minus, vor allem durch die eigenen Stops. d2 macht dieselben Einstiege wie d, sein früherer Ausstieg schnitt im Ausstiegs-Labor schlechter ab. Alle eröffnen keine neuen Trades mehr; offene laufen nach den alten Regeln aus.",
+        "c (wie a, Stop 6× ATR) machten Minus, vor allem durch die eigenen Stops. d2 macht dieselben Einstiege wie d, sein früherer Ausstieg schnitt im Ausstiegs-Labor schlechter ab. f sowie d vorsichtig und d normal waren nach 7 bzw. 17 Trades im Minus; d aggressiv läuft weiter. Alle Stillgelegten eröffnen keine neuen Trades mehr; offene laufen nach den alten Regeln aus.",
         "",
         "## Offene Positionen",
         "",
