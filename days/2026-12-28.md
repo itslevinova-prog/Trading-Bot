@@ -1,6 +1,6 @@
 # Daytrading-Lab – Bot-Turnier (Dry-Run)
 
-Stand: 2026-12-28 03:04 UTC · Turnier seit 2026-12-02 (25.3 Tage) · Start je Bot 10'000 USDT
+Stand: 2026-12-28 04:04 UTC · Turnier seit 2026-12-02 (25.3 Tage) · Start je Bot 10'000 USDT
 
 > ⚠️ Forschungs-Forward-Test mit simuliertem Geld, nicht freigegeben, keine Gewinnprognose. Bots mit 👻 sind **Schattenbots**: Ihr Backtest hat nicht bestanden (oder ist noch offen) – nur Beobachtung.
 
@@ -8,20 +8,20 @@ Stand: 2026-12-28 03:04 UTC · Turnier seit 2026-12-02 (25.3 Tage) · Start je B
 
 | # | Bot | Profil | Stand (USDT) | Rendite | Trades | offen | Trefferquote | Profit-Faktor | Max-DD | Gebühren | Status |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,853.27 | -1.47 % | 24 | 2 | 37.50 % | 0.40 | 1.41 % | 48.18 | 👻 Backtest: open |
-| 2 | H_041 KI-Bot (v1, fixed) | normal | 9,691.56 | -3.08 % | 25 | 2 | 32.00 % | 0.38 | 2.87 % | 102.76 | 👻 Backtest: open |
-| 3 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,553.83 | -4.46 % | 28 | 2 | 35.71 % | 0.43 | 4.24 % | 199.22 | 👻 Backtest: open |
+| 1 | H_041 KI-Bot (v1, fixed) | vorsichtig | 9,855.76 | -1.44 % | 24 | 2 | 37.50 % | 0.40 | 1.41 % | 48.18 | 👻 Backtest: open |
+| 2 | H_041 KI-Bot (v1, fixed) | normal | 9,696.47 | -3.04 % | 25 | 2 | 32.00 % | 0.38 | 2.87 % | 102.76 | 👻 Backtest: open |
+| 3 | H_041 KI-Bot (v1, fixed) | aggressiv | 9,563.17 | -4.37 % | 28 | 3 | 35.71 % | 0.43 | 4.24 % | 199.46 | 👻 Backtest: open |
 
 ## Vergleich
 
-- BTC kaufen und halten seit Turnierstart: -18.82 % (≙ 8,118.49 USDT)
+- BTC kaufen und halten seit Turnierstart: -18.86 % (≙ 8,114.38 USDT)
 - NostalgiaForInfinity: nicht im Turnier (optional laut #60, bewusst weggelassen, um die Runner-Ressourcen für die vier Hypothesen zu nutzen).
 
 ## Laufzeit-Abdeckung
 
 Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jeweiligen Bots und für die letzten 24 Stunden. Ein GitHub-Lauf dauert gut 5½ Stunden und startet am Ende selbst den nächsten; Lücken entstehen nur, wenn GitHub einen Lauf verspätet startet. In Lücken werden keine Trades erfunden; offene Positionen bleiben bestehen.
 
-- H_041: 97.4 % seit Start · 87.8 % in den letzten 24 h
+- H_041: 97.2 % seit Start · 83.6 % in den letzten 24 h
 
 ## Abgeschaltet
 
@@ -38,6 +38,29 @@ Anteil der Zeit, in der die Bots liefen – gemessen ab dem ersten Lauf des jewe
 ## Letzte Trades mit Begründung
 
 Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
+
+#### H_041-aggressiv · Trade 31: NEAR/USDT · Kauf 2026-12-28 04:00 UTC zu 2.187
+
+**Einsatz:** 119.41 USDT, Risiko bis Stop 4.19 USDT · Profil aggressiv · Einsatzmodus fixed · Bonuspunkte 0 → Faktor ×1.0
+
+**Signalkerze:** 2026-12-28 03:00 UTC · Strategie H-041 KI-Bot
+
+**Warum gekauft (Pflichtregeln):**
+- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.52 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
+- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.61** (Regel: do_predict = 1)
+- ✅ Stop sinnvoll: **-3.51 %** (Regel: zwischen −1,5 % und −12 %)
+
+**Bonuspunkte:**
+- ✅ 24h-Rendite des Coins: -2.37 % (für Bonus: nur Info)
+- ✅ Volumen relativ zum 24h-Schnitt: 1.8× (für Bonus: nur Info)
+
+**Plan zum Ausstieg:**
+- Start-Stop: 2,5 × ATR(1h) (-3.51 %)
+- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
+- Zeit-Stop nach 12 Stunden
+- Stop-Preis beim Einstieg: 2.11019 (-3.51 %)
+
+**Status:** noch offen, aktuell 2.185 (-0.09 %)
 
 #### H_041-vorsichtig · Trade 26: ARB/USDT · Kauf 2026-12-28 03:00 UTC zu 0.0994
 
@@ -60,7 +83,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.0962034 (-3.22 %)
 
-**Status:** noch offen, aktuell 0.0993 (-0.10 %)
+**Status:** noch offen, aktuell 0.0994 (+0.00 %)
 
 #### H_041-vorsichtig · Trade 25: TRX/USDT · Kauf 2026-12-28 03:00 UTC zu 0.2858
 
@@ -83,7 +106,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.281513 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2858 (+0.00 %)
+**Status:** noch offen, aktuell 0.2861 (+0.10 %)
 
 #### H_041-normal · Trade 27: TRX/USDT · Kauf 2026-12-28 03:00 UTC zu 0.2858
 
@@ -106,7 +129,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.281513 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2858 (+0.00 %)
+**Status:** noch offen, aktuell 0.2861 (+0.10 %)
 
 #### H_041-aggressiv · Trade 30: ARB/USDT · Kauf 2026-12-28 03:00 UTC zu 0.0994
 
@@ -129,7 +152,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.0962034 (-3.22 %)
 
-**Status:** noch offen, aktuell 0.0993 (-0.10 %)
+**Status:** noch offen, aktuell 0.0994 (+0.00 %)
 
 #### H_041-aggressiv · Trade 29: TRX/USDT · Kauf 2026-12-28 03:00 UTC zu 0.2858
 
@@ -152,7 +175,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.281513 (-1.50 %)
 
-**Status:** noch offen, aktuell 0.2858 (+0.00 %)
+**Status:** noch offen, aktuell 0.2861 (+0.10 %)
 
 #### H_041-vorsichtig · Trade 24: TRX/USDT · Kauf 2026-12-27 14:00 UTC zu 0.2873
 
@@ -244,7 +267,7 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Zeit-Stop nach 12 Stunden
 - Stop-Preis beim Einstieg: 0.0969113 (-3.19 %)
 
-**Status:** noch offen, aktuell 0.0993 (-0.80 %)
+**Status:** noch offen, aktuell 0.0994 (-0.70 %)
 
 #### H_041-aggressiv · Trade 27: PEPE/USDT · Kauf 2026-12-26 12:00 UTC zu 3.89e-06
 
@@ -360,27 +383,4 @@ Die neuesten 15 Trades. Alle Trades: [journal.md](journal.md).
 - Stop-Preis beim Einstieg: 0.281907 (-1.50 %)
 
 **Verkauf:** 2026-12-26 01:00 UTC zu 0.2863 (+0.03 %) → **-10.67 USDT** · Grund: Zeit-Stop – maximale Haltedauer erreicht
-
-#### H_041-normal · Trade 23: PEPE/USDT · Kauf 2026-12-25 14:00 UTC zu 3.97e-06
-
-**Einsatz:** 1493.31 USDT, Risiko bis Stop 48.78 USDT · Profil normal · Einsatzmodus fixed · Bonuspunkte 1 → Faktor ×1.0
-
-**Signalkerze:** 2026-12-25 13:00 UTC · Strategie H-041 KI-Bot
-
-**Warum gekauft (Pflichtregeln):**
-- ✅ KI-Vorhersage: Rendite in den nächsten 6 Stunden: **+0.88 %** (Regel: über +0.50 % (2 × Gebühren und Spread))
-- ✅ KI ist sicher (Markt ähnlich wie Trainingsdaten): **do_predict = 1, DI = 0.62** (Regel: do_predict = 1)
-- ✅ Stop sinnvoll: **-3.27 %** (Regel: zwischen −1,5 % und −12 %)
-
-**Bonuspunkte:**
-- ✅ 24h-Rendite des Coins: +1.53 % (für Bonus: nur Info)
-- ✅ Volumen relativ zum 24h-Schnitt: 2.0× (für Bonus: nur Info)
-
-**Plan zum Ausstieg:**
-- Start-Stop: 2,5 × ATR(1h) (-3.27 %)
-- Verkauf, sobald die KI eine negative 6h-Rendite vorhersagt
-- Zeit-Stop nach 12 Stunden
-- Stop-Preis beim Einstieg: 3.84033e-06 (-3.27 %)
-
-**Verkauf:** 2026-12-25 22:00 UTC zu 3.92e-06 (-1.26 %) → **-21.78 USDT** · Grund: KI sagt fallende Kurse für die nächsten 6 Stunden voraus
 
