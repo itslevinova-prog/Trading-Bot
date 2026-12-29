@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 29.12.2026 18:16 (Schweizer Zeit).
+Letzter Check: 29.12.2026 22:24 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -20,7 +20,7 @@ Stillgelegt seit 22.12.2026 (keine neuen Trades):
 
 ## Claude Regel Bot (US-Session, H-047)
 
-Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 3, letzte: 2026-12-28.
+Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsenschluss Minute für Minute nachgespielt. Ausgewertete Sessions: 4, letzte: 2026-12-29.
 
 ### 2026-12-22 · Claude Regel Bot · Short (Wette auf fallend) · -132.00 USD (-0.23 R)
 
