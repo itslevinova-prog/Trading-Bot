@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 29.12.2026 08:40 (Schweizer Zeit).
+Letzter Check: 29.12.2026 08:45 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -29,24 +29,10 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 - **Ausstieg:** 22.12.2026 19:00 zu 27649.00 – Kurs zurück in der normalen Schwankung oder hinter dem VWAP
 
 
-## Heutige Session (2026-12-28)
+## Heutige Session (2026-12-29)
 
-Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 0.
+Status: läuft, Stand 08:45. Vollständige Setups (Sweep + SMT + BOS): 0.
 
-
-<details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
-
-- 09:19: Ausbruch statt Sweep: Hoch 27964.25 (09:03) – 2 Schlusskurse dahinter.
-- 10:07: Ausbruch statt Sweep: Tief 27971.00 (10:02) – 2 Schlusskurse dahinter.
-- 11:33: Ausbruch statt Sweep: Tief 27980.00 (11:29) – 2 Schlusskurse dahinter.
-- 12:03: Ausbruch statt Sweep: Hoch 28013.00 (11:56) – 2 Schlusskurse dahinter.
-- 12:04: Ausbruch statt Sweep: Hoch 28021.50 (11:17) – 2 Schlusskurse dahinter.
-- 12:05: Sweep von Hoch 28027.25 (09:43): Extrem 28038.75 (11.50 Punkte dahinter), zurück innerhalb um 12:05. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 27996.50.
-- 12:18: Sweep von Tief 27996.50 (12:15): Extrem 27993.50 (3.00 Punkte dahinter), zurück innerhalb um 12:18. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 12:20: Setup verfallen: kein BOS innerhalb von 15 Kerzen nach dem Sweep.
-- 12:47: Ausbruch statt Sweep: Tief 27979.75 (12:41) – 2 Schlusskurse dahinter.
-
-</details>
 
 
 ## Letzte 15 Trades mit Begründung
