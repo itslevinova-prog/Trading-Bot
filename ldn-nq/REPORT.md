@@ -2,13 +2,13 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 29.12.2026 13:05 (Schweizer Zeit).
+Letzter Check: 29.12.2026 13:10 (Schweizer Zeit).
 
 ## Kontostand
 
 | Variante | Regel | Kontostand | Rendite | Trades | Ziel erreicht | Break-Even | Stop |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’432.70 USD | +1,73% | 6 | 2 | 3 | 0 |
+| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’663.70 USD | +2,65% | 8 | 3 | 4 | 0 |
 | **Claude Regel Bot** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 24’868.00 USD | -0,53% | 1 | – | – | 0 |
 
 Stillgelegt seit 22.12.2026 (keine neuen Trades):
@@ -31,7 +31,7 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 
 ## Heutige Session (2026-12-29)
 
-Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 2.
+Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 2.
 
 - 09:46 · ohne-filter · Short (Wette auf fallend) · short|BOS nach 0-2 Kerzen|Anlauf 3+ · ✅ gehandelt
 - 11:20 · ohne-filter · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ✅ gehandelt
@@ -54,11 +54,26 @@ Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 2.
 - 12:09: Setup verworfen: Kurs ging über das Sweep-Extrem 28092.00 hinaus.
 - 12:14: Sweep von Tief 28083.50 (12:11): Extrem 28082.00 (1.50 Punkte dahinter), zurück innerhalb um 12:14. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
 - 12:37: Ausbruch statt Sweep: Hoch 28106.25 (12:31) – 2 Schlusskurse dahinter.
+- 12:59: Sweep von Tief 28077.50 (12:51): Extrem 28076.75 (0.75 Punkte dahinter), zurück innerhalb um 12:59. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28088.75.
 
 </details>
 
 
 ## Letzte 15 Trades mit Begründung
+
+### 2026-12-29 · ohne-filter · Long (Kauf) · -3.00 USD (-0.01 R)
+
+- **Einstieg:** 29.12.2026 11:20, 6 MNQ zu 28114.75
+- **Warum:** Liquidity Sweep am wichtigen Tief bei 28097.75 (11:12), Extrem 28097.25, Kurs um 11:17 wieder innerhalb. SMT: ES hat sein entsprechendes Tief nicht genommen. BOS um 11:19: Schlusskurs 28115.50 über dem letzten Swing 28114.50, 2 Kerzen nach dem Sweep. Muster «long|BOS nach 0-2 Kerzen|Anlauf <3»: in den Vergleichs-Sessions 1× aufgetreten, Ziel 1:1 in 0% erreicht. Einstieg sofort in der nächsten Kerze zu 28114.75, Stop 28096.75 (hinter dem Sweep), Ziel 28132.75 (1:1), Break-Even ab 28123.75 → Stop auf 28115.65.
+- **Break-Even:** aktiviert 11:23, Stop auf 28115.65
+- **Ausstieg:** 29.12.2026 11:26 zu 28115.25 – Break-Even-Stop im Plus erreicht (+5 % des Risikos)
+
+### 2026-12-29 · ohne-filter · Short (Wette auf fallend) · 234.00 USD (+0.92 R)
+
+- **Einstieg:** 29.12.2026 09:46, 4 MNQ zu 28222.50
+- **Warum:** Liquidity Sweep am wichtigen Hoch bei 28251.25 (09:27), Extrem 28252.00, Kurs um 09:43 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 09:45: Schlusskurs 28223.25 unter dem letzten Swing 28235.75, 2 Kerzen nach dem Sweep. Muster «short|BOS nach 0-2 Kerzen|Anlauf 3+»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 28222.50, Stop 28252.50 (hinter dem Sweep), Ziel 28192.50 (1:1), Break-Even ab 28207.50 → Stop auf 28221.00.
+- **Break-Even:** aktiviert 10:01, Stop auf 28221.00
+- **Ausstieg:** 29.12.2026 10:06 zu 28192.50 – Ziel 1:1 erreicht
 
 ### 2026-12-22 · ohne-filter · Short (Wette auf fallend) · 169.00 USD (+0.67 R)
 
