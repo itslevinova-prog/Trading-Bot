@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 28.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 29.12.2026 15:34 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -25,13 +25,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,91%.
 - **vorsichtig:** Seit 22.12.2026 stillgelegt: rund −2 % nach 60 Trades, ersetzt durch atr und atr-fokus mit dem Stop aus dem Paper.
 - **normal:** Seit 22.12.2026 stillgelegt: rund −4 % nach 57 Trades, ersetzt durch atr und atr-fokus mit dem Stop aus dem Paper.
 
-## Heutige Auswahl (2026-12-28, US-Datum)
+## Heutige Auswahl (2026-12-29, US-Datum)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
-
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | TGT | 1.7× | +1,33% | Long (Kauf) | 163.89 | 159.00 | kein Ausbruch |
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil atr)
 
