@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 30.12.2026 20:24 (Schweizer Zeit).
+Letzter Check: 30.12.2026 20:30 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,38%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,36%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| UBER | Short (Wette auf fallend) | 634 | 58.44 | 58.59 | 58.06 |
+| UBER | Short (Wette auf fallend) | 634 | 58.44 | 58.59 | 58.01 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
