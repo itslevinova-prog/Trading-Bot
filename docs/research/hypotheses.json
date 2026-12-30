@@ -1654,5 +1654,34 @@
       "trend-bot/rules.py",
       "trend-bot/book.py"
     ]
+  },
+  {
+    "id": "H-053",
+    "title": "Claude Tages-Bot: Claude entscheidet einmal pro Tag selbst (Wunsch Repo-Besitzer, 30.12.2026)",
+    "idea": "Eine Claude-Sitzung liest jeden Tag aktuelle Kurse, Nachrichten und das Wissen aus der Strategie-Vorlage von H-044 und legt Anteile für BTC, ETH, SOL, QQQ und GLD fest.",
+    "economicRationale": "Offen: Es ist nicht belegt, dass ein Sprachmodell Kurse vorhersagen kann. Der Test soll genau das zeigen.",
+    "data": "Binance Spot, Yahoo Finance, öffentliche Nachrichten.",
+    "metric": "Rendite nach Kosten im Vorwärtstest gegen Halten von BTC und QQQ sowie gegen H-052.",
+    "successThreshold": "Nach 100 Entscheiden besser als Cash und bessere Rendite je Rückgang als H-052, Brutto-Vorteil mindestens 2× Kosten.",
+    "killCriterion": "Rückgang über 25 % oder nach 100 Entscheiden im Minus.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "tag",
+        "maxPerAsset": 0.5,
+        "maxTotal": 1
+      }
+    ],
+    "researchAssumptions": [
+      "Kein Backtest, weil Claude die alten Kurse kennt",
+      "Ausführung immer zum Preis eines Laufs nach dem gespeicherten Entscheid"
+    ],
+    "result": "Vorregistriert vor dem ersten Entscheid.",
+    "evidence": [
+      "claude-bot/README.md",
+      "claude-bot/WISSEN.md",
+      "claude-bot/run.py"
+    ]
   }
 ]

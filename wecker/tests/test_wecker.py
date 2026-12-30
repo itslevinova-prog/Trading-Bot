@@ -77,7 +77,7 @@ class CheckTest(unittest.TestCase):
 
         for minute in (40, 41):
             wecker.check("o/r", at(22, 21, minute), started, runs_of, lambda _, w: launched.append(w))
-        self.assertEqual(launched, ["mix-bot.yml", "trend-bot.yml", "ldn-nq.yml"])
+        self.assertEqual(launched, ["mix-bot.yml", "trend-bot.yml", "claude-bot.yml", "ldn-nq.yml"])
 
     def test_plan_matches_existing_workflows(self):
         folder = Path(__file__).resolve().parents[2] / ".github" / "workflows"

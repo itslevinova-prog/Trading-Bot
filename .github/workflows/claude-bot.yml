@@ -1,0 +1,83 @@
+name: claude-bot
+
+# H-053 (paper only): fills the daily decision a Claude session stored in the branch claude-bot-decisions. No model is called here.
+# Free: standard GitHub runners (public repo), Binance and Yahoo market data without key.
+on:
+  pull_request:
+    paths:
+      - 'claude-bot/**'
+      - 'mix-bot/feeds.py'
+      - '.github/workflows/claude-bot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'claude-bot/**'
+      - '.github/workflows/claude-bot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '7 17,19 * * *'   # fresh prices before the decision, fill after it
+    - cron: '27 5 * * *'      # reserve
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claude-bot-${{ github.event_name == 'pull_request' && github.ref || 'paper' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r claude-bot/requirements.txt
+      - name: Python-Tests ausführen
+        working-directory: claude-bot
+        run: python -m unittest discover -s tests -v
+      - name: Shell-Syntax prüfen
+        run: bash -n claude-bot/state-branch.sh
+      - name: Ein Lauf mit echten Kursen (Plausibilität)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          python claude-bot/run.py --state-dir "$RUNNER_TEMP/try" --decisions "$RUNNER_TEMP/none"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/try/REPORT.md"
+
+  paper:
+    name: Paper-Handel
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r claude-bot/requirements.txt
+      - name: Paper-Zustand wiederherstellen
+        run: bash claude-bot/state-branch.sh prepare "$RUNNER_TEMP/claude-bot-state"
+      - name: Entscheide holen
+        run: |
+          mkdir -p "$RUNNER_TEMP/decisions"
+          if git fetch --no-tags --depth=1 origin refs/heads/claude-bot-decisions; then
+            git archive FETCH_HEAD decisions | tar -x -C "$RUNNER_TEMP"
+          fi
+      - name: Paper-Handel und Bericht
+        run: python claude-bot/run.py --state-dir "$RUNNER_TEMP/claude-bot-state/claude-bot" --decisions "$RUNNER_TEMP/decisions"
+      - name: Stand sichern
+        run: bash claude-bot/state-branch.sh publish "$RUNNER_TEMP/claude-bot-state"
