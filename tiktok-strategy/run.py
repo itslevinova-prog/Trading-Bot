@@ -31,6 +31,24 @@ SETTLE = 15 * 60        # Yahoo futures are delayed, replay a bit after the end
 KEEP = ("side", "k", "run", "level", "extreme", "es_extreme", "structure", "bos_close", "entry_open")
 
 
+def load_bars(first, now, tries=5, pause=45):
+    """Yahoo sometimes answers without data. Try again, also when only the S&P 500 is missing (needed for SMT)."""
+    best = None
+    for attempt in range(tries):
+        try:
+            data = market.download(first, now, now)
+            if data["es"]:
+                return data
+            best = data
+        except market.MarketDataError as error:
+            logging.warning("Attempt %d: %s", attempt + 1, error)
+        if attempt + 1 < tries:
+            time.sleep(pause)
+    if best is None:
+        raise market.MarketDataError("no NQ one-minute data after several tries")
+    return best
+
+
 def snapshot(data, day, now):
     """What the agent sees: bars of today, finished setups of today and of Tuesday to Friday of last week."""
     start, _ = session.session_bounds(day)
@@ -112,7 +130,7 @@ def run(directory, plans, now=None):
         raise ValueError("Unsupported state version")
     day = datetime.fromtimestamp(now, LONDON).date()
     first = session.session_bounds(session.history_days(day, 1)[0])[0] - 3600
-    data = market.download(first, now, now)
+    data = load_bars(first, now)
     replay(state, data, plans, now)
     state["last_check"] = now
     snap = snapshot(data, day, now) | {"balance": state["balance"], "last_days": state["days"][-5:]}

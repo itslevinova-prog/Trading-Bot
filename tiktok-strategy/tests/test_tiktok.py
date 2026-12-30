@@ -80,6 +80,22 @@ class Run(unittest.TestCase):
             self.assertIn("20 Schritte", state["days"][0]["problem"])
             self.assertEqual(state["balance"], engine.START)
 
+    def test_download_is_repeated(self):
+        answers = [run.market.MarketDataError("leer"), {"nq": [1], "es": []}, {"nq": [1], "es": [2]}]
+
+        def fake(*_):
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        original, run.market.download = run.market.download, fake
+        self.addCleanup(setattr, run.market, "download", original)
+        self.assertEqual(run.load_bars(0, 1, pause=0)["es"], [2])
+        answers[:] = [run.market.MarketDataError("leer")] * 2
+        with self.assertRaises(run.market.MarketDataError):
+            run.load_bars(0, 1, tries=2, pause=0)
+
     def test_snapshot_has_no_future(self):
         data = {"nq": bars([100 + i % 7 for i in range(240)]), "es": bars([50 + i % 5 for i in range(240)])}
         snap = run.snapshot(data, DAY, START + 600)
