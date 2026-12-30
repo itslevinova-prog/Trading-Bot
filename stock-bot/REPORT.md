@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 30.12.2026 15:44 (Schweizer Zeit).
+Letzter Check: 30.12.2026 15:47 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,63%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,67%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’944.86 USD | -0,55% | 20 | 20% | 1 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’821.28 USD | -1,79% | 21 | 19% | 0 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’114.77 USD | +1,15% | 5 | 20% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -40,13 +40,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil atr)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| LOW | Short (Wette auf fallend) | 181 | 219.07 | 219.48 | 219.01 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### LOW · Short (Wette auf fallend) · -123.58 USD
+
+- **Einstieg:** 30.12.2026 15:43, 181 Stück zu 219.07 USD
+- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 1.4× so hoch wie normal; erste Kerze gefallen (-0.12%). Short unter dem Tief der ersten 5 Minuten (219.11 USD), Einstieg 219.07 USD, Stop 219.48 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 30.12.2026 15:47 zu 219.75 USD – Stop erreicht
 
 ### GOOGL · Short (Wette auf fallend) · -107.59 USD
 
@@ -131,12 +135,6 @@ Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen
 - **Einstieg:** 21.12.2026 15:57, 124 Stück zu 164.21 USD
 - **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gefallen (-0.90%). Short unter dem Tief der ersten 5 Minuten (164.24 USD), Einstieg 164.21 USD, Stop 164.92 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
 - **Ausstieg:** 21.12.2026 21:55 zu 163.18 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
-
-### NVDA · Short (Wette auf fallend) · 398.22 USD
-
-- **Einstieg:** 21.12.2026 15:37, 130 Stück zu 143.47 USD
-- **Warum:** Aktie im Fokus (Rang 2/20): Volumen der ersten 5 Minuten 2.2× so hoch wie normal; erste Kerze gefallen (-0.51%). Short unter dem Tief der ersten 5 Minuten (143.50 USD), Einstieg 143.47 USD, Stop 144.23 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 21.12.2026 21:55 zu 140.41 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
