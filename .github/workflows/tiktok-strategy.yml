@@ -1,0 +1,88 @@
+name: tiktok-strategy
+
+# H-054 (paper only): market snapshot for the agent, then replay of its stored plan. No model is called here.
+# Free: standard GitHub runners (public repo), Yahoo market data without key.
+on:
+  pull_request:
+    paths:
+      - 'tiktok-strategy/**'
+      - 'ldn-nq/engine.py'
+      - 'ldn-nq/market.py'
+      - '.github/workflows/tiktok-strategy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tiktok-strategy/**'
+      - '.github/workflows/tiktok-strategy.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '7 8,9 * * 1-5'   # one-minute bars before the plan
+    - cron: '17 12 * * 1-5'   # replay after the session
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tiktok-strategy-${{ github.event_name == 'pull_request' && github.ref || 'paper' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r tiktok-strategy/requirements.txt
+      - name: Python-Tests ausführen
+        working-directory: tiktok-strategy
+        run: python -m unittest discover -s tests -v
+      - name: Shell-Syntax prüfen
+        run: bash -n tiktok-strategy/state-branch.sh
+      - name: Ein Lauf mit echten Kursen (Plausibilität)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          python tiktok-strategy/run.py --state-dir "$RUNNER_TEMP/try" --plans "$RUNNER_TEMP/none"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/try/REPORT.md"
+
+  paper:
+    name: Paper-Handel
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r tiktok-strategy/requirements.txt
+      - name: Paper-Zustand wiederherstellen
+        run: bash tiktok-strategy/state-branch.sh prepare "$RUNNER_TEMP/tiktok-strategy-state"
+      - name: Pläne mit Commit-Zeit holen
+        run: |
+          mkdir -p "$RUNNER_TEMP/plans"
+          if git fetch --no-tags origin refs/heads/claude-bot-decisions:refs/remotes/origin/decisions; then
+            for file in $(git ls-tree --name-only origin/decisions tiktok/ | tail -n 10); do
+              name=$(basename "$file" .json)
+              git show "origin/decisions:$file" > "$RUNNER_TEMP/plans/$name.json"
+              git log -1 --format=%ct origin/decisions -- "$file" > "$RUNNER_TEMP/plans/$name.time"
+            done
+          fi
+      - name: Paper-Handel und Bericht
+        run: python tiktok-strategy/run.py --state-dir "$RUNNER_TEMP/tiktok-strategy-state/tiktok-strategy" --plans "$RUNNER_TEMP/plans"
+      - name: Stand sichern
+        run: bash tiktok-strategy/state-branch.sh publish "$RUNNER_TEMP/tiktok-strategy-state"
