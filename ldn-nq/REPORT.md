@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 30.12.2026 08:40 (Schweizer Zeit).
+Letzter Check: 30.12.2026 08:45 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -29,34 +29,10 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 - **Ausstieg:** 22.12.2026 19:00 zu 27649.00 – Kurs zurück in der normalen Schwankung oder hinter dem VWAP
 
 
-## Heutige Session (2026-12-29)
+## Heutige Session (2026-12-30)
 
-Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 2.
+Status: läuft, Stand 08:45. Vollständige Setups (Sweep + SMT + BOS): 0.
 
-- 09:46 · ohne-filter · Short (Wette auf fallend) · short|BOS nach 0-2 Kerzen|Anlauf 3+ · ✅ gehandelt
-- 11:20 · ohne-filter · Long (Kauf) · long|BOS nach 0-2 Kerzen|Anlauf <3 · ✅ gehandelt
-
-<details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
-
-- 09:43: Sweep von Hoch 28251.25 (09:27): Extrem 28252.00 (0.75 Punkte dahinter), zurück innerhalb um 09:43. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28235.75.
-- 09:56: Sweep von Tief 28211.50 (09:49): Extrem 28210.25 (1.25 Punkte dahinter), zurück innerhalb um 09:56. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28220.00.
-- 10:00: Setup verworfen: Kurs ging über das Sweep-Extrem 28210.25 hinaus.
-- 10:06: Ausbruch statt Sweep: Tief 28203.00 (09:00) – 2 Schlusskurse dahinter.
-- 10:06: Ausbruch statt Sweep: Tief 28203.50 (10:02) – 2 Schlusskurse dahinter.
-- 10:15: Ausbruch statt Sweep: Tief 28156.50 (10:09) – 2 Schlusskurse dahinter.
-- 10:38: Sweep von Tief 28133.50 (10:15): Extrem 28133.00 (0.50 Punkte dahinter), zurück innerhalb um 10:38. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28158.50.
-- 10:39: Setup verworfen: Kurs ging über das Sweep-Extrem 28133.00 hinaus.
-- 10:42: Sweep von Tief 28125.50 (10:39): Extrem 28123.50 (2.00 Punkte dahinter), zurück innerhalb um 10:42. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28158.50.
-- 10:43: Setup verworfen: Kurs ging über das Sweep-Extrem 28123.50 hinaus.
-- 10:51: Ausbruch statt Sweep: Tief 28118.00 (10:44) – 2 Schlusskurse dahinter.
-- 11:17: Sweep von Tief 28097.75 (11:12): Extrem 28097.25 (0.50 Punkte dahinter), zurück innerhalb um 11:17. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28114.50.
-- 12:07: Sweep von Tief 28097.25 (11:17): Extrem 28092.00 (5.25 Punkte dahinter), zurück innerhalb um 12:07. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28133.50.
-- 12:09: Setup verworfen: Kurs ging über das Sweep-Extrem 28092.00 hinaus.
-- 12:14: Sweep von Tief 28083.50 (12:11): Extrem 28082.00 (1.50 Punkte dahinter), zurück innerhalb um 12:14. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 12:37: Ausbruch statt Sweep: Hoch 28106.25 (12:31) – 2 Schlusskurse dahinter.
-- 12:59: Sweep von Tief 28077.50 (12:51): Extrem 28076.75 (0.75 Punkte dahinter), zurück innerhalb um 12:59. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28088.75.
-
-</details>
 
 
 ## Letzte 15 Trades mit Begründung
