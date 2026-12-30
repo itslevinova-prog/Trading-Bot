@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 import book
 
 ZURICH = ZoneInfo("Europe/Zurich")
+TITLE = {"frei": "Claude Frei", "regeln": "Claude 18 Regeln"}
 NAME = {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "QQQ": "Nasdaq 100 (QQQ)", "GLD": "Gold (GLD)"}
 
 
@@ -21,11 +22,17 @@ def moment(ts):
     return datetime.fromtimestamp(ts, timezone.utc).astimezone(ZURICH).strftime("%d.%m.%Y %H:%M")
 
 
-def render(state):
+def render(agents):
+    parts = ["# Claude-Agenten (H-053)", "", "Claude entscheidet einmal pro Tag selbst. Nur Paper-Trading. **Claude Frei** hat keine Vorgaben, **Claude 18 Regeln** geht vor jedem Entscheid die 18 Trendregeln durch.", ""]
+    for name, state in agents.items():
+        parts.append(section(TITLE[name], state))
+    return "\n".join(parts + ["Regeln und Grenzen: `claude-bot/README.md`. Kein Gewinnversprechen.", ""])
+
+
+def section(title, state):
     account = state["account"]
     total = book.equity(account)
-    lines = ["# Claude Tages-Bot (H-053)", "",
-             "Claude entscheidet einmal pro Tag selbst: kaufen, verkaufen oder nichts tun. Nur Paper-Trading, "
+    lines = [f"## {title}", "",
              f"{money(book.START)} Startkapital, Start {moment(state['since'])}. Letzter Check: {moment(state['last_check'])} (Schweizer Zeit).", "",
              f"**Kontostand: {money(total)} ({percent(total / book.START - 1)})** · Entscheide: {len(state['log'])} · Trades: {len(account['trades'])} · Kosten: {money(account['costs'])}", "",
              "| Markt | Position | Anteil am Konto | Markt seit Start |", "| --- | --- | ---: | ---: |"]
@@ -33,7 +40,7 @@ def render(state):
         units, price = account["units"].get(asset, 0.0), account["mark"].get(asset)
         stance = "Wette auf steigend" if units > 0 else "Wette auf fallend" if units < 0 else "–"
         lines.append(f"| {name} | {stance} | {percent(units * price / total) if units else '–'} | {percent(price / state['start'][asset] - 1) if price else '–'} |")
-    lines += ["", "## Letzte 15 Entscheide", ""]
+    lines += ["", "### Letzte 15 Entscheide", ""]
     if not state["log"]:
         lines.append("Noch kein Entscheid.")
     for entry in reversed(state["log"][-15:]):
@@ -42,6 +49,6 @@ def render(state):
         else:
             chosen = ", ".join(f"{NAME[a]} {w:+.0%}" for a, w in entry["weights"].items() if w) or "alles in Cash"
             lines.append(f"- **{entry['day']}**: {chosen}. {entry['reason']}")
-    lines += ["", "## Letzte 20 Trades", ""]
+    lines += ["", "### Letzte 20 Trades", ""]
     lines += [f"- {moment(t['ts'])} · {NAME[t['asset']]} für {money(abs(t['usd']))} {'gekauft' if t['usd'] > 0 else 'verkauft'} zu {money(t['price'])} (Entscheid {t['decision']})" for t in reversed(account["trades"][-20:])] or ["Noch keine Trades."]
-    return "\n".join(lines + ["", "Regeln und Grenzen: `claude-bot/README.md`. Kein Gewinnversprechen.", ""])
+    return "\n".join(lines + [""])

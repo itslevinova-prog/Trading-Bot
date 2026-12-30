@@ -1,6 +1,6 @@
-"""Daily Claude bot (H-053), paper only.
+"""Daily Claude agents (H-053), paper only: "frei" decides freely, "regeln" works through the 18 trend rules.
 
-A Claude session decides once a day and stores the decision as a file in the branch `claude-bot-decisions`.
+A Claude session decides once a day and stores one file per agent in the branch `claude-bot-decisions`.
 This script only knows prices and files: it fills a decision at the price of the first run AFTER the file exists,
 so a decision can never use the price it gets.
 """
@@ -21,13 +21,15 @@ import book  # noqa: E402
 import feeds  # noqa: E402
 import report  # noqa: E402
 
+AGENTS = ("frei", "regeln")
+
 
 def day_of(ts):
     return datetime.fromtimestamp(ts, timezone.utc).date()
 
 
 def new_state(now):
-    return {"version": 1, "since": now, "account": book.new_account(), "start": {}, "done": [], "open": None, "log": [], "curve": [], "last_check": None}
+    return {"since": now, "account": book.new_account(), "start": {}, "done": [], "open": None, "log": [], "curve": [], "last_check": None}
 
 
 def next_decision(directory, done, now):
@@ -72,16 +74,21 @@ def step(state, snap, directory):
 def run(directory, decisions, now=None):
     now = now or int(time.time())
     path = directory / "state.json"
-    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else new_state(now)
-    if state["version"] != 1:
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": 2, "agents": {}}
+    if saved["version"] == 1 and not saved["account"]["trades"]:    # first hours with a single account, never traded
+        saved = {"version": 2, "agents": {}}
+    if saved["version"] != 2:
         raise ValueError("Unsupported state version")
-    snap = feeds.snapshot(now)
-    step(state, snap, decisions)
-    total = book.equity(state["account"])
-    snap["account"] = {"equity": round(total, 2), "weights": {a: round(n * state["account"]["mark"][a] / total, 3) for a, n in state["account"]["units"].items()}}
-    snap["last_decisions"] = state["log"][-10:]
+    snap, state = feeds.snapshot(now), saved
+    snap["accounts"], snap["last_decisions"] = {}, {}
+    for name in AGENTS:
+        agent = state["agents"].setdefault(name, new_state(now))
+        step(agent, snap, decisions / name)
+        total = book.equity(agent["account"])
+        snap["accounts"][name] = {"equity": round(total, 2), "weights": {a: round(n * agent["account"]["mark"][a] / total, 3) for a, n in agent["account"]["units"].items()}}
+        snap["last_decisions"][name] = agent["log"][-7:]
     directory.mkdir(parents=True, exist_ok=True)
-    for name, content in (("state.json", json.dumps(state, ensure_ascii=False)), ("market.json", json.dumps(snap, ensure_ascii=False)), ("REPORT.md", report.render(state))):
+    for name, content in (("state.json", json.dumps(state, ensure_ascii=False)), ("market.json", json.dumps(snap, ensure_ascii=False)), ("REPORT.md", report.render(state["agents"]))):
         tmp = directory / (name + ".tmp")
         tmp.write_text(content + "\n", encoding="utf-8")
         tmp.replace(directory / name)
@@ -97,4 +104,5 @@ if __name__ == "__main__":
         parser.error("Only paper simulation is allowed")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     result = run(args.state_dir.resolve(), args.decisions.resolve())
-    logging.info("Equity %.2f, trades %d", book.equity(result["account"]), len(result["account"]["trades"]))
+    for agent_name, agent_state in result["agents"].items():
+        logging.info("%s: equity %.2f, trades %d", agent_name, book.equity(agent_state["account"]), len(agent_state["account"]["trades"]))

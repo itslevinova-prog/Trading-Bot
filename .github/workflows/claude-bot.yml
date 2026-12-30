@@ -15,8 +15,9 @@ on:
       - '.github/workflows/claude-bot.yml'
   workflow_dispatch:
   schedule:
-    - cron: '7 17,19 * * *'   # fresh prices before the decision, fill after it
-    - cron: '27 5 * * *'      # reserve
+    - cron: '7 3,4 * * *'    # fresh prices before the decision
+    - cron: '52 4 * * *'     # fill after it
+    - cron: '7 15 * * *'     # QQQ and GLD while the US market is open
 
 permissions:
   contents: read

@@ -1657,8 +1657,8 @@
   },
   {
     "id": "H-053",
-    "title": "Claude Tages-Bot: Claude entscheidet einmal pro Tag selbst (Wunsch Repo-Besitzer, 30.12.2026)",
-    "idea": "Eine Claude-Sitzung liest jeden Tag aktuelle Kurse, Nachrichten und das Wissen aus der Strategie-Vorlage von H-044 und legt Anteile für BTC, ETH, SOL, QQQ und GLD fest.",
+    "title": "Claude-Agenten: Claude entscheidet einmal pro Tag selbst, frei und mit den 18 Trendregeln (Wunsch Repo-Besitzer, 30.12.2026)",
+    "idea": "Eine Claude-Sitzung liest jeden Tag aktuelle Kurse und Nachrichten und legt Anteile für BTC, ETH, SOL, QQQ und GLD fest: einmal ohne Vorgaben (frei), einmal nach Durchgang der 18 Trendregeln aus H-052 (regeln).",
     "economicRationale": "Offen: Es ist nicht belegt, dass ein Sprachmodell Kurse vorhersagen kann. Der Test soll genau das zeigen.",
     "data": "Binance Spot, Yahoo Finance, öffentliche Nachrichten.",
     "metric": "Rendite nach Kosten im Vorwärtstest gegen Halten von BTC und QQQ sowie gegen H-052.",
@@ -1668,7 +1668,7 @@
     "variantsTested": 0,
     "plannedVariants": [
       {
-        "id": "tag",
+        "id": "frei-und-regeln",
         "maxPerAsset": 0.5,
         "maxTotal": 1
       }
@@ -1680,8 +1680,34 @@
     "result": "Vorregistriert vor dem ersten Entscheid.",
     "evidence": [
       "claude-bot/README.md",
-      "claude-bot/WISSEN.md",
       "claude-bot/run.py"
+    ]
+  },
+  {
+    "id": "H-054",
+    "title": "TikTok Strategy als Claude-Agent (Wunsch Repo-Besitzer, 30.12.2026)",
+    "idea": "Ein Claude-Agent geht einmal pro London-Session 20 Schritte durch (Sweep, SMT mit ES, BOS, Muster der Vorwoche, Risiko) und plant höchstens 3 Aufträge auf NQ. Der Code löst aus und verwaltet Stop, Ziel 1:1 und Break-Even.",
+    "economicRationale": "Als starre Regeln ohne Vorteil (H-044). Offen ist, ob ein urteilender Agent die Sweeps erkennt, die wirklich drehen.",
+    "data": "Yahoo NQ=F und ES=F, 1 Minute.",
+    "metric": "Paper-Ergebnis nach Kosten, Vergleich mit ldn-nq ohne-filter.",
+    "successThreshold": "Nach 50 Trades Profit-Faktor mindestens 1,2 und Brutto-Vorteil mindestens 2× Kosten.",
+    "killCriterion": "Profit-Faktor unter 1,0 nach 50 Trades oder Rückgang über 15 %.",
+    "status": "open",
+    "variantsTested": 0,
+    "plannedVariants": [
+      {
+        "id": "agent",
+        "maxOrders": 3
+      }
+    ],
+    "researchAssumptions": [
+      "Kein Backtest, weil Claude alte Kurse kennt",
+      "Nur Kerzen nach dem Commit des Plans zählen"
+    ],
+    "result": "Vorregistriert vor dem ersten Plan.",
+    "evidence": [
+      "tiktok-strategy/STEPS.md",
+      "tiktok-strategy/engine.py"
     ]
   }
 ]
