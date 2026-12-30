@@ -1,0 +1,78 @@
+name: trend-bot
+
+# H-052 (paper only): Claude Trend Bot - trend votes on Bitcoin (long and short) and on the Nasdaq 100 (long only).
+# Free: standard GitHub runners (public repo), Binance and Yahoo market data without key.
+on:
+  pull_request:
+    paths:
+      - 'trend-bot/**'
+      - 'mix-bot/feeds.py'
+      - '.github/workflows/trend-bot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'trend-bot/**'
+      - '.github/workflows/trend-bot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '6 2,10,18 * * *'  # right after the Bitcoin fills; missed runs are replayed
+    - cron: '47 21 * * 1-5'    # after the US close
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trend-bot-${{ github.event_name == 'pull_request' && github.ref || 'paper' }}
+  cancel-in-progress: false
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r trend-bot/requirements.txt
+      - name: Python-Tests ausführen
+        working-directory: trend-bot
+        run: python -m unittest discover -s tests -v
+      - name: Shell-Syntax prüfen
+        run: bash -n trend-bot/state-branch.sh
+      - name: Ein Lauf mit echten Kursen (Plausibilität)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          python trend-bot/run.py --state-dir "$RUNNER_TEMP/try"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/try/REPORT.md"
+          python -c "import json,sys; s=json.load(open(sys.argv[1])); sys.exit(bool(s['problems']))" "$RUNNER_TEMP/try/state.json"
+
+  paper:
+    name: Paper-Handel
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhängigkeiten
+        run: python -m pip install -q -r trend-bot/requirements.txt
+      - name: Paper-Zustand wiederherstellen
+        run: bash trend-bot/state-branch.sh prepare "$RUNNER_TEMP/trend-bot-state"
+      - name: Paper-Handel und Bericht
+        run: python trend-bot/run.py --state-dir "$RUNNER_TEMP/trend-bot-state/trend-bot"
+      - name: Stand sichern
+        run: bash trend-bot/state-branch.sh publish "$RUNNER_TEMP/trend-bot-state"
