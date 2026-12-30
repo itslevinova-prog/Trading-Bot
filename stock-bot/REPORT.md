@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 30.12.2026 21:53 (Schweizer Zeit).
+Letzter Check: 30.12.2026 21:55 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,77%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,76%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’821.28 USD | -1,79% | 21 | 19% | 1 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’863.53 USD | -1,36% | 22 | 23% | 0 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’114.77 USD | +1,15% | 5 | 20% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -40,13 +40,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil atr)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| UBER | Short (Wette auf fallend) | 634 | 58.44 | 58.59 | 58.35 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### UBER · Short (Wette auf fallend) · 42.25 USD
+
+- **Einstieg:** 30.12.2026 16:36, 634 Stück zu 58.44 USD
+- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-0.53%). Short unter dem Tief der ersten 5 Minuten (58.45 USD), Einstieg 58.44 USD, Stop 58.59 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 30.12.2026 21:55 zu 58.37 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ### LOW · Short (Wette auf fallend) · -123.58 USD
 
@@ -131,12 +135,6 @@ Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen
 - **Einstieg:** 22.12.2026 15:36, 31 Stück zu 467.23 USD
 - **Warum:** Aktie im Fokus (Rang 9/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gefallen (-2.41%). Short unter dem Tief der ersten 5 Minuten (467.33 USD), Einstieg 467.23 USD, Stop 470.52 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
 - **Ausstieg:** 22.12.2026 15:37 zu 470.61 USD – Stop erreicht
-
-### QCOM · Short (Wette auf fallend) · 127.04 USD
-
-- **Einstieg:** 21.12.2026 15:57, 124 Stück zu 164.21 USD
-- **Warum:** Aktie im Fokus (Rang 5/20): Volumen der ersten 5 Minuten 1.7× so hoch wie normal; erste Kerze gefallen (-0.90%). Short unter dem Tief der ersten 5 Minuten (164.24 USD), Einstieg 164.21 USD, Stop 164.92 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 21.12.2026 21:55 zu 163.18 USD – Börsenschluss: Position vor 22:00 Uhr (Schweizer Zeit) geschlossen
 
 ## Regeln
 
