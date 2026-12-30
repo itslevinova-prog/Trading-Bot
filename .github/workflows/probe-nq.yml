@@ -1,0 +1,36 @@
+name: probe-nq
+on:
+  push:
+    branches: ['probe/nq-feed']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q yfinance==1.8.0
+      - run: |
+          python - <<'P'
+          import json, urllib.request, time
+          import yfinance as yf
+          now = int(time.time())
+          for s in ("NQ=F", "ES=F", "MNQ=F", "MES=F", "NQH27.CME", "ESH27.CME", "QQQ"):
+              for host in ("query1", "query2"):
+                  for q in (f"range=1d&interval=1m", f"period1={now-2*86400}&period2={now}&interval=1m&includePrePost=true", "range=5d&interval=5m"):
+                      try:
+                          r = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/{s}?{q}", headers={"User-Agent": "Mozilla/5.0"})
+                          d = json.load(urllib.request.urlopen(r, timeout=20))["chart"]
+                          x = d["result"][0]
+                          t = x.get("timestamp") or []
+                          print(s, host, q[:12], q[-22:], "bars", len(t), time.strftime("%d %H:%M", time.gmtime(t[-1])) if t else "-", x["meta"].get("regularMarketPrice"))
+                      except Exception as e:
+                          print(s, host, q[:12], "ERR", str(e)[:120], getattr(e, "read", lambda: b"")()[:200])
+          for s in ("NQ=F", "MNQ=F", "NQH27.CME"):
+              for kw in ({"period": "1d"}, {"period": "5d"}, {"period": "8d"}):
+                  f = yf.download(s, interval="1m", progress=False, prepost=True, **kw)
+                  print("yf", s, kw, len(f), f.index[-1] if len(f) else "-")
+          P
