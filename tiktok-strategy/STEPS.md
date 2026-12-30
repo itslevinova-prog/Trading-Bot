@@ -1,6 +1,6 @@
 # TikTok Strategy: 20 Schritte vor jedem Trade
 
-Der Agent geht vor jedem Plan alle 20 Schritte durch und schreibt zu jedem kurz auf, was er gesehen hat. Fehlt ein Schritt, handelt der Code nicht. Markt: Nasdaq-Future (NQ, gerechnet in MNQ), Vergleich: S&P-500-Future (ES).
+Der Agent geht vor jedem Plan alle 20 Schritte durch und schreibt zu jedem kurz auf, was er gesehen hat. Fehlt ein Schritt, handelt der Code nicht. Markt: Nasdaq-Future (NQ, gerechnet in MNQ), Vergleich: S&P-500-Future (ES). Geplant wird vor der Session: welches Level angestochen werden muss und was danach passieren muss.
 
 1. **Ziel:** Wiederkehrendes Verhalten der London-Session erkennen, keine Indikatoren. Unklares als Annahme benennen.
 2. **Rahmen:** Nur 1-Minuten-Kerzen, nur London 08:00–12:00 Ortszeit. Vergleich mit Dienstag bis Freitag der Vorwoche. New York verhält sich anders.

@@ -4,9 +4,9 @@ Zwei Agenten mit je einem Paper-Konto über 25’000 USD. **Claude Frei** entsch
 
 ## Ablauf
 
-1. 08:07 und 09:07 UTC: Der Workflow speichert aktuelle Kurse in `market.json` (Branch `claude-bot-state`).
-2. Um 10:24 Uhr Schweizer Zeit liest eine geplante Claude-Sitzung ausserhalb dieses Repos die Kurse und aktuelle Nachrichten. Sie legt `decisions/frei/JJJJ-MM-TT.json` und `decisions/regeln/JJJJ-MM-TT.json` (UTC-Datum) im Branch `claude-bot-decisions` ab.
-3. 09:47 UTC: Der Workflow führt den Entscheid für die Coins zum Preis dieses Laufs aus. QQQ und GLD folgen um 15:07 UTC bei offener US-Börse.
+1. 03:07 und 04:07 UTC: Der Workflow speichert aktuelle Kurse in `market.json` (Branch `claude-bot-state`).
+2. Um 05:30 Uhr Schweizer Zeit liest eine geplante Claude-Sitzung ausserhalb dieses Repos die Kurse und aktuelle Nachrichten. Sie legt `decisions/frei/JJJJ-MM-TT.json` und `decisions/regeln/JJJJ-MM-TT.json` (UTC-Datum) im Branch `claude-bot-decisions` ab.
+3. 04:52 UTC: Der Workflow führt den Entscheid für die Coins zum Preis dieses Laufs aus. QQQ und GLD folgen um 15:07 UTC bei offener US-Börse.
 
 Format: `{"weights": {"BTC": -0.2, "QQQ": 0.3}, "reason": "…"}`. Fehlende Märkte bedeuten 0. Dateien von früheren Tagen werden nie geändert.
 

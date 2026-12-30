@@ -49,11 +49,23 @@ def load_bars(first, now, tries=5, pause=45):
     return best
 
 
+def five_minutes(bars):
+    out = {}
+    for ts, open_, high, low, close, volume in bars:
+        row = out.setdefault(ts // 300 * 300, [open_, high, low, close, 0])
+        row[1], row[2], row[3], row[4] = max(row[1], high), min(row[2], low), close, row[4] + int(volume)
+    return [[datetime.fromtimestamp(ts, LONDON).strftime("%m-%d %H:%M"), *row] for ts, row in sorted(out.items())]
+
+
 def snapshot(data, day, now):
-    """What the agent sees: bars of today, finished setups of today and of Tuesday to Friday of last week."""
+    """What the agent sees: bars since the last London open, finished setups of today and of Tuesday to Friday of last week."""
     start, _ = session.session_bounds(day)
     clock = lambda ts: datetime.fromtimestamp(ts, LONDON).strftime("%H:%M")  # noqa: E731
-    today = {k: [[clock(b[0]), *b[1:5], int(b[5])] for b in v if start - 3600 <= b[0] and b[0] + 60 <= now] for k, v in data.items()}
+    before = day - timedelta(days=1)
+    while before.weekday() > 4:
+        before -= timedelta(days=1)
+    since = session.session_bounds(before)[0]
+    recent = {k: five_minutes([b for b in v if since <= b[0] and b[0] + 60 <= now]) for k, v in data.items()}
     events, notes = session.find_setups(data["nq"], data["es"], day, upto=now)
     past = []
     for old in session.history_days(day, 1):
@@ -66,7 +78,7 @@ def snapshot(data, day, now):
         bars = [x for x in data["nq"] if a <= x[0] < b]
         if bars:
             ranges[str(old)] = {"open": bars[0][1], "high": max(x[2] for x in bars), "low": min(x[3] for x in bars), "close": bars[-1][4]}
-    return {"time": now, "day": str(day), "london_time": clock(now), "columns": "London time, open, high, low, close, volume", "bars": today,
+    return {"time": now, "day": str(day), "london_time": clock(now), "columns": "five-minute bars since the last London open: London time, open, high, low, close, volume", "bars": recent,
             "setups_today": [{"bos": clock(e["bos_ts"])} | {k: e.get(k) for k in KEEP} for e in events], "notes_today": [n["text"] for n in notes][-40:],
             "last_week_setups": past, "last_week_sessions": ranges}
 
@@ -92,7 +104,7 @@ def replay(state, data, plans, now):
                 if len(bars) < 100:
                     entry["problem"] = "zu wenig Kurse"
                 else:
-                    entry["trades"] = engine.play(orders, bars, max(stored, start), end, state["balance"])
+                    entry["trades"] = engine.play(orders, bars, data["es"], max(stored, start - engine.DELAY), end, state["balance"])
             except (ValueError, KeyError, TypeError, AttributeError) as error:
                 entry["problem"] = str(error)
             state["balance"] += sum(t["net"] for t in entry["trades"])
@@ -114,7 +126,7 @@ def report(state):
         lines += [f"### {d['day']}", "", f"Nicht gehandelt: {d['problem']}." if d["problem"] else d["summary"] or "Ohne Zusammenfassung.", ""]
         for t in d["trades"]:
             side = "Wette auf steigend" if t["side"] == "long" else "Wette auf fallend"
-            lines.append(f"- {side}, Auslöser {t['trigger']:.2f}: übersprungen, {t['skip']}." if "skip" in t else
+            lines.append(f"- {side}, Sweep-Level {t['sweep']:.2f}: kein Einstieg, {t['skip']}." if "skip" in t else
                          f"- {moment(t['ts'])} · {side}, {t['size']} MNQ zu {t['entry']:.2f}, Stop {t['stop']:.2f}, Ziel {t['target']:.2f} → {t['reason']} zu {t['exit']:.2f}: **{money(t['net'])}**. {t['why']}")
         if not d["trades"] and not d["problem"]:
             lines.append("- Kein Trade.")

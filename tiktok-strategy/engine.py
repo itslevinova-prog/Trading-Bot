@@ -1,6 +1,7 @@
 """TikTok Strategy (H-054): plays the plan of a Claude agent on one-minute NQ bars. Pure logic, paper only.
 
-The agent names a direction, a trigger (break of structure) and a stop. Everything else is fixed here.
+The agent plans before the session: a level that must be swept first, the S&P 500 level that must NOT be taken (SMT)
+and the trigger (break of structure). Stop, target and break-even are fixed here.
 Only bars that start after the plan was stored can trigger, so the plan never knows its own result.
 """
 
@@ -10,6 +11,7 @@ TICK, POINT, COMMISSION = 0.25, 2.0, 0.75       # MNQ: 2 USD per point, 0.75 USD
 RISK, MAX_CONTRACTS = 0.01, 20
 MIN_STOP, MAX_STOP = 5.0, 100.0
 MAX_PLANS, DAY_LOSS = 3, 0.02
+STOP_MARGIN = 2 * TICK                          # stop behind the sweep
 BE_TRIGGER, BE_OFFSET = 0.5, 0.05
 DELAY = 60                                      # seconds between the stored plan and the first usable bar
 
@@ -24,17 +26,38 @@ def check(plan):
         raise ValueError("ungültige Aufträge")
     clean = []
     for order in orders:
-        side = order["side"]
-        trigger, stop = float(order["trigger"]), float(order["stop"])
-        if side not in ("long", "short") or not 0 < trigger < 1e6 or not 0 < stop < 1e6 or (trigger - stop) * (1 if side == "long" else -1) <= 0:
-            raise ValueError("Richtung, Auslöser und Stop passen nicht zusammen")
-        clean.append({"side": side, "trigger": trigger, "stop": stop, "why": str(order.get("why", ""))[:600]})
+        side, sign = order["side"], 1 if order["side"] == "long" else -1
+        sweep, trigger, spx = (float(order[k]) for k in ("sweep", "trigger", "es_level"))
+        if side not in ("long", "short") or not all(0 < v < 1e6 for v in (sweep, trigger, spx)) or sign * (trigger - sweep) <= 0:
+            raise ValueError("Richtung, Sweep-Level und Auslöser passen nicht zusammen")
+        clean.append({"side": side, "sweep": sweep, "es_level": spx, "trigger": trigger, "why": str(order.get("why", ""))[:600]})
     return clean
 
 
-def play(orders, bars, stored, end, equity):
-    """Replay the session. An order triggers when a one-minute candle closes beyond its trigger; entry at the next open."""
-    first, trades, waiting, position, limit = stored + DELAY, [], list(orders), None, equity * DAY_LOSS
+def watch(order, high, low, close, spx):
+    """Follow one waiting order for one candle. Returns "enter", a reason to drop the order, or None."""
+    sign = 1 if order["side"] == "long" else -1
+    reach, inside = (low, high)[sign < 0], sign * (close - order["sweep"]) > 0
+    if sign * (reach - order["sweep"]) < 0:
+        order["extreme"] = reach if order["extreme"] is None else (min if sign > 0 else max)(order["extreme"], reach)
+    if order["extreme"] is None:
+        return None
+    if spx is None:
+        order["blind"] = True           # without the S&P 500 a divergence cannot be confirmed
+    elif sign * ((spx[3] if sign > 0 else spx[2]) - order["es_level"]) < 0:
+        return "S&P 500 nahm sein Level auch, keine SMT-Divergenz"
+    order["outside"] = 0 if inside else order["outside"] + 1
+    if order["outside"] >= 4:
+        return "Ausbruch statt Sweep"
+    if inside and sign * (close - order["trigger"]) > 0:
+        return "keine S&P-500-Kurse, SMT nicht prüfbar" if order.get("blind") else "enter"
+    return None
+
+
+def play(orders, bars, spx, stored, end, equity):
+    """Replay the session: sweep without the S&P 500, back inside, close beyond the trigger, entry at the next open."""
+    first, trades, position, limit = stored + DELAY, [], None, equity * DAY_LOSS
+    waiting, spx = [o | {"extreme": None, "outside": 0} for o in orders], {b[0]: b for b in spx}
     bars = [b for b in bars if first <= b[0] < end]
     for i, (ts, open_, high, low, close, *_) in enumerate(bars):
         if position:
@@ -44,26 +67,29 @@ def play(orders, bars, stored, end, equity):
             if position["exit"] is not None:
                 trades.append(position)
                 position = None
-        if position or i + 1 >= len(bars) or -sum(t["net"] for t in trades) >= limit:
-            continue
-        for order in waiting:
-            sign = 1 if order["side"] == "long" else -1
-            if sign * (close - order["trigger"]) <= 0:
+        busy = position is not None or i + 1 >= len(bars) or -sum(t["net"] for t in trades) >= limit
+        for order in list(waiting):
+            sign, verdict = 1 if order["side"] == "long" else -1, watch(order, high, low, close, spx.get(ts))
+            if verdict is None:
                 continue
             waiting.remove(order)
+            if verdict != "enter" or busy:
+                trades.append(order | {"ts": ts, "skip": verdict if verdict != "enter" else "schon eine Position offen oder Schluss für heute", "net": 0.0})
+                continue
+            order["stop"] = order["extreme"] - sign * STOP_MARGIN
             entry = bars[i + 1][1] + sign * TICK
             distance = sign * (entry - order["stop"])
             if not MIN_STOP <= distance <= MAX_STOP:
                 trades.append(order | {"ts": bars[i + 1][0], "skip": f"Stop-Abstand {distance:.2f} Punkte ausserhalb 5–100", "net": 0.0})
-                break
+                continue
             budget = (equity + sum(t["net"] for t in trades)) * RISK
             size = min(MAX_CONTRACTS, int(budget // (distance * POINT)))
             if size < 1:
                 trades.append(order | {"ts": bars[i + 1][0], "skip": "Stop zu weit für 1 % Risiko", "net": 0.0})
-                break
+                continue
             position = order | {"ts": bars[i + 1][0], "entry": entry, "size": size, "risk": distance, "current": order["stop"], "target": entry + sign * distance,
                                 "breakeven": False, "exit": None, "sign": sign}
-            break
+            busy = True
     return trades
 
 
