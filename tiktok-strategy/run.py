@@ -31,17 +31,31 @@ SETTLE = 15 * 60        # Yahoo futures are delayed, replay a bit after the end
 KEEP = ("side", "k", "run", "level", "extreme", "es_extreme", "structure", "bos_close", "entry_open")
 
 
+def by_period(first, now):
+    """On 30.12.2026 Yahoo returned no futures bars for date ranges, but did for a period of eight days."""
+    try:
+        data = market.yf.download(list(market.SYMBOLS.values()), interval="1m", period="8d", group_by="ticker", auto_adjust=False, prepost=True, progress=False, threads=False)
+    except Exception as error:  # yfinance raises many different exception types
+        raise market.MarketDataError(str(error)) from error
+    have = set() if data is None or data.empty else set(data.columns.get_level_values(0))
+    bars = {k: [b for b in market._bars(data[s]) if first <= b[0] < now] if s in have else [] for k, s in market.SYMBOLS.items()}
+    if not bars["nq"]:
+        raise market.MarketDataError("no NQ one-minute data by period")
+    return bars
+
+
 def load_bars(first, now, tries=5, pause=45):
     """Yahoo sometimes answers without data. Try again, also when only the S&P 500 is missing (needed for SMT)."""
     best = None
     for attempt in range(tries):
-        try:
-            data = market.download(first, now, now)
-            if data["es"]:
-                return data
-            best = data
-        except market.MarketDataError as error:
-            logging.warning("Attempt %d: %s", attempt + 1, error)
+        for source in (lambda: market.download(first, now, now), lambda: by_period(first, now)):
+            try:
+                data = source()
+                if data["es"]:
+                    return data
+                best = best or data
+            except market.MarketDataError as error:
+                logging.warning("Attempt %d: %s", attempt + 1, error)
         if attempt + 1 < tries:
             time.sleep(pause)
     if best is None:

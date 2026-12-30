@@ -107,8 +107,10 @@ class Run(unittest.TestCase):
 
         original, run.market.download = run.market.download, fake
         self.addCleanup(setattr, run.market, "download", original)
+        spare, run.by_period = run.by_period, fake
+        self.addCleanup(setattr, run, "by_period", spare)
         self.assertEqual(run.load_bars(0, 1, pause=0)["es"], [2])
-        answers[:] = [run.market.MarketDataError("leer")] * 2
+        answers[:] = [run.market.MarketDataError("leer")] * 4
         with self.assertRaises(run.market.MarketDataError):
             run.load_bars(0, 1, tries=2, pause=0)
 
