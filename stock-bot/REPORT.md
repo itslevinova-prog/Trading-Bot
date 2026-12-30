@@ -2,16 +2,16 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 30.12.2026 15:34 (Schweizer Zeit).
+Letzter Check: 30.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,91%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,58%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’153.68 USD | +1,54% | 17 | 24% | 0 |
-| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’204.03 USD | +2,04% | 4 | 25% | 0 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’052.44 USD | +0,52% | 19 | 21% | 1 |
+| atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’114.77 USD | +1,15% | 5 | 20% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
 
@@ -27,15 +27,38 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,91%.
 
 ## Heutige Auswahl (2026-12-30, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | ABT | 3.0× | +2,40% | Long (Kauf) | 113.16 | 109.43 | eingestiegen |
+| 2 | LOW | 1.4× | -0,12% | Short (Wette auf fallend) | 219.11 | 220.07 | wartet |
+| 3 | GOOGL | 1.2× | -0,71% | Short (Wette auf fallend) | 282.95 | 285.19 | eingestiegen |
+| 4 | PLTR | 1.1× | +0,47% | Long (Kauf) | 211.83 | 209.43 | eingestiegen |
+| 5 | UBER | 1.1× | -0,53% | Short (Wette auf fallend) | 58.45 | 59.10 | wartet |
+| 6 | CSCO | 1.0× | +0,71% | Long (Kauf) | 137.95 | 136.22 | wartet |
 
 ## Offene Positionen (Profil atr)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GOOGL | Short (Wette auf fallend) | 130 | 282.89 | 283.66 | 283.27 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### PLTR · Long (Kauf) · -12.47 USD
+
+- **Einstieg:** 30.12.2026 15:36, 16 Stück zu 211.87 USD
+- **Warum:** Aktie im Fokus (Rang 4/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gestiegen (+0.47%). Kauf über dem Hoch der ersten 5 Minuten (211.83 USD), Einstieg 211.87 USD, Stop 211.17 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 30.12.2026 15:36 zu 211.09 USD – Stop erreicht
+
+### ABT · Long (Kauf) · -88.77 USD
+
+- **Einstieg:** 30.12.2026 15:36, 358 Stück zu 113.18 USD
+- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 3.0× so hoch wie normal; erste Kerze gestiegen (+2.40%). Kauf über dem Hoch der ersten 5 Minuten (113.16 USD), Einstieg 113.18 USD, Stop 112.96 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 30.12.2026 15:36 zu 112.93 USD – Stop erreicht
 
 ### DIS · Long (Kauf) · 21.43 USD
 
@@ -114,18 +137,6 @@ Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen
 - **Einstieg:** 21.12.2026 15:38, 1 Stück zu 110.52 USD
 - **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.5× so hoch wie normal; erste Kerze gefallen (-0.35%). Short unter dem Tief der ersten 5 Minuten (110.54 USD), Einstieg 110.52 USD, Stop 110.80 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
 - **Ausstieg:** 21.12.2026 15:47 zu 110.82 USD – Stop erreicht
-
-### ORCL · Short (Wette auf fallend) · -101.91 USD
-
-- **Einstieg:** 21.12.2026 15:40, 153 Stück zu 121.74 USD
-- **Warum:** Aktie im Fokus (Rang 19/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-1.19%). Short unter dem Tief der ersten 5 Minuten (121.76 USD), Einstieg 121.74 USD, Stop 122.38 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 21.12.2026 15:46 zu 122.40 USD – Stop erreicht
-
-### NKE · Long (Kauf) · -0.47 USD
-
-- **Einstieg:** 21.12.2026 15:36, 4 Stück zu 31.82 USD
-- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 2.7× so hoch wie normal; erste Kerze gestiegen (+0.97%). Kauf über dem Hoch der ersten 5 Minuten (31.81 USD), Einstieg 31.82 USD, Stop 31.71 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 21.12.2026 15:42 zu 31.70 USD – Stop erreicht
 
 ## Regeln
 
