@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 30.12.2026 13:05 (Schweizer Zeit).
+Letzter Check: 30.12.2026 13:10 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -31,28 +31,23 @@ Handelt 15:30–22:00 Uhr Schweizer Zeit (US-Börsenzeit) und wird nach Börsens
 
 ## Heutige Session (2026-12-30)
 
-Status: läuft, Stand 13:05. Vollständige Setups (Sweep + SMT + BOS): 1.
+Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 0.
 
-- 10:59 · ohne-filter · Short (Wette auf fallend) · short|BOS nach 3-5 Kerzen|Anlauf <3 · ✅ gehandelt
 
 <details><summary>Beobachtungen des Bots (Sweeps, verworfene Setups)</summary>
 
 - 09:05: Ausbruch statt Sweep: Tief 28077.00 (09:00) – 2 Schlusskurse dahinter.
-- 09:43: Sweep von Hoch 28073.00 (09:25): Extrem 28076.75 (3.75 Punkte dahinter), zurück innerhalb um 09:43. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28058.00.
-- 09:50: Sweep von Hoch 28076.75 (09:43): Extrem 28079.75 (3.00 Punkte dahinter), zurück innerhalb um 09:50. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 09:50: Setup verworfen: Kurs ging über das Sweep-Extrem 28076.75 hinaus.
-- 09:55: Sweep von Hoch 28079.75 (09:50): Extrem 28080.50 (0.75 Punkte dahinter), zurück innerhalb um 09:55. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28068.00.
-- 09:58: Setup verworfen: Kurs ging über das Sweep-Extrem 28080.50 hinaus.
-- 10:12: Sweep von Hoch 28096.25 (10:02): Extrem 28098.75 (2.50 Punkte dahinter), zurück innerhalb um 10:12. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28082.50.
-- 10:22: Setup verworfen: Kurs ging über das Sweep-Extrem 28098.75 hinaus.
-- 10:28: Sweep von Hoch 28108.50 (10:25): Extrem 28109.00 (0.50 Punkte dahinter), zurück innerhalb um 10:28. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 10:55: Sweep von Hoch 28123.50 (10:45): Extrem 28124.00 (0.50 Punkte dahinter), zurück innerhalb um 10:55. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs unter 28108.75.
-- 11:11: Sweep von Tief 28090.50 (11:02): Extrem 28088.50 (2.00 Punkte dahinter), zurück innerhalb um 11:11. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
+- 09:43: Sweep von Hoch 28073.00 (09:25): Extrem 28076.75 (3.75 Punkte dahinter), zurück innerhalb um 09:43. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 09:50: Sweep von Hoch 28076.75 (09:43): Extrem 28079.75 (3.00 Punkte dahinter), zurück innerhalb um 09:50. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 09:55: Sweep von Hoch 28079.75 (09:50): Extrem 28080.50 (0.75 Punkte dahinter), zurück innerhalb um 09:55. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 10:12: Sweep von Hoch 28096.25 (10:02): Extrem 28098.75 (2.50 Punkte dahinter), zurück innerhalb um 10:12. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 10:28: Sweep von Hoch 28108.50 (10:25): Extrem 28109.00 (0.50 Punkte dahinter), zurück innerhalb um 10:28. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 10:55: Sweep von Hoch 28123.50 (10:45): Extrem 28124.00 (0.50 Punkte dahinter), zurück innerhalb um 10:55. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 11:11: Sweep von Tief 28090.50 (11:02): Extrem 28088.50 (2.00 Punkte dahinter), zurück innerhalb um 11:11. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
 - 11:53: Ausbruch statt Sweep: Hoch 28111.50 (11:45) – 2 Schlusskurse dahinter.
-- 12:13: Sweep von Tief 28095.25 (12:01): Extrem 28094.00 (1.25 Punkte dahinter), zurück innerhalb um 12:13. SMT-Divergenz mit ES bestätigt. Warte auf BOS: Schlusskurs über 28108.25.
-- 12:14: Setup verworfen: Kurs ging über das Sweep-Extrem 28094.00 hinaus.
-- 12:29: Sweep von Hoch 28118.25 (12:22): Extrem 28125.00 (6.75 Punkte dahinter), zurück innerhalb um 12:29. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
-- 12:53: Sweep von Hoch 28125.00 (12:28): Extrem 28126.50 (1.50 Punkte dahinter), zurück innerhalb um 12:53. ES hat sein Level ebenfalls genommen – keine SMT-Divergenz, kein Setup.
+- 12:13: Sweep von Tief 28095.25 (12:01): Extrem 28094.00 (1.25 Punkte dahinter), zurück innerhalb um 12:13. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 12:29: Sweep von Hoch 28118.25 (12:22): Extrem 28125.00 (6.75 Punkte dahinter), zurück innerhalb um 12:29. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
+- 12:53: Sweep von Hoch 28125.00 (12:28): Extrem 28126.50 (1.50 Punkte dahinter), zurück innerhalb um 12:53. ES-Daten fehlen – keine SMT-Prüfung möglich, kein Setup.
 
 </details>
 
