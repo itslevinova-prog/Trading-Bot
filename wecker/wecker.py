@@ -15,6 +15,7 @@ DAILY = range(7)
 # workflow -> planned times in UTC (hour, minute, weekdays)
 PLAN = {
     "mix-bot.yml": [(0, 19, DAILY), (6, 19, DAILY), (12, 19, DAILY), (17, 19, DAILY), (21, 37, WEEKDAYS)],
+    "trend-bot.yml": [(2, 6, DAILY), (10, 6, DAILY), (18, 6, DAILY), (21, 47, WEEKDAYS)],
     "ldn-nq.yml": [(6, 41, WEEKDAYS), (21, 23, WEEKDAYS)],
 }
 # These start their own next run; only a broken chain needs help.

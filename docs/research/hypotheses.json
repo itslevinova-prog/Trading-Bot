@@ -1622,5 +1622,37 @@
       "swing-bot/lab19.py",
       "swing-bot/lab20.py"
     ]
+  },
+  {
+    "id": "H-052",
+    "title": "Claude Trend Bot: Trend-Abstimmung auf Bitcoin und Nasdaq (Wunsch Repo-Besitzer, 30.12.2026)",
+    "idea": "18 Trendregeln (10 bis 200 Tage) stimmen alle 8 Stunden über steigende oder fallende Bitcoin-Positionen ab, 4 Durchschnitte täglich über den Nasdaq 100. Je eine Kontohälfte, Grösse nach Schwankung.",
+    "economicRationale": "Trends halten an, weil Marktteilnehmer verzögert reagieren und gehebelte Positionen nachziehen; Bitcoin-Teil und Nasdaq-Teil hängen kaum zusammen.",
+    "data": "Bitstamp BTCUSD 1 Minute 2014-2026, QQQ Tageskurse 2016-2026. Live: Binance Spot, Yahoo.",
+    "metric": "Rendite und Max-Drawdown nach Kosten, Brutto-Vorteil je Kosten, Vergleich mit Halten.",
+    "successThreshold": "Nach 6 Monaten Paper-Lauf im Plus, Max-Drawdown unter 20 %, Brutto-Vorteil mindestens 2× Kosten.",
+    "killCriterion": "Max-Drawdown über 25 % oder nach 12 Monaten Brutto-Vorteil unter 2× Kosten.",
+    "status": "open",
+    "variantsTested": 95,
+    "plannedVariants": [
+      {
+        "id": "trend",
+        "btcEveryHours": 8,
+        "btcRisk": 0.4,
+        "qqqRisk": 0.2,
+        "share": 0.5
+      }
+    ],
+    "researchAssumptions": [
+      "Änderungen am Bitcoin-Teil nur mit 2015-2021 gewählt, ab 2022 kontrolliert",
+      "Nasdaq-Hälfte nach Blick auf die Daten dazugenommen",
+      "Finanzierung pauschal 5 % pro Jahr statt echtem Funding"
+    ],
+    "result": "Live-Code 2018-2026: +20,6 % pro Jahr, Max-Drawdown 16,3 %, Brutto-Vorteil 5,0× Kosten; doppelte Kosten +17,4 %. Ab 2022 +15,5 % pro Jahr. Verlustjahre 2022 und 2025. Vorwärtstest offen.",
+    "evidence": [
+      "trend-bot/README.md",
+      "trend-bot/rules.py",
+      "trend-bot/book.py"
+    ]
   }
 ]
