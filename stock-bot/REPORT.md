@@ -2,11 +2,11 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 30.12.2026 15:43 (Schweizer Zeit).
+Letzter Check: 30.12.2026 15:44 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,60%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +1,63%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -36,13 +36,13 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 | 3 | GOOGL | 1.2× | -0,71% | Short (Wette auf fallend) | 282.95 | 285.19 | eingestiegen |
 | 4 | PLTR | 1.1× | +0,47% | Long (Kauf) | 211.83 | 209.43 | eingestiegen |
 | 5 | UBER | 1.1× | -0,53% | Short (Wette auf fallend) | 58.45 | 59.10 | wartet |
-| 6 | CSCO | 1.0× | +0,71% | Long (Kauf) | 137.95 | 136.22 | wartet |
+| 6 | CSCO | 1.0× | +0,71% | Long (Kauf) | 137.95 | 136.22 | eingestiegen |
 
 ## Offene Positionen (Profil atr)
 
 | Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
 | --- | --- | ---: | ---: | ---: | ---: |
-| LOW | Short (Wette auf fallend) | 181 | 219.07 | 219.48 | 219.11 |
+| LOW | Short (Wette auf fallend) | 181 | 219.07 | 219.48 | 219.01 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
