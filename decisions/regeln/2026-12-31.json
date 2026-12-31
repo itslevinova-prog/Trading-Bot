@@ -1,0 +1,6 @@
+{
+ "weights": {
+  "GLD": -0.4
+ },
+ "reason": "Bei Gold zeigen alle 18 Regeln nach unten (0 zu 18), darum eine grosse Wette auf fallend, aber nicht die volle Grösse, weil der Kurs schon stark gefallen ist. Uneinig sind die Regeln bei Bitcoin (7 nach oben, 11 nach unten), Ethereum (8 zu 10) und Nasdaq (8 zu 10), darum dort keine Position. Solana steht bei 6 zu 12, aber die kurzfristigen Regeln zeigen nach oben, darum auch dort nichts."
+}

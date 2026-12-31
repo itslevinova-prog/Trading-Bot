@@ -1,0 +1,26 @@
+{
+ "steps": {
+  "1": "Ich suche wiederkehrendes Verhalten der London-Session und nutze keine Indikatoren. Annahme: Um Silvester ist der Handel dünner als sonst, dadurch sind Muster weniger verlässlich.",
+  "2": "Plan nur für heute, 08:00 bis 12:00 Uhr London. Vorhanden sind nur 5-Minuten-Kerzen, die 1-Minuten-Kerzen wertet später der Code aus. Von der Vorwoche liegen nur Dienstag 22.12. und Mittwoch 23.12. vor.",
+  "3": "Nicht aktuell genug: Die Datei ist von 04:08 Uhr London, die letzte Kerze von NQ und ES aber von 03:00 Uhr. Rund eine Stunde fehlt. Davor sind NQ und ES bis auf die übliche Handelspause vollständig.",
+  "4": "In der Vorwoche gab es nur zwei Setups, beide am 22.12.: ein Long, der auf Break-Even endete, und ein Short, der das Ziel erreichte. Ein Fall pro Richtung ist kein Muster.",
+  "5": "Wichtige Hochs über dem Kurs: 27903.75 bis 27905 (30.12., 16:50 bis 17:20 Uhr), mehrmals angelaufen und mit viel Volumen. Wichtiges Tief: 27631 (30.12., 19:40 Uhr). Das Asia-Hoch bei 27884 zählt nicht. Bis 03:00 Uhr wurde das Hoch bei 27905 nicht angestochen.",
+  "6": "Noch kein BOS, weil noch kein Sweep eines wichtigen Levels da ist. Für einen Short müsste der Kurs nach einem Stich über 27905 wieder klar darunter schliessen, etwa unter 27884.",
+  "7": "Sweep, Muster und BOS passen nicht zusammen: Der Sweep fehlt und ein belegtes Muster auch. Darum kein Einstieg geplant.",
+  "8": "Bei einem Short läge der Stop knapp über dem Sweep-Hoch bei rund 27905, der Abstand wäre etwa 20 Punkte plus der Stich. Das wäre erlaubt, wird aber nicht gebraucht.",
+  "9": "Das Ziel wäre 1:1, also etwa gleich viele Punkte wie der Stop-Abstand. Bei rund 20 bis 30 Punkten wären die Kosten klein, aber spürbar.",
+  "10": "Break-Even würde der Code nach mehr als 50 % des Wegs auf Einstieg plus 5 % des Stop-Abstands setzen. Heute ohne Auftrag nicht nötig.",
+  "11": "Gestern fiel der NQ in New York von rund 28150 auf 27631 und erholte sich dann bis 27884 in der Nacht. Das ist ein Abwärtstag mit kräftiger Gegenbewegung, keine klare Richtung für London.",
+  "12": "Ein eindeutiger Auslöser lässt sich nicht verlässlich festlegen, weil die letzte Stunde fehlt und das Level bei 27905 nur etwa 41 Punkte über dem letzten bekannten Kurs liegt. Keine Aufträge, also auch keine doppelten.",
+  "13": "Kein Risiko heute. Konto 25'000, keine offenen Positionen und keine Verluste, die man aufholen müsste.",
+  "14": "Als starre Regeln verlor die Strategie 2021 bis 2026 rund 36 %, und rund zwei von drei Sweeps liefen einfach weiter. Zwei Fälle aus der Vorwoche reichen nicht, um dagegen zu setzen.",
+  "15": "Level: 27905 im NQ. Sweep: noch keiner bekannt. BOS: keiner. Muster: keines belegt. Fallzahl: 2 in der Vorwoche, davon 1 Short mit Ziel und 1 Long auf Break-Even.",
+  "16": "Das passende ES-Hoch liegt bei 7410.75 bis 7411.25 und war um 03:00 Uhr noch rund 21 Punkte weg, der NQ steht näher an seinem Hoch. Eine Divergenz wäre also möglich. Die Regel sagt aber klar: Datenlücke heisst kein Trade.",
+  "17": "Ich liefere nur den Plan, und der enthält heute keine Aufträge. Der Code hat darum nichts auszulösen.",
+  "18": "Reihenfolge eingehalten: Daten, Vorwoche, Sweep, BOS, Muster, Einstieg, Stop, Ziel. Schon beim ersten Punkt, den Daten, gibt es ein Problem.",
+  "19": "Nichts erzwingen und nichts erfinden: Was zwischen 03:00 und 04:08 Uhr geschah, weiss ich nicht, und ich rate es nicht.",
+  "20": "Endkontrolle: Ein Short am Hoch bei 27905 wäre denkbar, aber mit fehlender Stunde, dünnem Handel und nur zwei Vergleichsfällen nicht gut begründet. Entscheid: kein Trade."
+ },
+ "orders": [],
+ "summary": "Heute kein Trade. In den Kursdaten fehlt rund eine Stunde, und das wichtige Hoch bei 27905 liegt so nah, dass es schon angestochen sein könnte. Aus der Vorwoche gibt es nur zwei Vergleichsfälle, und an Silvester ist der Handel dünn."
+}
