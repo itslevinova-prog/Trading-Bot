@@ -2,7 +2,7 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 30.12.2026 22:01 (Schweizer Zeit).
+Letzter Check: 31.12.2026 15:30 (Schweizer Zeit).
 
 ## Kontostand
 
@@ -25,18 +25,9 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,66%.
 - **vorsichtig:** Seit 22.12.2026 stillgelegt: rund −2 % nach 60 Trades, ersetzt durch atr und atr-fokus mit dem Stop aus dem Paper.
 - **normal:** Seit 22.12.2026 stillgelegt: rund −4 % nach 57 Trades, ersetzt durch atr und atr-fokus mit dem Stop aus dem Paper.
 
-## Heutige Auswahl (2026-12-30, US-Datum)
+## Heutige Auswahl (2026-12-31, US-Datum)
 
-Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
-
-| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
-| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
-| 1 | ABT | 3.0× | +2,40% | Long (Kauf) | 113.16 | 109.43 | eingestiegen |
-| 2 | LOW | 1.4× | -0,12% | Short (Wette auf fallend) | 219.11 | 220.07 | eingestiegen |
-| 3 | GOOGL | 1.2× | -0,71% | Short (Wette auf fallend) | 282.95 | 285.19 | eingestiegen |
-| 4 | PLTR | 1.1× | +0,47% | Long (Kauf) | 211.83 | 209.43 | eingestiegen |
-| 5 | UBER | 1.1× | -0,53% | Short (Wette auf fallend) | 58.45 | 59.10 | eingestiegen |
-| 6 | CSCO | 1.0× | +0,71% | Long (Kauf) | 137.95 | 136.22 | eingestiegen |
+Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
 
 ## Offene Positionen (Profil atr)
 
