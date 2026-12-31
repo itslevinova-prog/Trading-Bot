@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'copy-bot/**'
+      - 'scripts/private-state.sh'
       - '.github/workflows/copy-bot.yml'
   push:
     branches: [main]
     paths:
       - 'copy-bot/**'
+      - 'scripts/private-state.sh'
       - '.github/workflows/copy-bot.yml'
   workflow_dispatch:
   schedule:
@@ -38,7 +40,7 @@ jobs:
         working-directory: copy-bot
         run: python3 -m unittest discover -s tests -v
       - name: Shell-Syntax prüfen
-        run: bash -n copy-bot/state-branch.sh
+        run: bash -n copy-bot/state-branch.sh && bash -n scripts/private-state.sh
 
   probe:
     name: Live-Datenprobe Hyperliquid
@@ -58,13 +60,15 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 345
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Paper-Zustand wiederherstellen
+        env:
+          RESULTS_TOKEN: ${{ secrets.RESULTS_TOKEN }}   # may only write to the private results repository
         run: bash copy-bot/state-branch.sh prepare "$RUNNER_TEMP/copy-bot-state"
       - name: Paper-Simulation und Bericht
+        env:
+          RESULTS_TOKEN: ${{ secrets.RESULTS_TOKEN }}   # may only write to the private results repository
         run: |
           python3 copy-bot/run.py --duration 19800 --publish \
             --state-dir "$RUNNER_TEMP/copy-bot-state/copy-bot"

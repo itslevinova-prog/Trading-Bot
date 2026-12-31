@@ -116,4 +116,4 @@ if __name__ == "__main__":
         parser.error("Only paper simulation is allowed")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     result = run(args.state_dir.resolve())
-    logging.info("Equity %.2f, votes %s, problems %s", book.equity(result["account"]), result["votes"], result["problems"])
+    logging.info("Done, problems %s", result["problems"])  # the log is public: no results

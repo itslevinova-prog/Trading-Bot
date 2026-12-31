@@ -102,11 +102,7 @@ def run(directory, seconds, publish):
         if state["last_check"] is None or now - state["last_check"] >= CHECK_SECONDS:
             observe(state, now, market)
             save(directory, state)
-            logging.info(
-                "Paper checkpoint: %d selected accounts, %d open, %d closed",
-                len(state["traders"]), sum(len(account["open"]) for account in state["accounts"].values()),
-                len(state["closed"]),
-            )
+            logging.info("Paper checkpoint: %d selected accounts", len(state["traders"]))  # the log is public
             if publish:
                 script = Path(__file__).resolve().with_name("state-branch.sh")
                 subprocess.run(["bash", str(script), "publish", str(directory.parent)], check=True)

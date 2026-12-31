@@ -90,7 +90,7 @@ Nasdaq halten zum Vergleich: +558 % ab 2015, +119 % ab 2021. Verlustjahre `claud
 - Variante `claude`: zusätzlicher Lauf nach US-Börsenschluss; verpasste Sessions werden beim nächsten Lauf nachgeholt.
 
 - Workflow `.github/workflows/ldn-nq.yml`: Start an Werktagen kurz vor der London-Session, danach **alle 5 Minuten** ein Durchgang. Jeder Durchgang lädt die abgeschlossenen 1-Minuten-Kerzen und spielt die Session Minute für Minute in zeitlicher Reihenfolge nach, als wäre der Bot live dabei. Yahoo liefert Futures-Kurse teils einige Minuten verzögert; die Einstiegspreise bleiben trotzdem die der jeweiligen Kerze.
-- 10 Minuten nach Sessionende wird der Tag eingefroren. Zustand und Bericht `REPORT.md` liegen im Branch `ldn-nq-state`.
+- 10 Minuten nach Sessionende wird der Tag eingefroren. Zustand und Bericht `REPORT.md` liegen im privaten Ergebnis-Repository.
 - **Not-Aus:** Eine Datei `ldn-nq/STOP` auf `main` verhindert neue Einstiege. Offene Positionen laufen nach ihren Regeln weiter.
 
 Lokal: `python ldn-nq/run.py --replay --state-dir /tmp/ldn` spielt die letzte London-Session nach. Tests: `cd ldn-nq && python -m unittest discover -s tests`.

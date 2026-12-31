@@ -1,6 +1,6 @@
 # Claude Trend Bot (H-052)
 
-Ein Paper-Konto mit 25’000 USD: eine Hälfte Bitcoin, eine Hälfte Nasdaq 100 (QQQ). Kein echtes Geld, keine Keys, nur gratis Kurse (Binance Spot, Yahoo Finance). Stand und Trades mit Begründung: Branch `trend-bot-state`, Datei `trend-bot/REPORT.md`.
+Ein Paper-Konto mit 25’000 USD: eine Hälfte Bitcoin, eine Hälfte Nasdaq 100 (QQQ). Kein echtes Geld, keine Keys, nur gratis Kurse (Binance Spot, Yahoo Finance). Stand und Trades mit Begründung: im privaten Ergebnis-Repository.
 
 ## Regeln
 

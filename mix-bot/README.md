@@ -10,7 +10,7 @@ Yahoo liefert den letzten US-Handelstag nach Börsenschluss teils stundenlang oh
 - **Claude Krypto Bot:** nur Krypto, standhaft (H-049, siehe unten).
 - **Claude Daytrading Bot:** schnelle Trades in Nasdaq und Krypto (H-050, siehe unten).
 
-Stand und Trades mit Begründung: Branch `mix-bot-state`, Datei `mix-bot/REPORT.md`.
+Stand und Trades mit Begründung: im privaten Ergebnis-Repository.
 
 ## Die vier Bausteine
 

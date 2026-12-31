@@ -37,7 +37,7 @@ def check(state, now):
             plan = select(day, bars5m, daily)
             if plan:
                 set_plan(state, plan)
-                logging.info("Plan: %s", ", ".join(f"{p['ticker']} {p['side']}" for p in plan.values()))
+                logging.info("Plan: %d stocks", len(plan))  # the log is public
         elif moment >= SELECT_UNTIL:
             set_plan(state, {})
     if state["plan"]:

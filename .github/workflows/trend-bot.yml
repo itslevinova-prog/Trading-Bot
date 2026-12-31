@@ -7,11 +7,13 @@ on:
     paths:
       - 'trend-bot/**'
       - 'mix-bot/feeds.py'
+      - 'scripts/private-state.sh'
       - '.github/workflows/trend-bot.yml'
   push:
     branches: [main]
     paths:
       - 'trend-bot/**'
+      - 'scripts/private-state.sh'
       - '.github/workflows/trend-bot.yml'
   workflow_dispatch:
   schedule:
@@ -47,12 +49,13 @@ jobs:
         working-directory: trend-bot
         run: python -m unittest discover -s tests -v
       - name: Shell-Syntax prüfen
-        run: bash -n trend-bot/state-branch.sh
+        run: bash -n trend-bot/state-branch.sh && bash -n scripts/private-state.sh
       - name: Ein Lauf mit echten Kursen (Plausibilität)
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           python trend-bot/run.py --state-dir "$RUNNER_TEMP/try"
-          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/try/REPORT.md"
+          # Logs and summaries are public: never print results.
+          test -s "$RUNNER_TEMP/try/REPORT.md"
           python -c "import json,sys; s=json.load(open(sys.argv[1])); sys.exit(bool(s['problems']))" "$RUNNER_TEMP/try/state.json"
 
   paper:
@@ -61,8 +64,6 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,8 +72,12 @@ jobs:
       - name: Abhängigkeiten
         run: python -m pip install -q -r trend-bot/requirements.txt
       - name: Paper-Zustand wiederherstellen
+        env:
+          RESULTS_TOKEN: ${{ secrets.RESULTS_TOKEN }}   # may only write to the private results repository
         run: bash trend-bot/state-branch.sh prepare "$RUNNER_TEMP/trend-bot-state"
       - name: Paper-Handel und Bericht
         run: python trend-bot/run.py --state-dir "$RUNNER_TEMP/trend-bot-state/trend-bot"
       - name: Stand sichern
+        env:
+          RESULTS_TOKEN: ${{ secrets.RESULTS_TOKEN }}   # may only write to the private results repository
         run: bash trend-bot/state-branch.sh publish "$RUNNER_TEMP/trend-bot-state"
