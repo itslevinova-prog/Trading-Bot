@@ -21,7 +21,7 @@ git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
 
 - Kontostände, Trades und Berichte der Paper-Bots gehören in das private Ergebnis-Repository des Repo-Besitzers, nicht in dieses öffentliche. Gespeichert wird über `scripts/private-state.sh` mit dem GitHub-Secret `RESULTS_TOKEN`.
 - Logs, Step-Summaries und Artefakte von GitHub Actions sind öffentlich: dort keine Beträge, Renditen oder Trades ausgeben. Fehlt das Secret, bricht der Bot ab, statt öffentlich zu speichern.
-- Umgestellt sind `ldn-nq`, `stock-bot`, `copy-bot`, `mix-bot` und `trend-bot`. Der Bot unter `paper-bot-v4` bleibt unverändert.
+- Umgestellt sind `ldn-nq`, `stock-bot`, `copy-bot`, `mix-bot`, `trend-bot`, `claude-bot` und `tiktok-strategy`. Der Bot unter `paper-bot-v4` bleibt unverändert.
 
 ## Projektüberblick
 

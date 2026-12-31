@@ -1,6 +1,6 @@
 # TikTok Strategy (H-054)
 
-Ein Claude-Agent handelt den Nasdaq-Future (gerechnet in MNQ) in der London-Session, mit 25’000 USD Spielgeld. Vor jedem Plan geht er die [20 Schritte](STEPS.md) durch. Fehlt einer, handelt der Code nicht. Stand und Begründungen: Branch `tiktok-strategy-state`, Datei `tiktok-strategy/REPORT.md`.
+Ein Claude-Agent handelt den Nasdaq-Future (gerechnet in MNQ) in der London-Session, mit 25’000 USD Spielgeld. Vor jedem Plan geht er die [20 Schritte](STEPS.md) durch. Fehlt einer, handelt der Code nicht. Stand und Begründungen: im privaten Ergebnis-Repository.
 
 Der Unterschied zu `ldn-nq/`: Dort laufen dieselben Ideen als starre Regeln, hier urteilt ein Agent.
 

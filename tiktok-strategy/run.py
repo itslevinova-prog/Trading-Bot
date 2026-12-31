@@ -177,4 +177,4 @@ if __name__ == "__main__":
         parser.error("Only paper simulation is allowed")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     result = run(args.state_dir.resolve(), args.plans.resolve())
-    logging.info("Balance %.2f, days %d", result["balance"], len(result["days"]))
+    logging.info("Done, days %d", len(result["days"]))  # the log is public: no results
