@@ -2,13 +2,13 @@
 
 Paper Trading mit gratis 1-Minuten-Kursen von Yahoo Finance (NQ und ES, Positionen in MNQ) · 25’000.00 USD Startkapital je Variante · London-Session 08:00–12:00 Uhr Londoner Zeit (09:00–13:00 Uhr Schweizer Zeit) · nie über Mittag hinaus.
 
-Letzter Check: 31.12.2026 15:55 (Schweizer Zeit).
+Letzter Check: 31.12.2026 16:25 (Schweizer Zeit).
 
 ## Kontostand
 
 | Variante | Regel | Kontostand | Rendite | Trades | Ziel erreicht | Break-Even | Stop |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’663.70 USD | +2,65% | 8 | 3 | 4 | 0 |
+| ohne-filter | jedes Setup, ohne Musterfilter (Vergleich) | 25’880.70 USD | +3,52% | 9 | 4 | 4 | 0 |
 | **Claude Regel Bot** (seit 2026-12-22) | US-Momentum, eigener Einstieg (H-047) | 24’868.00 USD | -0,53% | 1 | – | – | 0 |
 
 Stillgelegt seit 22.12.2026 (keine neuen Trades):
@@ -53,6 +53,14 @@ Status: abgeschlossen. Vollständige Setups (Sweep + SMT + BOS): 0.
 
 
 ## Letzte 15 Trades mit Begründung
+
+### 2026-12-30 · ohne-filter · Short (Wette auf fallend) · 217.00 USD (+0.85 R)
+
+- **Einstieg:** 30.12.2026 10:59, 7 MNQ zu 28108.25
+- **Warum:** Liquidity Sweep am wichtigen Hoch bei 28123.50 (10:45), Extrem 28124.00, Kurs um 10:55 wieder innerhalb. SMT: ES hat sein entsprechendes Hoch nicht genommen. BOS um 10:58: Schlusskurs 28108.00 unter dem letzten Swing 28108.75, 3 Kerzen nach dem Sweep. Muster «short|BOS nach 3-5 Kerzen|Anlauf <3»: ohne Musterfilter gehandelt. Einstieg sofort in der nächsten Kerze zu 28108.25, Stop 28124.50 (hinter dem Sweep), Ziel 28092.00 (1:1), Break-Even ab 28100.12 → Stop auf 28107.44.
+- **Break-Even:** aktiviert 11:02, Stop auf 28107.44
+- **Ausstieg:** 30.12.2026 11:03 zu 28092.00 – Ziel 1:1 erreicht
+- **Korrektur:** Nachgetragen: Der Trade wurde am 30.12.2026 live gemacht und geschlossen, aber bei der Schlussabrechnung um 13:10 Uhr wegen fehlender ES-Kurse gelöscht.
 
 ### 2026-12-29 · ohne-filter · Long (Kauf) · -3.00 USD (-0.01 R)
 
