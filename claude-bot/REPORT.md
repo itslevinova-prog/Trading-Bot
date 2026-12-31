@@ -4,15 +4,15 @@ Claude entscheidet einmal pro Tag selbst. Nur Paper-Trading. **Claude Frei** hat
 
 ## Claude Frei
 
-25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 05:53 (Schweizer Zeit).
+25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 11:39 (Schweizer Zeit).
 
-**Kontostand: 24’993.75 USD (-0,02%)** · Entscheide: 1 · Trades: 1 · Kosten: 6.25 USD
+**Kontostand: 24’921.11 USD (-0,32%)** · Entscheide: 1 · Trades: 1 · Kosten: 6.45 USD
 
 | Markt | Position | Anteil am Konto | Markt seit Start |
 | --- | --- | ---: | ---: |
-| Bitcoin | Wette auf steigend | +25,01% | +6,14% |
-| Ethereum | – | – | +5,44% |
-| Solana | – | – | +4,22% |
+| Bitcoin | Wette auf steigend | +24,79% | +4,91% |
+| Ethereum | – | – | +4,21% |
+| Solana | – | – | +2,98% |
 | Nasdaq 100 (QQQ) | – | – | +0,25% |
 | Gold (GLD) | – | – | -0,04% |
 
@@ -26,15 +26,15 @@ Claude entscheidet einmal pro Tag selbst. Nur Paper-Trading. **Claude Frei** hat
 
 ## Claude 18 Regeln
 
-25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 05:53 (Schweizer Zeit).
+25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 11:39 (Schweizer Zeit).
 
 **Kontostand: 25’000.00 USD (+0,00%)** · Entscheide: 1 · Trades: 0 · Kosten: 0.00 USD
 
 | Markt | Position | Anteil am Konto | Markt seit Start |
 | --- | --- | ---: | ---: |
-| Bitcoin | – | – | +6,14% |
-| Ethereum | – | – | +5,44% |
-| Solana | – | – | +4,22% |
+| Bitcoin | – | – | +4,91% |
+| Ethereum | – | – | +4,21% |
+| Solana | – | – | +2,98% |
 | Nasdaq 100 (QQQ) | – | – | +0,25% |
 | Gold (GLD) | – | – | -0,04% |
 
