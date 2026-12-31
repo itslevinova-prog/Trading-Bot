@@ -4,17 +4,17 @@ Claude entscheidet einmal pro Tag selbst. Nur Paper-Trading. **Claude Frei** hat
 
 ## Claude Frei
 
-25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 13:46 (Schweizer Zeit).
+25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 16:08 (Schweizer Zeit).
 
-**Kontostand: 24’947.73 USD (-0,21%)** · Entscheide: 1 · Trades: 1 · Kosten: 6.53 USD
+**Kontostand: 24’893.91 USD (-0,42%)** · Entscheide: 1 · Trades: 2 · Kosten: 9.10 USD
 
 | Markt | Position | Anteil am Konto | Markt seit Start |
 | --- | --- | ---: | ---: |
-| Bitcoin | Wette auf steigend | +24,87% | +5,36% |
-| Ethereum | – | – | +4,81% |
-| Solana | – | – | +5,80% |
-| Nasdaq 100 (QQQ) | – | – | +0,25% |
-| Gold (GLD) | – | – | -0,04% |
+| Bitcoin | Wette auf steigend | +24,72% | +4,49% |
+| Ethereum | – | – | +4,28% |
+| Solana | – | – | +3,92% |
+| Nasdaq 100 (QQQ) | – | – | -0,23% |
+| Gold (GLD) | Wette auf fallend | -20,00% | +2,01% |
 
 ### Letzte 15 Entscheide
 
@@ -22,21 +22,22 @@ Claude entscheidet einmal pro Tag selbst. Nur Paper-Trading. **Claude Frei** hat
 
 ### Letzte 20 Trades
 
+- 31.12.2026 16:08 · Gold (GLD) für 4’979.28 USD verkauft zu 328.85 USD (Entscheid 2026-12-31)
 - 31.12.2026 05:53 · Bitcoin für 6’250.00 USD gekauft zu 51’411.80 USD (Entscheid 2026-12-31)
 
 ## Claude 18 Regeln
 
-25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 13:46 (Schweizer Zeit).
+25’000.00 USD Startkapital, Start 30.12.2026 21:19. Letzter Check: 31.12.2026 16:08 (Schweizer Zeit).
 
-**Kontostand: 25’000.00 USD (+0,00%)** · Entscheide: 1 · Trades: 0 · Kosten: 0.00 USD
+**Kontostand: 24’995.00 USD (-0,02%)** · Entscheide: 1 · Trades: 1 · Kosten: 5.00 USD
 
 | Markt | Position | Anteil am Konto | Markt seit Start |
 | --- | --- | ---: | ---: |
-| Bitcoin | – | – | +5,36% |
-| Ethereum | – | – | +4,81% |
-| Solana | – | – | +5,80% |
-| Nasdaq 100 (QQQ) | – | – | +0,25% |
-| Gold (GLD) | – | – | -0,04% |
+| Bitcoin | – | – | +4,49% |
+| Ethereum | – | – | +4,28% |
+| Solana | – | – | +3,92% |
+| Nasdaq 100 (QQQ) | – | – | -0,23% |
+| Gold (GLD) | Wette auf fallend | -40,01% | +2,01% |
 
 ### Letzte 15 Entscheide
 
@@ -44,7 +45,7 @@ Claude entscheidet einmal pro Tag selbst. Nur Paper-Trading. **Claude Frei** hat
 
 ### Letzte 20 Trades
 
-Noch keine Trades.
+- 31.12.2026 16:08 · Gold (GLD) für 10’000.00 USD verkauft zu 328.85 USD (Entscheid 2026-12-31)
 
 Regeln und Grenzen: `claude-bot/README.md`. Kein Gewinnversprechen.
 
