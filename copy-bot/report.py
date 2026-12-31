@@ -12,7 +12,6 @@ EXIT_REASONS = {
     "target": "Ziel erreicht",
     "trail": "Nachziehender Stop erreicht",
 }
-LAB = "https://github.com/itslevinova-prog/Trading-Bot/blob/copy-bot-lab/copy-bot/EXIT_LAB.md"
 
 
 def stop_text(trade):
@@ -114,8 +113,7 @@ def render(state):
     if last_check is None:
         return "\n".join(title + [
             "Der erste Check steht aus. Der laufende Bericht erscheint nach dem Start "
-            "[auf dem Branch `copy-bot-state`](https://github.com/itslevinova-prog/Trading-Bot/"
-            "blob/copy-bot-state/copy-bot/REPORT.md).",
+            "im privaten Ergebnis-Repository.",
             "",
         ])
 
@@ -184,9 +182,9 @@ def render(state):
         "**e**: kauft wie d (mindestens drei der ausgewählten Konten halten gerade dieselbe Position). Kein eigener Stop, kein Zeitlimit: "
         "e verkauft erst, wenn alle kopierten Konten ausgestiegen sind. Einsatz 3 % bzw. 5 % des Kontos pro Position.",
         "",
-        f"**f** (stillgelegt seit 28.12.2026): kauft wie d und e, Einsatz 3 % bzw. 5 %. Ausstieg nach der Regel aus dem [Ausstiegs-Labor]({LAB}): {F_RULE}.",
+        f"**f** (stillgelegt seit 28.12.2026): kauft wie d und e, Einsatz 3 % bzw. 5 %. Ausstieg nach der Regel aus dem Ausstiegs-Labor: {F_RULE}.",
         "",
-        f"**d2** (stillgelegt seit 22.12.2026): wie d (gleicher Einstieg, gleiche Grösse), aber anderer Ausstieg aus dem [Ausstiegs-Labor]({LAB}): {D2_RULE}.",
+        f"**d2** (stillgelegt seit 22.12.2026): wie d (gleicher Einstieg, gleiche Grösse), aber anderer Ausstieg aus dem Ausstiegs-Labor: {D2_RULE}.",
         "",
         "**d**: kauft per Mehrheit wie e, setzt den Stop beim 6-Fachen der Stundenschwankung (ATR), höchstens drei Tage, "
         "verkauft spätestens, wenn keines seiner kopierten Konten die Position mehr hält. Grösse über das Risiko bis zum Stop.",

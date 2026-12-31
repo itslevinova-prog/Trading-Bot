@@ -13,6 +13,6 @@ Paper-Trading-Bot für US-Aktien. Nur Simulation: gratis Kursdaten von Yahoo Fin
 
 Geprüft wird jede Minute mit 1-Minuten-Kerzen. Nach einem Neustart werden höchstens 15 Minuten nachgeholt. Idee: Zarattini, Barbon & Aziz (2023), *A Profitable Day Trading Strategy for the U.S. Equity Market*.
 
-**Betrieb:** Workflow `.github/workflows/stock-bot.yml`, Läufe von je 5,5 Stunden, die sich selbst verketten (Cron als Reserve). Der Zustand und der Bericht `REPORT.md` liegen im Branch `stock-bot-state`. Ausserhalb der Börsenzeiten wartet der Bot nur.
+**Betrieb:** Workflow `.github/workflows/stock-bot.yml`, Läufe von je 5,5 Stunden, die sich selbst verketten (Cron als Reserve). Der Zustand und der Bericht `REPORT.md` liegen im privaten Ergebnis-Repository. Ausserhalb der Börsenzeiten wartet der Bot nur.
 
 Lokal: `python stock-bot/run.py --replay --state-dir /tmp/replay` spielt den letzten Börsentag nach. Tests: `cd stock-bot && python -m unittest discover -s tests`.

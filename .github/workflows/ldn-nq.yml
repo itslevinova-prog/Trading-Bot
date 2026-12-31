@@ -13,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'ldn-nq/**'
+      - 'scripts/private-state.sh'
       - '.github/workflows/ldn-nq.yml'
   workflow_dispatch:
   schedule:

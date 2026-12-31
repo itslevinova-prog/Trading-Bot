@@ -167,7 +167,7 @@ class EngineTests(Helpers, unittest.TestCase):
         self.assertIn("10’000,00 USDT", report)
         self.assertIn("0x000000…0001", report)
         self.assertNotIn(WALLETS[0], report)
-        self.assertIn("auf dem Branch `copy-bot-state`", render(new_state()))
+        self.assertIn("im privaten Ergebnis-Repository", render(new_state()))
 
 
 class ConsensusTests(Helpers, unittest.TestCase):
