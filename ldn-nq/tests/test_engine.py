@@ -1,5 +1,5 @@
 import sys
-from datetime import date, datetime, time as dtime, timezone
+from datetime import date, datetime, time as dtime, timedelta, timezone
 from pathlib import Path
 import unittest
 from unittest import mock
@@ -267,6 +267,90 @@ class StateTest(unittest.TestCase):
         self.assertNotIn("| vorwoche |", active)
         for name in ("vorwoche", "3wochen", "Claude Regel Bot Trend", "Claude Regel Bot Nacht"):
             self.assertIn(f"- {name}:", off)
+
+
+class KeepTradesTest(unittest.TestCase):
+    """A finished trade must survive a later pass without ES candles (bug of 30.12.2026)."""
+
+    def setUp(self):
+        self.nq, self.es = scenario()
+        self.start, self.end = session_bounds(DAY)
+        self.with_es = True
+        patch = mock.patch.object(run.market, "download", side_effect=self.download)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def download(self, start, end, now):
+        cut = lambda bars: [bar for bar in bars if start <= bar[0] < end and bar[0] + 60 <= now]
+        return {"nq": cut(self.nq), "es": cut(self.es) if self.with_es else []}
+
+    def trades(self, state):
+        return state["today"]["result"]["variants"]["ohne-filter"]["trades"]
+
+    def test_day_waits_for_es_and_keeps_the_trade(self):
+        state = run.new_state()
+        run.check(state, ts(DAY, 9, 0))
+        before = self.trades(state)
+        self.assertEqual(before[0]["exit_reason"], "target")
+        self.with_es = False
+        run.check(state, self.end + run.SETTLE)
+        self.assertFalse(state["today"]["final"])
+        self.assertFalse(run.done_for_today(state, self.end + run.SETTLE))
+        self.assertEqual(self.trades(state), before)
+        render(state)
+        self.with_es = True
+        run.check(state, self.end + run.SETTLE + 300)
+        self.assertTrue(state["today"]["final"])
+        self.assertEqual([t["pnl"] for t in state["closed"]], [before[0]["pnl"]])
+
+    def test_next_session_books_the_trade_if_es_never_returns(self):
+        state = run.new_state()
+        run.check(state, ts(DAY, 9, 0))
+        pnl = self.trades(state)[0]["pnl"]
+        self.with_es = False
+        run.check(state, self.end + run.SETTLE)
+        run.check(state, session_bounds(DAY + timedelta(days=1))[0] - 3600)
+        self.assertTrue(state["today"]["final"])
+        self.assertEqual([t["pnl"] for t in state["closed"]], [pnl])
+        self.assertAlmostEqual(state["balances"]["ohne-filter"], engine.START_BALANCE + pnl)
+
+    def test_open_trade_runs_on_with_nq_only(self):
+        state = run.new_state()
+        run.check(state, ts(DAY, 8, 34))
+        self.assertEqual(self.trades(state)[0]["status"], "offen")
+        self.with_es = False
+        run.check(state, ts(DAY, 9, 0))
+        self.assertEqual(self.trades(state)[0]["exit_reason"], "target")
+
+    def test_losing_trade_is_kept_too(self):
+        self.nq, self.es = scenario(after=[(31, 21016, 21005), (32, 21005, 20985), (33, 20985, 20985), (34, 20985, 21040)])
+        state = run.new_state()
+        run.check(state, ts(DAY, 9, 0))
+        self.assertEqual(self.trades(state)[0]["exit_reason"], "stop")
+        self.with_es = False
+        run.check(state, self.end + run.SETTLE)
+        self.assertLess(self.trades(state)[0]["pnl"], 0)
+
+    def test_many_passes_equal_one_calculation(self):
+        state = run.new_state()
+        for now in range(self.start, self.end + run.SETTLE + 1, 300):
+            run.check(state, now)
+        once = engine.evaluate_day(self.nq, self.es, DAY, {}, self.end, run.new_state()["balances"], final=True)
+        drop = lambda t: {k: v for k, v in t.items() if k not in ("variant", "day", "mark")}
+        self.assertEqual([drop(t) for t in state["closed"]],
+                         [drop(t) for t in once["variants"]["ohne-filter"]["trades"]])
+
+    def test_correction_is_booked_exactly_once(self):
+        state = run.new_state()
+        run.apply_corrections(state)
+        self.assertEqual(state["closed"], [])       # only into a state that already froze the day
+        state["days"] = [{"day": "2026-12-30", "events": 0, "variants": {"ohne-filter": {"trades": 0, "pnl": 0}}}]
+        run.apply_corrections(state)
+        run.apply_corrections(state)
+        self.assertEqual(len(state["closed"]), 1)
+        self.assertAlmostEqual(state["balances"]["ohne-filter"], engine.START_BALANCE + 217.0)
+        self.assertEqual(state["days"][0]["variants"]["ohne-filter"], {"trades": 1, "pnl": 217.0})
+        self.assertIn("Nachgetragen", render(state))
 
 
 if __name__ == "__main__":
