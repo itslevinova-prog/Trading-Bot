@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 31.12.2026 15:35 (Schweizer Zeit).
+Letzter Check: 31.12.2026 15:36 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,66%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,21%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’863.53 USD | -1,36% | 22 | 23% | 0 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’863.53 USD | -1,36% | 22 | 23% | 1 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’114.77 USD | +1,15% | 5 | 20% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -27,11 +27,17 @@ Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,66%.
 
 ## Heutige Auswahl (2026-12-31, US-Datum)
 
-Die Auswahl entsteht jeden Börsentag um 15:36 Uhr (Schweizer Zeit).
+Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 Minuten. Richtung = Richtung der ersten 5-Minuten-Kerze.
+
+| Rang | Aktie | Volumen × normal | Erste 5 Min. | Richtung | Einstieg bei | Stop (normal) | Status |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 1 | PLTR | 1.1× | -0,45% | Short (Wette auf fallend) | 213.16 | 215.20 | eingestiegen |
 
 ## Offene Positionen (Profil atr)
 
-Keine offene Position.
+| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| PLTR | Short (Wette auf fallend) | 150 | 213.12 | 213.77 | 213.40 |
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
