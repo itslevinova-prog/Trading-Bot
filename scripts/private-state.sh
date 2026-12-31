@@ -30,7 +30,8 @@ case "$command" in
   prepare)
     git init -q "$target"
     git -C "$target" remote add origin "$remote"
-    if private_git ls-remote --exit-code --heads "$remote" "$ref" >/dev/null; then
+    # Always inside $target: the checkout of this repository adds its own login header for github.com.
+    if private_git -C "$target" ls-remote --exit-code --heads origin "$ref" >/dev/null; then
       private_git -C "$target" fetch -q --no-tags --depth=1 origin "$ref"
       git -C "$target" checkout -q --detach FETCH_HEAD
       test -s "$target/$bot/state.json"
