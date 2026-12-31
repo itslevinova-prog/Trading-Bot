@@ -105,4 +105,4 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     result = run(args.state_dir.resolve(), args.decisions.resolve())
     for agent_name, agent_state in result["agents"].items():
-        logging.info("%s: equity %.2f, trades %d", agent_name, book.equity(agent_state["account"]), len(agent_state["account"]["trades"]))
+        logging.info("%s: done", agent_name)  # the log is public: no results

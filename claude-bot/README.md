@@ -1,10 +1,10 @@
 # Claude-Agenten (H-053)
 
-Zwei Agenten mit je einem Paper-Konto über 25’000 USD. **Claude Frei** entscheidet ohne Vorgaben, **Claude 18 Regeln** geht vor jedem Entscheid die 18 Trendregeln aus H-052 durch (auf Tageskursen, `trend_rules` in `market.json`). Beide entscheiden einmal pro Tag selbst: kaufen, auf fallende Kurse setzen oder nichts tun. Märkte: Bitcoin, Ethereum, Solana, Nasdaq 100 (QQQ), Gold (GLD). Kein echtes Geld, keine Keys. Stand und Begründungen: Branch `claude-bot-state`, Datei `claude-bot/REPORT.md`.
+Zwei Agenten mit je einem Paper-Konto über 25’000 USD. **Claude Frei** entscheidet ohne Vorgaben, **Claude 18 Regeln** geht vor jedem Entscheid die 18 Trendregeln aus H-052 durch (auf Tageskursen, `trend_rules` in `market.json`). Beide entscheiden einmal pro Tag selbst: kaufen, auf fallende Kurse setzen oder nichts tun. Märkte: Bitcoin, Ethereum, Solana, Nasdaq 100 (QQQ), Gold (GLD). Kein echtes Geld, keine Keys. Stand und Begründungen: im privaten Ergebnis-Repository.
 
 ## Ablauf
 
-1. 03:07 und 04:07 UTC: Der Workflow speichert aktuelle Kurse in `market.json` (Branch `claude-bot-state`).
+1. 03:07 und 04:07 UTC: Der Workflow speichert aktuelle Kurse in `market.json` (privates Ergebnis-Repository).
 2. Um 05:30 Uhr Schweizer Zeit liest eine geplante Claude-Sitzung ausserhalb dieses Repos die Kurse und aktuelle Nachrichten. Sie legt `decisions/frei/JJJJ-MM-TT.json` und `decisions/regeln/JJJJ-MM-TT.json` (UTC-Datum) im Branch `claude-bot-decisions` ab.
 3. 04:52 UTC: Der Workflow führt den Entscheid für die Coins zum Preis dieses Laufs aus. QQQ und GLD folgen um 15:07 UTC bei offener US-Börse.
 
