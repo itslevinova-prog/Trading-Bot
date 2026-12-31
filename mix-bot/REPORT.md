@@ -1,15 +1,15 @@
 # Claude-Bots: Treffer, Geld, Nasdaq, Krypto und Daytrading (H-048 bis H-050)
 
-Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 30.12.2026 23:48 (Schweizer Zeit), letzte US-Session: 2026-12-29.
+Nur Paper-Trading mit gratis Kursen, 25’000.00 USD Startkapital je Konto, Start 2026-12-22. Letzter Check: 31.12.2026 01:20 (Schweizer Zeit), letzte US-Session: 2026-12-29.
 
 ⚠️ Beim letzten Lauf fehlten Kursdaten für: US-Teil. Wird beim nächsten Lauf nachgeholt.
 
 | Konto | Ziel | Kontostand | Rendite | Fertige Trades | Treffer | Offen |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **Claude Treffer Bot** | möglichst viele Gewinn-Trades | 25’000.00 USD | +0,00% | 0 | – | 0 |
-| **Claude Geld Bot** | möglichst viel Gewinn | 24’820.34 USD | -0,72% | 1 | 0% | 0 |
+| **Claude Treffer Bot** | möglichst viele Gewinn-Trades | 24’996.72 USD | -0,01% | 0 | – | 1 |
+| **Claude Geld Bot** | möglichst viel Gewinn | 24’819.40 USD | -0,72% | 1 | 0% | 1 |
 | **Claude Nasdaq Bot** | nur Nasdaq 100, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
-| **Claude Krypto Bot** | nur Krypto, standhaft | 25’000.00 USD | +0,00% | 0 | – | 0 |
+| **Claude Krypto Bot** | nur Krypto, standhaft | 24’997.19 USD | -0,01% | 0 | – | 1 |
 | **Claude Daytrading Bot** | schnelle Trades, Nasdaq und Krypto | 24’805.41 USD | -0,78% | 3 | 0% | 0 |
 
 ## Claude Treffer Bot
@@ -23,7 +23,7 @@ Start: 2026-12-22
 
 **Offen**
 
-Keine offenen Positionen.
+- **BIO** Spot Long / Perpetual Short seit 31.12.2026 01:20: 1’312.50 USD, Funding bisher 0.00 USD, offen -3.28 USD. Short-Seite bekam im Schnitt der letzten 7 Tage 0.052% pro Tag. Spot gekauft, gleich viel Perpetual verkauft: Der Kurs hebt sich auf, die Gebühr bleibt.
 
 **Letzte 12 fertige Trades mit Begründung**
 
@@ -42,7 +42,7 @@ Start: 2026-12-22
 
 **Offen**
 
-Keine offenen Positionen.
+- **BIO** Spot Long / Perpetual Short seit 31.12.2026 01:20: 372.31 USD, Funding bisher 0.00 USD, offen -0.93 USD. Short-Seite bekam im Schnitt der letzten 7 Tage 0.052% pro Tag. Spot gekauft, gleich viel Perpetual verkauft: Der Kurs hebt sich auf, die Gebühr bleibt.
 
 **Letzte 12 fertige Trades mit Begründung**
 
@@ -75,7 +75,7 @@ Start: 2026-12-22
 
 **Offen**
 
-Keine offenen Positionen.
+- **BIO** Spot Long / Perpetual Short seit 31.12.2026 01:20: 1’125.00 USD, Funding bisher 0.00 USD, offen -2.81 USD. Short-Seite bekam im Schnitt der letzten 7 Tage 0.052% pro Tag. Spot gekauft, gleich viel Perpetual verkauft: Der Kurs hebt sich auf, die Gebühr bleibt.
 
 **Letzte 12 fertige Trades mit Begründung**
 
@@ -100,11 +100,11 @@ Keine offenen Positionen.
 - 23.12.2026 03:30 → 23.12.2026 15:30 · Panik-Käufe (Krypto) · **ZEC** Long · **-7.53 USD** (-2,52%). Panik-Verkauf: 11.5% Absturz in 4 Stunden, über viermal so viel wie üblich, 1 Coins gleichzeitig. Ziel 751.893, spätestens nach 12 Stunden raus. Ausstieg: nach 12 Stunden geschlossen.
 - 22.12.2026 18:30 → 22.12.2026 19:00 · Claude Regel (Nasdaq) · **NQ** Short · **-179.53 USD** (-0,24%). Um 18:30 steht NQ bei 27582.50 und damit unter der normalen Schwankung (27625.00; üblich sind bis zu dieser Uhrzeit 0.84 %). Der Kurs fällt stärker als normal, der Bot geht mit. VWAP 27727.68, Not-Stop 146 Punkte entfernt.
 
-Funding-Markt heute: 45 Coins geprüft, 0 über der Kaufschwelle. Höchste Sätze pro Tag: PUMP 0.033%, ZEC 0.031%, ZRO 0.031%, ETHFI 0.030%, CHIP 0.030%.
+Funding-Markt heute: 46 Coins geprüft, 1 über der Kaufschwelle. Höchste Sätze pro Tag: BIO 0.052%, PUMP 0.033%, ZRO 0.032%, ZEC 0.031%, NEAR 0.031%.
 
 Krypto-Rücksetzer heute: 60 Coins geprüft, 0 mit aktiven Kauf-Stufen. Bitcoin ist unter dem 200-Tage-Schnitt, darum keine neuen Käufe.
 
-Panik-Käufe: 33 Coins geprüft bis 30.12.2026 23:45. Grösste Bewegungen der letzten 4 Stunden: ALGO -1,77%, TRX +0,29%, CRV +0,73%. Gekauft wird erst ab −10 %.
+Panik-Käufe: 33 Coins geprüft bis 31.12.2026 01:20. Grösste Bewegungen der letzten 4 Stunden: TRX -0,12%, ATOM +1,25%, ALGO +1,44%. Gekauft wird erst ab −10 %.
 
 ## Gut zu wissen
 
