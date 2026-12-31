@@ -151,6 +151,7 @@ def render(state):
             "- **Break-Even:** " + (f"aktiviert {when(trade['be_ts'], '%H:%M')}, Stop auf {trade['be_stop']:.2f}"
                                      if trade["be_active"] else "nicht erreicht"),
             f"- **Ausstieg:** {when(trade['exit_ts'])} zu {trade['exit']:.2f} – {EXIT.get(trade['exit_reason'], trade['exit_reason'])}",
+            *([f"- **Korrektur:** {trade['correction']}"] if trade.get("correction") else []),
             "",
         ]
     c = CONFIG

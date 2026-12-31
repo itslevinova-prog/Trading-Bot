@@ -26,6 +26,8 @@ POLL = 300          # seconds between passes
 LEAD = 15 * 60      # start working 15 minutes before the London open
 SETTLE = 10 * 60    # freeze a session 10 minutes after its end (delayed data)
 CLAUDE_START = {"claude": "2026-12-22", "claude-trend": "2026-12-22", "claude-nacht": "2026-12-23"}  # first forward sessions (H-047)
+CORRECTIONS = Path(__file__).resolve().with_name("corrections.json")
+MIN_ES = 0.8        # share of the NQ candles that ES needs before a session may be frozen
 KILL_FILE = Path(__file__).resolve().with_name("STOP")
 
 
@@ -56,26 +58,60 @@ def build_history(day, now):
     return stats, [str(d) for d in days]
 
 
-def process(state, day, now):
-    """One pass for `day` at time `now`; freezes the day once it is over."""
+def es_complete(data, start, end):
+    """SMT needs ES: without its candles the day must not be frozen yet."""
+    nq, es = ([bar[0] for bar in data[key] if start <= bar[0] < end] for key in ("nq", "es"))
+    return bool(nq and es) and len(es) >= MIN_ES * len(nq) and max(es) >= max(nq) - 15 * 60
+
+
+def process(state, day, now, give_up=False):
+    """One pass for `day` at time `now`; freezes the day once it is over and the data is complete.
+
+    Trades of earlier passes stay. `give_up` freezes the day even without complete ES data."""
     start, end = session_bounds(day)
     today = state["today"]
     if not today or today["day"] != str(day):
         stats, days = build_history(day, now)
+        if today and not today["final"] and has_trades(today):
+            freeze(state)  # its data never came back: book the recorded trades
         today = state["today"] = {"day": str(day), "final": False, "stats": stats, "history_days": days, "result": None}
     if today["final"]:
         return
-    final = now >= end + SETTLE
+    over = now >= end + SETTLE
     data = market.download(start - CONFIG["preload_minutes"] * 60 - 600, min(now, end), now)
+    final = over and (give_up or es_complete(data, start, end))
+    if over and not final:
+        logging.warning("Session %s: ES data incomplete, not frozen yet", day)
+    earlier = (today["result"] or {}).get("variants", {})
+    locked = {name: block["trades"] for name, block in earlier.items()}
     today["result"] = engine.evaluate_day(data["nq"], data["es"], day, today["stats"], min(now, end),
-                                          state["balances"], kill=KILL_FILE.exists(), final=final)
+                                          state["balances"], kill=KILL_FILE.exists(), final=final,
+                                          locked=locked)
     today["result"]["checked"] = now
     if final:
         freeze(state)
 
 
+def has_trades(today):
+    return any(block["trades"] for block in (today["result"] or {}).get("variants", {}).values())
+
+
+def close_at_mark(trade, end):
+    """Only if the data for the rest of the session never came: close at the last known price."""
+    if trade["status"] == "geschlossen":
+        return trade
+    slip = CONFIG["slippage_ticks"] * CONFIG["tick"]
+    price = trade["mark"] - (slip if trade["side"] == "long" else -slip)
+    pnl = engine.trade_pnl(trade, price)
+    return trade | {"status": "geschlossen", "exit": price, "exit_ts": end, "exit_reason": "session_end",
+                    "pnl": pnl, "r": pnl * trade["r"] / trade["pnl"] if trade["pnl"] else 0.0}
+
+
 def freeze(state):
     today = state["today"]
+    _, end = session_bounds(engine.date.fromisoformat(today["day"]))
+    for block in today["result"]["variants"].values():
+        block["trades"] = [close_at_mark(trade, end) for trade in block["trades"]]
     summary = {"day": today["day"], "events": today["result"]["events"], "variants": {}}
     for name, block in today["result"]["variants"].items():
         pnl = sum(trade["pnl"] for trade in block["trades"])
@@ -93,7 +129,7 @@ def check(state, now):
     if today and not today["final"] and today["day"] != str(day):
         previous = engine.date.fromisoformat(today["day"])
         try:
-            process(state, previous, session_bounds(previous)[1] + SETTLE)
+            process(state, previous, session_bounds(previous)[1] + SETTLE, give_up=True)
         except MarketDataError as error:
             # Holidays or gaps at Yahoo must not block the following sessions. The day stays
             # in the state for another try until the next session replaces it.
@@ -119,6 +155,22 @@ def check_claude(state, now):
         logging.info("Variant %s: %s", name, ", ".join(processed) or "no new complete US session")
 
 
+def apply_corrections(state, path=CORRECTIONS):
+    """Book trades that an earlier bug dropped. Every correction is applied exactly once."""
+    for item in json.loads(path.read_text(encoding="utf-8")) if path.exists() else []:
+        trade = item["trade"]
+        day = next((d for d in state["days"] if d["day"] == trade["day"]), None)
+        block = day and day["variants"].get(trade["variant"])
+        same = lambda t: all(t[key] == trade[key] for key in ("variant", "day", "entry_ts", "side"))
+        if not block or any(same(t) for t in state["closed"]):
+            continue
+        state["closed"] = sorted(state["closed"] + [trade], key=lambda t: t["entry_ts"])
+        state["balances"][trade["variant"]] += trade["pnl"]
+        block["trades"] += 1
+        block["pnl"] += trade["pnl"]
+        logging.info("Correction booked: %s %s %+.2f USD", trade["day"], trade["variant"], trade["pnl"])
+
+
 def load(directory):
     path = directory / STATE_FILE
     if not path.exists():
@@ -128,6 +180,7 @@ def load(directory):
         raise ValueError("Unsupported state version")
     for name in claude.VARIANTS:
         state.setdefault(name, claude.new_book(CLAUDE_START[name]))
+    apply_corrections(state)
     return state
 
 
@@ -180,7 +233,7 @@ def replay(directory):
     now = int(time.time())
     day = engine.last_session_day(now)
     state = new_state()
-    process(state, day, session_bounds(day)[1] + SETTLE)
+    process(state, day, session_bounds(day)[1] + SETTLE, give_up=True)
     save(directory, state)
     result = state["today"]["result"]
     print(f"Replay {day}: {result['events']} vollständige Setups, {len(result['notes'])} Notizen")

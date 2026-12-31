@@ -402,12 +402,43 @@ def explain(event, trade, key, stat, filtered):
     )
 
 
-def run_session(events, stats, filtered, equity, cfg=CONFIG, end=None, kill=False, final=False):
-    """Decide on every setup of one session for one variant. Returns (trades, decisions)."""
-    trades, decisions = [], []
-    day_pnl = 0.0
+def trade_pnl(trade, price, cfg=CONFIG):
+    sign = 1 if trade["side"] == "long" else -1
+    return (sign * (price - trade["entry"]) * cfg["point_value"] - 2 * cfg["commission_per_side"]) * trade["qty"]
+
+
+def continue_trade(trade, nq, equity, cfg=CONFIG, end=None, final=False):
+    """Carry on a trade of an earlier pass. Closed trades never change; open ones only need NQ candles."""
+    if trade["status"] == "geschlossen":
+        return trade
+    index = next((i for i, bar in enumerate(nq) if bar[0] == trade["entry_ts"]), None)
+    if index is None:
+        return trade  # entry candle missing in this download: try again in the next pass
+    sign = 1 if trade["side"] == "long" else -1
+    update = simulate({"bars": nq, "side": trade["side"], "extreme": trade["extreme"], "entry_idx": index,
+                       "entry_open": trade["entry"] - sign * cfg["slippage_ticks"] * cfg["tick"]}, cfg, end, final)
+    pnl = trade_pnl(trade, update["exit"] if update["status"] == "geschlossen" else update["mark"], cfg)
+    return trade | update | {"pnl": pnl, "r": pnl / (equity * cfg["risk_per_trade"])}
+
+
+def run_session(events, stats, filtered, equity, cfg=CONFIG, end=None, kill=False, final=False, locked=()):
+    """Decide on every setup of one session for one variant. Returns (trades, decisions).
+
+    `locked` are the trades of earlier passes: they stay, even if their setup is missing in this download."""
+    trades, decisions = list(locked), []
+    known = {(t["entry_ts"], t["side"]) for t in locked}
+    found = {(event["entry_ts"], event["side"]) for event in events}
+    for t in locked:
+        if (t["entry_ts"], t["side"]) not in found:
+            decisions.append({"ts": t["entry_ts"], "side": t["side"], "pattern": t["pattern"], "taken": True,
+                              "reason": "Trade eröffnet"})
+    day_pnl = sum(t["pnl"] for t in locked if t["status"] == "geschlossen")
     for event in events:
         key = pattern_key(event)
+        if (event["entry_ts"], event["side"]) in known:
+            decisions.append({"ts": event["entry_ts"], "side": event["side"], "pattern": key, "taken": True,
+                              "reason": "Trade eröffnet"})
+            continue
         stat = stats.get(key) if stats else None
         when = event["entry_ts"]
 
@@ -456,22 +487,25 @@ def run_session(events, stats, filtered, equity, cfg=CONFIG, end=None, kill=Fals
         if record["status"] == "geschlossen":
             day_pnl += pnl
         decisions.append({"ts": when, "side": event["side"], "pattern": key, "taken": True, "reason": "Trade eröffnet"})
-    return trades, decisions
+    return sorted(trades, key=lambda t: t["entry_ts"]), sorted(decisions, key=lambda d: d["ts"])
 
 
 def strip(event):
     return {k: v for k, v in event.items() if k != "bars"}
 
 
-def evaluate_day(nq, es, day, history, now, balances, cfg=CONFIG, kill=False, final=False):
-    """Everything for one session and all variants. `history` maps variant -> stats."""
+def evaluate_day(nq, es, day, history, now, balances, cfg=CONFIG, kill=False, final=False, locked=None):
+    """Everything for one session and all variants. `history` maps variant -> stats,
+    `locked` variant -> trades of earlier passes."""
     start, end = session_bounds(day, cfg)
     events, notes = find_setups(nq, es, day, cfg, upto=now)
     result = {"day": str(day), "events": len(events), "notes": notes, "variants": {}}
     for name, variant in VARIANTS.items():
         if name in RETIRED:
             continue
-        trades, decisions = run_session(events, history.get(name, {}), variant["filter"], balances[name], cfg, end, kill, final)
+        kept = [continue_trade(trade, nq, balances[name], cfg, end, final) for trade in (locked or {}).get(name, [])]
+        trades, decisions = run_session(events, history.get(name, {}), variant["filter"], balances[name], cfg, end, kill,
+                                        final, kept)
         result["variants"][name] = {"trades": trades, "decisions": decisions}
     return result
 
