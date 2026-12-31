@@ -18,7 +18,7 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 10. **Risiko:** 1 % des Kontos pro Trade, höchstens 3 Trades pro Session, 1 Position gleichzeitig, Tagesverlust höchstens 2 %. Positionen werden spätestens um 12:00 Uhr Londoner Zeit geschlossen.
 11. **Kosten (Annahme):** 1 Tick Slippage je Markt-Ausführung (Einstieg, Stop, Sessionende), 0,75 USD Kommission je Kontrakt und Ausführung. Das Ziel wird als Limit ohne Slippage gefüllt.
 
-12. **Speichern:** Der Bot rechnet alle 5 Minuten neu, aber gemachte Trades bleiben stehen. Fehlen nach Sessionende ES-Kurse, wird der Tag noch nicht abgeschlossen und später nochmals versucht, spätestens am nächsten Tag. `corrections.json` trägt Trades nach, die ein früherer Fehler gelöscht hat (30.12.2026), jeden genau einmal.
+12. **Speichern:** Der Bot rechnet alle 5 Minuten neu, aber gemachte Trades bleiben stehen. Fehlen nach Sessionende ES-Kurse, wird der Tag noch nicht abgeschlossen und später nochmals versucht, spätestens am nächsten Tag. Eine Datei `corrections.json` kann Trades nachtragen, die ein früherer Fehler gelöscht hat, jeden genau einmal. Zustand und Bericht liegen in einem privaten Repository des Repo-Besitzers.
 
 ## Varianten (je 25’000 USD Startkapital)
 

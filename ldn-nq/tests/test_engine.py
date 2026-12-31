@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 from datetime import date, datetime, time as dtime, timedelta, timezone
 from pathlib import Path
 import unittest
@@ -342,14 +344,21 @@ class KeepTradesTest(unittest.TestCase):
 
     def test_correction_is_booked_exactly_once(self):
         state = run.new_state()
-        run.apply_corrections(state)
-        self.assertEqual(state["closed"], [])       # only into a state that already froze the day
-        state["days"] = [{"day": "2026-12-30", "events": 0, "variants": {"ohne-filter": {"trades": 0, "pnl": 0}}}]
-        run.apply_corrections(state)
-        run.apply_corrections(state)
+        run.check(state, ts(DAY, 9, 0))
+        trade = self.trades(state)[0] | {"variant": "ohne-filter", "day": str(DAY), "correction": "Nachgetragen: Test"}
+        state = run.new_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "corrections.json"
+            run.apply_corrections(state, path)          # no file: nothing to do
+            path.write_text(json.dumps([{"trade": trade}]), encoding="utf-8")
+            run.apply_corrections(state, path)
+            self.assertEqual(state["closed"], [])       # only into a state that already froze the day
+            state["days"] = [{"day": str(DAY), "events": 0, "variants": {"ohne-filter": {"trades": 0, "pnl": 0}}}]
+            run.apply_corrections(state, path)
+            run.apply_corrections(state, path)
         self.assertEqual(len(state["closed"]), 1)
-        self.assertAlmostEqual(state["balances"]["ohne-filter"], engine.START_BALANCE + 217.0)
-        self.assertEqual(state["days"][0]["variants"]["ohne-filter"], {"trades": 1, "pnl": 217.0})
+        self.assertAlmostEqual(state["balances"]["ohne-filter"], engine.START_BALANCE + trade["pnl"])
+        self.assertEqual(state["days"][0]["variants"]["ohne-filter"], {"trades": 1, "pnl": trade["pnl"]})
         self.assertIn("Nachgetragen", render(state))
 
 

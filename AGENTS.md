@@ -17,6 +17,12 @@ git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
 - **Dieses Repository ist öffentlich.** Alles, was hier landet, kann jeder lesen. Der Besitzer wird nur als „Repo-Besitzer“ bezeichnet.
 - Der **Datenschutz-Wächter** (`.github/workflows/privacy-guard.yml`) prüft jeden PR, jeden Push auf `main` sowie Issues und Kommentare automatisch. Lokal vor dem Push ausführen: `node .github/privacy-guard/check.mjs`. Private Wörter stehen nur im GitHub-Secret `PRIVACY_BLOCKLIST` und dürfen nie in Dateien, Hashes, Logs oder Texte geschrieben werden. Ein Fund muss behoben werden, nicht umgangen; die Regeln nicht abschwächen.
 
+## Ergebnisse bleiben privat
+
+- Kontostände, Trades und Berichte der Paper-Bots gehören in das private Ergebnis-Repository des Repo-Besitzers, nicht in dieses öffentliche. Gespeichert wird über `scripts/private-state.sh` mit dem GitHub-Secret `RESULTS_TOKEN`.
+- Logs, Step-Summaries und Artefakte von GitHub Actions sind öffentlich: dort keine Beträge, Renditen oder Trades ausgeben. Fehlt das Secret, bricht der Bot ab, statt öffentlich zu speichern.
+- Umgestellt ist bisher `ldn-nq`. Der Bot unter `paper-bot-v4` bleibt unverändert.
+
 ## Projektüberblick
 
 - **Issue-Nummern:** Ältere Dokumente, Code-Kommentare und Commits nennen Issues/PRs mit den Nummern des früheren privaten Arbeits-Repos. Die Zuordnung zu den aktuellen Issues steht in [`docs/ISSUE-MAP.md`](docs/ISSUE-MAP.md). Neue Texte verwenden nur noch die aktuellen Nummern.

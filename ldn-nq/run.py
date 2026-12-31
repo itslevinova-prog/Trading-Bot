@@ -168,7 +168,7 @@ def apply_corrections(state, path=CORRECTIONS):
         state["balances"][trade["variant"]] += trade["pnl"]
         block["trades"] += 1
         block["pnl"] += trade["pnl"]
-        logging.info("Correction booked: %s %s %+.2f USD", trade["day"], trade["variant"], trade["pnl"])
+        logging.info("Correction booked: %s %s", trade["day"], trade["variant"])  # the log is public
 
 
 def load(directory):
