@@ -2,15 +2,15 @@
 
 Paper Trading mit gratis Kursdaten von Yahoo Finance · 10’000 USD Startkapital je Profil · US-Börse Mo–Fr 15:30–22:00 Uhr (Schweizer Zeit) · nie über Nacht.
 
-Letzter Check: 31.12.2026 15:36 (Schweizer Zeit).
+Letzter Check: 31.12.2026 15:39 (Schweizer Zeit).
 
 ## Kontostand
 
-Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,21%.
+Zum Vergleich: S&P 500 (SPY) seit Start (07.12.2026 15:36): +0,19%.
 
 | Profil | Risiko pro Trade | Stop | Kontostand | Rendite | Abgeschlossene Trades | Trefferquote | Offen |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’863.53 USD | -1,36% | 22 | 23% | 1 |
+| atr (seit 21.12.2026 10:52) | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 9’758.52 USD | -2,41% | 23 | 22% | 0 |
 | atr-fokus (seit 21.12.2026 10:52), nur Volumen ≥ 2× normal | 1,0% (max. 4× Kapital) | 10 % ATR vom Einstieg | 10’114.77 USD | +1,15% | 5 | 20% | 0 |
 
 ### Stillgelegt (keine neuen Trades)
@@ -35,13 +35,17 @@ Die 20 Aktien mit dem im Vergleich zu normal höchsten Volumen in den ersten 5 M
 
 ## Offene Positionen (Profil atr)
 
-| Aktie | Richtung | Stück | Einstieg | Stop | Kurs |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PLTR | Short (Wette auf fallend) | 150 | 213.12 | 213.77 | 213.40 |
+Keine offene Position.
 
 ## Letzte 15 Trades mit Begründung (Profil atr)
 
 Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen.
+
+### PLTR · Short (Wette auf fallend) · -105.01 USD
+
+- **Einstieg:** 31.12.2026 15:36, 150 Stück zu 213.12 USD
+- **Warum:** Aktie im Fokus (Rang 1/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-0.45%). Short unter dem Tief der ersten 5 Minuten (213.16 USD), Einstieg 213.12 USD, Stop 213.77 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
+- **Ausstieg:** 31.12.2026 15:39 zu 213.82 USD – Stop erreicht
 
 ### UBER · Short (Wette auf fallend) · 42.25 USD
 
@@ -126,12 +130,6 @@ Das Profil atr-fokus macht davon nur die Trades mit mindestens doppeltem Volumen
 - **Einstieg:** 22.12.2026 15:36, 285 Stück zu 93.49 USD
 - **Warum:** Aktie im Fokus (Rang 10/20): Volumen der ersten 5 Minuten 1.1× so hoch wie normal; erste Kerze gefallen (-0.57%). Short unter dem Tief der ersten 5 Minuten (93.51 USD), Einstieg 93.49 USD, Stop 93.64 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
 - **Ausstieg:** 22.12.2026 15:43 zu 93.66 USD – Stop erreicht
-
-### AMD · Short (Wette auf fallend) · -104.71 USD
-
-- **Einstieg:** 22.12.2026 15:36, 31 Stück zu 467.23 USD
-- **Warum:** Aktie im Fokus (Rang 9/20): Volumen der ersten 5 Minuten 1.2× so hoch wie normal; erste Kerze gefallen (-2.41%). Short unter dem Tief der ersten 5 Minuten (467.33 USD), Einstieg 467.23 USD, Stop 470.52 USD (10 % der Tagesschwankung (ATR) vom Einstieg).
-- **Ausstieg:** 22.12.2026 15:37 zu 470.61 USD – Stop erreicht
 
 ## Regeln
 
