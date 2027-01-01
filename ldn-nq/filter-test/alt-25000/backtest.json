@@ -1,0 +1,87 @@
+{
+ "source": "Dukascopy USATECH.IDX / USA500.IDX (Indizes, 1 Minute, gratis)",
+ "sessions": 1535,
+ "funnel": {
+  "no_smt": 5195,
+  "breakout": 5923,
+  "sweep_smt": 2900,
+  "no_bos": 272,
+  "setups": 500,
+  "invalidated": 1973
+ },
+ "balances": {
+  "vorwoche": 25000.0,
+  "3wochen": 25000.0,
+  "ohne-filter": 18398.747646522454,
+  "strenger": 25342.75920169247,
+  "ohne-SMT": 13177.352068689768
+ },
+ "metrics": {
+  "ohne-filter": {
+   "trades": 491,
+   "wins": 243,
+   "losses": 248,
+   "win_rate": 0.49490835030549896,
+   "target_rate": 0.27494908350305497,
+   "breakeven": 286,
+   "exits": {
+    "target": 135,
+    "breakeven": 146,
+    "stop": 159,
+    "session_end": 51
+   },
+   "profit_factor": 0.8083974896146229,
+   "avg_r": -0.06008089622083631,
+   "net": -6601.252353477546,
+   "costs": 5841.5,
+   "gross": -759.7523534775464,
+   "edge_vs_costs": -0.1300611749512191,
+   "max_drawdown": 0.3253921488176043,
+   "avg_minutes": 19.112016293279023
+  },
+  "strenger": {
+   "trades": 120,
+   "wins": 83,
+   "losses": 37,
+   "win_rate": 0.6916666666666667,
+   "target_rate": 0.25,
+   "breakeven": 74,
+   "exits": {
+    "target": 30,
+    "breakeven": 39,
+    "stop": 30,
+    "session_end": 21
+   },
+   "profit_factor": 1.0501654914334018,
+   "avg_r": 0.013217158112175229,
+   "net": 342.7592016924682,
+   "costs": 1005.0,
+   "gross": 1347.7592016924682,
+   "edge_vs_costs": 1.3410539320323067,
+   "max_drawdown": 0.08077947332861943,
+   "avg_minutes": 21.933333333333334
+  },
+  "ohne-SMT": {
+   "trades": 1525,
+   "wins": 799,
+   "losses": 726,
+   "win_rate": 0.5239344262295081,
+   "target_rate": 0.29508196721311475,
+   "breakeven": 913,
+   "exits": {
+    "target": 450,
+    "breakeven": 458,
+    "stop": 485,
+    "session_end": 132
+   },
+   "profit_factor": 0.873897639258328,
+   "avg_r": -0.03961489912882801,
+   "net": -11822.647931310232,
+   "costs": 14844.0,
+   "gross": 3021.352068689768,
+   "edge_vs_costs": 0.20354029026473783,
+   "max_drawdown": 0.538432021928838,
+   "avg_minutes": 20.584918032786884
+  }
+ }
+}
