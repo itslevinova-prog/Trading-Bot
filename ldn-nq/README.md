@@ -27,6 +27,7 @@ Grundlage ist eine Strategie-Vorlage, die der Repo-Besitzer erhalten hat, plus d
 | `vorwoche` | Di–Fr der Vorwoche, genau wie in der Vorlage |
 | `3wochen` | Di–Fr der letzten 3 Wochen (grössere Stichprobe) |
 | `ohne-filter` | jedes Setup wird gehandelt (zeigt, ob der Musterfilter etwas bringt) |
+| `strenger` | wie `ohne-filter`, aber kein Einstieg von 09 bis 10 Uhr (Schweizer Zeit), keiner am Freitag, Stop-Abstand mindestens 20 Punkte. Eigenes Konto, nur als Vergleich: auf den unberührten Jahren 2015–2020 kein Vorteil (H-056) |
 
 ## Claude Regel Bot (Variante `claude`, H-047)
 

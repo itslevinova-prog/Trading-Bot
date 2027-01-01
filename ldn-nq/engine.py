@@ -71,7 +71,10 @@ VARIANTS = {
     "vorwoche": {"weeks": 1, "filter": True},
     "3wochen": {"weeks": 3, "filter": True},
     "ohne-filter": {"weeks": 1, "filter": False},
+    "strenger": {"weeks": 1, "filter": False, "avoid": True},  # H-056, own account next to "ohne-filter"
 }
+# H-056: situations the variant "strenger" skips, fixed before its first test.
+AVOID = {"first_hour_end": dtime(9, 0), "weekday": 4, "min_risk_points": 20.0}
 # Kept with their history, but without new trades since 22.12.2026.
 RETIRED = {
     "vorwoche": "fand nie genug Muster, darum kein einziger Trade",
@@ -111,6 +114,18 @@ def pattern_key(event):
     bucket = "0-2" if k <= 2 else "3-5" if k <= 5 else "6+"
     run = "3+" if event["run"] >= 3 else "<3"
     return f"{event['side']}|BOS nach {bucket} Kerzen|Anlauf {run}"
+
+
+def avoid_reason(event, trade, cfg=CONFIG):
+    """Why the variant "strenger" skips this setup, or None. Only uses facts known at the entry."""
+    moment = local(event["entry_ts"], cfg)
+    if moment.weekday() == AVOID["weekday"]:
+        return "Freitag"
+    if moment.time() < AVOID["first_hour_end"]:
+        return "Erste Stunde der Session"
+    if trade["risk_points"] < AVOID["min_risk_points"]:
+        return f"Stop-Abstand unter {AVOID['min_risk_points']:g} Punkten, Gebühren zu hoch"
+    return None
 
 
 def _is_swing(bars, i, left, right, field, better):
@@ -421,7 +436,7 @@ def continue_trade(trade, nq, equity, cfg=CONFIG, end=None, final=False):
     return trade | update | {"pnl": pnl, "r": pnl / (equity * cfg["risk_per_trade"])}
 
 
-def run_session(events, stats, filtered, equity, cfg=CONFIG, end=None, kill=False, final=False, locked=()):
+def run_session(events, stats, filtered, equity, cfg=CONFIG, end=None, kill=False, final=False, locked=(), avoid=False):
     """Decide on every setup of one session for one variant. Returns (trades, decisions).
 
     `locked` are the trades of earlier passes: they stay, even if their setup is missing in this download."""
@@ -467,6 +482,10 @@ def run_session(events, stats, filtered, equity, cfg=CONFIG, end=None, kill=Fals
         if "skip" in trade:
             skip(trade["skip"])
             continue
+        reason = avoid_reason(event, trade, cfg) if avoid else None
+        if reason:
+            skip(reason)
+            continue
         per_contract = trade["risk_points"] * cfg["point_value"] + 2 * cfg["commission_per_side"]
         qty = min(cfg["max_contracts"], math.floor(equity * cfg["risk_per_trade"] / per_contract))
         if qty < 1:
@@ -505,7 +524,7 @@ def evaluate_day(nq, es, day, history, now, balances, cfg=CONFIG, kill=False, fi
             continue
         kept = [continue_trade(trade, nq, balances[name], cfg, end, final) for trade in (locked or {}).get(name, [])]
         trades, decisions = run_session(events, history.get(name, {}), variant["filter"], balances[name], cfg, end, kill,
-                                        final, kept)
+                                        final, kept, variant.get("avoid", False))
         result["variants"][name] = {"trades": trades, "decisions": decisions}
     return result
 

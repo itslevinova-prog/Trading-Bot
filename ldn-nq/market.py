@@ -33,6 +33,20 @@ def _bars(frame):
     return bars
 
 
+def recent_days(start, end):
+    """Fallback: since 30.12.2026 Yahoo returns no futures bars for date ranges, but still for the last eight days."""
+    try:
+        data = yf.download(list(SYMBOLS.values()), interval="1m", period="8d", group_by="ticker", auto_adjust=False,
+                           prepost=True, progress=False, threads=False)
+    except Exception as error:  # yfinance raises many different exception types
+        raise MarketDataError(str(error)) from error
+    if data is None or data.empty or not isinstance(data.columns, pd.MultiIndex):
+        return {}
+    available = set(data.columns.get_level_values(0))
+    return {key: [bar for bar in _bars(data[symbol]) if start <= bar[0] < end]
+            for key, symbol in SYMBOLS.items() if symbol in available}
+
+
 def download(start, end, now):
     """Return {"nq": bars, "es": bars} for start <= bar start < end (epoch seconds)."""
     start = max(start, now - MAX_AGE)
@@ -59,6 +73,9 @@ def download(start, end, now):
                         if start <= bar[0] < end:
                             result[key][bar[0]] = bar
         chunk_start = chunk_end
+    if not result["nq"] or not result["es"]:
+        for key, bars in recent_days(start, end).items():
+            result[key] = {bar[0]: bar for bar in bars} | result[key]
     if not result["nq"]:
         raise MarketDataError("no NQ one-minute data")
     if not result["es"]:

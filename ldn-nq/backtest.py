@@ -28,6 +28,7 @@ VARIANT_TEXT = {
     "vorwoche": "Muster aus Di–Fr der Vorwoche (wie Vorlage)",
     "3wochen": "Muster aus Di–Fr der letzten 3 Wochen",
     "ohne-filter": "jedes Setup (Sweep + SMT + BOS)",
+    "strenger": "wie ohne-filter, ohne erste Stunde, ohne Freitag, Stop-Abstand ab 20 Punkten (H-056)",
 } | EXTRA
 
 
@@ -62,7 +63,12 @@ def costs(trade, cfg):
     return trade["qty"] * (2 * cfg["commission_per_side"] + fills * cfg["slippage_ticks"] * cfg["tick"] * cfg["point_value"])
 
 
-def backtest(data, first=None, last=None, cfg=CONFIG, export=None):
+def rescale(bars, factor):
+    return [(bar[0], *(price * factor for price in bar[1:5]), bar[5]) for bar in bars]
+
+
+def backtest(data, first=None, last=None, cfg=CONFIG, export=None, level=None):
+    """`level`: rescale every session to this index level, so costs and point limits match today's."""
     nq, es = Series(data["nq"]), Series(data["es"])
     days = sorted({local(ts, cfg).date() for ts in nq.stamps if local(ts, cfg).weekday() < 5})
     if first:
@@ -81,6 +87,9 @@ def backtest(data, first=None, last=None, cfg=CONFIG, export=None):
         if sum(bar[0] >= start for bar in day_nq) < 0.8 * (end - start) / 60:
             continue  # holiday or incomplete data
         sessions.append(day)
+        if level:
+            factor = level / day_nq[0][1]
+            day_nq, day_es = rescale(day_nq, factor), rescale(day_es, factor)
         events, notes = engine.find_setups(day_nq, day_es, day, cfg)
         for note in notes:
             for text, label in (("SMT-Divergenz mit ES bestätigt", "sweep_smt"), ("keine SMT-Divergenz", "no_smt"),
@@ -92,7 +101,8 @@ def backtest(data, first=None, last=None, cfg=CONFIG, export=None):
         for name, variant in VARIANTS.items():
             history = [o for d in history_days(day, variant["weeks"]) for o in outcomes.get(d, [])]
             stats = engine.summarize(history, cfg) if variant["filter"] else {}
-            made, _ = engine.run_session(events, stats, variant["filter"], balances[name], cfg, end, final=True)
+            made, _ = engine.run_session(events, stats, variant["filter"], balances[name], cfg, end, final=True,
+                                         avoid=variant.get("avoid", False))
             for trade in made:
                 balances[name] += trade["pnl"]
                 trades[name].append(trade | {"day": str(day), "balance": balances[name]})
@@ -250,6 +260,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--session", choices=("london", "us"), default="london")
     parser.add_argument("--export", type=Path, help="CSV with features and outcome of every setup (for ml.py)")
+    parser.add_argument("--level", type=float, help="Rescale every session to this index level")
+    parser.add_argument("--trades", type=Path, help="JSON with every simulated trade of the variants")
     args = parser.parse_args()
     started = time.time()
     if args.source == "yahoo":
@@ -258,7 +270,12 @@ def main():
         data, source = load_csv(args.data), "Dukascopy USATECH.IDX / USA500.IDX (Indizes, 1 Minute, gratis)"
     cfg = CONFIG | US_SESSION if args.session == "us" else CONFIG
     rows = [] if args.export else None
-    sessions, trades, balances, funnel = backtest(data, args.first, args.last, cfg, rows)
+    sessions, trades, balances, funnel = backtest(data, args.first, args.last, cfg, rows, args.level)
+    if args.trades:
+        keys = ("day", "side", "entry_ts", "exit_ts", "exit_reason", "risk_points", "qty", "pnl", "r", "pattern")
+        args.trades.parent.mkdir(parents=True, exist_ok=True)
+        args.trades.write_text(json.dumps({name: [[t[k] for k in keys] for t in items] for name, items in trades.items()
+                                           if name in ("ohne-filter", "strenger")}), encoding="utf-8")
     if args.export:
         args.export.parent.mkdir(parents=True, exist_ok=True)
         with args.export.open("w", newline="", encoding="utf-8") as handle:

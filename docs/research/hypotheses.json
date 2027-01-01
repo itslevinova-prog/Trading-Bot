@@ -1709,5 +1709,31 @@
       "tiktok-strategy/STEPS.md",
       "tiktok-strategy/engine.py"
     ]
+  },
+  {
+    "id": "H-056",
+    "title": "TikTok Strategy, Variante strenger: Verlustzeiten weglassen (Wunsch Repo-Besitzer, 01.01.2027)",
+    "idea": "Gleiche Regeln wie H-044 ohne-filter, aber kein Einstieg in der ersten Stunde der London-Session, keiner am Freitag und keiner mit Stop-Abstand unter 20 Punkten.",
+    "economicRationale": "Kurz nach der Eröffnung sind die Kurse unruhig, bei engem Stop fressen die Kosten den Gewinn. Für den Freitag gibt es keinen starken Grund, er kommt aus der Auswertung 2021-2026.",
+    "data": "Dukascopy USATECH.IDX und USA500.IDX, 1 Minute, 2015-2020; jede Session auf Nasdaq-Stand 25'000 umgerechnet, damit Kosten und Punktgrenzen zu heute passen.",
+    "metric": "Netto-Ergebnis nach Kosten in 2015-2020, für diese Regeln unberührte Jahre.",
+    "successThreshold": "2015-2020: netto positiv, Profit-Faktor mindestens 1,2, Brutto-Vorteil mindestens 2× Kosten.",
+    "killCriterion": "Eine Bedingung verfehlt: kein belegter Vorteil. Paper-Betrieb nur als Vergleich zu ohne-filter.",
+    "status": "open",
+    "variantsTested": 1,
+    "plannedVariants": [
+      {
+        "id": "strenger"
+      }
+    ],
+    "researchAssumptions": [
+      "Regeln stammen aus der Auswertung 2021-2026, dort ist das Ergebnis geschönt",
+      "Das Muster short, BOS nach 3-5 Kerzen, Anlauf <3 bleibt drin"
+    ],
+    "result": "Test 01.01.2027. Unberührte Jahre 2015-2020 auf heutigen Kursstand umgerechnet: 113 Trades, netto -1'095 USD (-4,4 %), Profit-Faktor 0,86, Ø -0,04 R; ohne-filter im gleichen Zeitraum 455 Trades, -3'507 USD (-14,0 %), Ø -0,03 R. 2021-2026 (Regeln daraus abgeleitet): umgerechnet 120 Trades, +343 USD, Profit-Faktor 1,05; nicht umgerechnet 71 Trades, +778 USD, Profit-Faktor 1,20. Alle drei Bedingungen verfehlt: kein belegter Vorteil, der kleinere Verlust kommt von weniger Trades. Paper-Betrieb auf Wunsch nur als Vergleich.",
+    "evidence": [
+      "ldn-nq/engine.py",
+      "ldn-nq/backtest.py"
+    ]
   }
 ]
