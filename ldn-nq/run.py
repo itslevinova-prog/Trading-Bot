@@ -180,6 +180,8 @@ def load(directory):
         raise ValueError("Unsupported state version")
     for name in claude.VARIANTS:
         state.setdefault(name, claude.new_book(CLAUDE_START[name]))
+    for name in VARIANTS:
+        state["balances"].setdefault(name, START_BALANCE)
     apply_corrections(state)
     return state
 

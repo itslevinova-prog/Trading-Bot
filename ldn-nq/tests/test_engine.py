@@ -258,7 +258,7 @@ class StateTest(unittest.TestCase):
         nq, es = scenario()
         state = run.new_state()
         result = engine.evaluate_day(nq, es, DAY, {}, session_bounds(DAY)[1], state["balances"], final=True)
-        self.assertEqual(set(result["variants"]), {"ohne-filter"})
+        self.assertEqual(set(result["variants"]), {"ohne-filter", "strenger"})
         with mock.patch.object(run.market, "download", return_value={"nq": [], "es": []}), \
                 mock.patch.object(run.market, "download_hourly") as hourly:
             run.check_claude(state, session_bounds(DAY)[1])
@@ -360,6 +360,20 @@ class KeepTradesTest(unittest.TestCase):
         self.assertAlmostEqual(state["balances"]["ohne-filter"], engine.START_BALANCE + trade["pnl"])
         self.assertEqual(state["days"][0]["variants"]["ohne-filter"], {"trades": 1, "pnl": trade["pnl"]})
         self.assertIn("Nachgetragen", render(state))
+
+
+class AvoidTest(unittest.TestCase):
+    """H-056: the variant "strenger" skips the first hour, Fridays and tight stops."""
+
+    def reason(self, day, hour, minute=0, risk=30.0):
+        ts = int(engine.datetime(*day, hour, minute, tzinfo=engine.LONDON).timestamp())
+        return engine.avoid_reason({"entry_ts": ts}, {"risk_points": risk})
+
+    def test_rules(self):
+        self.assertIsNone(self.reason((2026, 12, 15), 9))
+        self.assertIn("Erste Stunde", self.reason((2026, 12, 15), 8, 59))
+        self.assertIn("Freitag", self.reason((2026, 12, 18), 10))
+        self.assertIn("Stop-Abstand", self.reason((2026, 12, 15), 10, risk=19.99))
 
 
 if __name__ == "__main__":

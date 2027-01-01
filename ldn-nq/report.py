@@ -17,6 +17,7 @@ VARIANT_TEXT = {
     "vorwoche": "Muster aus Di–Fr der Vorwoche (wie in der Vorlage)",
     "3wochen": "Muster aus Di–Fr der letzten 3 Wochen",
     "ohne-filter": "jedes Setup, ohne Musterfilter (Vergleich)",
+    "strenger": "wie ohne-filter, aber nicht 09–10 Uhr, nicht am Freitag, Stop-Abstand mindestens 20 Punkte (H-056)",
 }
 
 
