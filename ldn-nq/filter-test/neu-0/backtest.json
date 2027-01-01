@@ -1,0 +1,87 @@
+{
+ "source": "Dukascopy USATECH.IDX / USA500.IDX (Indizes, 1 Minute, gratis)",
+ "sessions": 1540,
+ "funnel": {
+  "no_smt": 4020,
+  "breakout": 7224,
+  "sweep_smt": 1833,
+  "invalidated": 1199,
+  "setups": 352,
+  "no_bos": 207
+ },
+ "balances": {
+  "vorwoche": 25000.0,
+  "3wochen": 25000.0,
+  "ohne-filter": 17425.769800000035,
+  "strenger": 24681.68399999999,
+  "ohne-SMT": 10099.349899999885
+ },
+ "metrics": {
+  "ohne-filter": {
+   "trades": 231,
+   "wins": 79,
+   "losses": 152,
+   "win_rate": 0.341991341991342,
+   "target_rate": 0.26406926406926406,
+   "breakeven": 132,
+   "exits": {
+    "target": 61,
+    "breakeven": 65,
+    "stop": 84,
+    "session_end": 21
+   },
+   "profit_factor": 0.5851731023482616,
+   "avg_r": -0.15352491819450864,
+   "net": -7574.230199999964,
+   "costs": 5713.5,
+   "gross": -1860.7301999999636,
+   "edge_vs_costs": -0.32567256497767805,
+   "max_drawdown": 0.3133314479999979,
+   "avg_minutes": 29.549783549783548
+  },
+  "ohne-SMT": {
+   "trades": 816,
+   "wins": 286,
+   "losses": 530,
+   "win_rate": 0.35049019607843135,
+   "target_rate": 0.28308823529411764,
+   "breakeven": 482,
+   "exits": {
+    "target": 231,
+    "breakeven": 239,
+    "stop": 268,
+    "session_end": 78
+   },
+   "profit_factor": 0.6505242298347977,
+   "avg_r": -0.10866511980351723,
+   "net": -14900.650100000112,
+   "costs": 14662.0,
+   "gross": -238.6501000001117,
+   "edge_vs_costs": -0.016276776701685425,
+   "max_drawdown": 0.6130602563812906,
+   "avg_minutes": 28.95098039215686
+  },
+  "strenger": {
+   "trades": 12,
+   "wins": 7,
+   "losses": 5,
+   "win_rate": 0.5833333333333334,
+   "target_rate": 0.25,
+   "breakeven": 6,
+   "exits": {
+    "target": 3,
+    "breakeven": 2,
+    "stop": 5,
+    "session_end": 2
+   },
+   "profit_factor": 0.7091288559277861,
+   "avg_r": -0.10422143837505134,
+   "net": -318.3160000000098,
+   "costs": 112.0,
+   "gross": -206.3160000000098,
+   "edge_vs_costs": -1.8421071428572304,
+   "max_drawdown": 0.024667703288277814,
+   "avg_minutes": 33.0
+  }
+ }
+}
