@@ -1757,8 +1757,8 @@
     "metric": "Ertrag je Trade nach Kosten, t-Wert über Wochenenden statt über einzelne Trades.",
     "successThreshold": "Mindestens 30 Trades an 15 Wochenenden, nach Kosten positiv, t mindestens 2, beide Hälften positiv, Brutto-Vorteil mindestens 2× Kosten.",
     "killCriterion": "Eine der Bedingungen verfehlt: rejected, ohne Nachbessern der Regel auf denselben Daten.",
-    "status": "open",
-    "variantsTested": 0,
+    "status": "rejected",
+    "variantsTested": 1,
     "plannedVariants": [
       {
         "id": "1-prozent",
@@ -1770,7 +1770,7 @@
       "Mindestens 100'000 USD Umsatz in den 24 Stunden vor dem Einstieg",
       "Schwellen 0,5 % und 2 % nur zur Einordnung, nicht zur Auswahl"
     ],
-    "result": "Vorregistriert vor dem ersten Blick auf die Daten.",
+    "result": "Test 01.01.2027 auf 29 Wochenenden (06/2026-12/2026): 1023 Trades, brutto +0,475 %, netto +0,195 % je Trade, 53 % im Plus, Wochenend-Mittel t 0,99, beide Hälften positiv, schlechtester Trade -26 %, bester +69 %. Verfehlt: t mindestens 2; Brutto-Vorteil mindestens 2× Kosten (1,7×). Kein Paper-Bot.",
     "evidence": [
       "weekend-lab/analyze.py"
     ]
