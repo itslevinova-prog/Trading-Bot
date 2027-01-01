@@ -1,0 +1,28 @@
+name: weekend-data
+
+# One-off download of public hourly candles for H-055. No keys, market data only, no results.
+on:
+  push:
+    branches: ['weekend/lab']
+    paths: ['weekend-lab/fetch.py', '.github/workflows/weekend-data.yml']
+
+permissions:
+  contents: write
+
+env:
+  LIVE_ENABLED: 'false'
+  AI_ALLOW_REMOTE: 'false'
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 weekend-lab/fetch.py weekend-lab/candles.json.gz
+      - run: |
+          git config user.name "itslevinova-prog"
+          git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
+          git add weekend-lab/candles.json.gz
+          git commit -qm "Wochenend-Labor: öffentliche Stundenkerzen (H-055)"
+          git push -q origin HEAD:refs/heads/weekend/lab
