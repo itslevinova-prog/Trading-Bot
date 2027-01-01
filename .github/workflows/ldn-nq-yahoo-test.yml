@@ -1,0 +1,29 @@
+name: ldn-nq-yahoo-test
+
+# H-056: simulation on the most recent futures candles, test branch only. Paper only.
+on:
+  push:
+    branches: ['tiktok/yahoo-test']
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r ldn-nq/requirements.txt
+      - run: |
+          out=ldn-nq/filter-test/futures
+          python ldn-nq/backtest.py --source yahoo --out "$out" --trades "$out/trades.json" > /dev/null
+          python ldn-nq/backtest.py --source yahoo --from 2026-12-15 --out "$out-2wochen" --trades "$out-2wochen/trades.json" > /dev/null
+          git config user.name "itslevinova-prog"
+          git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
+          git add ldn-nq/filter-test
+          git commit -qm "H-056: Simulation Futures [skip ci]"
+          git push -q origin HEAD:refs/heads/tiktok/yahoo-test
