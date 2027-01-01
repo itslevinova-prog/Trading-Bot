@@ -43,8 +43,9 @@ def load_csv(directory):
 
 def load_yahoo(now):
     import market
-    start = now - 29 * 86_400
-    return market.download(start, now, now)
+    frame = market.yf.download(list(market.SYMBOLS.values()), interval="1m", period="8d", group_by="ticker",
+                               auto_adjust=False, prepost=True, progress=False, threads=False)
+    return {key: market._bars(frame[symbol]) for key, symbol in market.SYMBOLS.items()}
 
 
 class Series:

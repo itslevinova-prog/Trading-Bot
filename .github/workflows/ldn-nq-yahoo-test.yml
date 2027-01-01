@@ -21,7 +21,6 @@ jobs:
       - run: |
           out=ldn-nq/filter-test/futures
           python ldn-nq/backtest.py --source yahoo --out "$out" --trades "$out/trades.json" > /dev/null
-          python ldn-nq/backtest.py --source yahoo --from 2026-12-15 --out "$out-2wochen" --trades "$out-2wochen/trades.json" > /dev/null
           git config user.name "itslevinova-prog"
           git config user.email "353031426+itslevinova-prog@users.noreply.github.com"
           git add ldn-nq/filter-test
