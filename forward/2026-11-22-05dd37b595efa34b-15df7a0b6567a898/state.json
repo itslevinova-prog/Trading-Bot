@@ -1,7 +1,7 @@
 {
   "label": "Forschungs-Forward-Test, nicht freigegeben, keine Gewinnprognose",
   "start": 1795305600000,
-  "lastDay": 1798675200000,
+  "lastDay": 1798761600000,
   "configHash": "05dd37b595efa34b6d74180cb32791b1adbce4be05257a6dba2ea4b04f180a5c",
   "codeHash": "15df7a0b6567a89896ea6cfcc922dce76c9ce236040fa3cb1621c9afbf22ae0c",
   "lotRules": {
@@ -2663,14 +2663,14 @@
       }
     },
     "dca": {
-      "cash": 0.5067339496063141,
+      "cash": 0.816451506746489,
       "positions": {
         "BTCUSDT": {
-          "qty": 0.23320000000000002,
+          "qty": 0.37466,
           "highestCloseSinceEntry": 61271.08
         },
         "ETHUSDT": {
-          "qty": 3.5738000000000003,
+          "qty": 5.4455,
           "highestCloseSinceEntry": 1724.33
         }
       }
@@ -2735,6 +2735,30 @@
       "fee": 2.9968967028,
       "spread": 1.4969514000000002,
       "slippage": 1.4969514000000002,
+      "reason": "Monatlicher Sparplan 70/30"
+    },
+    {
+      "day": 1798761600000,
+      "account": "dca",
+      "symbol": "BTCUSDT",
+      "side": "buy",
+      "qty": 0.14146,
+      "price": 49432.33294999999,
+      "fee": 6.992697819106999,
+      "spread": 3.4928560535,
+      "slippage": 3.4928560535,
+      "reason": "Monatlicher Sparplan 70/30"
+    },
+    {
+      "day": 1798761600000,
+      "account": "dca",
+      "symbol": "ETHUSDT",
+      "side": "buy",
+      "qty": 1.8717,
+      "price": 1601.2196199999996,
+      "fee": 2.9970027627539992,
+      "spread": 1.4970043769999997,
+      "slippage": 1.4970043769999997,
       "reason": "Monatlicher Sparplan 70/30"
     }
   ],
@@ -3498,10 +3522,30 @@
         "normal (Vol-Ziel 25.0 %, max. 4 Positionen, max. investiert 80.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
         "aggressiv (Vol-Ziel 30.0 %, max. 4 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime)."
       ]
+    },
+    {
+      "day": 1798761600000,
+      "strategy": 10000,
+      "vorsichtig": 10000,
+      "normal": 10000,
+      "aggressiv": 10000,
+      "hold": 7852.924465899982,
+      "dca": 26194.63539810675,
+      "reason": "BTC unter 200d EMA; Cash-Regime",
+      "details": [
+        "BTC-Schluss Vortag 49382.95 USDT, 200-Tage-EMA 65217.65 USDT, Abstand -24.28 % (unter EMA: nur Cash; Kaufsignal erst bei Schluss über 65217.65 USDT, also +32.07 %).",
+        "Als Stablecoin erkannt und ausgeschlossen (30 Tage zwischen 0.90 und 1.10 USDT, kaum Schwankung): BFUSDUSDT, RLUSDUSDT, USDSUSDT, UUSDT, XUSDUSDT.",
+        "Rangliste (Momentum/Volatilität): STRKUSDT Trendstärke 100.0 %, Vol 317.0 %, Zielgewicht 0.0 %; INITUSDT Trendstärke 75.0 %, Vol 224.6 %, Zielgewicht 0.0 %; ALGOUSDT Trendstärke 100.0 %, Vol 151.7 %, Zielgewicht 0.0 %.",
+        "Basis (Vol-Ziel 20.0 %, max. 3 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
+        "vorsichtig (Vol-Ziel 15.0 %, max. 3 Positionen, max. investiert 50.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
+        "normal (Vol-Ziel 25.0 %, max. 4 Positionen, max. investiert 80.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime).",
+        "aggressiv (Vol-Ziel 30.0 %, max. 4 Positionen, max. investiert 100.0 %): kein Trade – BTC unter 200-Tage-EMA, deshalb kein Einstieg (Cash-Regime)."
+      ]
     }
   ],
   "dcaPeriods": [
     "2026-11",
-    "2026-12"
+    "2026-12",
+    "2027-01"
   ]
 }
